@@ -4,7 +4,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeKatex from 'rehype-katex';
 
 const base = process.env.SITE_BASE || '/';
-const site = process.env.SITE_URL || 'https://baijiu.github.io';
+const site = process.env.SITE_URL || 'https://litgamemt.github.io';
 
 function rehypePrefixBase() {
   return (tree) => {
