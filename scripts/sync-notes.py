@@ -26,6 +26,7 @@ SOURCES = [
         "tags": ["弹塑性力学", "专业课笔记"],
         "md_dirs": [],
         "asset_dirs": [],
+        "html_dir": Path(r"g:\ai-study\弹塑性力学\笔记"),
         "standalone": [
             {
                 "src": Path(r"g:\ai-study\弹塑性力学\笔记\C1-弹塑性力学绪论与基本概念-12.9.html"),
@@ -232,7 +233,7 @@ def inject_standalone_nav(html_text: str, mode: str) -> str:
         html_text = re.sub(r"<div\s+id=[\"']stage[\"']", '<div id="stage" data-pagefind-body', html_text, count=1)
         return html_text
 
-    # 正常滚动文章页（如弹塑性力学 C1）
+    # 正常滚动文章页（如弹塑性力学 C1/C2/C3+）
     bar = """
 <!-- injected by sync-notes.py -->
 <style>
@@ -278,8 +279,67 @@ def inject_standalone_nav(html_text: str, mode: str) -> str:
 </div>
 """
     html_text = re.sub(r"(<body[^>]*>)", r"\1\n" + bar, html_text, count=1)
-    html_text = re.sub(r"<main(\s+class=[\"']main[\"'][^>]*)>", r"<main\1 data-pagefind-body>", html_text, count=1)
+    if re.search(r"<main\b", html_text):
+        html_text = re.sub(r"<main\b(?![^>]*data-pagefind-body)([^>]*)>", r"<main data-pagefind-body\1>", html_text, count=1)
+    else:
+        html_text = re.sub(r"<body\b(?![^>]*data-pagefind-body)([^>]*)>", r"<body data-pagefind-body\1>", html_text, count=1)
     return html_text
+
+
+def parse_html_meta(html_file: Path, raw_html: str) -> dict:
+    """从新放入笔记目录的 HTML 文件自动提取标题、课次、日期与摘要。"""
+    m = re.match(r"^C(\d+)[-_](.+?)(?:-(\d+\.\d+))?\.html$", html_file.name, re.I)
+    if m:
+        num = int(m.group(1))
+        topic = m.group(2).strip()
+        date_str = (m.group(3) or "").replace(".", "-")
+        lesson = f"第 {num} 次课 (C{num})"
+        slug = f"c{num}"
+    else:
+        num = 99
+        topic = html_file.stem
+        date_str = ""
+        lesson = html_file.stem
+        slug = re.sub(r"[^a-z0-9-]+", "-", html_file.stem.lower()).strip("-") or "note"
+
+    # 优先取 <h1>，其次 <title>
+    title = topic
+    h1_m = re.search(r"<h1[^>]*>(.*?)</h1>", raw_html, re.S | re.I)
+    if h1_m:
+        title = re.sub(r"<[^>]+>", "", h1_m.group(1)).strip()
+    else:
+        t_m = re.search(r"<title[^>]*>(.*?)</title>", raw_html, re.S | re.I)
+        if t_m:
+            title = re.sub(r"<[^>]+>", "", t_m.group(1)).strip()
+
+    # 优先取 <meta name="description">，其次首段 <p>
+    summary = ""
+    meta_m = re.search(
+        r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']+)["\']',
+        raw_html,
+        re.I,
+    )
+    if meta_m:
+        summary = meta_m.group(1).strip()
+    else:
+        sec_m = re.search(r"<section[^>]*>(.*?)</section>", raw_html, re.S | re.I)
+        if sec_m:
+            p_m = re.search(r"<p[^>]*>(.*?)</p>", sec_m.group(1), re.S | re.I)
+            if p_m:
+                txt = re.sub(r"<[^>]+>", "", p_m.group(1))
+                txt = re.sub(r"\s+", " ", txt).strip()
+                summary = txt[:130] + ("…" if len(txt) > 130 else "")
+
+    return {
+        "src": html_file,
+        "slug": slug,
+        "lesson": lesson,
+        "lessonOrder": num,
+        "dateLabel": date_str,
+        "title": title,
+        "summary": summary,
+        "mode": "article",
+    }
 
 
 def main():
@@ -348,8 +408,18 @@ def main():
                 md_count += 1
                 print(f"[MD] {c_name} | {md_file.name} -> {out_path.relative_to(ROOT)}")
 
-        # 2. 独立 HTML 讲义
-        for st in cfg["standalone"]:
+        # 2. 独立 HTML 讲义（先加载显式配置，再自动发现 html_dirs 中新增的 C*.html）
+        seen_src = {st["src"].resolve() for st in cfg["standalone"]}
+        st_items = list(cfg["standalone"])
+        html_dir = cfg.get("html_dir")
+        if html_dir and html_dir.exists():
+            for hf in sorted(html_dir.glob("C*.html")):
+                if hf.resolve() not in seen_src:
+                    raw_h = hf.read_text(encoding="utf-8-sig", errors="replace")
+                    st_items.append(parse_html_meta(hf, raw_h))
+        st_items.sort(key=lambda x: (x["lessonOrder"], x["slug"]))
+
+        for st in st_items:
             src: Path = st["src"]
             if not src.exists():
                 print(f"[SKIP] 独立 HTML 不存在: {src}")
