@@ -1,0 +1,32 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+const notes = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
+  schema: z.object({
+    title: z.string(),
+    course: z.string(),
+    courseSlug: z.string(),
+    lesson: z.string(),
+    lessonOrder: z.number().default(99),
+    dateLabel: z.string().default(''),
+    teacher: z.string().default(''),
+    summary: z.string().default(''),
+    tags: z.array(z.string()).default([]),
+    format: z.enum(['md']).default('md'),
+  }),
+});
+
+export const collections = { blog, notes };

@@ -1,0 +1,186 @@
+---
+import { getCollection } from 'astro:content';
+import standaloneList from '../data/standalone.json';
+import { COURSES, withBase } from '../data/site';
+
+interface Props {
+  currentSlug?: string;
+  currentCourseSlug?: string;
+}
+
+const { currentSlug = '', currentCourseSlug = '' } = Astro.props;
+
+const mdNotes = await getCollection('notes');
+
+interface NavNoteItem {
+  title: string;
+  lesson: string;
+  lessonOrder: number;
+  dateLabel: string;
+  href: string;
+  format: 'md' | 'html';
+  id: string;
+}
+
+const grouped = COURSES.map((course) => {
+  const items: NavNoteItem[] = [];
+
+  for (const n of mdNotes) {
+    if (n.data.courseSlug === course.slug) {
+      items.push({
+        title: n.data.title,
+        lesson: n.data.lesson,
+        lessonOrder: n.data.lessonOrder,
+        dateLabel: n.data.dateLabel,
+        href: withBase(`notes/${n.id}/`),
+        format: 'md',
+        id: n.id,
+      });
+    }
+  }
+
+  for (const s of standaloneList as Array<any>) {
+    if (s.courseSlug === course.slug) {
+      items.push({
+        title: s.title,
+        lesson: s.lesson,
+        lessonOrder: s.lessonOrder ?? 99,
+        dateLabel: s.dateLabel || '',
+        href: withBase(s.urlPath),
+        format: 'html',
+        id: s.slug,
+      });
+    }
+  }
+
+  items.sort((a, b) => a.lessonOrder - b.lessonOrder || a.lesson.localeCompare(b.lesson));
+
+  return {
+    ...course,
+    items,
+  };
+}).filter((g) => g.items.length > 0);
+---
+
+<aside class="course-aside sticky-panel" data-pagefind-ignore>
+  <div class="panel-title">课程笔记目录树</div>
+  <div class="course-tree">
+    {grouped.map((group) => {
+      const openByDefault = !currentCourseSlug || currentCourseSlug === group.slug;
+      return (
+        <details class="course-group" open={openByDefault}>
+          <summary class="course-summary">
+            <span class="course-dot" style={`background:${group.accent}`}></span>
+            <span class="course-name">{group.name}</span>
+            <span class="course-count">{group.items.length}</span>
+          </summary>
+          <ul class="course-list">
+            {group.items.map((item) => {
+              const isActive = currentSlug === item.id;
+              return (
+                <li>
+                  <a
+                    href={item.href}
+                    class={`course-item ${isActive ? 'active' : ''}`}
+                    title={item.title}
+                  >
+                    <span class="item-main">
+                      <span class="item-lesson">{item.lesson}</span>
+                      <span class="item-title">{item.title}</span>
+                    </span>
+                    <span class={`badge ${item.format === 'html' ? 'badge-html' : 'badge-md'}`}>
+                      {item.format === 'html' ? 'HTML' : 'MD'}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      );
+    })}
+  </div>
+</aside>
+
+<style>
+  .course-tree { display: flex; flex-direction: column; gap: 8px; }
+  .course-group {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-soft);
+    overflow: hidden;
+  }
+  .course-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.8px;
+    font-weight: 700;
+    color: var(--navy);
+    user-select: none;
+  }
+  .course-summary::-webkit-details-marker { display: none; }
+  .course-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .course-name { flex: 1; }
+  .course-count {
+    font-size: 11.5px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #475569;
+  }
+  .course-list {
+    list-style: none;
+    margin: 0;
+    padding: 4px 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    background: #fff;
+    border-top: 1px solid var(--border);
+  }
+  .course-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    transition: all 0.14s;
+  }
+  .course-item:hover {
+    background: #f1f5f9;
+    color: var(--navy);
+  }
+  .course-item.active {
+    background: #eff6ff;
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .item-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .item-lesson {
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 600;
+  }
+  .item-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>

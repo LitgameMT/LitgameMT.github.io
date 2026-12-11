@@ -1,0 +1,380 @@
+# -*- coding: utf-8 -*-
+"""
+一键同步五门课程笔记到 Astro 博客工程：
+1. 读取源目录中的 Markdown 笔记与独立 HTML 讲义；
+2. 自动脱敏（去除手机号、私人邮箱、学号，将真实姓名替换为「白玖」）；
+3. 搬运配图到 public/note-assets/ 并改写图片路径；
+4. 向独立 HTML 注入返回笔记库导航条与 Pagefind 索引标记；
+5. 生成 src/content/notes/<course>/*.md 与 src/data/standalone.json。
+"""
+import json
+import re
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+NOTES_OUT = ROOT / "src" / "content" / "notes"
+ASSETS_OUT = ROOT / "public" / "note-assets"
+STANDALONE_OUT = ROOT / "public" / "standalone"
+STANDALONE_JSON = ROOT / "src" / "data" / "standalone.json"
+
+SOURCES = [
+    {
+        "course": "弹塑性力学",
+        "courseSlug": "elastoplasticity",
+        "defaultTeacher": "张婷",
+        "tags": ["弹塑性力学", "专业课笔记"],
+        "md_dirs": [],
+        "asset_dirs": [],
+        "standalone": [
+            {
+                "src": Path(r"g:\ai-study\弹塑性力学\笔记\C1-弹塑性力学绪论与基本概念-12.9.html"),
+                "slug": "c1-intro",
+                "lesson": "第 1 次课 (C1)",
+                "lessonOrder": 1,
+                "dateLabel": "12-09",
+                "title": "弹塑性力学绪论与基本概念（含 9 张 SVG 图示）",
+                "summary": "绪论、弹塑性本构区别、9 个应力分量与正负规定、斜截面应力与主应力、莫尔-库伦极限平衡、岩土材料 9 大特性与 4 条基本假设。",
+                "mode": "article",
+            }
+        ],
+    },
+    {
+        "course": "数值分析",
+        "courseSlug": "numerical-analysis",
+        "defaultTeacher": "洪倩颖",
+        "tags": ["数值分析", "数学推导"],
+        "md_dirs": [Path(r"g:\ai-study\数值分析\教材+练习\课程笔记")],
+        "asset_dirs": [Path(r"G:\workai\数值分析\笔记\assets")],
+        "standalone": [
+            {
+                "src": Path(r"g:\ai-study\数值分析\知识一览\数值分析-知识大赏.html"),
+                "slug": "knowledge-showcase",
+                "lesson": "知识大赏",
+                "lessonOrder": 90,
+                "dateLabel": "总览",
+                "title": "数值分析 · 知识大赏（交互式幻灯片）",
+                "summary": "1280×720 交互式幻灯片讲义，串联误差理论、插值逼近与核心公式直观图景。",
+                "mode": "slides",
+            }
+        ],
+    },
+    {
+        "course": "地质灾害与防治",
+        "courseSlug": "geohazards",
+        "defaultTeacher": "张健智",
+        "tags": ["地质灾害", "岩爆预测", "科研方法论"],
+        "md_dirs": [Path(r"g:\ai-study\地质灾害与防治\笔记")],
+        "asset_dirs": [],
+        "standalone": [],
+    },
+    {
+        "course": "采矿前沿",
+        "courseSlug": "mining-frontier",
+        "defaultTeacher": "胡建华 / 喻智 等",
+        "tags": ["采矿前沿", "智能采矿"],
+        "md_dirs": [Path(r"G:\workai\采矿前沿\笔记")],
+        "asset_dirs": [],
+        "standalone": [],
+    },
+    {
+        "course": "新中特",
+        "courseSlug": "xinzhongte",
+        "defaultTeacher": "思政专题",
+        "tags": ["新中特", "专题笔记"],
+        "md_dirs": [Path(r"G:\workai\新中特\笔记")],
+        "asset_dirs": [],
+        "standalone": [],
+    },
+]
+
+
+def sanitize_text(text: str) -> str:
+    """去除真实姓名、学号、手机号、邮箱等隐私信息。"""
+    text = text.replace("REAL_NAME_REDACTED", "白玖")
+    for sid in ("SID_1_REDACTED", "SID_2_REDACTED", "SID_3_REDACTED"):
+        text = text.replace(sid, "")
+
+    # 弹塑性力学 HTML 教师联系方式片段清理
+    text = re.sub(r"（Tel:\s*1\d{10}\s*/\s*[^）)]+）", "", text)
+    text = re.sub(r"Tel[:：]\s*1\d{10}\s*[|｜/]*\s*", "", text)
+    text = re.sub(r"Email[:：]\s*[A-Za-z0-9_.+-]+@[A-Za-z0-9-]+\.[A-Za-z0-9-.]+", "", text)
+
+    # 通用手机号 & 常见邮箱兜底清理（不影响版本号如 @0.16.11）
+    text = re.sub(r"(?<!\d)(1[3-9]\d{9})(?!\d)", "[已脱敏]", text)
+    text = re.sub(
+        r"[A-Za-z0-9_.+-]+@(?:126|163|qq|gmail|foxmail|fzu\.edu)\.[A-Za-z0-9-.]+",
+        "[已脱敏]",
+        text,
+    )
+    return text
+
+
+def parse_lesson_meta(filename: str):
+    m = re.match(r"^C(\d+)[-_](.+?)(?:-(\d+\.\d+))?\.md$", filename, re.I)
+    if m:
+        num = int(m.group(1))
+        topic = m.group(2)
+        date_str = m.group(3) or ""
+        return f"C{num}", num, topic, date_str
+    return Path(filename).stem, 99, Path(filename).stem, ""
+
+
+def extract_teacher(text: str, default_teacher: str) -> str:
+    m = re.search(r"授课(?:教师)?[：:]\s*([^\s｜|，,\n（）()]+)", text)
+    if m:
+        t = m.group(1).strip()
+        if t and t != "任课老师":
+            return t
+    m2 = re.search(r"([^\s，,]+老师)主讲", text)
+    if m2:
+        return m2.group(1).replace("老师", "")
+    return default_teacher
+
+
+def extract_summary(body: str) -> str:
+    m = re.search(r"##\s*一、课堂概要\s*\n+([^\n#].+)", body)
+    if m:
+        s = re.sub(r"\*\*|\*|`|\[([^\]]+)\]\([^)]+\)", r"\1", m.group(1)).strip()
+        s = re.sub(r"\s+", " ", s)
+        return s[:130] + ("…" if len(s) > 130 else "")
+    for ln in body.splitlines():
+        ln = ln.strip()
+        if ln and not ln.startswith(("#", ">", "---", "|", "!")):
+            s = re.sub(r"\*\*|\*|`", "", ln)
+            return s[:130] + ("…" if len(s) > 130 else "")
+    return ""
+
+
+def normalize_inline_math(text: str) -> str:
+    """
+    remark-math v6 不允许行内 $...$ 内侧紧贴空格（例如 `$ x $` 不会被解析为数学公式）。
+    逐行安全清理非代码块内的行内 $...$ 首尾多余空格，并把单行独立公式块外补齐空行。
+    """
+    out_lines = []
+    in_code = False
+    for line in text.splitlines():
+        if line.strip().startswith("```"):
+            in_code = not in_code
+            out_lines.append(line)
+            continue
+        if in_code:
+            out_lines.append(line)
+            continue
+
+        # 跳过包含 $$ 的行，避免误伤块级公式
+        if "$$" not in line and line.count("$") >= 2 and line.count("$") % 2 == 0:
+            line = re.sub(
+                r"\$([^$\n]+?)\$",
+                lambda m: "$" + m.group(1).strip() + "$",
+                line,
+            )
+        out_lines.append(line)
+    return "\n".join(out_lines)
+
+
+def copy_note_images(body: str, src_dir: Path, extra_dirs: list[Path], course_slug: str) -> str:
+    search_dirs = [src_dir, src_dir / "assets", *extra_dirs]
+    target_dir = ASSETS_OUT / course_slug
+
+    def repl(match):
+        alt = match.group(1)
+        raw_path = match.group(2).strip()
+        if raw_path.startswith(("http://", "https://", "/")):
+            return match.group(0)
+        rel = Path(raw_path)
+        found = None
+        for d in search_dirs:
+            cand = d / rel
+            if cand.exists() and cand.is_file():
+                found = cand
+                break
+            cand2 = d / rel.name
+            if cand2.exists() and cand2.is_file():
+                found = cand2
+                break
+        if found:
+            target_dir.mkdir(parents=True, exist_ok=True)
+            dst = target_dir / found.name
+            shutil.copy2(found, dst)
+            return f"![{alt}](/note-assets/{course_slug}/{found.name})"
+        print(f"  [WARN] 未找到图片: {raw_path} (from {src_dir})")
+        return match.group(0)
+
+    return re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", repl, body)
+
+
+def yaml_escape(val: str) -> str:
+    return json.dumps(val, ensure_ascii=False)
+
+
+def inject_standalone_nav(html_text: str, mode: str) -> str:
+    if mode == "slides":
+        bar = """
+<!-- injected by sync-notes.py -->
+<div id="baijiu-nav-pill" data-pagefind-ignore style="position:fixed;top:14px;left:16px;z-index:99999;display:flex;gap:8px;align-items:center;font-family:'PingFang SC','Microsoft YaHei',sans-serif;">
+  <a href="../../notes/" style="display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:rgba(22,50,92,0.86);color:#fff;text-decoration:none;font-size:13px;font-weight:600;backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,0.22);">← 返回白玖笔记库</a>
+</div>
+"""
+        html_text = re.sub(r"(<div\s+id=[\"']stage[\"'][^>]*>)", r"\1\n", html_text, count=1)
+        html_text = re.sub(r"(<body[^>]*>)", r"\1\n" + bar, html_text, count=1)
+        # 标记幻灯片内容供 Pagefind 收录
+        html_text = re.sub(r"<div\s+id=[\"']stage[\"']", '<div id="stage" data-pagefind-body', html_text, count=1)
+        return html_text
+
+    # 正常滚动文章页（如弹塑性力学 C1）
+    bar = """
+<!-- injected by sync-notes.py -->
+<style>
+  .baijiu-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .baijiu-top-bar a {
+    color: #16325c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .baijiu-top-bar a:hover { color: #0f766e; }
+  .baijiu-print-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .baijiu-print-btn:hover { border-color: #16325c; color: #16325c; }
+  @media print { .baijiu-top-bar { display: none !important; } }
+</style>
+<div class="baijiu-top-bar" data-pagefind-ignore>
+  <a href="../../notes/">← 返回白玖课程笔记库</a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span style="font-size:12.5px;color:#64748b;">独立交互 HTML 讲义</span>
+    <button type="button" class="baijiu-print-btn" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+  </div>
+</div>
+"""
+    html_text = re.sub(r"(<body[^>]*>)", r"\1\n" + bar, html_text, count=1)
+    html_text = re.sub(r"<main(\s+class=[\"']main[\"'][^>]*)>", r"<main\1 data-pagefind-body>", html_text, count=1)
+    return html_text
+
+
+def main():
+    if NOTES_OUT.exists():
+        shutil.rmtree(NOTES_OUT)
+    NOTES_OUT.mkdir(parents=True, exist_ok=True)
+    if ASSETS_OUT.exists():
+        shutil.rmtree(ASSETS_OUT)
+    ASSETS_OUT.mkdir(parents=True, exist_ok=True)
+    if STANDALONE_OUT.exists():
+        shutil.rmtree(STANDALONE_OUT)
+    STANDALONE_OUT.mkdir(parents=True, exist_ok=True)
+
+    standalone_entries = []
+    md_count = 0
+
+    for cfg in SOURCES:
+        c_slug = cfg["courseSlug"]
+        c_name = cfg["course"]
+        c_dir = NOTES_OUT / c_slug
+        c_dir.mkdir(parents=True, exist_ok=True)
+
+        # 1. Markdown 笔记
+        for md_dir in cfg["md_dirs"]:
+            if not md_dir.exists():
+                print(f"[SKIP] 目录不存在: {md_dir}")
+                continue
+            for md_file in sorted(md_dir.glob("C*.md")):
+                raw = md_file.read_text(encoding="utf-8-sig", errors="replace")
+                # 清理首行遗留的空反引号
+                raw = re.sub(r"^\s*``\s*\n+", "", raw)
+                raw = sanitize_text(raw)
+
+                lesson_label, lesson_order, topic, date_label = parse_lesson_meta(md_file.name)
+                lines = raw.splitlines()
+                title = topic
+                if lines and lines[0].startswith("# "):
+                    title = lines[0][2:].strip()
+                    body = "\n".join(lines[1:]).lstrip()
+                else:
+                    body = raw
+
+                teacher = extract_teacher(raw, cfg["defaultTeacher"])
+                summary = extract_summary(body)
+                body = copy_note_images(body, md_dir, cfg["asset_dirs"], c_slug)
+                body = normalize_inline_math(body)
+
+                slug_name = f"c{lesson_order}" if lesson_order < 99 else md_file.stem.lower()
+                frontmatter = "\n".join([
+                    "---",
+                    f"title: {yaml_escape(title)}",
+                    f"course: {yaml_escape(c_name)}",
+                    f"courseSlug: {yaml_escape(c_slug)}",
+                    f"lesson: {yaml_escape(lesson_label)}",
+                    f"lessonOrder: {lesson_order}",
+                    f"dateLabel: {yaml_escape(date_label)}",
+                    f"teacher: {yaml_escape(teacher)}",
+                    f"summary: {yaml_escape(summary)}",
+                    f"tags: {json.dumps(cfg['tags'], ensure_ascii=False)}",
+                    "format: md",
+                    "---",
+                    "",
+                ])
+                out_path = c_dir / f"{slug_name}.md"
+                out_path.write_text(frontmatter + body.rstrip() + "\n", encoding="utf-8")
+                md_count += 1
+                print(f"[MD] {c_name} | {md_file.name} -> {out_path.relative_to(ROOT)}")
+
+        # 2. 独立 HTML 讲义
+        for st in cfg["standalone"]:
+            src: Path = st["src"]
+            if not src.exists():
+                print(f"[SKIP] 独立 HTML 不存在: {src}")
+                continue
+            html_raw = src.read_text(encoding="utf-8-sig", errors="replace")
+            html_clean = sanitize_text(html_raw)
+            html_injected = inject_standalone_nav(html_clean, st["mode"])
+
+            out_dir = STANDALONE_OUT / c_slug
+            out_dir.mkdir(parents=True, exist_ok=True)
+            out_file = out_dir / f"{st['slug']}.html"
+            out_file.write_text(html_injected, encoding="utf-8")
+
+            url_path = f"standalone/{c_slug}/{st['slug']}.html"
+            standalone_entries.append({
+                "title": st["title"],
+                "course": c_name,
+                "courseSlug": c_slug,
+                "lesson": st["lesson"],
+                "lessonOrder": st["lessonOrder"],
+                "dateLabel": st["dateLabel"],
+                "teacher": cfg["defaultTeacher"],
+                "summary": st["summary"],
+                "tags": cfg["tags"],
+                "slug": f"{c_slug}/{st['slug']}",
+                "urlPath": url_path,
+            })
+            print(f"[HTML] {c_name} | {src.name} -> {out_file.relative_to(ROOT)}")
+
+    STANDALONE_JSON.write_text(
+        json.dumps(standalone_entries, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"\n完成！共导入 {md_count} 篇 Markdown 笔记 + {len(standalone_entries)} 篇独立 HTML 讲义。")
+
+
+if __name__ == "__main__":
+    main()

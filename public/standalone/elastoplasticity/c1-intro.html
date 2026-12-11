@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>弹塑性力学 C1：绪论与基本概念 — 课堂笔记</title>
+  <!-- KaTeX 数学公式渲染 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --navy: #16325c;
+      --navy-light: #254e88;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --crimson: #b91c1c;
+      --crimson-bg: #fef2f2;
+      --indigo: #4338ca;
+      --indigo-bg: #eef2ff;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.78;
+      font-size: 15.5px;
+    }
+
+    /* 整体布局 */
+    .layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      max-width: 1320px;
+      margin: 0 auto;
+      gap: 28px;
+      padding: 24px 24px 64px;
+    }
+
+    /* 左侧导航栏 */
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+      text-transform: uppercase;
+      margin: 0 0 12px 8px;
+    }
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc li { margin: 2px 0; }
+    .toc a {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      line-height: 1.45;
+      transition: all 0.15s ease;
+      border-left: 3px solid transparent;
+    }
+    .toc a:hover {
+      background: #f1f5f9;
+      color: var(--navy);
+    }
+    .toc a.active {
+      background: #eff6ff;
+      color: var(--navy);
+      font-weight: 600;
+      border-left-color: var(--navy);
+    }
+    .toc .toc-sub a {
+      padding-left: 22px;
+      font-size: 12.8px;
+      color: var(--text-light);
+    }
+
+    /* 主内容区 */
+    .main { min-width: 0; }
+
+    /* 页头横幅 */
+    .hero {
+      background: linear-gradient(135deg, #102545 0%, #1e3a6e 55%, #0f5f6e 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 32px 36px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(16, 37, 69, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: rgba(255,255,255,0.86);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.92);
+      border-top: 1px solid rgba(255,255,255,0.18);
+      padding-top: 14px;
+    }
+    .hero-meta span strong { color: #fde68a; font-weight: 600; }
+
+    /* 卡片与章节 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 30px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    h2 {
+      margin: 0 0 16px;
+      font-size: 21px;
+      color: var(--navy);
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    h3 {
+      margin: 24px 0 12px;
+      font-size: 17.5px;
+      color: var(--navy-light);
+      padding-left: 11px;
+      border-left: 4px solid var(--teal);
+    }
+    h4 {
+      margin: 16px 0 8px;
+      font-size: 15.5px;
+      color: var(--text);
+    }
+    p { margin: 8px 0 12px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin: 5px 0; }
+
+    /* 提示框 */
+    .callout {
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0 18px;
+      border-left: 4px solid var(--navy);
+      background: #f1f5f9;
+      font-size: 14.5px;
+    }
+    .callout.teal { background: var(--teal-bg); border-left-color: var(--teal); }
+    .callout.amber { background: var(--amber-bg); border-left-color: var(--amber); }
+    .callout.crimson { background: var(--crimson-bg); border-left-color: var(--crimson); }
+    .callout.indigo { background: var(--indigo-bg); border-left-color: var(--indigo); }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--navy);
+    }
+    .callout.crimson .callout-title { color: var(--crimson); }
+    .callout.amber .callout-title { color: var(--amber); }
+    .callout.teal .callout-title { color: var(--teal); }
+    .callout.indigo .callout-title { color: var(--indigo); }
+
+    /* 公式框 */
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--indigo);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0 16px;
+      overflow-x: auto;
+    }
+    .formula-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    /* 表格 */
+    .table-wrap { overflow-x: auto; margin: 14px 0 18px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.2px;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 13px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #eff6ff;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #fafcff; }
+
+    /* 图示容器 */
+    .figure-box {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 16px 16px 12px;
+      margin: 18px 0 22px;
+      text-align: center;
+    }
+    .figure-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .figure-caption {
+      margin-top: 10px;
+      font-size: 13.2px;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+    .figure-caption strong { color: var(--navy); }
+
+    /* 网格小卡 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 16px;
+    }
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .mini-card h4 {
+      margin: 0 0 6px;
+      font-size: 14.8px;
+      color: var(--navy);
+    }
+    .mini-card p { margin: 0; font-size: 13.8px; color: var(--text-muted); }
+
+    /* 考点列表 */
+    .exam-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .exam-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .exam-num {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ea580c;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    .tag.red { background: #fee2e2; color: #b91c1c; }
+    .tag.green { background: #dcfce7; color: #15803d; }
+
+    .footnote {
+      font-size: 12.8px;
+      color: var(--text-light);
+      border-top: 1px dashed var(--border-strong);
+      margin-top: 12px;
+      padding-top: 8px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 28px;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar { position: static; max-height: none; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .card { padding: 20px 18px; }
+      .hero { padding: 24px 20px; }
+    }
+    @media print {
+      body { background: #fff; font-size: 13.5px; }
+      .sidebar { display: none; }
+      .layout { display: block; max-width: 100%; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid-page; }
+      .figure-box { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- injected by sync-notes.py -->
+<style>
+  .baijiu-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .baijiu-top-bar a {
+    color: #16325c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .baijiu-top-bar a:hover { color: #0f766e; }
+  .baijiu-print-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .baijiu-print-btn:hover { border-color: #16325c; color: #16325c; }
+  @media print { .baijiu-top-bar { display: none !important; } }
+</style>
+<div class="baijiu-top-bar" data-pagefind-ignore>
+  <a href="../../notes/">← 返回白玖课程笔记库</a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span style="font-size:12.5px;color:#64748b;">独立交互 HTML 讲义</span>
+    <button type="button" class="baijiu-print-btn" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+  </div>
+</div>
+
+  <div class="layout">
+    <!-- 左侧目录 -->
+    <aside class="sidebar">
+      <div class="sidebar-title">本节目录</div>
+      <ul class="toc" id="toc">
+        <li><a href="#sec-overview">一、课堂概要与课程安排</a></li>
+        <li><a href="#sec-detail">二、知识点详解与图示</a></li>
+        <li class="toc-sub"><a href="#sec-2-1">2.1 绪论：本构分类与弹塑性区别</a></li>
+        <li class="toc-sub"><a href="#sec-2-2">2.2 力、应力与一点的应力状态</a></li>
+        <li class="toc-sub"><a href="#sec-2-3">2.3 斜截面应力、主应力与最大剪应力</a></li>
+        <li class="toc-sub"><a href="#sec-2-4">2.4 应变与位移的度量</a></li>
+        <li class="toc-sub"><a href="#sec-2-5">2.5 发展历史与莫尔-库伦极限平衡</a></li>
+        <li class="toc-sub"><a href="#sec-2-6">2.6 岩土材料特性与基本假设</a></li>
+        <li><a href="#sec-exam">三、重点与考点</a></li>
+        <li><a href="#sec-todo">四、课后待办与下节预告</a></li>
+      </ul>
+    </aside>
+
+    <!-- 主内容 -->
+    <main class="main" data-pagefind-body>
+      <!-- 页头 -->
+      <header class="hero">
+        <div class="hero-kicker">福州大学紫金地质与矿业学院 · 研究生专业课笔记</div>
+        <h1>弹塑性力学（第 1 次课）：绪论与基本概念</h1>
+        <p class="hero-sub">融合三段课堂录音校对稿（C1P1 + C1P2 + C2P3）与课件（P1–P47），含核心公式推导、逻辑关系图、流程图与力学示意图</p>
+        <div class="hero-meta">
+          <span><strong>授课教师：</strong>张婷</span>
+          <span><strong>上课日期：</strong>2026-12-09（3 学时）</span>
+          <span><strong>整理：</strong>白玖</span>
+          <span><strong>对应课件：</strong>P1–P47</span>
+        </div>
+      </header>
+
+      <!-- 一、课堂概要 -->
+      <section class="card" id="sec-overview">
+        <h2><span class="sec-badge">01</span>一、课堂概要与课程安排</h2>
+        <p>
+          本次课为《弹塑性力学》开篇（3 学时），围绕<strong>「绪论」</strong>与<strong>「力学基本概念」</strong>两条主线展开：
+          首先明确岩土塑性力学在连续固体力学中的定位，剖析弹性与塑性变形的本质区别（加卸载路径不同、无一一对应关系）及研究塑性变形的两大工程意义；
+          随后系统夯实<strong>力（体力/面力/内力）→ 一点的应力状态（9 分量与正负规定）→ 任意斜截面应力 → 主应力与应力不变量 → 最大剪应力 → 应变与位移</strong>的完整概念链；
+          最后梳理岩土塑性理论从<strong>极限平衡（库伦、朗肯、滑移线、圆弧条分法）</strong>迈向<strong>弹塑性本构模型（剑桥模型）</strong>的历史脉络，并归纳岩土材料的 9 大特性与 4 条基本假设。
+        </p>
+
+        <div class="grid-3">
+          <div class="mini-card">
+            <h4>课程节奏（36 学时 / 12 次课）</h4>
+            <p>每周 2 次、共 6 周：第 1–7 次课讲授基础理论（绪论、三大基本方程、平面问题、屈服/破坏条件、流动法则、硬化准则），第 8–10 次课 Abaqus 数值建模，第 11 次课数值模拟比赛，第 12 次课考试。</p>
+          </div>
+          <div class="mini-card">
+            <h4>考核方式与参考书</h4>
+            <p><strong>开卷考试 70%</strong> + <strong>分组数值模拟比赛 30%</strong>。<br/>参考书：①《岩土塑性力学》（建工社, 2019）；②《岩土塑性力学基础》（建工社, 1989）。</p>
+          </div>
+          <div class="mini-card" style="background:#fef2f2;border-color:#fecaca;">
+            <h4 style="color:#b91c1c;">考勤红线（务必注意）</h4>
+            <p style="color:#7f1d1d;">无故缺勤 <strong>≥ 2 课时</strong>（今晚 3 课时，缺 2 节即触发）扣总成绩 <strong>10%</strong>；无论是否请假，累计缺勤超过总学时 <strong>1/3（即 4 次课 / 2 周）</strong>直接取消考核资格（不及格）。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 二、知识点详解 -->
+      <section class="card" id="sec-detail">
+        <h2><span class="sec-badge">02</span>二、知识点详解与图示</h2>
+
+        <!-- 2.1 -->
+        <h3 id="sec-2-1">2.1 绪论：学科定位、弹塑性本构与研究意义</h3>
+        <p>
+          岩土塑性力学隶属于<strong>连续固体力学</strong>，核心研究对象是材料的<strong>本构关系（Constitutive Relationship）</strong>——即广义的应力-应变关系。一般而言，应力不仅取决于应变，还受时间 $t$、温度 $T$、应力路径和加载历史影响：
+        </p>
+        <div class="formula-box">
+          <div class="formula-label">广义本构关系表达式</div>
+          $$\sigma_{ij} = f(\varepsilon_{ij},\; t,\; T,\; \text{应力路径},\; \text{加载历史等})$$
+        </div>
+        <p>
+          岩土塑性力学包含三大内容：① 岩土类材料的塑性本构关系理论与模型（<strong>本课程核心</strong>）；② 岩土类材料的极限分析理论；③ 岩土工程设计和施工应用（后两项本课适当弱化）。之所以将<strong>土体、岩体、混凝土</strong>统称为“岩土类材料”，是因为人造混凝土与天然岩土体的力学响应高度相似（摩擦性、拉压不对称、孔隙/微裂隙特征）。
+        </p>
+
+        <!-- SVG 1: 连续固体材料本构关系分类逻辑图 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="连续固体材料本构关系分类逻辑图">
+            <defs>
+              <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+              </marker>
+              <marker id="arr1-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+              </marker>
+            </defs>
+            <!-- Root -->
+            <rect x="20" y="118" width="148" height="62" rx="10" fill="#16325c"/>
+            <text x="94" y="144" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">连续固体材料</text>
+            <text x="94" y="164" text-anchor="middle" fill="#cbd5e1" font-size="12.5">本构关系分类</text>
+
+            <!-- Branches to Level 1 -->
+            <path d="M 168 149 C 205 149, 200 50, 236 50" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr1)"/>
+            <path d="M 168 149 L 236 149" fill="none" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arr1-teal)"/>
+            <path d="M 168 149 C 205 149, 200 248, 236 248" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr1)"/>
+
+            <!-- Level 1: 弹性 -->
+            <rect x="242" y="24" width="122" height="52" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+            <text x="303" y="47" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="700">弹性</text>
+            <text x="303" y="65" text-anchor="middle" fill="#475569" font-size="11.5">卸载原路完全恢复</text>
+
+            <!-- Level 1: 塑性 (Highlighted) -->
+            <rect x="242" y="123" width="122" height="52" rx="9" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2"/>
+            <text x="303" y="146" text-anchor="middle" fill="#0f766e" font-size="14.5" font-weight="800">塑性</text>
+            <text x="303" y="164" text-anchor="middle" fill="#115e59" font-size="11.5">存在不可恢复变形</text>
+
+            <!-- Level 1: 黏性 -->
+            <rect x="242" y="222" width="122" height="52" rx="9" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="303" y="245" text-anchor="middle" fill="#334155" font-size="14" font-weight="700">黏性（流变）</text>
+            <text x="303" y="263" text-anchor="middle" fill="#64748b" font-size="11.5">力学响应与时间相关</text>
+
+            <!-- Level 1 -> Level 2 arrows -->
+            <path d="M 364 50 C 392 50, 392 28, 424 28" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr1)"/>
+            <path d="M 364 50 C 392 50, 392 72, 424 72" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+            <path d="M 364 149 C 392 149, 392 124, 424 124" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr1)"/>
+            <path d="M 364 149 C 392 149, 392 174, 424 174" fill="none" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arr1-teal)"/>
+
+            <path d="M 364 248 C 392 248, 392 228, 424 228" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr1)"/>
+            <path d="M 364 248 C 392 248, 392 272, 424 272" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+            <!-- Level 2 Nodes -->
+            <rect x="430" y="12" width="140" height="32" rx="7" fill="#fff" stroke="#93c5fd" stroke-width="1.4"/>
+            <text x="500" y="33" text-anchor="middle" fill="#1e40af" font-size="13">线弹性（胡克定律）</text>
+
+            <rect x="430" y="56" width="140" height="32" rx="7" fill="#fff" stroke="#93c5fd" stroke-width="1.4"/>
+            <text x="500" y="77" text-anchor="middle" fill="#1e40af" font-size="13">非线性弹性（曲线原路）</text>
+
+            <rect x="430" y="108" width="140" height="32" rx="7" fill="#fff" stroke="#cbd5e1" stroke-width="1.4"/>
+            <text x="500" y="129" text-anchor="middle" fill="#334155" font-size="13">传统塑性理论</text>
+
+            <rect x="430" y="156" width="140" height="38" rx="8" fill="#0f766e"/>
+            <text x="500" y="179" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">广义塑性（本课重点）</text>
+
+            <rect x="430" y="212" width="140" height="32" rx="7" fill="#fff" stroke="#cbd5e1" stroke-width="1.4"/>
+            <text x="500" y="233" text-anchor="middle" fill="#475569" font-size="13">黏弹性（可恢复）</text>
+
+            <rect x="430" y="256" width="140" height="32" rx="7" fill="#fff" stroke="#cbd5e1" stroke-width="1.4"/>
+            <text x="500" y="277" text-anchor="middle" fill="#475569" font-size="13">黏弹塑性（不可恢复）</text>
+
+            <!-- Level 2 -> Level 3 -->
+            <path d="M 570 124 L 626 124" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr1)"/>
+            <path d="M 570 175 L 626 175" fill="none" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arr1-teal)"/>
+
+            <rect x="632" y="108" width="198" height="32" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+            <text x="731" y="129" text-anchor="middle" fill="#334155" font-size="13">适用对象：金属材料</text>
+
+            <rect x="632" y="150" width="198" height="52" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>
+            <text x="731" y="172" text-anchor="middle" fill="#0f766e" font-size="13.5" font-weight="700">适用对象：岩土类材料</text>
+            <text x="731" y="192" text-anchor="middle" fill="#115e59" font-size="12">土体 · 岩体 · 混凝土</text>
+          </svg>
+          <div class="figure-caption"><strong>图 1（逻辑关系图）：</strong>连续固体材料本构关系分类体系与本课程核心研究定位。判断弹性与否不看曲线是否笔直，而看卸载能否沿原路径完全恢复。</div>
+        </div>
+
+        <h4>弹性变形与塑性变形的核心区别</h4>
+        <!-- SVG 2: 弹塑性应力-应变曲线与加卸载路径示意图 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="弹塑性应力-应变曲线与加卸载路径对比示意图">
+            <defs>
+              <marker id="axis-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+              </marker>
+              <marker id="blue-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+              </marker>
+              <marker id="red-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+              </marker>
+            </defs>
+
+            <!-- 坐标轴 -->
+            <line x1="70" y1="275" x2="545" y2="275" stroke="#1e293b" stroke-width="2" marker-end="url(#axis-arr)"/>
+            <line x1="70" y1="275" x2="70" y2="28" stroke="#1e293b" stroke-width="2" marker-end="url(#axis-arr)"/>
+            <text x="556" y="280" font-size="16" font-style="italic" font-weight="700" fill="#1e293b">ε</text>
+            <text x="54" y="34" font-size="16" font-style="italic" font-weight="700" fill="#1e293b">σ</text>
+            <text x="55" y="292" font-size="14" fill="#334155">O</text>
+
+            <!-- 屈服应力水平虚线 -->
+            <line x1="70" y1="158" x2="460" y2="158" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,4"/>
+            <text x="36" y="163" font-size="14" font-style="italic" font-weight="700" fill="#b91c1c">σₑ</text>
+
+            <!-- OA 弹性加载段 -->
+            <line x1="70" y1="275" x2="160" y2="158" stroke="#2563eb" stroke-width="3"/>
+            <!-- A->B->C->F 塑性强化与破坏段 -->
+            <path d="M 160 158 C 210 105, 290 76, 390 66 C 435 62, 470 68, 505 84" fill="none" stroke="#dc2626" stroke-width="3"/>
+
+            <!-- 斜率 E 标注 -->
+            <path d="M 102 233 L 130 233 L 130 197" fill="none" stroke="#2563eb" stroke-width="1.3"/>
+            <text x="136" y="220" font-size="13" font-style="italic" font-weight="700" fill="#2563eb">E</text>
+
+            <!-- B 点卸载线 BD（平行于 OA） -->
+            <line x1="255" y1="95" x2="117" y2="275" stroke="#0f766e" stroke-width="2" stroke-dasharray="6,4"/>
+            <!-- B 点竖直投影 -->
+            <line x1="255" y1="95" x2="255" y2="275" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+            <!-- C 点卸载线 CE（平行于 OA） -->
+            <line x1="365" y1="69" x2="207" y2="275" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,4"/>
+
+            <!-- 在 σe 水平线上标出 ε1 和 ε2 -->
+            <circle cx="207" cy="158" r="4" fill="#0f766e"/>
+            <line x1="207" y1="158" x2="207" y2="275" stroke="#0f766e" stroke-width="1" stroke-dasharray="2,3"/>
+            <circle cx="297" cy="158" r="4" fill="#7c3aed"/>
+            <line x1="297" y1="158" x2="297" y2="275" stroke="#7c3aed" stroke-width="1" stroke-dasharray="2,3"/>
+
+            <!-- 关键点 -->
+            <circle cx="160" cy="158" r="5" fill="#2563eb"/>
+            <text x="82" y="146" font-size="13.5" font-weight="700" fill="#1e3a8a">A（屈服点）</text>
+
+            <circle cx="255" cy="95" r="5" fill="#0f766e"/>
+            <text x="249" y="83" font-size="14" font-weight="700" fill="#0f766e">B</text>
+
+            <circle cx="365" cy="69" r="5" fill="#7c3aed"/>
+            <text x="360" y="56" font-size="14" font-weight="700" fill="#7c3aed">C</text>
+
+            <circle cx="505" cy="84" r="5.5" fill="#dc2626"/>
+            <text x="488" y="68" font-size="13.5" font-weight="700" fill="#dc2626">F（破坏）</text>
+
+            <circle cx="117" cy="275" r="4" fill="#0f766e"/>
+            <text x="111" y="294" font-size="13" font-weight="700" fill="#0f766e">D</text>
+
+            <circle cx="207" cy="275" r="4" fill="#7c3aed"/>
+            <text x="201" y="294" font-size="13" font-weight="700" fill="#7c3aed">E</text>
+
+            <!-- εp 与 εe 括号标注（以B点为例） -->
+            <line x1="70" y1="308" x2="117" y2="308" stroke="#dc2626" stroke-width="2"/>
+            <text x="93" y="324" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">εₚ（不可恢复）</text>
+
+            <line x1="117" y1="308" x2="255" y2="308" stroke="#2563eb" stroke-width="2"/>
+            <text x="186" y="324" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">εₑ（回弹恢复）</text>
+
+            <text x="297" y="294" text-anchor="middle" font-size="12.5" fill="#7c3aed">ε₂</text>
+            <text x="214" y="176" font-size="11.5" fill="#0f766e">同应力σₑ下</text>
+            <text x="214" y="191" font-size="11.5" fill="#0f766e">ε₁ ≠ ε₂</text>
+
+            <!-- 右侧要点框 -->
+            <rect x="575" y="35" width="230" height="255" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+            <text x="592" y="62" font-size="14" font-weight="700" fill="#16325c">三阶段划分</text>
+            <text x="592" y="84" font-size="12.8" fill="#2563eb">● OA：弹性变形阶段</text>
+            <text x="592" y="105" font-size="12.8" fill="#dc2626">● AF：塑性变形阶段</text>
+            <text x="592" y="126" font-size="12.8" fill="#991b1b">● F 点：材料破坏</text>
+
+            <line x1="590" y1="142" x2="790" y2="142" stroke="#e2e8f0" stroke-width="1"/>
+            <text x="592" y="165" font-size="14" font-weight="700" fill="#16325c">关键规律</text>
+            <text x="592" y="187" font-size="12.5" fill="#334155">1. 总应变分解：ε = εₑ + εₚ</text>
+            <text x="592" y="209" font-size="12.5" fill="#334155">2. 卸载斜率保持等于 E</text>
+            <text x="592" y="231" font-size="12.5" fill="#334155">3. 塑性阶段 σ 与 ε 无一一对应</text>
+            <text x="592" y="253" font-size="12.5" fill="#0f766e" font-weight="600">4. 但同应力 σₑ 对应的弹性</text>
+            <text x="592" y="271" font-size="12.5" fill="#0f766e" font-weight="600">   应变 εₑ = σₑ/E 仍然相同！</text>
+          </svg>
+          <div class="figure-caption"><strong>图 2（原理示意图）：</strong>弹塑性单轴应力-应变曲线、总应变分解及不同卸载路径（BD / CE）对比。</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:18%;">对比维度</th>
+                <th style="width:41%;">弹性变形（Elastic）</th>
+                <th style="width:41%;">塑性变形（Plastic）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>加卸载路径</strong></td>
+                <td>卸载沿加载路径<strong>原路返回</strong>，无残余变形</td>
+                <td>加卸载路径<strong>不同</strong>（如加载 $OAB$，卸载 $BD$），残留不可恢复应变 $\varepsilon_p$</td>
+              </tr>
+              <tr>
+                <td><strong>应力-应变对应关系</strong></td>
+                <td>存在<strong>一一对应</strong>关系（全量形式）：$$\sigma = E\varepsilon$$</td>
+                <td><strong>无一一对应</strong>关系，与加卸载历史有关，须写成增量形式：$$d\sigma = E(d\varepsilon - d\varepsilon_p)$$</td>
+              </tr>
+              <tr>
+                <td><strong>卸载斜率</strong></td>
+                <td>等于弹性模量 $E$</td>
+                <td>卸载服从弹性定律，斜率仍等于弹性模量 $E$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout teal">
+          <div class="callout-title">为什么要研究塑性变形？（两大工程意义）</div>
+          <ol style="margin:4px 0 0;">
+            <li><strong>充分挖掘材料承载力</strong>：进入塑性后，大多数材料仍能继续承担应力，甚至因强化提升承载力；若仅按弹性屈服点设计，会造成大量承载力浪费。</li>
+            <li><strong>作为材料破坏前的先兆特征</strong>：塑性应变集中区直接指示潜在破坏位置与扩展路径。例如：含圆孔板受拉时破坏直观出现在圆孔两侧；而<strong>含预制斜裂纹板受压</strong>时，凭直觉难以判断裂纹扩展方向，通过塑性变形模拟可见塑性区集中在尖端并沿<strong>翼裂纹（wing crack）</strong>路径扩展（张婷老师 2021 年近场动力学 OSB-PD 论文案例）。</li>
+          </ol>
+        </div>
+
+        <!-- 2.2 -->
+        <h3 id="sec-2-2">2.2 力学基本概念（一）：力、应力与一点的应力状态</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>概念</th>
+                <th>定义与物理含义</th>
+                <th>符号表示</th>
+                <th>单位 / 量纲</th>
+                <th>正负规定</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>体力</strong>（外力）</td>
+                <td>作用于物体<strong>体积内部</strong>的力（最常见：重力），按单位体积所受力度量</td>
+                <td>$f_x, f_y, f_z$</td>
+                <td>$\text{N/m}^3$<br/>$ML^{-2}T^{-2}$</td>
+                <td>沿坐标轴正向为正</td>
+              </tr>
+              <tr>
+                <td><strong>面力</strong>（外力）</td>
+                <td>作用于物体<strong>外表面</strong>的力，按单位面积所受力度量</td>
+                <td>$\bar{f}_x, \bar{f}_y, \bar{f}_z$</td>
+                <td>$\text{N/m}^2$<br/>$ML^{-1}T^{-2}$</td>
+                <td>沿坐标轴正向为正</td>
+              </tr>
+              <tr>
+                <td><strong>内力与应力</strong></td>
+                <td>假想切开物体，内部截面某点 $P$ 处单位面积上的内力：$$\boldsymbol{p}_k = \lim_{\Delta A \to 0}\frac{\Delta \boldsymbol{Q}}{\Delta A}$$</td>
+                <td>法向：正应力 $\sigma$<br/>切向：剪应力 $\tau$</td>
+                <td>$\text{N/m}^2$（Pa）<br/>$ML^{-1}T^{-2}$</td>
+                <td>见下方微元体规定<br/>（与面力唯一区别：作用在内部截面）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>量纲推导提示</strong>：一切力学量纲均可由质量 $M$、长度 $L$、时间 $T$ 组合。由牛顿第二定律 $F = ma$，力 $[F] = M \cdot L T^{-2}$，故体力 $[f] = [F]/L^3 = ML^{-2}T^{-2}$，面力与应力 $[\sigma] = [F]/L^2 = ML^{-1}T^{-2}$。量纲分析是检验力学公式是否正确的有力工具。
+        </p>
+
+        <h4>一点的应力状态（9 个应力分量）与正负号规定 <span class="tag red">课堂必会重点</span></h4>
+        <p>
+          过空间一点 $P$ 有无数个截面，无法逐一描述。取过 $P$ 点且分别垂直于 $x, y, z$ 轴的三个截面（微元六面体），每个面有 1 个正应力 + 2 个剪应力，共 <strong>9 个应力分量</strong>构成应力张量矩阵：
+        </p>
+        <div class="formula-box">
+          <div class="formula-label">一点的应力状态（应力张量 9 分量）</div>
+          $$\boldsymbol{\sigma} = \begin{bmatrix} \sigma_x & \tau_{xy} & \tau_{xz} \\ \tau_{yx} & \sigma_y & \tau_{yz} \\ \tau_{zx} & \tau_{zy} & \sigma_z \end{bmatrix}$$
+          <div style="font-size:13.5px;color:#475569;margin-top:6px;">
+            <strong>下标含义</strong>：剪应力 $\tau_{ij}$ 中，<strong>第 1 个下标 $i$</strong> 表示所在截面的外法线方向（哪个面），<strong>第 2 个下标 $j$</strong> 表示剪应力的指向。
+          </div>
+        </div>
+
+        <!-- SVG 3: 二维微元体应力分量与正负号判别图 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="微元体正应力与剪应力正负号判别示意图">
+            <defs>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+              </marker>
+              <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+              </marker>
+              <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+            </defs>
+
+            <!-- 左侧坐标系 -->
+            <line x1="55" y1="175" x2="120" y2="175" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+            <line x1="55" y1="175" x2="55" y2="110" stroke="#334155" stroke-width="2" marker-end="url(#arr-dark)"/>
+            <text x="128" y="180" font-size="14" font-style="italic" font-weight="700" fill="#1e293b">x (+)</text>
+            <text x="48" y="100" font-size="14" font-style="italic" font-weight="700" fill="#1e293b">y (+)</text>
+            <text x="40" y="190" font-size="13" fill="#64748b">O</text>
+
+            <!-- 微元体正方形 -->
+            <rect x="235" y="90" width="140" height="140" fill="#eff6ff" stroke="#16325c" stroke-width="2.2"/>
+            <text x="305" y="156" text-anchor="middle" font-size="13.5" font-weight="700" fill="#16325c">微元体</text>
+            <text x="305" y="175" text-anchor="middle" font-size="11.5" fill="#475569">全部图示方向均为正</text>
+
+            <!-- 四个面正负面标签 -->
+            <text x="382" y="218" font-size="11.5" font-weight="700" fill="#0f766e">x 正面</text>
+            <text x="190" y="218" font-size="11.5" font-weight="700" fill="#64748b">x 负面</text>
+            <text x="242" y="82" font-size="11.5" font-weight="700" fill="#0f766e">y 正面</text>
+            <text x="242" y="246" font-size="11.5" font-weight="700" fill="#64748b">y 负面</text>
+
+            <!-- 正应力（拉为正，全朝外） -->
+            <line x1="375" y1="160" x2="435" y2="160" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+            <text x="442" y="165" font-size="14" font-style="italic" font-weight="700" fill="#dc2626">σₓ</text>
+
+            <line x1="235" y1="160" x2="175" y2="160" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+            <text x="150" y="165" font-size="14" font-style="italic" font-weight="700" fill="#dc2626">σₓ</text>
+
+            <line x1="305" y1="90" x2="305" y2="36" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+            <text x="313" y="45" font-size="14" font-style="italic" font-weight="700" fill="#dc2626">σᵧ</text>
+
+            <line x1="305" y1="230" x2="305" y2="282" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)"/>
+            <text x="313" y="280" font-size="14" font-style="italic" font-weight="700" fill="#dc2626">σᵧ</text>
+
+            <!-- 剪应力（正面正向，负面负向） -->
+            <!-- x正面(右): 向上 (+y) -->
+            <line x1="388" y1="196" x2="388" y2="108" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+            <text x="396" y="114" font-size="14" font-style="italic" font-weight="700" fill="#0f766e">τₓᵧ</text>
+
+            <!-- x负面(左): 向下 (-y) -->
+            <line x1="222" y1="124" x2="222" y2="212" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+            <text x="195" y="200" font-size="14" font-style="italic" font-weight="700" fill="#0f766e">τₓᵧ</text>
+
+            <!-- y正面(上): 向右 (+x) -->
+            <line x1="265" y1="77" x2="352" y2="77" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+            <text x="356" y="72" font-size="14" font-style="italic" font-weight="700" fill="#0f766e">τᵧₓ</text>
+
+            <!-- y负面(下): 向左 (-x) -->
+            <line x1="345" y1="243" x2="258" y2="243" stroke="#0f766e" stroke-width="2.4" marker-end="url(#arr-teal)"/>
+            <text x="235" y="264" font-size="14" font-style="italic" font-weight="700" fill="#0f766e">τᵧₓ</text>
+
+            <!-- 右侧口诀卡 -->
+            <rect x="495" y="34" width="305" height="232" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="515" y="64" font-size="15" font-weight="800" fill="#b45309">正负号判断两步口诀</text>
+
+            <text x="515" y="94" font-size="13.5" font-weight="700" fill="#dc2626">① 正应力 σ（红色）：</text>
+            <text x="530" y="116" font-size="13" fill="#334155">拉为正，压为负（箭头朝外即为正）。</text>
+
+            <text x="515" y="148" font-size="13.5" font-weight="700" fill="#0f766e">② 剪应力 τ（青色）：</text>
+            <text x="530" y="170" font-size="13" fill="#334155">先定面的正负：外法线与坐标轴</text>
+            <text x="530" y="190" font-size="13" fill="#334155">同向为「正面」，反向为「负面」。</text>
+            <text x="530" y="216" font-size="13.5" font-weight="700" fill="#16325c">口诀：正面正向为正，</text>
+            <text x="530" y="238" font-size="13.5" font-weight="700" fill="#16325c">　　　负面负向为正，其余皆负！</text>
+          </svg>
+          <div class="figure-caption"><strong>图 3（规范示意图）：</strong>二维微元体上正应力与剪应力的正向规定。注意土力学莫尔圆分析中常另作“压为正”的约定，做题时须看清坐标与符号体系。</div>
+        </div>
+
+        <!-- 2.3 -->
+        <h3 id="sec-2-3">2.3 力学基本概念（二）：任意斜截面应力、主应力与最大剪应力</h3>
+        <p>
+          为什么只要知道某点在任意一个直角坐标系下的 <strong>9 个应力分量</strong>，就能唯一确定过该点<strong>任意斜截面 $ABC$</strong> 上的应力？其完整数学推导逻辑如下流程图所示：
+        </p>
+
+        <!-- SVG 4: 9分量 -> 斜截面应力 -> 主应力 & 最大剪应力 推导流程图 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一点应力状态到主应力与最大剪应力的推导流程图">
+            <defs>
+              <marker id="f-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+              </marker>
+            </defs>
+
+            <!-- Step 1 -->
+            <rect x="20" y="20" width="185" height="66" rx="9" fill="#16325c"/>
+            <text x="112" y="45" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">1. 已知 9 个应力分量</text>
+            <text x="112" y="66" text-anchor="middle" fill="#cbd5e1" font-size="12">σₓ,σᵧ,σ_z 与 6 个 τᵢⱼ</text>
+
+            <line x1="205" y1="53" x2="245" y2="53" stroke="#475569" stroke-width="1.8" marker-end="url(#f-arr)"/>
+
+            <!-- Step 2 -->
+            <rect x="252" y="14" width="230" height="78" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+            <text x="367" y="38" text-anchor="middle" fill="#1e3a8a" font-size="13.5" font-weight="700">2. 柯西四面体 OABC 静力平衡</text>
+            <text x="367" y="58" text-anchor="middle" fill="#334155" font-size="12">令斜面 ABC 面积 = 1，外法线 n=(l₁,l₂,l₃)</text>
+            <text x="367" y="76" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="600">三投影面面积分别为 l₁, l₂, l₃</text>
+
+            <line x1="482" y1="53" x2="522" y2="53" stroke="#475569" stroke-width="1.8" marker-end="url(#f-arr)"/>
+
+            <!-- Step 3 -->
+            <rect x="529" y="14" width="310" height="78" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+            <text x="684" y="38" text-anchor="middle" fill="#3730a3" font-size="13.5" font-weight="700">3. 得任意斜截面应力矢量 S_N</text>
+            <text x="684" y="58" text-anchor="middle" fill="#334155" font-size="12">改变方向余弦 (l₁,l₂,l₃) 即可求任意面应力</text>
+            <text x="684" y="76" text-anchor="middle" fill="#4338ca" font-size="12" font-weight="600">投影得正应力 σ_N，勾股得剪应力 τ_N</text>
+
+            <!-- Split down -->
+            <path d="M 684 92 L 684 120 L 220 120 L 220 144" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#f-arr)"/>
+            <path d="M 684 92 L 684 144" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#f-arr)"/>
+
+            <!-- Branch A: 主应力 -->
+            <rect x="20" y="150" width="400" height="190" rx="11" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+            <text x="220" y="176" text-anchor="middle" fill="#0f766e" font-size="14.5" font-weight="800">分支 A：寻找剪应力为零的面（主平面 / 主应力）</text>
+            <rect x="40" y="190" width="360" height="36" rx="7" fill="#fff" stroke="#99f6e4"/>
+            <text x="220" y="213" text-anchor="middle" fill="#1e293b" font-size="12.5">设主应力为 λ ⇒ S_N1=λl₁, S_N2=λl₂, S_N3=λl₃</text>
+
+            <line x1="220" y1="226" x2="220" y2="244" stroke="#0f766e" stroke-width="1.6" marker-end="url(#f-arr)"/>
+
+            <rect x="40" y="248" width="360" height="34" rx="7" fill="#fff" stroke="#99f6e4"/>
+            <text x="220" y="269" text-anchor="middle" fill="#1e293b" font-size="12.5">因 l₁²+l₂²+l₃²=1 ⇒ 齐次方程有非零解 ⇒ det(σ - λI) = 0</text>
+
+            <line x1="220" y1="282" x2="220" y2="296" stroke="#0f766e" stroke-width="1.6" marker-end="url(#f-arr)"/>
+
+            <rect x="40" y="299" width="360" height="32" rx="7" fill="#0f766e"/>
+            <text x="220" y="320" text-anchor="middle" fill="#fff" font-size="12.8" font-weight="700">λ³ - I₁λ² - I₂λ - I₃ = 0 ⇒ 主应力 σ₁,σ₂,σ₃ 与不变量 I₁,I₂,I₃</text>
+
+            <!-- Branch B: 最大剪应力 -->
+            <rect x="445" y="150" width="395" height="190" rx="11" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+            <text x="642" y="176" text-anchor="middle" fill="#c2410c" font-size="14.5" font-weight="800">分支 B：寻找剪应力极值面（最大/最小剪应力）</text>
+            <rect x="465" y="190" width="355" height="36" rx="7" fill="#fff" stroke="#fed7aa"/>
+            <text x="642" y="213" text-anchor="middle" fill="#1e293b" font-size="12.5">取主方向为坐标轴，写出 τ_N²(l₁,l₂,l₃) 并消去 l₃</text>
+
+            <line x1="642" y1="226" x2="642" y2="244" stroke="#ea580c" stroke-width="1.6" marker-end="url(#f-arr)"/>
+
+            <rect x="465" y="248" width="355" height="34" rx="7" fill="#fff" stroke="#fed7aa"/>
+            <text x="642" y="269" text-anchor="middle" fill="#1e293b" font-size="12.5">极值条件 ∂τ_N/∂l₁ = 0、∂τ_N/∂l₂ = 0 ⇒ 三组 45° 解</text>
+
+            <line x1="642" y1="282" x2="642" y2="296" stroke="#ea580c" stroke-width="1.6" marker-end="url(#f-arr)"/>
+
+            <rect x="465" y="299" width="355" height="32" rx="7" fill="#c2410c"/>
+            <text x="642" y="320" text-anchor="middle" fill="#fff" font-size="12.8" font-weight="700">按 σ₁ ≥ σ₂ ≥ σ₃ 排序 ⇒ τ_max,min = ±(σ₁ - σ₃) / 2</text>
+          </svg>
+          <div class="figure-caption"><strong>图 4（推导流程图）：</strong>从 9 个应力分量出发，经由柯西四面体静力平衡，推导任意斜截面应力、主应力不变量与最大剪应力的完整逻辑链。</div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-label">1. 任意斜截面上的应力（柯西公式，外法线方向余弦满足 $l_1^2 + l_2^2 + l_3^2 = 1$）</div>
+          $$\begin{cases} S_{N1} = \sigma_x l_1 + \tau_{yx} l_2 + \tau_{zx} l_3 \\ S_{N2} = \tau_{xy} l_1 + \sigma_y l_2 + \tau_{zy} l_3 \\ S_{N3} = \tau_{xz} l_1 + \tau_{yz} l_2 + \sigma_z l_3 \end{cases}$$
+          $$\sigma_N = S_{N1}l_1 + S_{N2}l_2 + S_{N3}l_3 = \sigma_x l_1^2 + \sigma_y l_2^2 + \sigma_z l_3^2 + 2\tau_{xy}l_1l_2 + 2\tau_{yz}l_2l_3 + 2\tau_{zx}l_3l_1$$
+          $$\tau_N = \sqrt{S_{N1}^2 + S_{N2}^2 + S_{N3}^2 - \sigma_N^2}$$
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-label">2. 主应力特征方程与（主）应力不变量 $I_1, I_2, I_3$</div>
+          $$\begin{vmatrix} \sigma_x - \lambda & \tau_{yx} & \tau_{zx} \\ \tau_{xy} & \sigma_y - \lambda & \tau_{zy} \\ \tau_{xz} & \tau_{yz} & \sigma_z - \lambda \end{vmatrix} = 0 \quad \Longleftrightarrow \quad \lambda^3 - I_1 \lambda^2 - I_2 \lambda - I_3 = 0$$
+          $$I_1 = \sigma_x + \sigma_y + \sigma_z = \sigma_1 + \sigma_2 + \sigma_3$$
+          $$I_2 = -\begin{vmatrix}\sigma_x & \tau_{xy}\\\tau_{yx} & \sigma_y\end{vmatrix} - \begin{vmatrix}\sigma_y & \tau_{yz}\\\tau_{zy} & \sigma_z\end{vmatrix} - \begin{vmatrix}\sigma_z & \tau_{zx}\\\tau_{xz} & \sigma_x\end{vmatrix} = -(\sigma_1\sigma_2 + \sigma_2\sigma_3 + \sigma_3\sigma_1)$$
+          $$I_3 = \begin{vmatrix}\sigma_x & \tau_{xy} & \tau_{xz}\\\tau_{yx} & \sigma_y & \tau_{yz}\\\tau_{zx} & \tau_{zy} & \sigma_z\end{vmatrix} = \sigma_1\sigma_2\sigma_3$$
+          <div class="footnote">注：主应力大小是客观物理量，与坐标系选取无关，因此 $I_1, I_2, I_3$ 虽由随坐标变化的 9 个分量算出，其数值却保持坐标不变性。（另：课件 P25 红框内 $I_2$ 主应力式将 $\sigma_1\sigma_2$ 误印为 $\sigma_2\sigma_3$，此处已按正确展开式修正。）</div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-label">3. 主剪应力与最大/最小剪应力（三组 $45^\circ$ 极值平面）</div>
+          $$\text{第一组：} l_1=\pm\frac{\sqrt{2}}{2},\; l_2=0,\; l_3=\pm\frac{\sqrt{2}}{2} \implies \tau_{13} = \pm\frac{\sigma_1 - \sigma_3}{2}$$
+          $$\text{第二组：} l_1=0,\; l_2=\pm\frac{\sqrt{2}}{2},\; l_3=\pm\frac{\sqrt{2}}{2} \implies \tau_{23} = \pm\frac{\sigma_2 - \sigma_3}{2}$$
+          $$\text{第三组：} l_1=\pm\frac{\sqrt{2}}{2},\; l_2=\pm\frac{\sqrt{2}}{2},\; l_3=0 \implies \tau_{12} = \pm\frac{\sigma_1 - \sigma_2}{2}$$
+          $$\text{当按 } \sigma_1 \ge \sigma_2 \ge \sigma_3 \text{ 排序时：}\quad \tau_{\max,\min} = \pm\frac{\sigma_1 - \sigma_3}{2}$$
+        </div>
+
+        <!-- 2.4 -->
+        <h3 id="sec-2-4">2.4 力学基本概念（三）：应变与位移的度量</h3>
+        <p>
+          应力作用于物体所引起的形变只有两类：<strong>线段长度改变</strong>与<strong>两垂直线段间夹角改变</strong>。连同描述位置移动的<strong>位移</strong>，构成力学分析的三类基本物理量（力/应力、应变、位移）。
+        </p>
+
+        <div class="grid-3">
+          <div class="mini-card">
+            <h4>正应变（线应变）$\varepsilon$</h4>
+            <p>由<strong>正应力</strong>引起，度量线段长度变化：$\varepsilon = \dfrac{\Delta l}{l}$（无量纲）。<br/><strong>正负规定：伸长为正，缩短为负。</strong></p>
+          </div>
+          <div class="mini-card" style="background:#f0fdfa;border-color:#99f6e4;">
+            <h4 style="color:#0f766e;">切应变（工程剪应变）$\gamma$ <span class="tag red">易错</span></h4>
+            <p>由<strong>剪应力</strong>引起，度量两垂直线段夹角改变量（弧度制，如 $90^\circ \to 70^\circ$ 则 $\gamma = 20^\circ$ 对应弧度）。<br/><strong>正负规定：以直角减小为正。</strong></p>
+          </div>
+          <div class="mini-card">
+            <h4>位移 $(u, v, w)$</h4>
+            <p>描述质点空间位置的移动，平面问题记 $(u, v)$，三维记 $(u, v, w)$，量纲为 $L$。<br/><strong>正负规定：与坐标轴正向一致为正。</strong></p>
+          </div>
+        </div>
+
+        <!-- SVG 5: 正应变与切应变正负判别示意图 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="正应变与切应变正负判别示意图">
+            <defs>
+              <marker id="s5-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+            </defs>
+
+            <!-- 左半：正应变 -->
+            <rect x="16" y="14" width="375" height="236" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="203" y="40" text-anchor="middle" font-size="14.5" font-weight="800" fill="#16325c">正应力 → 正应变 ε（长度改变）</text>
+
+            <!-- 坐标 -->
+            <line x1="50" y1="210" x2="115" y2="210" stroke="#334155" stroke-width="1.6" marker-end="url(#s5-arr)"/>
+            <line x1="50" y1="210" x2="50" y2="145" stroke="#334155" stroke-width="1.6" marker-end="url(#s5-arr)"/>
+            <text x="120" y="214" font-size="13" font-style="italic" font-weight="700">x</text>
+            <text x="45" y="137" font-size="13" font-style="italic" font-weight="700">z</text>
+
+            <!-- 变形前矩形 -->
+            <rect x="155" y="95" width="105" height="90" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>
+            <text x="145" y="92" font-size="12" fill="#2563eb">D</text>
+            <text x="264" y="92" font-size="12" fill="#2563eb">C</text>
+            <text x="145" y="196" font-size="12" fill="#2563eb">A</text>
+            <text x="264" y="196" font-size="12" fill="#2563eb">B</text>
+
+            <!-- 变形后矩形（x拉长、z缩短） -->
+            <rect x="135" y="110" width="145" height="60" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="2.2"/>
+            <text x="122" y="108" font-size="12" font-weight="700" fill="#dc2626">D'</text>
+            <text x="284" y="108" font-size="12" font-weight="700" fill="#dc2626">C'</text>
+            <text x="122" y="178" font-size="12" font-weight="700" fill="#dc2626">A'</text>
+            <text x="284" y="178" font-size="12" font-weight="700" fill="#dc2626">B'</text>
+
+            <text x="203" y="220" text-anchor="middle" font-size="12.5" fill="#dc2626">x 向伸长（εₓ &gt; 0），z 向缩短（ε_z &lt; 0）</text>
+            <text x="203" y="238" text-anchor="middle" font-size="11.5" fill="#64748b">虚线 = 变形前，实线 = 变形后</text>
+
+            <!-- 右半：切应变 -->
+            <rect x="415" y="14" width="390" height="236" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+            <text x="610" y="40" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0f766e">剪应力 → 切应变 γ（夹角改变）</text>
+
+            <!-- 坐标系原点放在微元体左下角 A 点 -->
+            <line x1="485" y1="190" x2="650" y2="190" stroke="#334155" stroke-width="1.8" marker-end="url(#s5-arr)"/>
+            <line x1="485" y1="190" x2="485" y2="62" stroke="#334155" stroke-width="1.8" marker-end="url(#s5-arr)"/>
+            <text x="658" y="194" font-size="13.5" font-style="italic" font-weight="700" fill="#1e293b">x (+)</text>
+            <text x="474" y="55" font-size="13.5" font-style="italic" font-weight="700" fill="#1e293b">z (+)</text>
+
+            <!-- 变形前正方形 -->
+            <rect x="485" y="95" width="95" height="95" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <!-- 变形后菱形（沿 x+ 和 z+ 的夹角变小） -->
+            <polygon points="485,190 578,164 604,71 511,97" fill="rgba(15,118,110,0.12)" stroke="#0f766e" stroke-width="2.4"/>
+
+            <!-- 夹角变小弧线标注 -->
+            <path d="M 521 180 A 38 38 0 0 0 495 153" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+            <text x="526" y="160" font-size="12.5" font-weight="800" fill="#dc2626">&lt; 90°</text>
+            <text x="472" y="205" font-size="12" font-weight="700" fill="#1e293b">A</text>
+
+            <!-- 判别要领 -->
+            <rect x="622" y="74" width="170" height="96" rx="8" fill="#fff" stroke="#99f6e4"/>
+            <text x="634" y="96" font-size="12.5" font-weight="700" fill="#0f766e">关键判别法：</text>
+            <text x="634" y="116" font-size="12" fill="#334155">菱形四内角两锐两钝，</text>
+            <text x="634" y="135" font-size="12" fill="#334155">只看<tspan font-weight="700" fill="#dc2626">沿 x⁺ 与 z⁺</tspan> 的</text>
+            <text x="634" y="154" font-size="12" fill="#334155">那组直角：变小 ⇒ γ &gt; 0</text>
+
+            <text x="610" y="232" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">图示夹角减小 ⇒ 切应变 γₓ_z &gt; 0（正值）</text>
+          </svg>
+          <div class="figure-caption"><strong>图 5（判别示意图）：</strong>正应变与切应变的正负判别方法。切应变判断务必先固定坐标系，观察沿坐标正向的两条微分线段夹角变化。</div>
+        </div>
+
+        <!-- 2.5 -->
+        <h3 id="sec-2-5">2.5 岩土塑性理论发展历史与莫尔-库伦极限平衡</h3>
+        <p>
+          岩土塑性理论的发展以 <strong>1957–1963 年剑桥模型</strong>为分水岭，清晰划分为两大阶段：前期各类方法只关心<strong>“破坏的终点在哪里”（极限承载力/破坏条件）</strong>，不考虑应力-应变全过程；剑桥模型开启了<strong>“全过程弹塑性本构模型”</strong>的新时代。
+        </p>
+
+        <!-- SVG 6: 岩土塑性理论发展历史时间轴流程图 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="岩土塑性理论发展历史时间轴流程图">
+            <defs>
+              <marker id="t-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+              </marker>
+            </defs>
+
+            <!-- 阶段一背景框 -->
+            <rect x="14" y="14" width="522" height="240" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6,4"/>
+            <text x="275" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#475569">第一阶段：极限平衡与承载力理论（只求破坏终点，不考虑应力-应变关系）</text>
+
+            <!-- 阶段二背景框 -->
+            <rect x="556" y="14" width="290" height="240" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="701" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">第二阶段：弹塑性本构时代（全过程变形）</text>
+
+            <!-- 时间轴主线 -->
+            <line x1="36" y1="138" x2="828" y2="138" stroke="#64748b" stroke-width="2.2" marker-end="url(#t-arr)"/>
+
+            <!-- 节点 1: 1773 -->
+            <circle cx="78" cy="138" r="7" fill="#16325c"/>
+            <text x="78" y="122" text-anchor="middle" font-size="13" font-weight="800" fill="#16325c">1773</text>
+            <rect x="26" y="156" width="106" height="82" rx="7" fill="#fff" stroke="#cbd5e1"/>
+            <text x="79" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">库伦 Coulomb</text>
+            <text x="79" y="196" text-anchor="middle" font-size="11.5" fill="#475569">直剪试验提出</text>
+            <text x="79" y="213" text-anchor="middle" font-size="11.5" fill="#475569">τ_f = c + σtanφ</text>
+            <text x="79" y="229" text-anchor="middle" font-size="11" fill="#0f766e">→莫尔-库伦准则</text>
+
+            <!-- 节点 2: 1857 -->
+            <circle cx="204" cy="138" r="7" fill="#16325c"/>
+            <text x="204" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="#16325c">1857</text>
+            <rect x="148" y="54" width="114" height="68" rx="7" fill="#fff" stroke="#cbd5e1"/>
+            <text x="205" y="73" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">朗肯 Rankine</text>
+            <text x="205" y="92" text-anchor="middle" font-size="11.5" fill="#475569">半无限体极限平衡</text>
+            <text x="205" y="110" text-anchor="middle" font-size="11.5" fill="#0f766e">提出滑移面概念</text>
+
+            <!-- 节点 3: 1903 -->
+            <circle cx="332" cy="138" r="7" fill="#16325c"/>
+            <text x="332" y="122" text-anchor="middle" font-size="13" font-weight="800" fill="#16325c">1903</text>
+            <rect x="278" y="156" width="110" height="72" rx="7" fill="#fff" stroke="#cbd5e1"/>
+            <text x="333" y="177" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Kötter</text>
+            <text x="333" y="197" text-anchor="middle" font-size="11.5" fill="#475569">建立滑移线方法</text>
+            <text x="333" y="215" text-anchor="middle" font-size="11.5" fill="#475569">（连各点剪切向）</text>
+
+            <!-- 节点 4: 1929 -->
+            <circle cx="464" cy="138" r="7" fill="#16325c"/>
+            <text x="464" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="#16325c">1929</text>
+            <rect x="404" y="54" width="122" height="68" rx="7" fill="#fff" stroke="#cbd5e1"/>
+            <text x="465" y="73" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">费伦纽斯 Fellenius</text>
+            <text x="465" y="92" text-anchor="middle" font-size="11.5" fill="#475569">建立极限平衡法</text>
+            <text x="465" y="110" text-anchor="middle" font-size="11.5" fill="#0f766e">土坡圆弧条分法</text>
+
+            <!-- 分水岭标签 -->
+            <rect x="525" y="122" width="42" height="32" rx="6" fill="#dc2626"/>
+            <text x="546" y="142" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">质变</text>
+
+            <!-- 节点 5: 1957 -->
+            <circle cx="628" cy="138" r="7" fill="#0f766e"/>
+            <text x="628" y="122" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">1957</text>
+            <rect x="572" y="156" width="118" height="82" rx="7" fill="#fff" stroke="#5eead4" stroke-width="1.5"/>
+            <text x="631" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">罗斯科 Roscoe</text>
+            <text x="631" y="195" text-anchor="middle" font-size="11.3" fill="#334155">剑桥三轴压缩试验</text>
+            <text x="631" y="212" text-anchor="middle" font-size="11.3" fill="#334155">提出「临界状态」</text>
+            <text x="631" y="229" text-anchor="middle" font-size="11" fill="#64748b">体变/应力不变而流</text>
+
+            <!-- 节点 6: 1963 -->
+            <circle cx="768" cy="138" r="8" fill="#0f766e"/>
+            <text x="768" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">1963</text>
+            <rect x="706" y="54" width="128" height="68" rx="7" fill="#0f766e"/>
+            <text x="770" y="74" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">剑桥黏土模型</text>
+            <text x="770" y="93" text-anchor="middle" font-size="11.5" fill="#ccfbf1">弹塑性本构模型</text>
+            <text x="770" y="111" text-anchor="middle" font-size="11.5" fill="#fde68a">开创实用计算时代</text>
+          </svg>
+          <div class="figure-caption"><strong>图 6（发展历程流程图）：</strong>岩土塑性理论近两百年演进脉络。核心转折在于 1957–1963 年剑桥学派从“只求破坏终点”跨越到“刻画弹塑性全过程应力-应变关系”。</div>
+        </div>
+
+        <h4>莫尔-库伦（Mohr-Coulomb）准则与极限平衡条件 <span class="tag red">课堂必会重点</span></h4>
+        <p>
+          1773 年库伦通过土的<strong>直剪试验</strong>（固定垂直压力 $P$，增大水平推力 $T$ 至剪断，多组连线）得到抗剪强度包络线：
+          $$\tau_f = c + \sigma \tan\varphi$$
+          其中 $c$ 为<strong>黏聚力</strong>（砂土 $c = 0$，过原点；黏性土 $c > 0$，有纵截距），$\varphi$ 为<strong>内摩擦角</strong>。
+          在 $\sigma\text{–}\tau$ 平面内：包络线下方点（$A$）安全；包络线上点（$C$）处于极限破坏状态；包络线上方点（$B$）物理上不可能出现（到达包络线即已破坏）。
+        </p>
+        <p>
+          将<strong>莫尔应力圆</strong>（由主应力 $\sigma_1, \sigma_3$ 决定）与<strong>库伦包络线</strong>结合，当莫尔圆与包络线<strong>相切于 $N$ 点</strong>时，土体达到极限平衡状态：
+        </p>
+
+        <!-- SVG 7: 极限莫尔应力圆、双包络线与共轭剪切破坏面示意图 -->
+        <div class="figure-box">
+          <svg viewBox="0 -24 860 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="极限莫尔应力圆与共轭剪切破坏面原理示意图">
+            <defs>
+              <marker id="m-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+              </marker>
+              <marker id="m-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+              </marker>
+              <marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+              </marker>
+            </defs>
+
+            <!-- 左侧：莫尔圆与上下双包络线 -->
+            <!-- 坐标轴 -->
+            <line x1="30" y1="190" x2="535" y2="190" stroke="#1e293b" stroke-width="2" marker-end="url(#m-arr)"/>
+            <line x1="150" y1="338" x2="150" y2="24" stroke="#1e293b" stroke-width="2" marker-end="url(#m-arr)"/>
+            <text x="543" y="195" font-size="16" font-style="italic" font-weight="700">σ</text>
+            <text x="158" y="34" font-size="16" font-style="italic" font-weight="700">τ</text>
+            <text x="155" y="206" font-size="12.5" fill="#64748b">O'</text>
+
+            <!-- 交点 A(-c*cotφ, 0) = (50, 190), 设 φ ≈ 24°, tanφ ≈ 0.445 -->
+            <!-- 上包络线: 从 (50, 190) 经过 (150, 145.5) 到 (490, -5.8) -> 截到 (475, 1) -->
+            <!-- 为精确相切：圆心 O=(340, 190), 距离 AO = 290, 半径 R = AO*sin(24°) = 290*0.4067 = 118 -->
+            <!-- 切点 N: x = 340 - 118*sin(24°) = 292, y = 190 - 118*cos(24°) = 82.2 -->
+            <!-- 下切点 N': (292, 297.8) -->
+            <!-- 上包络线延长: (50,190) -> (292,82.2) -> (460, 7.5) -->
+            <line x1="50" y1="190" x2="465" y2="5" stroke="#dc2626" stroke-width="2.4"/>
+            <text x="275" y="70" font-size="13" font-weight="800" fill="#dc2626" transform="rotate(-24 275 70)">上抗剪强度包线 τ_f = c + σtanφ</text>
+
+            <!-- 下对称包络线（虚线强调共轭面由来） -->
+            <line x1="50" y1="190" x2="430" y2="359" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6,4"/>
+            <text x="320" y="344" font-size="12" fill="#64748b">下对称包线（-τ_f，产生共轭面）</text>
+
+            <!-- 极限莫尔圆 -->
+            <circle cx="340" cy="190" r="118" fill="rgba(37,99,235,0.05)" stroke="#16325c" stroke-width="2.4"/>
+
+            <!-- 直角三角形 OAN 高亮 -->
+            <polygon points="50,190 292,82.2 340,190" fill="rgba(220,38,38,0.07)" stroke="none"/>
+            <line x1="340" y1="190" x2="292" y2="82.2" stroke="#2563eb" stroke-width="2.2"/>
+            <line x1="340" y1="190" x2="292" y2="297.8" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+            <!-- 直角标记 at N -->
+            <path d="M 281 87 L 286 98 L 297 93" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+
+            <!-- 2α 圆心角弧线（从右边 (458,190) 逆时针到 N 方向） -->
+            <path d="M 380 190 A 40 40 0 0 0 323.7 153.5" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+            <text x="356" y="152" font-size="12.5" font-weight="800" fill="#0f766e">2α = 90°+φ</text>
+
+            <!-- φ 角度弧线 at A -->
+            <path d="M 98 190 A 48 48 0 0 0 93.8 170.5" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="104" y="183" font-size="13.5" font-style="italic" font-weight="700" fill="#dc2626">φ</text>
+
+            <!-- 标注 c, c*cotφ, σ3, σ1, O, N, N' -->
+            <circle cx="50" cy="190" r="4" fill="#dc2626"/>
+            <text x="34" y="207" font-size="13" font-weight="700" fill="#dc2626">A</text>
+            <text x="100" y="212" text-anchor="middle" font-size="12" fill="#475569">c·cotφ</text>
+            <text x="132" y="170" font-size="13" font-style="italic" font-weight="700" fill="#dc2626">c</text>
+
+            <circle cx="340" cy="190" r="4" fill="#16325c"/>
+            <text x="344" y="208" font-size="13" font-weight="700" fill="#16325c">O</text>
+
+            <circle cx="292" cy="82.2" r="5.5" fill="#dc2626"/>
+            <text x="273" y="72" font-size="14" font-weight="800" fill="#dc2626">N（切点）</text>
+
+            <circle cx="292" cy="297.8" r="4.5" fill="#64748b"/>
+            <text x="266" y="314" font-size="12.5" font-weight="700" fill="#64748b">N'（共轭）</text>
+
+            <!-- σ3 与 σ1 点 -->
+            <circle cx="222" cy="190" r="4" fill="#2563eb"/>
+            <text x="206" y="210" font-size="13.5" font-style="italic" font-weight="700" fill="#2563eb">σ₃</text>
+
+            <circle cx="458" cy="190" r="4.5" fill="#2563eb"/>
+            <text x="463" y="210" font-size="13.5" font-style="italic" font-weight="700" fill="#2563eb">σ₁</text>
+            <text x="466" y="226" font-size="11" fill="#2563eb">（参考面）</text>
+
+            <!-- 半径标注 -->
+            <text x="234" y="148" font-size="11.8" font-weight="700" fill="#2563eb">R=(σ₁-σ₃)/2</text>
+
+            <!-- 右侧：土体单元共轭剪切破坏面 -->
+            <rect x="572" y="26" width="272" height="308" rx="11" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="708" y="54" text-anchor="middle" font-size="14.5" font-weight="800" fill="#16325c">土体单元共轭剪切破坏面</text>
+
+            <!-- 单元矩形 -->
+            <rect x="658" y="112" width="100" height="120" fill="#eff6ff" stroke="#16325c" stroke-width="2.2"/>
+
+            <!-- σ1 竖向压应力 -->
+            <line x1="708" y1="74" x2="708" y2="108" stroke="#2563eb" stroke-width="2.4" marker-end="url(#m-blue)"/>
+            <line x1="708" y1="270" x2="708" y2="236" stroke="#2563eb" stroke-width="2.4" marker-end="url(#m-blue)"/>
+            <text x="720" y="92" font-size="14" font-style="italic" font-weight="700" fill="#2563eb">σ₁</text>
+            <text x="720" y="262" font-size="14" font-style="italic" font-weight="700" fill="#2563eb">σ₁</text>
+
+            <!-- σ3 水平压应力 -->
+            <line x1="616" y1="172" x2="653" y2="172" stroke="#0f766e" stroke-width="2.2" marker-end="url(#m-arr)"/>
+            <line x1="800" y1="172" x2="763" y2="172" stroke="#0f766e" stroke-width="2.2" marker-end="url(#m-arr)"/>
+            <text x="596" y="177" font-size="14" font-style="italic" font-weight="700" fill="#0f766e">σ₃</text>
+            <text x="806" y="177" font-size="14" font-style="italic" font-weight="700" fill="#0f766e">σ₃</text>
+
+            <!-- 剪切破坏面 1（实线红）与共轭面 2（虚线灰） -->
+            <line x1="670" y1="248" x2="746" y2="96" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="7,3"/>
+            <line x1="746" y1="248" x2="670" y2="96" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+
+            <!-- α 角度标注（与水平σ1作用面夹角） -->
+            <path d="M 702 232 A 22 22 0 0 0 688 212" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="703" y="220" font-size="13" font-style="italic" font-weight="800" fill="#dc2626">α</text>
+
+            <text x="708" y="295" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">α = 45° + φ / 2</text>
+            <text x="708" y="316" text-anchor="middle" font-size="11.8" fill="#475569">（与最大主应力 σ₁ 作用面的夹角）</text>
+          </svg>
+          <div class="figure-caption"><strong>图 7（核心原理图）：</strong>极限莫尔应力圆与莫尔-库伦强度包络线相切几何关系（直角三角形 $OAN$）及双包络线对应的两个共轭剪切破坏面。</div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-label">土的极限平衡条件与剪切破坏面倾角（由直角三角形 $OAN$ 推导）</div>
+          $$\sin\varphi = \frac{ON}{AO} = \frac{\dfrac{\sigma_1 - \sigma_3}{2}}{\dfrac{\sigma_1 + \sigma_3}{2} + c\cot\varphi}$$
+          $$\sigma_3 = \sigma_1 \frac{1 - \sin\varphi}{1 + \sin\varphi} - 2c\frac{\cos\varphi}{1 + \sin\varphi} = \sigma_1 \tan^2\!\left(45^\circ - \frac{\varphi}{2}\right) - 2c\tan\!\left(45^\circ - \frac{\varphi}{2}\right)$$
+          $$\sigma_1 = \sigma_3 \frac{1 + \sin\varphi}{1 - \sin\varphi} + 2c\frac{\cos\varphi}{1 - \sin\varphi} = \sigma_3 \tan^2\!\left(45^\circ + \frac{\varphi}{2}\right) + 2c\tan\!\left(45^\circ + \frac{\varphi}{2}\right)$$
+          $$2\alpha = 90^\circ + \varphi \implies \alpha = 45^\circ + \frac{\varphi}{2} \quad \text{（实体转角为莫尔圆圆心角的一半）}$$
+        </div>
+
+        <h4>极限平衡的工程应用：朗肯土压力、地基承载力与圆弧条分法</h4>
+        <!-- SVG 8: 朗肯主动 vs 被动土压力 & 圆弧条分法对比示意图 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="朗肯主动与被动土压力滑移面方向对比及圆弧条分法示意图">
+            <defs>
+              <marker id="p8-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+              </marker>
+              <marker id="p8-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+              </marker>
+            </defs>
+
+            <!-- 框1：主动土压力 -->
+            <rect x="14" y="14" width="268" height="222" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+            <text x="148" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#c2410c">主动土压力（土推墙外移）</text>
+            <!-- 挡墙 -->
+            <rect x="44" y="64" width="20" height="106" fill="#64748b"/>
+            <!-- 墙外移箭头 -->
+            <line x1="40" y1="115" x2="20" y2="115" stroke="#dc2626" stroke-width="2" marker-end="url(#p8-red)"/>
+            <!-- 地表线 -->
+            <line x1="64" y1="74" x2="255" y2="74" stroke="#334155" stroke-width="2"/>
+            <!-- 陡峭滑移面 (45+φ/2 ≈ 58°) -->
+            <line x1="64" y1="168" x2="132" y2="74" stroke="#dc2626" stroke-width="2.2"/>
+            <line x1="104" y1="168" x2="172" y2="74" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3"/>
+            <line x1="144" y1="168" x2="212" y2="74" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4,3"/>
+            <!-- σ1 竖向标注 -->
+            <line x1="226" y1="88" x2="226" y2="122" stroke="#2563eb" stroke-width="2.2" marker-end="url(#p8-blue)"/>
+            <text x="234" y="110" font-size="13" font-weight="800" fill="#2563eb">σ₁</text>
+            <text x="148" y="196" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">最大主应力 σ₁ 为竖向（自重主导）</text>
+            <text x="148" y="218" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c2410c">滑移面与水平夹角 = 45° + φ/2（较陡）</text>
+
+            <!-- 框2：被动土压力 -->
+            <rect x="296" y="14" width="268" height="222" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+            <text x="430" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#1d4ed8">被动土压力（墙挤土内移）</text>
+            <!-- 挡墙 -->
+            <rect x="326" y="64" width="20" height="106" fill="#64748b"/>
+            <!-- 墙内推箭头 -->
+            <line x1="302" y1="115" x2="322" y2="115" stroke="#2563eb" stroke-width="2" marker-end="url(#p8-blue)"/>
+            <!-- 地表线 -->
+            <line x1="346" y1="74" x2="538" y2="74" stroke="#334155" stroke-width="2"/>
+            <!-- 平缓滑移面 (45-φ/2 ≈ 32°) -->
+            <line x1="346" y1="168" x2="500" y2="74" stroke="#2563eb" stroke-width="2.2"/>
+            <line x1="346" y1="138" x2="452" y2="74" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="4,3"/>
+            <!-- σ1 水平向标注 -->
+            <line x1="472" y1="138" x2="510" y2="138" stroke="#dc2626" stroke-width="2.2" marker-end="url(#p8-red)"/>
+            <text x="488" y="129" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">σ₁</text>
+            <text x="430" y="196" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">水平挤压剧增 ⇒ σ₁ 转为水平向</text>
+            <text x="430" y="218" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">滑移面与水平夹角 = 45° - φ/2（较缓）</text>
+
+            <!-- 框3：1929 圆弧条分法 -->
+            <rect x="578" y="14" width="268" height="222" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+            <text x="712" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">圆弧条分法（1929 费伦纽斯）</text>
+            <!-- 土坡轮廓 -->
+            <polyline points="596,162 636,162 692,86 828,86" fill="none" stroke="#334155" stroke-width="2.2"/>
+            <!-- 圆弧滑动面 -->
+            <path d="M 636 162 Q 722 182 786 86" fill="rgba(15,118,110,0.12)" stroke="#dc2626" stroke-width="2.2"/>
+            <!-- 竖直条分线 -->
+            <line x1="666" y1="122" x2="666" y2="168" stroke="#0f766e" stroke-width="1.3"/>
+            <line x1="696" y1="86" x2="696" y2="166" stroke="#0f766e" stroke-width="1.3"/>
+            <line x1="726" y1="86" x2="726" y2="154" stroke="#0f766e" stroke-width="1.3"/>
+            <line x1="756" y1="86" x2="756" y2="128" stroke="#0f766e" stroke-width="1.3"/>
+            <text x="712" y="196" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">核心思想：化曲为直、逐条静力平衡</text>
+            <text x="712" y="218" text-anchor="middle" font-size="12" fill="#0f766e">将圆弧滑体切为细条，比较抗滑力与下滑力</text>
+          </svg>
+          <div class="figure-caption"><strong>图 8（对比示意图）：</strong>朗肯主动与被动土压力因最大主应力 $\sigma_1$ 方向旋转 $90^\circ$ 导致滑移面倾角截然不同；右图为土坡圆弧条分法“化曲为直”原理。</div>
+        </div>
+
+        <div class="callout indigo">
+          <div class="callout-title">课堂思考题解答汇总（P39–P40）</div>
+          <ul style="margin:4px 0 0;">
+            <li><strong>为什么主动与被动土压力的极限平衡面方向不同？</strong> 主动状态下土体松弛，自重使竖向应力最大（$\sigma_1$ 竖直，作用面水平），破裂面与水平面成 $45^\circ + \frac{\varphi}{2}$；被动状态下墙体挤压土体，水平应力剧增成为最大主应力（$\sigma_1$ 水平，作用面竖直），破裂面转而与竖直面成 $45^\circ + \frac{\varphi}{2}$（即与水平面成 $45^\circ - \frac{\varphi}{2}$）。</li>
+            <li><strong>为什么过土体一点存在两个极限平衡面？</strong> 因为剪应力 $\tau$ 有正负双向，在 $\sigma\text{–}\tau$ 平面上下各有一条对称的抗剪强度包络线，极限莫尔圆与上下包络线同时相切于 $N, N'$ 两点，对应顺时针与逆时针各旋转 $\alpha = 45^\circ + \frac{\varphi}{2}$ 的两个<strong>共轭剪切破坏面</strong>。</li>
+          </ul>
+        </div>
+
+        <!-- 2.6 -->
+        <h3 id="sec-2-6">2.6 岩土材料基本特性与岩土塑性基本假设</h3>
+        <p>
+          岩土材料之所以必须发展不同于金属的<strong>广义塑性理论</strong>，源于其独特的 <strong>3 大物理结构特性 + 6 大力学特性</strong>。由于真实岩土过于复杂，建立理论模型时必须通过 <strong>4 条基本假设</strong>进行合理简化。两者的逻辑映射关系如下：
+        </p>
+
+        <!-- SVG 9: 岩土材料 9 大特性 -> 4 大基本假设 逻辑映射图 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="岩土材料基本特性与岩土塑性基本假设逻辑映射图">
+            <defs>
+              <marker id="m9-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+              </marker>
+              <marker id="m9-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+              </marker>
+            </defs>
+
+            <!-- 左大框：物理结构特性 (3) -->
+            <rect x="16" y="14" width="446" height="104" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+            <text x="32" y="37" font-size="14" font-weight="800" fill="#1e3a8a">A. 岩土物理结构特性（3 项）</text>
+            <rect x="30" y="48" width="132" height="58" rx="7" fill="#fff" stroke="#bfdbfe"/>
+            <text x="96" y="69" text-anchor="middle" font-size="12.8" font-weight="700" fill="#1e40af">① 多相性</text>
+            <text x="96" y="88" text-anchor="middle" font-size="11.2" fill="#475569">固·液·气三相体</text>
+            <text x="96" y="101" text-anchor="middle" font-size="10.5" fill="#64748b">（常简化为连续固体）</text>
+
+            <rect x="172" y="48" width="136" height="58" rx="7" fill="#fff" stroke="#bfdbfe"/>
+            <text x="240" y="69" text-anchor="middle" font-size="12.8" font-weight="700" fill="#1e40af">② 内摩擦性</text>
+            <text x="240" y="88" text-anchor="middle" font-size="11.2" fill="#475569">胶结黏聚力 c</text>
+            <text x="240" y="101" text-anchor="middle" font-size="11.2" fill="#475569">+ 颗粒咬合内摩擦 φ</text>
+
+            <rect x="318" y="48" width="132" height="58" rx="7" fill="#fff" stroke="#bfdbfe"/>
+            <text x="384" y="69" text-anchor="middle" font-size="12.8" font-weight="700" fill="#1e40af">③ 各向异性</text>
+            <text x="384" y="88" text-anchor="middle" font-size="11.2" fill="#475569">沉积层状结构，竖向</text>
+            <text x="384" y="101" text-anchor="middle" font-size="11.2" fill="#475569">与水平向性质不同</text>
+
+            <!-- 左大框：基本力学特性 (6) -->
+            <rect x="16" y="130" width="446" height="246" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+            <text x="32" y="154" font-size="14" font-weight="800" fill="#16325c">B. 岩土基本力学特性（6 项，与金属本质差异）</text>
+
+            <rect x="30" y="166" width="204" height="56" rx="7" fill="#fff" stroke="#e2e8f0"/>
+            <text x="42" y="186" font-size="12.5" font-weight="700" fill="#0f766e">④ 压硬性</text>
+            <text x="42" y="205" font-size="11.2" fill="#475569">抗剪强度与刚度随压应力增大而增大</text>
+
+            <rect x="244" y="166" width="204" height="56" rx="7" fill="#fff" stroke="#e2e8f0"/>
+            <text x="256" y="186" font-size="12.5" font-weight="700" fill="#0f766e">⑤ 等压屈服特性</text>
+            <text x="256" y="205" font-size="11.2" fill="#475569">含孔隙，各向等压可产生塑性体应变</text>
+
+            <rect x="30" y="232" width="204" height="56" rx="7" fill="#fff" stroke="#e2e8f0"/>
+            <text x="42" y="252" font-size="12.5" font-weight="700" fill="#0f766e">⑥ 剪胀性（剪缩/剪胀）</text>
+            <text x="42" y="271" font-size="11.2" fill="#475569">颗粒错动翻越，剪应力引起体积变化</text>
+
+            <rect x="244" y="232" width="204" height="56" rx="7" fill="#fff" stroke="#e2e8f0"/>
+            <text x="256" y="252" font-size="12.5" font-weight="700" fill="#0f766e">⑦ 拉压强度不同</text>
+            <text x="256" y="271" font-size="11.2" fill="#475569">抗压远大于抗拉（岩石 σ_t ≈ 0.1 σ_c）</text>
+
+            <rect x="30" y="298" width="204" height="66" rx="7" fill="#fff7ed" stroke="#fdba74"/>
+            <text x="42" y="318" font-size="12.5" font-weight="700" fill="#c2410c">⑧ 应变硬化 vs 应变软化</text>
+            <text x="42" y="336" font-size="11.2" fill="#475569">硬化：松散土，σ 随 ε 增至稳定</text>
+            <text x="42" y="353" font-size="11.2" fill="#b91c1c">软化：完整岩石，过峰值后承载下降</text>
+
+            <rect x="244" y="298" width="204" height="66" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+            <text x="256" y="318" font-size="12.5" font-weight="700" fill="#b91c1c">⑨ 流变性（时间相关）</text>
+            <text x="256" y="336" font-size="11.2" fill="#475569">蠕变（σ恒定，三阶段破坏）</text>
+            <text x="256" y="353" font-size="11.2" fill="#475569">应力松弛（ε恒定）· 弹性后效（延迟）</text>
+
+            <!-- 右大框：4 大基本假设 -->
+            <rect x="524" y="14" width="320" height="362" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="684" y="42" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0f766e">岩土塑性力学 4 大基本假设</text>
+            <text x="684" y="61" text-anchor="middle" font-size="11.8" fill="#115e59">（抓住塑性主矛盾，舍弃次要复杂因素）</text>
+
+            <rect x="542" y="76" width="284" height="64" rx="8" fill="#fff" stroke="#5eead4"/>
+            <text x="556" y="98" font-size="13" font-weight="800" fill="#16325c">假设 1：与温度、时间无关</text>
+            <text x="556" y="118" font-size="11.5" fill="#475569">暂略去⑨流变/黏性效应及常温下温度</text>
+            <text x="556" y="133" font-size="11.5" fill="#475569">变化影响</text>
+
+            <rect x="542" y="152" width="284" height="64" rx="8" fill="#fff" stroke="#5eead4"/>
+            <text x="556" y="174" font-size="13" font-weight="800" fill="#16325c">假设 2：具有无限韧性</text>
+            <text x="556" y="194" font-size="11.5" fill="#475569">相对于脆性材料，聚焦大塑性变形过程，</text>
+            <text x="556" y="209" font-size="11.5" fill="#475569">不考虑材料突然断裂破坏</text>
+
+            <rect x="542" y="228" width="284" height="64" rx="8" fill="#fff" stroke="#5eead4"/>
+            <text x="556" y="250" font-size="13" font-weight="800" fill="#16325c">假设 3：卸载服从弹性定律</text>
+            <text x="556" y="270" font-size="11.5" fill="#475569">卸载时应力应变按弹性模量 E 线性减少，</text>
+            <text x="556" y="285" font-size="11.5" fill="#475569">不发生新的屈服</text>
+
+            <rect x="542" y="304" width="284" height="60" rx="8" fill="#fff" stroke="#5eead4"/>
+            <text x="556" y="326" font-size="13" font-weight="800" fill="#16325c">假设 4：稳定材料（对应假设 2）</text>
+            <text x="556" y="346" font-size="11.5" fill="#475569">只考虑理想塑性与应变硬化，舍弃⑧软化</text>
+
+            <!-- 映射箭头 -->
+            <path d="M 462 330 C 498 330, 488 108, 538 108" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#m9-red)"/>
+            <rect x="476" y="182" width="34" height="19" rx="4" fill="#fff"/>
+            <text x="493" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">暂略</text>
+
+            <path d="M 462 346 L 538 346" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#m9-arr)"/>
+            <text x="495" y="338" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">取舍</text>
+          </svg>
+          <div class="figure-caption"><strong>图 9（逻辑关系总图）：</strong>岩土材料 9 大固有特性（左侧）与岩土塑性力学 4 大基本假设（右侧）之间的简化与取舍逻辑。</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:18%;">流变三现象</th>
+                <th style="width:24%;">加载控制条件</th>
+                <th style="width:58%;">力学表现与特征</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>蠕变（Creep）</strong></td>
+                <td><strong>应力保持不变</strong>（$\sigma = \text{const}$）</td>
+                <td>应变随时间经历三阶段：① 初始增加 → ② 稳态发展 → ③ 急剧增大直至灾难性破坏</td>
+              </tr>
+              <tr>
+                <td><strong>应力松弛</strong></td>
+                <td><strong>应变保持不变</strong>（$\varepsilon = \text{const}$）</td>
+                <td>内部应力随时间持续衰减下降（与蠕变互为对偶）</td>
+              </tr>
+              <tr>
+                <td><strong>弹性后效</strong></td>
+                <td><strong>外力突然卸载</strong>（$\sigma \to 0$）</td>
+                <td>弹性变形不立即归零，而是随时间缓慢延迟恢复</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 三、重点与考点 -->
+      <section class="card" id="sec-exam">
+        <h2><span class="sec-badge">03</span>三、重点与考点（老师课末明确强调）</h2>
+        <p>以下 4 项为张婷老师在下课前逐条点名要求“一定要会、必须理解”的核心考点：</p>
+        <div class="exam-list">
+          <div class="exam-item">
+            <div class="exam-num">1</div>
+            <div>
+              <strong>为什么 9 个应力分量能决定任意斜截面上的应力？</strong><br/>
+              理解“一点的应力状态”的集合含义：通过柯西四面体 $OABC$ 静力平衡（斜面面积取 $1$，三坐标面投影面积为方向余弦 $l_1, l_2, l_3$），改变 $(l_1, l_2, l_3)$ 即可由 9 个分量算出任意斜截面的 $(S_{N1}, S_{N2}, S_{N3})$ 及其正/剪应力 $(\sigma_N, \tau_N)$。
+            </div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">2</div>
+            <div>
+              <strong>9 个应力分量的下标含义与正负号规定</strong><br/>
+              第 1 下标 = 所在面法线方向，第 2 下标 = 剪应力指向；正应力<strong>拉正压负</strong>，剪应力<strong>正面正向为正、负面负向为正，其余皆负</strong>（务必能独立在换了坐标方向的微元体上画出正向应力）。
+            </div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">3</div>
+            <div>
+              <strong>切应变（剪应变）正负号的判别</strong><br/>
+              正方形剪变形时两角变小、两角变大，不能凭感觉看；必须固定坐标系，只看<strong>沿坐标轴正向的两条垂直线段</strong>之间的直角——<strong>直角减小为正，增大为负</strong>（弧度表示）。
+            </div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">4</div>
+            <div>
+              <strong>莫尔-库伦准则的应用与剪切破坏面位置确定</strong><br/>
+              已知主应力 $(\sigma_1, \sigma_3)$ 画莫尔圆与包络线 $\tau_f = c + \sigma\tan\varphi$ 判别极限平衡；牢记实体转角与莫尔圆圆心角的二倍关系，熟练推导并应用 $2\alpha = 90^\circ + \varphi \implies \alpha = 45^\circ + \dfrac{\varphi}{2}$，并能解释朗肯主动/被动土压力滑移面差异与共轭双破坏面的由来。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 四、课后待办 -->
+      <section class="card" id="sec-todo">
+        <h2><span class="sec-badge">04</span>四、课后待办与下节预告</h2>
+        <ul>
+          <li><strong>消化本节 4 大重点</strong>：在草稿纸上独立画一遍微元体正应力与剪应力正向图，手推一遍柯西四面体平衡式与莫尔圆 $2\alpha = 90^\circ + \varphi$。</li>
+          <li><strong>下载两本参考书</strong>：《岩土塑性力学》（建工社, 2019）、《岩土塑性力学基础》（建工社, 1989）（老师或图书馆可获取 PDF）。</li>
+          <li><strong>上课准备</strong>：下次课起尽量带草稿纸或平板，方便随堂画图推导。</li>
+          <li><strong>下节课预告（第 2 次课，3 学时）</strong>：三大基本方程（平衡微分方程、几何方程、本构方程）、边界条件、偏应力不变量、三向莫尔圆与 Lode 应力参数（对应课件 P48 起）。</li>
+        </ul>
+      </section>
+
+      <footer>
+        弹塑性力学 C1 课堂笔记 · 整理：白玖 · 2026-12-09 · 基于校对发言稿与课程课件（P1–P47）生成
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      // 左侧目录滚动高亮
+      const links = Array.from(document.querySelectorAll("#toc a"));
+      const sections = links
+        .map(a => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = "#" + entry.target.id;
+              links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === id));
+            }
+          });
+        },
+        { rootMargin: "-15% 0px -70% 0px", threshold: 0 }
+      );
+      sections.forEach(sec => observer.observe(sec));
+    });
+  </script>
+</body>
+</html>

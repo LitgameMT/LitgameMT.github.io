@@ -1,0 +1,68 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TocAside from '../../components/TocAside.astro';
+import Giscus from '../../components/Giscus.astro';
+import { SITE, withBase } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+---
+
+<BaseLayout title={`${post.data.title} · ${SITE.author}`} description={post.data.description} activeNav="blog">
+  <main class="container">
+    <div class="blog-shell">
+      <div style="min-width:0;">
+        <article class="card prose" data-pagefind-body>
+          <div class="post-top-meta no-print">
+            <a href={withBase('blog/')}>← 返回博客列表</a>
+            <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+          </div>
+
+          <h1>{post.data.title}</h1>
+          <div class="article-submeta">
+            <span>作者：{SITE.author}</span>
+            <span>发布：{post.data.pubDate.toISOString().slice(0, 10)}</span>
+            {post.data.tags.map((t) => (
+              <a class="tag-chip" href={withBase(`tags/${encodeURIComponent(t)}/`)}># {t}</a>
+            ))}
+          </div>
+          <hr />
+          <Content />
+        </article>
+
+        <Giscus />
+      </div>
+
+      <TocAside headings={headings} />
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .post-top-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .article-submeta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    font-size: 13.5px;
+    color: var(--text-light);
+    margin-bottom: 10px;
+  }
+</style>

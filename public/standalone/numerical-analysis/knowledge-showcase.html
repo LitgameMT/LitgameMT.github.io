@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数值分析 · 知识大赏</title>
+<style>
+  :root{
+    --ink:#16161c;
+    --ink2:#4a4a57;
+    --ink3:#8b8b99;
+    --bg:#f7f6f3;
+    --card:#ffffff;
+    --coral:#d94f38;
+    --teal:#1f6b66;
+    --gold:#b8862b;
+    --violet:#5b4b8a;
+    --line:#e2e0d9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{
+    width:100%;height:100%;overflow:hidden;
+    background:#1b1b20;
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  #viewport{
+    position:fixed;inset:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  #stage{
+    width:1280px;height:720px;
+    transform-origin:center center;
+    position:relative;
+    background:var(--bg);
+    box-shadow:0 40px 120px rgba(0,0,0,.55);
+    overflow:hidden;
+  }
+
+  /* ---------- 幻灯片基础 ---------- */
+  .slide{
+    position:absolute;inset:0;
+    padding:72px 76px 96px;
+    background:var(--bg);
+    opacity:0;visibility:hidden;
+    transition:opacity .5s ease, transform .55s cubic-bezier(.22,.68,.24,1);
+    transform:translateY(14px);
+    display:flex;flex-direction:column;
+  }
+  .slide.active{
+    opacity:1;visibility:visible;transform:translateY(0);
+    z-index:2;
+  }
+  .slide.leaving{
+    opacity:0;transform:translateY(-10px);
+    z-index:1;
+  }
+  /* 进场元素逐个浮现 */
+  .slide.active .rv{
+    animation:rise .62s cubic-bezier(.2,.7,.25,1) both;
+    animation-delay:calc(var(--i,0) * 70ms + 90ms);
+  }
+  @keyframes rise{
+    from{opacity:0;transform:translateY(18px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* ---------- 通用文字 ---------- */
+  .eyebrow{
+    font-size:12px;letter-spacing:.24em;color:var(--ink3);
+    text-transform:uppercase;font-weight:600;margin-bottom:14px;
+  }
+  h1.big{
+    font-size:78px;line-height:1.04;font-weight:800;color:var(--ink);
+    letter-spacing:-.02em;
+  }
+  h2.title{
+    font-size:38px;line-height:1.2;font-weight:800;color:var(--ink);
+    letter-spacing:-.01em;
+  }
+  .lead{
+    font-size:17px;line-height:1.75;color:var(--ink2);max-width:880px;
+  }
+  .kicker{font-size:13px;color:var(--ink3);letter-spacing:.08em;}
+
+  /* ---------- 封面 ---------- */
+  .cover{justify-content:center;position:relative;}
+  .cover .year{
+    position:absolute;right:24px;bottom:-36px;
+    font-size:220px;font-weight:900;color:#eceae3;
+    letter-spacing:-.05em;line-height:1;z-index:0;
+    user-select:none;pointer-events:none;
+  }
+  .cover > *{position:relative;z-index:1;}
+  .cover h1{
+    font-size:104px;font-weight:900;letter-spacing:-.03em;
+    line-height:1;color:var(--ink);margin:8px 0 22px;
+  }
+  .cover .sub{font-size:22px;color:var(--ink2);line-height:1.6;}
+  .cover .meta{
+    margin-top:40px;display:flex;gap:12px;flex-wrap:wrap;
+  }
+  .pill{
+    padding:8px 16px;border:1px solid var(--line);border-radius:100px;
+    font-size:13px;color:var(--ink2);background:rgba(255,255,255,.7);
+  }
+  .start{
+    position:absolute;left:76px;bottom:26px;font-size:13px;
+    color:var(--ink3);letter-spacing:.1em;display:flex;align-items:center;gap:10px;
+  }
+  .start .dot{
+    width:8px;height:8px;border-radius:50%;background:var(--coral);
+    animation:pulse 1.6s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;transform:scale(1);}
+    50%{opacity:.35;transform:scale(.7);}
+  }
+
+  /* ---------- 定义页 ---------- */
+  .def-grid{
+    display:grid;grid-template-columns:1.15fr 1fr;gap:44px;
+    margin-top:34px;align-items:start;
+  }
+  .quote-block{
+    border-left:3px solid var(--coral);padding:4px 0 4px 22px;
+    font-size:20px;line-height:1.8;color:var(--ink);
+  }
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px;}
+  .mini{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;
+  }
+  .mini h4{font-size:14px;color:var(--ink3);font-weight:600;letter-spacing:.06em;margin-bottom:8px;}
+  .mini p{font-size:15px;line-height:1.65;color:var(--ink2);}
+  .formula{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px;text-align:center;
+  }
+  .formula .f{
+    font-family:"Cambria Math",Cambria,"Times New Roman",serif;
+    font-size:23px;color:var(--ink);font-style:italic;
+  }
+  .formula .cap{font-size:12px;color:var(--ink3);margin-top:12px;letter-spacing:.05em;}
+
+  /* ---------- 领域页 ---------- */
+  .domains{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:30px;
+    flex:1;align-content:center;
+  }
+  .domain{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:26px 20px;position:relative;overflow:hidden;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .domain::after{
+    content:"";position:absolute;left:0;top:0;width:100%;height:3px;
+    background:var(--accent,var(--coral));
+  }
+  .domain .no{
+    font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.14em;margin-bottom:14px;
+  }
+  .domain h3{font-size:17px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:10px;}
+  .domain p{font-size:13px;line-height:1.65;color:var(--ink2);}
+
+  /* ---------- 九章全景 ---------- */
+  .chapters{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:30px;
+    flex:1;align-content:center;
+  }
+  .ch-card{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:20px 20px;display:flex;gap:15px;align-items:flex-start;
+  }
+  .ch-card .num{
+    font-size:30px;font-weight:900;color:var(--line);line-height:1;
+    min-width:38px;letter-spacing:-.04em;
+  }
+  .ch-card .body h4{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+  .ch-card .body p{font-size:12.5px;line-height:1.6;color:var(--ink3);margin-bottom:9px;}
+  .ch-card .body .act{
+    font-size:11.5px;color:var(--chc,var(--coral));line-height:1.5;
+    padding-top:8px;border-top:1px dashed var(--line);
+  }
+  .ch-card .body .act b{font-weight:700;}
+
+  /* ---------- 阶梯递进 ---------- */
+  .ladder{margin-top:28px;position:relative;}
+  .layer{
+    display:flex;align-items:stretch;gap:18px;margin-bottom:18px;position:relative;
+  }
+  .layer .tag{
+    min-width:112px;display:flex;flex-direction:column;justify-content:center;
+    border-radius:10px;padding:12px 16px;color:#fff;position:relative;
+  }
+  .layer:not(:last-child) .tag::after{
+    content:"";position:absolute;left:50%;bottom:-18px;width:2px;height:18px;
+    background:#cfcdc4;transform:translateX(-50%);z-index:-1;
+  }
+  .layer .tag .l{font-size:11px;opacity:.75;letter-spacing:.14em;margin-bottom:3px;}
+  .layer .tag .n{font-size:15px;font-weight:800;}
+  .layer .items{
+    flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:14px 20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .chip{
+    font-size:12.5px;padding:5px 11px;background:#f0eee8;border-radius:7px;
+    color:var(--ink2);white-space:nowrap;
+  }
+  .chip strong{color:var(--ink);font-weight:700;}
+  .note-strip{
+    margin-top:auto;margin-bottom:4px;display:flex;gap:12px;
+  }
+  .note-strip .ns{
+    flex:1;border:1px dashed var(--line);border-radius:10px;padding:11px 16px;
+    font-size:12.5px;color:var(--ink2);line-height:1.55;
+  }
+  .note-strip .ns b{color:var(--ink);}
+
+  /* ---------- 章节详情页 ---------- */
+  .ch-head{display:flex;align-items:flex-end;gap:22px;border-bottom:1px solid var(--line);padding-bottom:18px;}
+  .ch-head .big-num{
+    font-size:64px;font-weight:900;line-height:.9;letter-spacing:-.05em;
+    color:var(--accent,var(--coral));
+  }
+  .ch-head .txt h2{font-size:32px;font-weight:800;color:var(--ink);line-height:1.1;}
+  .ch-head .txt p{font-size:14px;color:var(--ink3);margin-top:6px;}
+  .kps{margin-top:22px;display:flex;flex-direction:column;gap:11px;flex:1;}
+  .kp{
+    display:grid;grid-template-columns:186px 1fr 218px;gap:18px;
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:15px 18px;align-items:center;
+    flex:1;
+  }
+  .kp .name{font-size:14px;font-weight:700;color:var(--ink);line-height:1.4;}
+  .kp .name span{display:block;font-size:10.5px;font-weight:600;color:var(--ink3);letter-spacing:.1em;margin-bottom:3px;}
+  .kp .原理{font-size:12.5px;color:var(--ink2);line-height:1.6;}
+  .kp .用处{font-size:11.5px;color:var(--accent,var(--coral));line-height:1.55;}
+  .ch-foot{
+    margin-top:auto;display:flex;gap:10px;align-items:center;
+    padding-top:14px;border-top:1px solid var(--line);
+  }
+  .link-tag{
+    font-size:11.5px;padding:6px 12px;border-radius:100px;
+    background:#f0eee8;color:var(--ink2);
+  }
+  .link-tag b{color:var(--ink);}
+  .stat{
+    margin-left:auto;font-size:12px;color:var(--ink3);letter-spacing:.04em;
+  }
+  .stat b{font-size:16px;color:var(--accent,var(--coral));font-weight:800;margin-right:3px;}
+
+  /* ---------- 三条主线 ---------- */
+  .lines{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px;flex:1;align-content:center;}
+  .line-card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:26px 24px;position:relative;overflow:hidden;
+  }
+  .line-card .head{
+    display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  }
+  .line-card .dotb{width:10px;height:10px;border-radius:3px;background:var(--accent);}
+  .line-card h3{font-size:19px;font-weight:800;color:var(--ink);}
+  .line-card .q{
+    font-size:13px;color:var(--ink3);line-height:1.6;margin-bottom:16px;
+    padding-bottom:14px;border-bottom:1px solid var(--line);
+  }
+  .line-card .chain{font-size:12px;line-height:2;color:var(--ink2);}
+  .line-card .chain i{
+    display:inline-block;padding:2px 8px;background:#f0eee8;border-radius:5px;
+    font-style:normal;margin:2px 3px 2px 0;font-size:11.5px;
+  }
+
+  /* ---------- 考试页 ---------- */
+  .exam-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px;}
+  .exam-block{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;
+  }
+  .exam-block h3{
+    font-size:16px;font-weight:800;color:var(--ink);margin-bottom:16px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .exam-block h3 .mk{
+    width:22px;height:22px;border-radius:6px;background:var(--accent);
+    color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;
+  }
+  .exam-block ul{list-style:none;}
+  .exam-block li{
+    font-size:13.5px;line-height:1.7;color:var(--ink2);padding-left:18px;position:relative;
+    margin-bottom:9px;
+  }
+  .exam-block li::before{
+    content:"";position:absolute;left:2px;top:9px;width:5px;height:5px;
+    border-radius:50%;background:var(--accent);
+  }
+  .exam-block li b{color:var(--ink);}
+
+  /* ---------- 结语 ---------- */
+  .end{justify-content:center;align-items:flex-start;}
+  .end .huge{
+    font-size:56px;font-weight:900;line-height:1.25;color:var(--ink);
+    letter-spacing:-.02em;max-width:1000px;
+  }
+  .end .huge em{font-style:normal;color:var(--coral);}
+  .end .foot{margin-top:30px;font-size:16px;color:var(--ink2);line-height:1.8;max-width:860px;}
+  .end-questions{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+    margin-top:36px;max-width:900px;width:100%;
+  }
+  .end-questions .eq{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:17px 20px;display:flex;flex-direction:column;gap:5px;
+  }
+  .end-questions .eq .n{
+    font-size:11px;letter-spacing:.18em;color:var(--coral);font-weight:800;
+  }
+  .end-questions .eq b{font-size:15.5px;color:var(--ink);font-weight:700;}
+  .end-questions .eq i{font-style:normal;font-size:12.5px;color:var(--ink3);}
+  .end-sign{
+    margin-top:30px;font-size:13px;color:var(--ink3);letter-spacing:.06em;
+    padding-top:16px;border-top:1px solid var(--line);width:100%;max-width:900px;
+  }
+
+  /* ---------- HUD ---------- */
+  #progress{
+    position:fixed;left:0;top:0;height:3px;background:var(--coral);
+    width:0;transition:width .45s cubic-bezier(.4,0,.2,1);z-index:50;
+  }
+  #hud{
+    position:fixed;left:0;right:0;bottom:0;padding:10px 26px;
+    display:flex;justify-content:space-between;align-items:center;
+    color:#9a9aa8;font-size:12px;letter-spacing:.08em;z-index:50;
+    pointer-events:none;
+  }
+  #hud .bg{
+    position:absolute;left:0;right:0;bottom:0;height:100%;
+    background:linear-gradient(to top,rgba(27,27,32,.96) 55%,rgba(27,27,32,.72));
+    z-index:-1;
+  }
+  #hud .keys{display:flex;gap:16px;}
+  #hud kbd{
+    font-family:inherit;font-size:11px;padding:2px 7px;border-radius:4px;
+    border:1px solid rgba(255,255,255,.28);color:#e8e8ef;
+    margin-right:4px;background:rgba(255,255,255,.06);
+  }
+  #hud .keys span{color:#d8d8e0;}
+  #counter{font-variant-numeric:tabular-nums;color:#e8e8ef;font-weight:600;}
+
+  /* ---------- 总览 ---------- */
+  #overview{
+    position:fixed;inset:0;background:#1b1b20;z-index:60;
+    display:none;padding:44px 52px;overflow-y:auto;
+  }
+  #overview.on{display:block;}
+  #overview h4{
+    color:rgba(255,255,255,.55);font-size:12px;letter-spacing:.2em;
+    font-weight:600;margin-bottom:22px;
+  }
+  #ovgrid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px;
+  }
+  .ov-item{
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);
+    border-radius:10px;padding:14px 15px;cursor:pointer;
+    transition:.2s;min-height:88px;
+  }
+  .ov-item:hover{background:rgba(255,255,255,.12);transform:translateY(-2px);}
+  .ov-item .n{font-size:10px;color:rgba(255,255,255,.35);letter-spacing:.14em;margin-bottom:7px;}
+  .ov-item .t{font-size:13px;color:rgba(255,255,255,.9);line-height:1.45;font-weight:600;}
+  .ov-item.cur{border-color:var(--coral);background:rgba(217,79,56,.16);}
+
+  /* 点击左右翻页热区 */
+  .hot{position:fixed;top:0;bottom:0;width:8%;z-index:40;cursor:pointer;}
+  .hot.l{left:0;} .hot.r{right:0;}
+</style>
+</head>
+<body>
+
+<!-- injected by sync-notes.py -->
+<div id="baijiu-nav-pill" data-pagefind-ignore style="position:fixed;top:14px;left:16px;z-index:99999;display:flex;gap:8px;align-items:center;font-family:'PingFang SC','Microsoft YaHei',sans-serif;">
+  <a href="../../notes/" style="display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:rgba(22,50,92,0.86);color:#fff;text-decoration:none;font-size:13px;font-weight:600;backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,0.22);">← 返回白玖笔记库</a>
+</div>
+
+
+<div id="progress"></div>
+
+<div id="viewport">
+  <div id="stage" data-pagefind-body>
+
+
+    <!-- ============ 1 封面 ============ -->
+    <section class="slide cover" data-label="封面">
+      <div class="year">2026</div>
+      <div class="eyebrow rv" style="--i:0">研究生课程 · 2 学分 · 福州大学数统学院</div>
+      <h1 class="rv" style="--i:1">数值分析</h1>
+      <div class="sub rv" style="--i:2">
+        知识大赏 · 九章内容全景<br>
+        <span style="font-size:17px;color:var(--ink3)">没学过这门课的人，看完这十几页也该知道要学什么</span>
+      </div>
+      <div class="meta rv" style="--i:3">
+        <div class="pill">9 章内容</div>
+        <div class="pill">297 道练习题</div>
+        <div class="pill">4 层递进结构</div>
+        <div class="pill">3 条贯穿主线</div>
+      </div>
+      <div class="start"><span class="dot"></span>按 → 或空格开始</div>
+    </section>
+
+    <!-- ============ 2 这门课是什么 ============ -->
+    <section class="slide" data-label="课程定位" style="justify-content:center">
+      <div class="eyebrow rv" style="--i:0">01 / 先搞清楚这门课到底在做什么</div>
+      <h2 class="title rv" style="--i:1">数学分析给你精确解，<br>数值分析给你计算机能算出来的解</h2>
+      <div class="def-grid">
+        <div>
+          <div class="quote-block rv" style="--i:2">
+            “它是对使用<strong>数值逼近</strong>来解决数学分析问题的<strong>算法</strong>研究。”
+          </div>
+          <div class="rv" style="--i:3;margin-top:22px;font-size:14px;line-height:1.8;color:var(--ink2)">
+            高数能求出 <span style="font-family:Cambria,serif;font-style:italic">∫e<sup>-x²</sup>dx</span> 的初等表达式吗？不能。
+            这类问题的答案只能靠“逼近”一点一点算出来。这门课就是教你怎么逼近，以及怎么保证逼近得够准。
+          </div>
+          <div class="two-col rv" style="--i:4">
+            <div class="mini">
+              <h4>要做的事 · 一</h4>
+              <p><strong>构造算法</strong><br>设计出计算机能一步步执行的公式</p>
+            </div>
+            <div class="mini">
+              <h4>要做的事 · 二</h4>
+              <p><strong>分析算法</strong><br>误差有多大？会不会越算越离谱？</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="formula rv" style="--i:3">
+            <div class="f">x<sub>k+1</sub> = ½ ( x<sub>k</sub> + 2 / x<sub>k</sub> )</div>
+            <div class="cap">求 √2 的巴比伦法 · 3600 年前就有</div>
+          </div>
+          <div class="rv" style="--i:4;margin-top:18px;font-size:13px;line-height:1.85;color:var(--ink2)">
+            取 x₁ = 1.4，四步迭代：<br>
+            <span style="font-family:Cambria,serif">1.4142857 → 1.4142136</span><br>
+            与 √2 = 1.41421356… 已经对到小数点后 7 位。<br><br>
+            <span style="color:var(--ink3)">课程要回答的就是：这个公式为什么可行？误差是怎么一步步变小的？</span>
+          </div>
+          <div class="rv" style="--i:5;margin-top:20px;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:12.5px;line-height:1.7;color:var(--ink2)">
+            这个公式其实就是<strong style="color:var(--ink)">牛顿法</strong>求 √a：把 x<sub>k</sub> 和 a/x<sub>k</sub> 平均一次，误差就平方级缩小。
+            第九章前你会反复见到这个套路。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3 五个子领域 ============ -->
+    <section class="slide" data-label="五大领域">
+      <div class="eyebrow rv" style="--i:0">02 / 这门课覆盖的五块内容</div>
+      <h2 class="title rv" style="--i:1">所有数值问题，都能归到这五类里</h2>
+      <div class="domains">
+        <div class="domain rv" style="--i:2;--accent:#d94f38">
+          <div class="no">AREA 01</div>
+          <h3>线性与非线性<br>数值问题</h3>
+          <p>解 Ax=b、解 f(x)=0。变量可能上亿个，手算不可能，只能靠算法。</p>
+        </div>
+        <div class="domain rv" style="--i:3;--accent:#1f6b66">
+          <div class="no">AREA 02</div>
+          <h3>插值与<br>数值逼近</h3>
+          <p>给一堆离散数据点，造一个连续函数来描述它。数据太多时改“拟合”。</p>
+        </div>
+        <div class="domain rv" style="--i:4;--accent:#b8862b">
+          <div class="no">AREA 03</div>
+          <h3>数值微分与<br>数值积分</h3>
+          <p>原函数求不出来时，怎么算导数和定积分。用有限个点上的函数值代替。</p>
+        </div>
+        <div class="domain rv" style="--i:5;--accent:#5b4b8a">
+          <div class="no">AREA 04</div>
+          <h3>常微分与偏<br>微分方程</h3>
+          <p>物理过程建模的主体。解析解基本求不出，只能逐点算数值解。</p>
+        </div>
+        <div class="domain rv" style="--i:6;--accent:#a0473f">
+          <div class="no">AREA 05</div>
+          <h3>矩阵特征值<br>与特征向量</h3>
+          <p>振动分析、稳定性判断、PCA 降维。n 大于 4 就没有公式解了。</p>
+        </div>
+      </div>
+      <div class="rv" style="--i:7;margin-top:auto;margin-bottom:6px;padding:18px 24px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:13.5px;line-height:1.8;color:var(--ink2)">
+        <b style="color:var(--ink)">这九章怎么分到上面五块：</b>
+        第二、三、四章 → 逼近（AREA 02、03）；第五、六、七章 → 解方程（AREA 01）；第八章 → 特征值（AREA 05）；第九章 → 微分方程（AREA 04）。
+      </div>
+    </section>
+
+    <!-- ============ 4 九章全景 ============ -->
+    <section class="slide" data-label="九章全景">
+      <div class="eyebrow rv" style="--i:0">03 / 一学期要学完的九章</div>
+      <h2 class="title rv" style="--i:1">九章，一句话一章</h2>
+      <div class="chapters">
+        <div class="ch-card rv" style="--i:2;--chc:#d94f38"><div class="num">01</div><div class="body"><h4>误差与有效数字</h4><p>先把“误差”这件事说清楚，后面才有衡量标准</p><div class="act">核心动作：<b>定义误差、算误差限</b></div></div></div>
+        <div class="ch-card rv" style="--i:3;--chc:#1f6b66"><div class="num">02</div><div class="body"><h4>插值法</h4><p>过给定点造一个多项式，最基础的逼近工具</p><div class="act">核心动作：<b>构造过点多项式</b></div></div></div>
+        <div class="ch-card rv" style="--i:4;--chc:#1f6b66"><div class="num">03</div><div class="body"><h4>函数逼近与曲线拟合</h4><p>点不能全过时，怎么找到最贴近的那条曲线</p><div class="act">核心动作：<b>最小化平方和</b></div></div></div>
+        <div class="ch-card rv" style="--i:5;--chc:#b8862b"><div class="num">04</div><div class="body"><h4>数值积分与数值微分</h4><p>拿插值多项式代替原函数，再去积分</p><div class="act">核心动作：<b>用有限点求和代替积分</b></div></div></div>
+        <div class="ch-card rv" style="--i:6;--chc:#b8862b"><div class="num">05</div><div class="body"><h4>线性方程组 · 直接法</h4><p>高斯消元与各种矩阵分解，一次算到底</p><div class="act">核心动作：<b>分解矩阵再前代回代</b></div></div></div>
+        <div class="ch-card rv" style="--i:7;--chc:#b8862b"><div class="num">06</div><div class="body"><h4>线性方程组 · 迭代法</h4><p>规模太大算不完时，反复逼近，直到够准</p><div class="act">核心动作：<b>反复代入，看谱半径是否小于 1</b></div></div></div>
+        <div class="ch-card rv" style="--i:8;--chc:#5b4b8a"><div class="num">07</div><div class="body"><h4>非线性方程求根</h4><p>f(x)=0 没有公式解，用二分、迭代、牛顿法找</p><div class="act">核心动作：<b>缩小区间或迭代逼近</b></div></div></div>
+        <div class="ch-card rv" style="--i:9;--chc:#5b4b8a"><div class="num">08</div><div class="body"><h4>矩阵特征问题</h4><p>怎么高效算出特征值，而不是硬解行列式</p><div class="act">核心动作：<b>用迭代或正交变换逼近</b></div></div></div>
+        <div class="ch-card rv" style="--i:10;--chc:#a0473f"><div class="num">09</div><div class="body"><h4>常微分方程数值解</h4><p>微分方程解不出来，就从初值开始一步步推</p><div class="act">核心动作：<b>逐点递推，控制每步误差</b></div></div></div>
+      </div>
+    </section>
+
+    <!-- ============ 5 递进关系 ============ -->
+    <section class="slide" data-label="递进关系">
+      <div class="eyebrow rv" style="--i:0">04 / 这九章不是并列的，是四层递进</div>
+      <h2 class="title rv" style="--i:1">先有尺子，再造工具，然后解方程，最后集大成</h2>
+      <div class="ladder">
+        <div class="layer rv" style="--i:2">
+          <div class="tag" style="background:#d94f38">
+            <div class="l">FIRST</div><div class="n">度量</div>
+          </div>
+          <div class="items">
+            <span class="chip"><strong>第 1 章</strong> 误差与有效数字</span>
+            <span style="font-size:12.5px;color:var(--ink3)">→ 定义“多准算准”，后面每一章都要回来用它</span>
+          </div>
+        </div>
+        <div class="layer rv" style="--i:3">
+          <div class="tag" style="background:#1f6b66">
+            <div class="l">SECOND</div><div class="n">造函数</div>
+          </div>
+          <div class="items">
+            <span class="chip"><strong>第 2 章</strong> 插值：必须穿过每个点</span>
+            <span class="chip"><strong>第 3 章</strong> 拟合：点太多，贴近就行</span>
+            <span class="chip"><strong>第 4 章</strong> 积分：把插值多项式积起来</span>
+          </div>
+        </div>
+        <div class="layer rv" style="--i:4">
+          <div class="tag" style="background:#b8862b">
+            <div class="l">THIRD</div><div class="n">解方程</div>
+          </div>
+          <div class="items">
+            <span class="chip"><strong>第 5 章</strong> 线性 · 直接：一次算完</span>
+            <span class="chip"><strong>第 6 章</strong> 线性 · 迭代：反复逼近</span>
+            <span class="chip"><strong>第 7 章</strong> 非线性：二分 / 牛顿</span>
+          </div>
+        </div>
+        <div class="layer rv" style="--i:5">
+          <div class="tag" style="background:#5b4b8a">
+            <div class="l">FOURTH</div><div class="n">进阶与集大成</div>
+          </div>
+          <div class="items">
+            <span class="chip"><strong>第 8 章</strong> 特征值：谱问题</span>
+            <span class="chip"><strong>第 9 章</strong> 微分方程：把前面所有工具汇到一起</span>
+          </div>
+        </div>
+      </div>
+      <div class="note-strip">
+        <div class="ns rv" style="--i:6"><b>为什么这个顺序不能打乱：</b>第 2 章的余项公式要算高阶导数（第 1 章的误差界）；第 4 章直接用第 2 章的插值多项式；第 7 章的牛顿法本质是第 1 章的泰勒展开取一次项。</div>
+        <div class="ns rv" style="--i:7"><b>真正的分水岭：</b>第 5 到第 7 章换了赛道——从“造函数”转到“解方程”。第九章又把前面所有东西当成零件拼起来。</div>
+      </div>
+    </section>
+
+    <!-- ============ 6 第1章 ============ -->
+    <section class="slide" data-label="第1章 误差" style="--accent:#d94f38">
+      <div class="ch-head">
+        <div class="big-num">01</div>
+        <div class="txt">
+          <h2>误差与有效数字</h2>
+          <p>计算机只能存有限位，算出来的解和真解到底差多少？</p>
+        </div>
+      </div>
+      <div class="kps">
+        <div class="kp rv" style="--i:2">
+          <div class="name"><span>知识点 1.1</span>误差的四个来源</div>
+          <div class="原理">模型误差（模型本身不精确）、观测误差（仪器精度）、截断误差（用有限项代替无穷）、舍入误差（字长有限）。本课只管后两个。</div>
+          <div class="用处">判断一个误差该怪谁——算法设计还是计算机存储</div>
+        </div>
+        <div class="kp rv" style="--i:3">
+          <div class="name"><span>知识点 1.2</span>绝对误差与相对误差</div>
+          <div class="原理">绝对误差 e = x* − x；相对误差 = 绝对误差 / x*。四舍五入时误差限是末位的<strong>半个单位</strong>，不是一整个。</div>
+          <div class="用处">相对误差消掉量纲，能跨量级比较精度高低</div>
+        </div>
+        <div class="kp rv" style="--i:4">
+          <div class="name"><span>知识点 1.3</span>误差传播与条件数</div>
+          <div class="原理">由中值定理，输出误差 ≈ |f′(x)| × 输入误差。那个导数就是放大因子。相对误差的比值叫条件数 C<sub>p</sub>，≥10 算病态。</div>
+          <div class="用处">反推“要测多准才够”——比如球体积要 1% 精度，半径得测到 0.33%</div>
+        </div>
+        <div class="kp rv" style="--i:5">
+          <div class="name"><span>知识点 1.4</span>有效数字与避坑三原则</div>
+          <div class="原理">末位定误差限、首位非零数字起数位数；相对误差限 ≤ 1/(2a₁)×10<sup>−n+1</sup>。避免大数吃小数、相近数相减、小分母。</div>
+          <div class="用处">判断结果可信到第几位；改算式救回丢失的精度</div>
+        </div>
+      </div>
+      <div class="ch-foot">
+        <div class="link-tag"><b>起点章</b> · 不依赖前面任何内容</div>
+        <div class="link-tag">后面的每一章都要回头用它的语言</div>
+        <div class="stat"><b>15</b>题 · 选择填空主力</div>
+      </div>
+    </section>
+
+    <!-- ============ 7 第2章 ============ -->
+    <section class="slide" data-label="第2章 插值" style="--accent:#1f6b66">
+      <div class="ch-head">
+        <div class="big-num">02</div>
+        <div class="txt">
+          <h2>插值法</h2>
+          <p>给 n+1 个离散点，怎么造一个函数正好穿过它们？</p>
+        </div>
+      </div>
+      <div class="kps">
+        <div class="kp rv" style="--i:2">
+          <div class="name"><span>知识点 2.1</span>存在唯一性与余项定理</div>
+          <div class="原理">n+1 个互异点唯一确定一个不超过 n 次的多项式。误差由余项给出：R = f<sup>(n+1)</sup>(ξ)/(n+1)! × ω(x)。</div>
+          <div class="用处">知道“为什么不用试凑”；余项公式能反推要取多少点、步长多大</div>
+        </div>
+        <div class="kp rv" style="--i:3">
+          <div class="name"><span>知识点 2.2</span>拉格朗日插值</div>
+          <div class="原理">把多项式写成基函数的加权和，基函数在自身节点取 1、其他节点取 0。形式对称、好推导。</div>
+          <div class="用处">理论分析的主力；基函数三条性质常出填空题</div>
+        </div>
+        <div class="kp rv" style="--i:4">
+          <div class="name"><span>知识点 2.3</span>牛顿插值与差商</div>
+          <div class="原理">用差商表逐级构造，每加一个点只需补一行。差商与导数有关系：f[x₀…x_n] = f<sup>(n)</sup>(ξ)/n!。</div>
+          <div class="用处">数据分批到达时不必重算；给多项式直接写高阶差商只需看最高次系数</div>
+        </div>
+        <div class="kp rv" style="--i:5">
+          <div class="name"><span>知识点 2.4</span>埃尔米特插值与三次样条</div>
+          <div class="原理">埃尔米特把导数条件也当节点（重节点），复用完差商表。三次样条：每段是三次多项式，节点处二阶导连续，端点补自然边界。</div>
+          <div class="用处">样条是工程与图形学的标准工具；本章重点是待定系数法</div>
+        </div>
+      </div>
+      <div class="ch-foot">
+        <div class="link-tag"><b>承接</b> 第 1 章的误差界与高阶导数</div>
+        <div class="link-tag"><b>通向</b> 第 4 章的数值积分</div>
+        <div class="stat"><b>16</b>题 · 分值最重的一章</div>
+      </div>
+    </section>
+
+    <!-- ============ 8 第3章 ============ -->
+    <section class="slide" data-label="第3章 拟合" style="--accent:#1f6b66">
+      <div class="ch-head">
+        <div class="big-num">03</div>
+        <div class="txt">
+          <h2>函数逼近与曲线拟合</h2>
+          <p>点太多、还带噪声，不该硬穿过去——那怎么找“最贴近”的曲线？</p>
+        </div>
+      </div>
+      <div class="kps">
+        <div class="kp rv" style="--i:2">
+          <div class="name"><span>知识点 3.1</span>函数空间、内积与函数范数</div>
+          <div class="原理">把函数看成“向量”：内积定义为积分 (f,g)=∫f(x)g(x)dx，据此定义 ‖f‖₂、‖f‖₁、‖f‖<sub>∞</sub>。函数之间也能谈夹角与正交。</div>
+          <div class="用处">“距离多近才算逼近”要靠它来度量，后面所有拟合与逼近的理论都建立在这上面</div>
+        </div>
+        <div class="kp rv" style="--i:3">
+          <div class="name"><span>知识点 3.2</span>最小二乘原理</div>
+          <div class="原理">不要求穿过点，而让所有点的偏差平方和最小。对参数求偏导置零，得到法方程 ΦᵀΦc = Φᵀy。</div>
+          <div class="用处">实验数据拟合、回归分析的理论基础；平方和可导，好求极值</div>
+        </div>
+        <div class="kp rv" style="--i:4">
+          <div class="name"><span>知识点 3.3</span>线性化技巧</div>
+          <div class="原理">y = ae<sup>bx</sup> 两边取对数变线性；y = a/(1+bx) 取倒数变线性。变形之后套标准最小二乘。</div>
+          <div class="用处">本章最稳的送分点——看到指数、分式型先想能不能取对数或倒数</div>
+        </div>
+        <div class="kp rv" style="--i:5">
+          <div class="name"><span>知识点 3.4</span>插值与拟合的区别</div>
+          <div class="原理">插值要求 P(x<sub>i</sub>) = y<sub>i</sub> 严格成立，点数一多高次多项式会剧烈振荡（龙格现象）；拟合只要求距离平方和最小，次数可控。</div>
+          <div class="用处">选择工具的判断依据：数据精确用插值，数据有噪声用拟合</div>
+        </div>
+      </div>
+      <div class="ch-foot">
+        <div class="link-tag"><b>承接</b> 第 2 章的“过点”思路，反过来做</div>
+        <div class="link-tag"><b>通向</b> 第 5 章的法方程求解</div>
+        <div class="stat"><b>9</b>题 · 题量最少，题型最固定</div>
+      </div>
+    </section>
+
+    <!-- ============ 9 第4章 ============ -->
+    <section class="slide" data-label="第4章 数值积分" style="--accent:#b8862b">
+      <div class="ch-head">
+        <div class="big-num">04</div>
+        <div class="txt">
+          <h2>数值积分与数值微分</h2>
+          <p>原函数求不出来（比如 e<sup>−x²</sup>），定积分怎么算？</p>
+        </div>
+      </div>
+      <div class="kps">
+        <div class="kp rv" style="--i:2">
+          <div class="name"><span>知识点 4.1</span>插值型求积公式</div>
+          <div class="原理">用插值多项式代替 f，再积分。求积系数 A<sub>k</sub> = ∫l<sub>k</sub>(x)dx，只跟节点和区间有关，与 f 无关。</div>
+          <div class="用处">所有经典求积公式（梯形、辛普森）都是它的特例</div>
+        </div>
+        <div class="kp rv" style="--i:3">
+          <div class="name"><span>知识点 4.2</span>代数精度</div>
+          <div class="原理">公式对 1, x, x², …, x<sup>p</sup> 都精确成立、对 x<sup>p+1</sup> 不成立，就叫 p 阶代数精度。用待定系数法凑最高精度。</div>
+          <div class="用处">考“确定 A₀, A₁, A₂ 使精度尽量高”这类题的唯一方法</div>
+        </div>
+        <div class="kp rv" style="--i:4">
+          <div class="name"><span>知识点 4.3</span>复合公式与误差估计</div>
+          <div class="原理">把区间切成 n 段，每段套低阶公式。复合梯形误差 ∝ h²，复合辛普森 ∝ h⁴。n 为偶数时牛顿-柯特斯公式至少 n+1 阶精度。</div>
+          <div class="用处">给误差限，反求要分多少段——反向应用题的标准套路</div>
+        </div>
+        <div class="kp rv" style="--i:5">
+          <div class="name"><span>知识点 4.4</span>高斯型求积</div>
+          <div class="原理">梯形和辛普森固定了等距节点，高斯法把节点位置也当成待定参数一起优化，n 个节点能达到 2n−1 阶精度。</div>
+          <div class="用处">同样节点数下精度最高；两点三点高斯公式的节点系数要背</div>
+        </div>
+      </div>
+      <div class="ch-foot">
+        <div class="link-tag"><b>承接</b> 第 2 章的插值多项式</div>
+        <div class="link-tag"><b>通向</b> 第 9 章 RK 方法的系数推导</div>
+        <div class="stat"><b>14</b>题 · 套路固定</div>
+      </div>
+    </section>
+
+    <!-- ============ 10 第5章 ============ -->
+    <section class="slide" data-label="第5章 直接法" style="--accent:#b8862b">
+      <div class="ch-head">
+        <div class="big-num">05</div>
+        <div class="txt">
+          <h2>线性方程组的直接方法</h2>
+          <p>Ax = b，未知数可能上百万个，怎么解？</p>
+        </div>
+      </div>
+      <div class="kps">
+        <div class="kp rv" style="--i:2">
+          <div class="name"><span>知识点 5.1</span>高斯消元与 LU 分解</div>
+          <div class="原理">消元的过程本质是把 A 拆成下三角 L 乘上三角 U，然后先前代解 Ly=b、再回代解 Ux=y。能消到底的充要条件是各阶顺序主子式非零。</div>
+          <div class="用处">解方程的主干；选择题必考的充要条件判断题</div>
+        </div>
+        <div class="kp rv" style="--i:3">
+          <div class="name"><span>知识点 5.2</span>平方根法与追赶法</div>
+          <div class="原理">A 对称正定时可分解为 LLᵀ（Cholesky），运算量减半；A 是三对角时用追赶法，O(n) 就能解完。</div>
+          <div class="用处">利用矩阵的特殊结构省算力；含参数题问“a 满足什么条件能分解”</div>
+        </div>
+        <div class="kp rv" style="--i:4">
+          <div class="name"><span>知识点 5.3</span>向量与矩阵范数</div>
+          <div class="原理">衡量向量“有多大”、矩阵“能放大多少”。1-范数、2-范数、∞-范数三套；要判一个表达式是不是范数，查非负性、齐次性、三角不等式三条。</div>
+          <div class="用处">判断范数是否合法是填空高频题，三条公理逐条查即可</div>
+        </div>
+        <div class="kp rv" style="--i:5">
+          <div class="name"><span>知识点 5.4</span>条件数与病态</div>
+          <div class="原理">cond(A) = ‖A‖·‖A⁻¹‖，恒 ≥1。它衡量 b 的微小扰动会被放大多少倍。≥10 算病态。</div>
+          <div class="用处">解释“为什么计算机算出来的解偏差那么大”；也是第 6 章收敛快慢的理论基础</div>
+        </div>
+      </div>
+      <div class="ch-foot">
+        <div class="link-tag"><b>换赛道</b> 从“造函数”转到“解方程”</div>
+        <div class="link-tag"><b>通向</b> 第 6 章的迭代法与第 8 章的特征值</div>
+        <div class="stat"><b>24</b>题 · 与第 6 章合计占比最高</div>
+      </div>
+    </section>
+
+    <!-- ============ 11 第6章 ============ -->
+    <section class="slide" data-label="第6章 迭代法" style="--accent:#b8862b">
+      <div class="ch-head">
+        <div class="big-num">06</div>
+        <div class="txt">
+          <h2>线性方程组的迭代方法</h2>
+          <p>矩阵太大太稀疏，直接法 O(n³) 太贵，能不能反复逼近？</p>
+        </div>
+      </div>
+      <div class="kps">
+        <div class="kp rv" style="--i:2">
+          <div class="name"><span>知识点 6.1</span>迭代格式与收敛判据</div>
+          <div class="原理">把 Ax=b 改写成 x = Bx + f，然后反复代入。收敛的充要条件是谱半径 ρ(B) &lt; 1。ρ 越小收敛越快。</div>
+          <div class="用处">这是全章的总纲——所有具体方法最终都归结为算 ρ(B)</div>
+        </div>
+        <div class="kp rv" style="--i:3">
+          <div class="name"><span>知识点 6.2</span>雅可比与高斯-赛德尔</div>
+          <div class="原理">雅可比每次全用旧值；高斯-赛德尔边算边用新值，通常快一倍。写成矩阵分别是 B<sub>J</sub>=D⁻¹(L+U)、B<sub>G</sub>=(D−L)⁻¹U。</div>
+          <div class="用处">解大型稀疏方程组；严格对角占优时两种都收敛</div>
+        </div>
+        <div class="kp rv" style="--i:4">
+          <div class="name"><span>知识点 6.3</span>SOR 松弛法</div>
+          <div class="原理">在高斯-赛德尔的结果上加一个松弛因子 ω 做加权：新值 = (1−ω)×旧值 + ω×GS值。ω=1 就是 GS；收敛必要条件是 0&lt;ω&lt;2。</div>
+          <div class="用处">调 ω 能加速；对称正定时 ω∈(0,2) 是充要条件</div>
+        </div>
+        <div class="kp rv" style="--i:5">
+          <div class="name"><span>知识点 6.4</span>谱半径的手算技巧</div>
+          <div class="原理">由 λI−B 写特征方程求根取最大模。分块上三角矩阵的特征值等于各对角块特征值的并集，可以降阶。</div>
+          <div class="用处">考试最常见的 2×2、3×3 情形，会写特征方程就够</div>
+        </div>
+      </div>
+      <div class="ch-foot">
+        <div class="link-tag"><b>复用</b> 第 1 章的“放大因子 &lt; 1 才稳定”</div>
+        <div class="link-tag"><b>通向</b> 第 8 章幂法（也是迭代）</div>
+        <div class="stat"><b>27</b>题 · 全册题量第一</div>
+      </div>
+    </section>
+
+    <!-- ============ 12 第7章 ============ -->
+    <section class="slide" data-label="第7章 非线性" style="--accent:#5b4b8a">
+      <div class="ch-head">
+        <div class="big-num">07</div>
+        <div class="txt">
+          <h2>非线性方程求根</h2>
+          <p>f(x) = 0，五次以上没有求根公式，怎么找根？</p>
+        </div>
+      </div>
+      <div class="kps">
+        <div class="kp rv" style="--i:2">
+          <div class="name"><span>知识点 7.1</span>二分法</div>
+          <div class="原理">先用介值定理确认根存在（两端异号），再不断取中点缩小区间。误差 ≤ (b−a)/2<sup>k+1</sup>。</div>
+          <div class="用处">最稳但最慢，一阶收敛；给精度能直接反求要二分几次</div>
+        </div>
+        <div class="kp rv" style="--i:3">
+          <div class="name"><span>知识点 7.2</span>不动点迭代</div>
+          <div class="原理">把 f(x)=0 改写成 x = φ(x)，反复代入。全局收敛看 |φ′| ≤ L &lt; 1；局部收敛只需 |φ′(x*)| &lt; 1。</div>
+          <div class="用处">同一个方程能改写成多种 φ，收敛速度差很多——考题常让判断并修改</div>
+        </div>
+        <div class="kp rv" style="--i:4">
+          <div class="name"><span>知识点 7.3</span>牛顿法</div>
+          <div class="原理">x<sub>k+1</sub> = x<sub>k</sub> − f(x<sub>k</sub>)/f′(x<sub>k</sub>)。几何上是用切线代替曲线。本质是第 1 章泰勒展开只取一次项。单根时二阶收敛。</div>
+          <div class="用处">收敛最快的方法；m 重根会退化成线性收敛，要乘 m 修正</div>
+        </div>
+        <div class="kp rv" style="--i:5">
+          <div class="name"><span>知识点 7.4</span>收敛阶</div>
+          <div class="原理">若 φ′(x*) = … = φ<sup>(p−1)</sup>(x*) = 0 但 φ<sup>(p)</sup>(x*) ≠ 0，则 p 阶收敛。阶数越高，每步有效位数翻倍越快。</div>
+          <div class="用处">比较方法优劣的量化标准；构造高阶迭代靠“让低阶导数为零”</div>
+        </div>
+      </div>
+      <div class="ch-foot">
+        <div class="link-tag"><b>复用</b> 第 1 章泰勒展开 + 介值定理</div>
+        <div class="link-tag"><b>通向</b> 第 9 章的 RK 方法（同样用泰勒定阶）</div>
+        <div class="stat"><b>19</b>题 · 参数题多</div>
+      </div>
+    </section>
+
+    <!-- ============ 13 第8章 ============ -->
+    <section class="slide" data-label="第8章 特征值" style="--accent:#5b4b8a">
+      <div class="ch-head">
+        <div class="big-num">08</div>
+        <div class="txt">
+          <h2>矩阵特征问题的计算</h2>
+          <p>n 大于 4，特征多项式就没有公式解了——特征值怎么算？</p>
+        </div>
+      </div>
+      <div class="kps">
+        <div class="kp rv" style="--i:2">
+          <div class="name"><span>知识点 8.1</span>盖尔圆盘定理</div>
+          <div class="原理">每个特征值必落在某个圆心为 a<sub>ii</sub>、半径为同行非对角元绝对值之和的圆盘里。孤立的圆盘内恰好有一个特征值。</div>
+          <div class="用处">不计算就能圈定特征值范围；选择题标准题型</div>
+        </div>
+        <div class="kp rv" style="--i:3">
+          <div class="name"><span>知识点 8.2</span>幂法与反幂法</div>
+          <div class="原理">反复用 A 乘一个向量，主特征值的方向会越来越占优，比值收敛到 λ₁。反幂法用 A⁻¹ 求模最小的特征值。</div>
+          <div class="用处">求主特征值最省力的办法；配合原点平移能求任意指定的特征值</div>
+        </div>
+        <div class="kp rv" style="--i:4">
+          <div class="name"><span>知识点 8.3</span>正交变换与 QR 分解</div>
+          <div class="原理">Householder 反射 H = I − 2wwᵀ/wᵀw 能把向量翻到坐标轴上；Givens 旋转只动两个分量。用它们把矩阵化成三对角或 QR 形式。</div>
+          <div class="用处">QR 迭代求全部特征值的前置步骤；手算三阶矩阵时步骤繁琐</div>
+        </div>
+        <div class="kp rv" style="--i:5">
+          <div class="name"><span>知识点 8.4</span>QR 迭代法</div>
+          <div class="原理">反复做 A<sub>k</sub> = Q<sub>k</sub>R<sub>k</sub>、A<sub>k+1</sub> = R<sub>k</sub>Q<sub>k</sub>。这是正交相似变换，特征值不变，对角元逐步趋于特征值。</div>
+          <div class="用处">算全部特征值的现代标准方法；实际会配位移加速</div>
+        </div>
+      </div>
+      <div class="ch-foot">
+        <div class="link-tag"><b>复用</b> 第 5 章范数、第 6 章迭代思想</div>
+        <div class="link-tag">与前后章相对独立，自成一节</div>
+        <div class="stat"><b>12</b>题 · 题最少但单题计算量最大</div>
+      </div>
+    </section>
+
+    <!-- ============ 14 第9章 ============ -->
+    <section class="slide" data-label="第9章 ODE" style="--accent:#a0473f">
+      <div class="ch-head">
+        <div class="big-num">09</div>
+        <div class="txt">
+          <h2>常微分方程数值解</h2>
+          <p>y′ = f(t, y) 解不出来，怎么从初值开始一步步往后推？</p>
+        </div>
+      </div>
+      <div class="kps">
+        <div class="kp rv" style="--i:2">
+          <div class="name"><span>知识点 9.1</span>欧拉法与改进欧拉</div>
+          <div class="原理">欧拉法 y<sub>n+1</sub> = y<sub>n</sub> + hf(t<sub>n</sub>, y<sub>n</sub>)，本质是泰勒展开取一次项。改进欧拉先预测再校正（用两端斜率的平均），升到二阶。</div>
+          <div class="用处">解答题主力，要手算表格推进到指定点；必须带计算器</div>
+        </div>
+        <div class="kp rv" style="--i:3">
+          <div class="name"><span>知识点 9.2</span>龙格-库塔方法</div>
+          <div class="原理">在一步内取多个点上的斜率做加权平均。经典 RK4 用四个斜率，达到四阶精度，是工程上最常用的默认方法。</div>
+          <div class="用处">精度和稳定性平衡得最好的显式方法</div>
+        </div>
+        <div class="kp rv" style="--i:4">
+          <div class="name"><span>知识点 9.3</span>截断误差与阶</div>
+          <div class="原理">局部截断误差是一步之内的误差，整体截断误差是累积的。局部 O(h<sup>p+1</sup>) 对应整体 O(h<sup>p</sup>)，称 p 阶方法。判阶靠把 y(t<sub>n+1</sub>) 在 t<sub>n</sub> 处泰勒展开比对 h<sup>p</sup> 项。</div>
+          <div class="用处">判断一个新公式是几阶——证明题的标准动作</div>
+        </div>
+        <div class="kp rv" style="--i:5">
+          <div class="name"><span>知识点 9.4</span>绝对稳定区域</div>
+          <div class="原理">把方法用在 y′ = λy 上，看放大因子模长小于 1 的条件。显式方法要限制步长，隐式方法可以大步长，适合刚性问题。</div>
+          <div class="用处">决定“步长最大能取多少”；解释为什么刚性方程要用隐式</div>
+        </div>
+      </div>
+      <div class="ch-foot">
+        <div class="link-tag"><b>集大成</b> 泰勒展开 + 判阶 + 迭代推进</div>
+        <div class="link-tag">全课程的收尾章</div>
+        <div class="stat"><b>13</b>题 · 计算量大</div>
+      </div>
+    </section>
+
+    <!-- ============ 15 三条主线 ============ -->
+    <section class="slide" data-label="三条主线">
+      <div class="eyebrow rv" style="--i:0">05 / 换个方向看：三条贯穿全课的主线</div>
+      <h2 class="title rv" style="--i:1">纵向是章节，横向是这三条线</h2>
+      <div class="lines">
+        <div class="line-card rv" style="--i:2;--accent:#d94f38">
+          <div class="head"><span class="dotb"></span><h3>误差线</h3></div>
+          <div class="q">每一章都在回答同一个问题：这个算法误差多大？几阶？</div>
+          <div class="chain">
+            <i>绝对/相对误差</i> <i>误差限</i> <i>有效数字</i><br>
+            <i>插值余项</i> <i>求积余项</i><br>
+            <i>条件数</i> <i>局部截断误差</i> <i>收敛阶</i>
+          </div>
+        </div>
+        <div class="line-card rv" style="--i:3;--accent:#1f6b66">
+          <div class="head"><span class="dotb"></span><h3>逼近线</h3></div>
+          <div class="q">核心动作始终是：用简单的东西代替复杂的东西。</div>
+          <div class="chain">
+            <i>用多项式代替函数</i> <i>用分段代替整体</i><br>
+            <i>用过定点代替原函数</i> <i>用平方和代替逐点误差</i><br>
+            <i>用切线代替曲线</i>
+          </div>
+        </div>
+        <div class="line-card rv" style="--i:4;--accent:#5b4b8a">
+          <div class="head"><span class="dotb"></span><h3>迭代线</h3></div>
+          <div class="q">算不完就反复做，直到误差小到可以接受。</div>
+          <div class="chain">
+            <i>解方程组的迭代法</i> <i>不动点迭代</i> <i>牛顿法</i><br>
+            <i>幂法乘矩阵</i> <i>QR 迭代</i><br>
+            <i>ODE 逐点推进</i>
+          </div>
+        </div>
+      </div>
+      <div class="rv" style="--i:5;margin-top:auto;margin-bottom:4px;display:flex;gap:14px">
+        <div style="flex:1;padding:16px 20px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.75;color:var(--ink2)">
+          <b style="color:var(--ink)">三条线交汇的地方就是难点。</b>第九章的 RK 方法同时用到泰勒展开（误差线）、函数值的加权（逼近线）、逐步推进（迭代线）——所以它放在最后。
+        </div>
+        <div style="flex:1;padding:16px 20px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:13px;line-height:1.75;color:var(--ink2)">
+          <b style="color:var(--ink)">复习时按主线走，比按章节走有效。</b>比如把所有“怎么判收敛”的内容集中看一遍：第 6 章谱半径、第 7 章 |φ′|&lt;1、第 9 章稳定区域，其实是同一个思想。
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 16 考试与学法 ============ -->
+    <section class="slide" data-label="考试与学法">
+      <div class="eyebrow rv" style="--i:0">06 / 这门课怎么考、怎么学</div>
+      <h2 class="title rv" style="--i:1">老师说得很清楚：题目基本在练习题里</h2>
+      <div class="exam-grid">
+        <div class="exam-block rv" style="--i:2;--accent:#d94f38">
+          <h3><span class="mk">考</span>考试形式</h3>
+          <ul>
+            <li>题型：<b>选择题、填空题、解答题</b>（解答题就是计算题）</li>
+            <li>老师原话：“例题最后会变成<b>填空题</b>”“考试变化不会超过例题”</li>
+            <li><b>必须带计算器</b>，且要会用——序章提到算 log 要换底</li>
+            <li>带星号的章节和题目<b>都不做</b>，不用花时间</li>
+            <li>第九章重点：<b>三次样条只考待定系数法</b>，三弯矩方程不考</li>
+          </ul>
+        </div>
+        <div class="exam-block rv" style="--i:3;--accent:#1f6b66">
+          <h3><span class="mk">学</span>怎么学最省力</h3>
+          <ul>
+            <li><b>练习题是主线</b>：297 道，覆盖全部知识点，题型与考试一致</li>
+            <li>按“<b>知识点清单</b>”逐条自查，不是按 PPT 页码翻</li>
+            <li>题量分布就是时间分配依据：第 5、6 章合计 51 题，占近三分之一</li>
+            <li>第 8 章只有 12 题但单题最重，<b>盖尔圆盘和幂法必须稳拿</b>，QR 分解可保底</li>
+            <li>计算题一定要<b>手算到答案那个数</b>，看得懂不算会</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rv" style="--i:4;margin-top:auto;margin-bottom:6px;padding:18px 26px;background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;gap:28px">
+        <div style="font-size:12px;letter-spacing:.14em;color:var(--ink3);white-space:nowrap;line-height:1.7">每章<br>题量</div>
+        <div style="flex:1">
+          <div style="display:flex;gap:16px;align-items:flex-end;height:62px">
+            <div style="flex:1;height:34px;background:#d94f38;border-radius:3px 3px 0 0"></div>
+            <div style="flex:1;height:37px;background:#d94f38;border-radius:3px 3px 0 0"></div>
+            <div style="flex:1;height:21px;background:#cfcdc6;border-radius:3px 3px 0 0"></div>
+            <div style="flex:1;height:32px;background:#b8862b;border-radius:3px 3px 0 0"></div>
+            <div style="flex:1;height:55px;background:#b8862b;border-radius:3px 3px 0 0"></div>
+            <div style="flex:1;height:62px;background:#b8862b;border-radius:3px 3px 0 0"></div>
+            <div style="flex:1;height:44px;background:#5b4b8a;border-radius:3px 3px 0 0"></div>
+            <div style="flex:1;height:28px;background:#5b4b8a;border-radius:3px 3px 0 0"></div>
+            <div style="flex:1;height:30px;background:#a0473f;border-radius:3px 3px 0 0"></div>
+          </div>
+          <div style="display:flex;gap:16px;margin-top:7px">
+            <div style="flex:1;text-align:center;font-size:10.5px;color:var(--ink3)">15</div>
+            <div style="flex:1;text-align:center;font-size:10.5px;color:var(--ink3)">16</div>
+            <div style="flex:1;text-align:center;font-size:10.5px;color:var(--ink3)">9</div>
+            <div style="flex:1;text-align:center;font-size:10.5px;color:var(--ink3)">14</div>
+            <div style="flex:1;text-align:center;font-size:10.5px;color:var(--ink3)">24</div>
+            <div style="flex:1;text-align:center;font-size:10.5px;color:var(--ink3)">27</div>
+            <div style="flex:1;text-align:center;font-size:10.5px;color:var(--ink3)">19</div>
+            <div style="flex:1;text-align:center;font-size:10.5px;color:var(--ink3)">12</div>
+            <div style="flex:1;text-align:center;font-size:10.5px;color:var(--ink3)">13</div>
+          </div>
+          <div style="display:flex;gap:16px;margin-top:4px">
+            <div style="flex:1;text-align:center;font-size:9.5px;color:#c9c7c0">1章</div>
+            <div style="flex:1;text-align:center;font-size:9.5px;color:#c9c7c0">2</div>
+            <div style="flex:1;text-align:center;font-size:9.5px;color:#c9c7c0">3</div>
+            <div style="flex:1;text-align:center;font-size:9.5px;color:#c9c7c0">4</div>
+            <div style="flex:1;text-align:center;font-size:9.5px;color:#c9c7c0">5</div>
+            <div style="flex:1;text-align:center;font-size:9.5px;color:#c9c7c0">6</div>
+            <div style="flex:1;text-align:center;font-size:9.5px;color:#c9c7c0">7</div>
+            <div style="flex:1;text-align:center;font-size:9.5px;color:#c9c7c0">8</div>
+            <div style="flex:1;text-align:center;font-size:9.5px;color:#c9c7c0">9章</div>
+          </div>
+        </div>
+        <div style="font-size:11.5px;color:var(--ink3);line-height:1.8;white-space:nowrap;text-align:right">
+          章内共 149 题<br>第 5、6 章占 51 题
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 17 结语 ============ -->
+    <section class="slide end" data-label="结语">
+      <div class="eyebrow rv" style="--i:0">最后</div>
+      <div class="huge rv" style="--i:1">
+        这门课从头到尾只做一件事：<br>
+        把<em>算不出来</em>的问题，<br>
+        变成一个<em>能算、且知道差多少</em>的问题。
+      </div>
+      <div class="foot rv" style="--i:2">
+        九章内容按顺序是：先定义误差怎么量（第 1 章），再学怎么用简单函数逼近复杂函数（第 2–4 章），
+        然后攻三类方程（第 5–7 章），最后处理特征值与微分方程（第 8–9 章）。
+      </div>
+      <div class="end-questions rv" style="--i:3">
+        <div class="eq"><span class="n">Q 01</span><b>它解决什么问题？</b><i>先定位，再动手</i></div>
+        <div class="eq"><span class="n">Q 02</span><b>凭什么收敛？</b><i>算法靠不靠得住</i></div>
+        <div class="eq"><span class="n">Q 03</span><b>误差是几阶？</b><i>算出来差多少</i></div>
+      </div>
+      <div class="end-sign rv" style="--i:4">
+        每学一个新方法，都拿这三句话问一遍；能答上来，这一章就通了。带着它，从 D01 开始，30 天走完九章。
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="hot l" id="hotL"></div>
+<div class="hot r" id="hotR"></div>
+
+<div id="hud">
+  <div class="bg"></div>
+  <div class="keys">
+    <span><kbd>←</kbd><kbd>→</kbd>翻页</span>
+    <span><kbd>O</kbd>总览</span>
+    <span><kbd>F</kbd>全屏</span>
+  </div>
+  <div id="counter">01 / 17</div>
+</div>
+
+<div id="overview">
+  <h4>全部页面 · 点击跳转 · 按 ESC 关闭</h4>
+  <div id="ovgrid"></div>
+</div>
+
+<script>
+(function(){
+  const stage    = document.getElementById('stage');
+  const slides   = Array.from(document.querySelectorAll('.slide'));
+  const progress = document.getElementById('progress');
+  const counter  = document.getElementById('counter');
+  const overview = document.getElementById('overview');
+  const ovgrid   = document.getElementById('ovgrid');
+  let cur = 0;
+  let pending = 0;      // 连按累积的目标
+  let animating = false;
+
+  // ---- 自适应缩放 ----
+  function fit(){
+    const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  // ---- 总览 ----（先把条目建好，再拆掉，避免影响布局）
+  slides.forEach(function(sl, i){
+    const d = document.createElement('div');
+    d.className = 'ov-item';
+    d.innerHTML = '<div class="n">' + String(i+1).padStart(2,'0') + '</div>' +
+                  '<div class="t">' + (sl.dataset.label || '未命名') + '</div>';
+    d.addEventListener('click', function(){ go(i); closeOv(); });
+    ovgrid.appendChild(d);
+  });
+
+  // ---- 切换 ----
+  function go(n, silent){
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if(n === cur) return;
+
+    const prev = slides[cur];
+    prev.classList.remove('active');
+    prev.classList.add('leaving');
+    setTimeout(function(){ prev.classList.remove('leaving'); }, 560);
+
+    cur = n;
+    const next = slides[cur];
+    void next.offsetWidth;   // 强制回流，重启动画
+    next.classList.add('active');
+
+    progress.style.width = ((cur + 1) / slides.length * 100) + '%';
+    counter.textContent = String(cur+1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
+
+    Array.from(ovgrid.children).forEach(function(el, i){
+      el.classList.toggle('cur', i === cur);
+    });
+  }
+
+  // 连按不丢帧：目标位置直接算，不做锁
+  function step(delta){
+    pending = Math.max(0, Math.min(slides.length - 1, (animating ? pending : cur) + delta));
+    if(!animating){
+      animating = true;
+      requestAnimationFrame(function(){
+        go(pending);
+        animating = false;
+      });
+    }
+  }
+
+  function closeOv(){ overview.classList.remove('on'); }
+  function toggleOv(){
+    overview.classList.toggle('on');
+    if(overview.classList.contains('on')){
+      const item = ovgrid.children[cur];
+      if(item) item.scrollIntoView({block:'center'});
+    }
+  }
+
+  // ---- 键盘 ----
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ if(overview.classList.contains('on')) closeOv(); return; }
+    if(overview.classList.contains('on')) return;
+
+    switch(e.key){
+      case 'ArrowRight': case 'ArrowDown': case ' ': case 'PageDown':
+        e.preventDefault(); step(1); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        e.preventDefault(); step(-1); break;
+      case 'Home': e.preventDefault(); go(0); break;
+      case 'End':  e.preventDefault(); go(slides.length - 1); break;
+      case 'o': case 'O': e.preventDefault(); toggleOv(); break;
+      case 'f': case 'F':
+        e.preventDefault();
+        if(!document.fullscreenElement){ document.documentElement.requestFullscreen(); }
+        else{ document.exitFullscreen(); }
+        break;
+    }
+  });
+
+  // ---- 点击热区 ----
+  document.getElementById('hotL').addEventListener('click', function(){ step(-1); });
+  document.getElementById('hotR').addEventListener('click', function(){ step(1); });
+
+  // ---- 触屏滑动 ----
+  let tx = 0, ty = 0;
+  document.addEventListener('touchstart', function(e){
+    tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    const dx = e.changedTouches[0].clientX - tx;
+    const dy = e.changedTouches[0].clientY - ty;
+    if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)){
+      step(dx < 0 ? 1 : -1);
+    }
+  }, {passive:true});
+
+  // ---- 滚轮（节流）----
+  let wt = 0;
+  document.addEventListener('wheel', function(e){
+    if(overview.classList.contains('on')) return;
+    const now = Date.now();
+    if(now - wt < 620) return;
+    if(Math.abs(e.deltaY) < 18) return;
+    wt = now;
+    step(e.deltaY > 0 ? 1 : -1);
+  }, {passive:true});
+
+  // ---- 初始化 ----
+  slides[0].classList.add('active');
+  progress.style.width = (1 / slides.length * 100) + '%';
+  counter.textContent = '01 / ' + String(slides.length).padStart(2,'0');
+  ovgrid.children[0].classList.add('cur');
+})();
+</script>
+</body>
+</html>

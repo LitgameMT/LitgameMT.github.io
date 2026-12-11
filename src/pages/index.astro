@@ -1,0 +1,281 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import standaloneList from '../data/standalone.json';
+import { COURSES, SITE, withBase } from '../data/site';
+
+const blogPosts = (await getCollection('blog'))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const mdNotes = await getCollection('notes');
+const standalone = standaloneList as Array<any>;
+
+const courseCards = COURSES.map((c) => {
+  const mdCount = mdNotes.filter((n) => n.data.courseSlug === c.slug).length;
+  const htmlCount = standalone.filter((s) => s.courseSlug === c.slug).length;
+  const firstMd = mdNotes
+    .filter((n) => n.data.courseSlug === c.slug)
+    .sort((a, b) => a.data.lessonOrder - b.data.lessonOrder)[0];
+  const firstHtml = standalone.find((s) => s.courseSlug === c.slug);
+  const entryHref = firstMd
+    ? withBase(`notes/${firstMd.id}/`)
+    : firstHtml
+      ? withBase(firstHtml.urlPath)
+      : withBase(`notes/#${c.slug}`);
+
+  return {
+    ...c,
+    mdCount,
+    htmlCount,
+    totalCount: mdCount + htmlCount,
+    entryHref,
+  };
+});
+
+const allUnifiedNotes = [
+  ...mdNotes.map((n) => ({
+    title: n.data.title,
+    course: n.data.course,
+    lesson: n.data.lesson,
+    dateLabel: n.data.dateLabel,
+    format: 'md' as const,
+    href: withBase(`notes/${n.id}/`),
+  })),
+  ...standalone.map((s) => ({
+    title: s.title,
+    course: s.course,
+    lesson: s.lesson,
+    dateLabel: s.dateLabel || '',
+    format: 'html' as const,
+    href: withBase(s.urlPath),
+  })),
+].slice(0, 8);
+---
+
+<BaseLayout title={SITE.title} activeNav="home">
+  <main class="container">
+    <section class="hero">
+      <div class="hero-kicker">白玖的知识花园 · Astro + KaTeX + Pagefind</div>
+      <h1>把课堂推导、专业笔记与技术思考沉淀在一处</h1>
+      <p class="hero-desc">
+        这里收录了我在专业课程中的系统笔记（支持完整 LaTeX 公式渲染与配图，也保留带定制矢量示意图的独立 HTML 交互讲义），以及日常技术探索与学习随笔。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href={withBase('notes/')}>浏览 5 门课程笔记库 →</a>
+        <a class="btn btn-ghost" href={withBase('blog/')}>查看博客随笔</a>
+      </div>
+      <div class="hero-stats">
+        <span><strong>{courseCards.filter((c) => c.totalCount > 0).length}</strong> 门课程专栏</span>
+        <span><strong>{mdNotes.length}</strong> 篇 Markdown 笔记</span>
+        <span><strong>{standalone.length}</strong> 篇独立交互 HTML</span>
+        <span><strong>{blogPosts.length}</strong> 篇博客随笔</span>
+      </div>
+    </section>
+
+    <section style="margin-top: 28px;">
+      <div class="section-head">
+        <h2>📚 课程笔记库</h2>
+        <a href={withBase('notes/')}>全部课程目录 →</a>
+      </div>
+      <div class="course-grid">
+        {courseCards.map((c) => (
+          <a class="course-card" href={c.entryHref}>
+            <div class="course-card-top">
+              <span class="course-pill" style={`background:${c.accent}15;color:${c.accent};border-color:${c.accent}40;`}>
+                {c.teacher}
+              </span>
+              <span class="course-total">{c.totalCount} 篇</span>
+            </div>
+            <h3>{c.name}</h3>
+            <p>{c.shortDesc}</p>
+            <div class="course-formats">
+              {c.mdCount > 0 && <span class="badge badge-md">MD × {c.mdCount}</span>}
+              {c.htmlCount > 0 && <span class="badge badge-html">独立 HTML × {c.htmlCount}</span>}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="two-col" style="margin-top: 30px;">
+      <div class="card">
+        <div class="section-head" style="margin-bottom: 14px;">
+          <h2 style="font-size:19px;">✍️ 最新博客随笔</h2>
+          <a href={withBase('blog/')}>全部 →</a>
+        </div>
+        <div class="list-stack">
+          {blogPosts.slice(0, 5).map((post) => (
+            <a class="list-row" href={withBase(`blog/${post.id}/`)}>
+              <div>
+                <div class="row-title">{post.data.title}</div>
+                <div class="row-desc">{post.data.description}</div>
+              </div>
+              <time class="row-date">{post.data.pubDate.toISOString().slice(0, 10)}</time>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head" style="margin-bottom: 14px;">
+          <h2 style="font-size:19px;">🗂️ 近期同步笔记</h2>
+          <a href={withBase('notes/')}>全部 →</a>
+        </div>
+        <div class="list-stack">
+          {allUnifiedNotes.map((item) => (
+            <a class="list-row" href={item.href}>
+              <div style="min-width:0;">
+                <div class="row-title">{item.title}</div>
+                <div class="row-desc">{item.course} · {item.lesson}{item.dateLabel ? ` · ${item.dateLabel}` : ''}</div>
+              </div>
+              <span class={`badge ${item.format === 'html' ? 'badge-html' : 'badge-md'}`}>
+                {item.format === 'html' ? 'HTML' : 'MD'}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: linear-gradient(135deg, #102545 0%, #1d3c72 58%, #0f6865 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 38px 40px 30px;
+    box-shadow: 0 14px 36px rgba(16, 37, 69, 0.16);
+  }
+  .hero-kicker {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.14);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: 30px;
+    line-height: 1.28;
+    font-weight: 800;
+  }
+  .hero-desc {
+    margin: 0 0 22px;
+    max-width: 780px;
+    font-size: 15.5px;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .btn-light {
+    background: #fff;
+    color: #16325c;
+  }
+  .btn-light:hover { background: #f1f5f9; color: #16325c; }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 13.8px;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .hero-stats strong { color: #fde68a; font-size: 16px; margin-right: 3px; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 21px;
+    color: var(--navy);
+  }
+  .section-head a { font-size: 14px; font-weight: 600; }
+
+  .course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .course-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .course-card:hover {
+    transform: translateY(-2px);
+    border-color: #93c5fd;
+  }
+  .course-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .course-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid;
+  }
+  .course-total { font-size: 12.5px; color: var(--text-light); font-weight: 600; }
+  .course-card h3 { margin: 0; font-size: 18px; color: var(--navy); }
+  .course-card p { margin: 0; font-size: 13.8px; color: var(--text-muted); flex: 1; }
+  .course-formats { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .list-stack { display: flex; flex-direction: column; gap: 10px; }
+  .list-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .list-row:hover { background: #eff6ff; }
+  .row-title { font-weight: 700; font-size: 14.5px; color: var(--navy); }
+  .row-desc { font-size: 12.8px; color: var(--text-light); margin-top: 2px; }
+  .row-date { font-size: 12.5px; color: var(--text-light); white-space: nowrap; }
+
+  @media (max-width: 960px) {
+    .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .two-col { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .course-grid { grid-template-columns: 1fr; }
+    .hero { padding: 26px 20px; }
+    .hero h1 { font-size: 24px; }
+  }
+</style>
