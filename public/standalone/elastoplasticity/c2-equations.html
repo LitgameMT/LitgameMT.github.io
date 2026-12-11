@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>弹塑性力学 C2：三大基本方程与广义胡克定律 — 课堂笔记</title>
+  <!-- KaTeX 数学公式渲染 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --navy: #16325c;
+      --navy-light: #254e88;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --crimson: #b91c1c;
+      --crimson-bg: #fef2f2;
+      --indigo: #4338ca;
+      --indigo-bg: #eef2ff;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.78;
+      font-size: 15.5px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      max-width: 1320px;
+      margin: 0 auto;
+      gap: 28px;
+      padding: 24px 24px 64px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+    .sidebar-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+      text-transform: uppercase;
+      margin: 0 0 12px 8px;
+    }
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc li { margin: 2px 0; }
+    .toc a {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      line-height: 1.45;
+      transition: all 0.15s ease;
+      border-left: 3px solid transparent;
+    }
+    .toc a:hover { background: #f1f5f9; color: var(--navy); }
+    .toc a.active {
+      background: #eff6ff;
+      color: var(--navy);
+      font-weight: 600;
+      border-left-color: var(--navy);
+    }
+    .toc .toc-sub a {
+      padding-left: 22px;
+      font-size: 12.8px;
+      color: var(--text-light);
+    }
+
+    .main { min-width: 0; }
+
+    .hero {
+      background: linear-gradient(135deg, #102545 0%, #1e3a6e 52%, #0f766e 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 32px 36px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(16, 37, 69, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: rgba(255,255,255,0.88);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13.5px;
+      color: rgba(255,255,255,0.92);
+      border-top: 1px solid rgba(255,255,255,0.18);
+      padding-top: 14px;
+    }
+    .hero-meta span strong { color: #fde68a; font-weight: 600; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 30px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    h2 {
+      margin: 0 0 16px;
+      font-size: 21px;
+      color: var(--navy);
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    h3 {
+      margin: 24px 0 12px;
+      font-size: 17.5px;
+      color: var(--navy-light);
+      padding-left: 11px;
+      border-left: 4px solid var(--teal);
+    }
+    h4 {
+      margin: 16px 0 8px;
+      font-size: 15.5px;
+      color: var(--text);
+    }
+    p { margin: 8px 0 12px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin: 5px 0; }
+
+    .callout {
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0 18px;
+      border-left: 4px solid var(--navy);
+      background: #f1f5f9;
+      font-size: 14.5px;
+    }
+    .callout.teal { background: var(--teal-bg); border-left-color: var(--teal); }
+    .callout.amber { background: var(--amber-bg); border-left-color: var(--amber); }
+    .callout.crimson { background: var(--crimson-bg); border-left-color: var(--crimson); }
+    .callout.indigo { background: var(--indigo-bg); border-left-color: var(--indigo); }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+    .callout.crimson .callout-title { color: var(--crimson); }
+    .callout.amber .callout-title { color: var(--amber); }
+    .callout.teal .callout-title { color: var(--teal); }
+    .callout.indigo .callout-title { color: var(--indigo); }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--indigo);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0 16px;
+      overflow-x: auto;
+    }
+    .formula-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .table-wrap { overflow-x: auto; margin: 14px 0 18px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.2px;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 13px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #eff6ff;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #fafcff; }
+
+    .figure-box {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 16px 16px 12px;
+      margin: 18px 0 22px;
+      text-align: center;
+    }
+    .figure-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .figure-caption {
+      margin-top: 10px;
+      font-size: 13.2px;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+    .figure-caption strong { color: var(--navy); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 16px;
+    }
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .mini-card h4 {
+      margin: 0 0 6px;
+      font-size: 14.8px;
+      color: var(--navy);
+    }
+    .mini-card p { margin: 0; font-size: 13.8px; color: var(--text-muted); }
+
+    .exam-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .exam-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .exam-num {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ea580c;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    .tag.red { background: #fee2e2; color: #b91c1c; }
+    .tag.green { background: #dcfce7; color: #15803d; }
+
+    .footnote {
+      font-size: 12.8px;
+      color: var(--text-light);
+      border-top: 1px dashed var(--border-strong);
+      margin-top: 8px;
+      padding-top: 8px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 28px;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar { position: static; max-height: none; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .card { padding: 20px 18px; }
+      .hero { padding: 24px 20px; }
+    }
+    @media print {
+      body { background: #fff; font-size: 13.5px; }
+      .sidebar { display: none; }
+      .layout { display: block; max-width: 100%; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid-page; }
+      .figure-box, .formula-box, .callout, .exam-item { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- injected by sync-notes.py -->
+<style>
+  .baijiu-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .baijiu-top-bar a {
+    color: #16325c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .baijiu-top-bar a:hover { color: #0f766e; }
+  .baijiu-print-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .baijiu-print-btn:hover { border-color: #16325c; color: #16325c; }
+  @media print { .baijiu-top-bar { display: none !important; } }
+</style>
+<div class="baijiu-top-bar" data-pagefind-ignore>
+  <a href="../../notes/">← 返回白玖课程笔记库</a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span style="font-size:12.5px;color:#64748b;">独立交互 HTML 讲义</span>
+    <button type="button" class="baijiu-print-btn" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+  </div>
+</div>
+
+  <div class="layout">
+    <!-- 左侧目录 -->
+    <aside class="sidebar">
+      <div class="sidebar-title">本节目录</div>
+      <ul class="toc" id="toc">
+        <li><a href="#sec-overview">一、课堂概要与课前回顾</a></li>
+        <li><a href="#sec-detail">二、知识点详解与图示</a></li>
+        <li class="toc-sub"><a href="#sec-2-1">2.1 弹性力学问题与五大基本假定</a></li>
+        <li class="toc-sub"><a href="#sec-2-2">2.2 几何方程：位移与应变关系</a></li>
+        <li class="toc-sub"><a href="#sec-2-3">2.3 斜方向应变与 45° 应变花</a></li>
+        <li class="toc-sub"><a href="#sec-2-4">2.4 平衡微分方程与剪应力互等</a></li>
+        <li class="toc-sub"><a href="#sec-2-5">2.5 本构方程：广义胡克定律</a></li>
+        <li><a href="#sec-exam">三、重点与考点</a></li>
+        <li><a href="#sec-todo">四、课后待办与下节预告</a></li>
+      </ul>
+    </aside>
+
+    <!-- 主内容 -->
+    <main class="main" data-pagefind-body>
+      <header class="hero">
+        <div class="hero-kicker">福州大学紫金地质与矿业学院 · 研究生专业课笔记</div>
+        <h1>弹塑性力学（第 2 次课）：三大基本方程与广义胡克定律</h1>
+        <p class="hero-sub">融合两段课堂录音校对稿（C2P1 + C2P2）与课件（P48–P81），含完整推导公式、逻辑框架图、流程图与力学示意图</p>
+        <div class="hero-meta">
+          <span><strong>授课教师：</strong>张婷</span>
+          <span><strong>上课日期：</strong>2026-12-11（第 2 次课）</span>
+          <span><strong>整理：</strong>白玖</span>
+          <span><strong>对应课件：</strong>P48–P81</span>
+        </div>
+      </header>
+
+      <!-- 一、课堂概要与课前回顾 -->
+      <section class="card" id="sec-overview">
+        <h2><span class="sec-badge">01</span>一、课堂概要与课前回顾</h2>
+        <p>
+          本次课系统建立了弹性力学的核心求解骨架——<strong>三大基本方程</strong>：先界定弹性力学问题的四个已知条件与三类未知量，并明确支撑公式推导的<strong>五个基本假定</strong>（连续性、完全弹性、均匀性、各向同性、小变形）；
+          随后从泰勒一阶展开与小变形几何出发，依次完成<strong>几何方程</strong>（含刚体位移分解、应变张量 $1/2$ 关系、斜方向应变与 $45^\circ$ 应变花）、<strong>平衡微分方程</strong>（含剪应力互等定理 $\tau_{xy}=\tau_{yx}$）和<strong>本构方程</strong>（单轴拉伸试验测 $E, \mu$ 与三轴叠加推导出广义胡克定律）的全套推导。
+        </p>
+
+        <div class="callout teal">
+          <div class="callout-title">课前点名提问：上节课（C1）核心内容简明回顾</div>
+          <p style="margin:4px 0 8px;">开课前张婷老师通过点名作图与提问，重点抽查了上节课必须掌握的三块基础内容：</p>
+          <ul style="margin:0;">
+            <li><strong>应力正负号与下标规定</strong>：正应力 $\sigma$（简写单下标，拉为正、压为负）；剪应力 $\tau_{ij}$ <strong>第 1 下标 $i$ 表所在面外法线方向，第 2 下标 $j$ 表剪应力指向</strong>，正负口诀为<strong>「正面正向为正，负面负向为正」</strong>。</li>
+            <li><strong>一点的应力状态（9 分量）</strong>：应力是内部截面上单位面积的内力（单位 $\text{N/m}^2 = \text{Pa}$，注意区分力的单位 $\text{N}$）。过一点 $P$ 有无数个斜截面无法穷举，故取三个相互垂直截面上的 <strong>9 个应力分量</strong>，配合斜截面外法线方向余弦 $(l_1, l_2, l_3)$ 即可唯一确定任意斜截面上的应力。</li>
+            <li><strong>岩土塑性发展历史的分界线</strong>：前期以莫尔-库伦准则、朗肯滑移面、圆弧条分法为代表，聚焦<strong>抗剪强度与极限平衡</strong>（只回答“何时破坏”，即终点）；后期以剑桥模型为代表，建立<strong>弹塑性本构关系</strong>（刻画从弹性→塑性→破坏的全过程应力-应变响应，本课程核心）。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 二、知识点详解与图示 -->
+      <section class="card" id="sec-detail">
+        <h2><span class="sec-badge">02</span>二、知识点详解与图示</h2>
+
+        <!-- 2.1 -->
+        <h3 id="sec-2-1">2.1 弹性力学问题框架与五大基本假定</h3>
+        <p>
+          与理论力学（研究<strong>刚体</strong>整体运动、忽略内部变形）不同，弹性力学研究<strong>变形固体</strong>在外力作用下的内部响应。求解一个弹性力学问题，必须具备<strong>4 项已知条件</strong>，以求解<strong>3 类未知函数</strong>（应力、应变、位移），中间依靠<strong>三大基本方程</strong>建立闭环联系：
+        </p>
+
+        <!-- SVG 1: 弹性力学三大基本方程逻辑框架图 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="弹性力学问题求解框架与三大基本方程逻辑关系图">
+            <defs>
+              <marker id="c2-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+              </marker>
+              <marker id="c2-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+              </marker>
+            </defs>
+
+            <!-- 左侧：4 项已知条件 -->
+            <rect x="16" y="20" width="210" height="278" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+            <text x="121" y="46" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1e3a8a">已知条件（4 项前提）</text>
+
+            <rect x="30" y="62" width="182" height="48" rx="7" fill="#fff" stroke="#bfdbfe"/>
+            <text x="121" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">① 外力（体力 X,Y,Z / 面力）</text>
+            <text x="121" y="100" text-anchor="middle" font-size="11.5" fill="#64748b">重力、水压、外部荷载</text>
+
+            <rect x="30" y="118" width="182" height="44" rx="7" fill="#fff" stroke="#bfdbfe"/>
+            <text x="121" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">② 几何形状与尺寸</text>
+            <text x="121" y="154" text-anchor="middle" font-size="11.5" fill="#64748b">求解域及边界方位 (l, m, n)</text>
+
+            <rect x="30" y="170" width="182" height="48" rx="7" fill="#fff" stroke="#bfdbfe"/>
+            <text x="121" y="191" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">③ 材料特性（实验测定）</text>
+            <text x="121" y="208" text-anchor="middle" font-size="11.5" fill="#64748b">各向同性常数 E, μ（及 G）</text>
+
+            <rect x="30" y="226" width="182" height="58" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+            <text x="121" y="247" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">④ 约束 / 边界条件</text>
+            <text x="121" y="264" text-anchor="middle" font-size="11" fill="#7f1d1d">无约束=自由落体加速，无定解</text>
+            <text x="121" y="278" text-anchor="middle" font-size="11" fill="#7f1d1d">地面支撑即典型位移约束 u=0</text>
+
+            <!-- 箭头到中间 -->
+            <line x1="226" y1="160" x2="274" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#c2-arr)"/>
+
+            <!-- 中间：三大基本方程闭环 -->
+            <rect x="282" y="20" width="320" height="278" rx="11" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="442" y="46" text-anchor="middle" font-size="15" font-weight="800" fill="#0f766e">三大基本方程（桥梁关系）</text>
+
+            <rect x="300" y="64" width="284" height="64" rx="8" fill="#fff" stroke="#5eead4" stroke-width="1.5"/>
+            <text x="314" y="86" font-size="13.5" font-weight="800" fill="#16325c">1. 平衡微分方程（静力学关系）</text>
+            <text x="314" y="105" font-size="12" fill="#334155">联系：应力 σ, τ ↔ 体力 X, Y, Z</text>
+            <text x="314" y="121" font-size="11.3" fill="#0f766e" font-weight="600">来源：微元体静力平衡理论推导</text>
+
+            <rect x="300" y="140" width="284" height="64" rx="8" fill="#fff" stroke="#5eead4" stroke-width="1.5"/>
+            <text x="314" y="162" font-size="13.5" font-weight="800" fill="#16325c">2. 几何方程（几何学关系）</text>
+            <text x="314" y="181" font-size="12" fill="#334155">联系：应变 ε, γ ↔ 位移 u, v, w</text>
+            <text x="314" y="197" font-size="11.3" fill="#0f766e" font-weight="600">来源：微元变形几何关系理论推导</text>
+
+            <rect x="300" y="216" width="284" height="68" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="314" y="238" font-size="13.5" font-weight="800" fill="#b45309">3. 本构 / 物理方程（物理学关系）</text>
+            <text x="314" y="257" font-size="12" fill="#334155">联系：应力 σ, τ ↔ 应变 ε, γ</text>
+            <text x="314" y="274" font-size="11.3" fill="#b91c1c" font-weight="700">来源：必须通过力学实验测定！（本质区别）</text>
+
+            <!-- 箭头到右侧 -->
+            <line x1="602" y1="160" x2="650" y2="160" stroke="#0f766e" stroke-width="2.2" marker-end="url(#c2-teal)"/>
+
+            <!-- 右侧：求解目标 -->
+            <rect x="658" y="34" width="186" height="250" rx="11" fill="#16325c"/>
+            <text x="751" y="64" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff">求解未知量（3 类）</text>
+
+            <rect x="674" y="84" width="154" height="54" rx="8" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)"/>
+            <text x="751" y="106" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fde68a">应力分量</text>
+            <text x="751" y="126" text-anchor="middle" font-size="11.8" fill="#e2e8f0">σₓ, σᵧ, σ_z, τₓᵧ, τᵧ_z, τ_zx</text>
+
+            <rect x="674" y="150" width="154" height="54" rx="8" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)"/>
+            <text x="751" y="172" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fde68a">应变分量</text>
+            <text x="751" y="192" text-anchor="middle" font-size="11.8" fill="#e2e8f0">εₓ, εᵧ, ε_z, γₓᵧ, γᵧ_z, γ_zx</text>
+
+            <rect x="674" y="216" width="154" height="52" rx="8" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)"/>
+            <text x="751" y="238" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fde68a">位移分量</text>
+            <text x="751" y="258" text-anchor="middle" font-size="11.8" fill="#e2e8f0">u, v, w（3D）/ u, v（2D）</text>
+          </svg>
+          <div class="figure-caption"><strong>图 1（总体框架图）：</strong>弹性力学问题的四项前提、三大基本方程与三类求解目标。注意前两类方程纯靠数学力学推导，而本构方程必须依托材料实验。</div>
+        </div>
+
+        <h4>弹性力学的五个基本假定（P50–P54） <span class="tag red">重点理解作用</span></h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:18%;">基本假定</th>
+                <th style="width:36%;">物理含义与工程示例</th>
+                <th style="width:46%;">在建立理论与推导方程中的作用</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>① 连续性</strong></td>
+                <td>假定物体内部毫无空隙、连续充满空间。（注：含明确圆孔的板，只要扣除孔洞域，外部区域仍满足连续性。）</td>
+                <td>各物理量（$\sigma, \varepsilon, u, v$）可表示为空间坐标的<strong>连续可微函数</strong>，从而能进行求偏导与微积分运算。</td>
+              </tr>
+              <tr>
+                <td><strong>② 完全弹性</strong><br/><span style="font-size:12px;color:#64748b;">（含线性弹性）</span></td>
+                <td>(a) 完全弹性：外力取消后变形完全恢复，无残余变形；(b) 线性弹性：应力与应变成正比。</td>
+                <td>使物理方程（本构关系）可用<strong>线性胡克定律</strong>表达，可应用叠加原理。</td>
+              </tr>
+              <tr>
+                <td><strong>③ 均匀性</strong></td>
+                <td>假定物体由同种材料组成，性质不随<strong>空间位置 $(x,y,z)$</strong> 变化。（如混凝土宏观分析常视为均匀材料。）</td>
+                <td>弹性常数 $E, \mu$ 与空间位置坐标 $(x,y,z)$ 无关。</td>
+              </tr>
+              <tr>
+                <td><strong>④ 各向同性</strong></td>
+                <td>假定材料在各个<strong>方向</strong>上力学性质相同（与 C1“各向异性”相对）。注意：③管位置，④管方向；满足 ①–④ 称<strong>理想弹性体</strong>。</td>
+                <td>$E, \mu$ 与方向无关，结合均匀性可知 $E, \mu$ 为全场的<strong>常数</strong>（仅需 2 个独立弹性常数）。</td>
+              </tr>
+              <tr>
+                <td><strong>⑤ 小变形假定</strong></td>
+                <td>位移远小于物体尺寸（如梁挠度 $v \ll h$）；应变 $\varepsilon, \gamma \ll 1$（如 $\varepsilon \le 10^{-3}$，$\gamma \ll 1\text{ rad} \approx 57.3^\circ$）。（自由落体位移过大则不满足。）</td>
+                <td><strong>两大核心简化作用</strong>：<br/>(a) <strong>简化平衡条件</strong>：列微元体平衡时用变形前尺寸代替变形后尺寸；<br/>(b) <strong>简化几何方程</strong>：略去 $(\varepsilon, \gamma)$ 及位移导数的二次及高阶小量，使几何方程线性化。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SVG 2: 五大基本假定与三大方程关联逻辑图 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五大基本假定对三大基本方程的支撑逻辑图">
+            <defs>
+              <marker id="a2-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+              </marker>
+            </defs>
+
+            <!-- 左侧5个假定 -->
+            <rect x="16" y="14" width="190" height="34" rx="7" fill="#eff6ff" stroke="#3b82f6"/>
+            <text x="111" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">① 连续性假定</text>
+
+            <rect x="16" y="56" width="190" height="34" rx="7" fill="#fffbeb" stroke="#f59e0b"/>
+            <text x="111" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">② 完全弹性（线弹性）</text>
+
+            <rect x="16" y="98" width="190" height="34" rx="7" fill="#fffbeb" stroke="#f59e0b"/>
+            <text x="111" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">③ 均匀性（位置无关）</text>
+
+            <rect x="16" y="140" width="190" height="34" rx="7" fill="#fffbeb" stroke="#f59e0b"/>
+            <text x="111" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">④ 各向同性（方向无关）</text>
+
+            <rect x="16" y="182" width="190" height="36" rx="7" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6"/>
+            <text x="111" y="205" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c">⑤ 小变形假定</text>
+
+            <!-- 中间推导机制 -->
+            <rect x="275" y="14" width="245" height="34" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="397" y="36" text-anchor="middle" font-size="12.5" fill="#334155">物理量可导 + 泰勒一阶展开成立</text>
+
+            <rect x="275" y="72" width="245" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="397" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#16325c">理想弹性体性质简化</text>
+            <text x="397" y="118" text-anchor="middle" font-size="12.2" fill="#475569">E, μ 为全场统一常数</text>
+            <text x="397" y="138" text-anchor="middle" font-size="12.2" fill="#475569">应力-应变呈线性（胡克定律 + 叠加）</text>
+
+            <rect x="275" y="172" width="245" height="46" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+            <text x="397" y="191" text-anchor="middle" font-size="12.2" font-weight="700" fill="#c2410c">忽略二阶小量 · α≈tanα · 用变形前尺寸</text>
+            <text x="397" y="209" text-anchor="middle" font-size="11.5" fill="#7c2d12">平衡与几何关系均化为线性偏微分方程</text>
+
+            <!-- 右侧三大方程 -->
+            <rect x="590" y="22" width="250" height="54" rx="9" fill="#16325c"/>
+            <text x="715" y="45" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">几何方程（线性化）</text>
+            <text x="715" y="64" text-anchor="middle" font-size="11.8" fill="#cbd5e1">ε = ∂u/∂x ... （依赖 ① + ⑤）</text>
+
+            <rect x="590" y="88" width="250" height="54" rx="9" fill="#0f766e"/>
+            <text x="715" y="111" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">本构方程（广义胡克定律）</text>
+            <text x="715" y="130" text-anchor="middle" font-size="11.8" fill="#ccfbf1">仅含常数 E, μ（依赖 ② + ③ + ④）</text>
+
+            <rect x="590" y="154" width="250" height="54" rx="9" fill="#254e88"/>
+            <text x="715" y="177" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">平衡微分方程（简化）</text>
+            <text x="715" y="196" text-anchor="middle" font-size="11.8" fill="#dbeafe">按变形前尺寸列平衡（依赖 ① + ⑤）</text>
+
+            <!-- 连线 -->
+            <line x1="206" y1="31" x2="269" y2="31" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#a2-arr)"/>
+            <path d="M 206 73 C 238 73, 240 96, 269 96" fill="none" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#a2-arr)"/>
+            <line x1="206" y1="115" x2="269" y2="115" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#a2-arr)"/>
+            <path d="M 206 157 C 238 157, 240 135, 269 135" fill="none" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#a2-arr)"/>
+            <line x1="206" y1="200" x2="269" y2="200" stroke="#ef4444" stroke-width="1.8" marker-end="url(#a2-arr)"/>
+
+            <path d="M 520 31 L 584 42" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a2-arr)"/>
+            <line x1="520" y1="115" x2="584" y2="115" stroke="#475569" stroke-width="1.6" marker-end="url(#a2-arr)"/>
+            <path d="M 520 186 C 555 186, 555 60, 584 60" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#a2-arr)"/>
+            <line x1="520" y1="196" x2="584" y2="186" stroke="#ef4444" stroke-width="1.6" marker-end="url(#a2-arr)"/>
+          </svg>
+          <div class="figure-caption"><strong>图 2（逻辑关系图）：</strong>五个基本假定各自支撑三大基本方程中的哪些简化步骤。</div>
+        </div>
+
+        <!-- 2.2 -->
+        <h3 id="sec-2-2">2.2 几何方程：应变与位移的关系（P55–P63）</h3>
+        <p>
+          先明确一点形变的度量：三维中有三个线应变 $\varepsilon_x, \varepsilon_y, \varepsilon_z$（伸长为正）和三个工程剪应变 $\gamma_{xy}, \gamma_{yz}, \gamma_{zx}$（直角减小为正）。
+          由于 $\gamma_{xy}$ 与 $\gamma_{yx}$ 度量的都是同一对沿 $x, y$ 轴正向微元线段的直角改变量，故必然有 <strong>$\gamma_{xy} = \gamma_{yx}$</strong>（共 6 个独立应变分量）。
+        </p>
+
+        <h4>1. 二维几何方程的泰勒推导（P56–P60）</h4>
+        <p>
+          在 $Oxy$ 平面内考察微元直角线段 $PA = dx$、$PB = dy$（$P$ 点坐标 $(x_0, y_0)$，位移 $(u, v)$）。利用<strong>二元泰勒一阶展开公式</strong>（基准值 + 偏导变化率 × 坐标偏移量，略去二阶及以上高阶小量）：
+        </p>
+        <ul>
+          <li>$A(x_0+dx,\; y_0)$ 点只有 $dx$ 偏移（$dy=0$），位移为：$\left(u + \dfrac{\partial u}{\partial x}dx,\;\; v + \dfrac{\partial v}{\partial x}dx\right)$；</li>
+          <li>$B(x_0,\; y_0+dy)$ 点只有 $dy$ 偏移（$dx=0$），位移为：$\left(u + \dfrac{\partial u}{\partial y}dy,\;\; v + \dfrac{\partial v}{\partial y}dy\right)$。</li>
+        </ul>
+
+        <!-- SVG 3: 几何方程推导原理示意图 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="微元直角线段变形与几何方程推导示意图">
+            <defs>
+              <marker id="g3-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+              </marker>
+            </defs>
+
+            <!-- 坐标系 (x向右, y向下，与PPT一致) -->
+            <line x1="42" y1="30" x2="430" y2="30" stroke="#1e293b" stroke-width="2" marker-end="url(#g3-arr)"/>
+            <line x1="42" y1="30" x2="42" y2="275" stroke="#1e293b" stroke-width="2" marker-end="url(#g3-arr)"/>
+            <text x="438" y="34" font-size="14" font-style="italic" font-weight="700">x</text>
+            <text x="36" y="290" font-size="14" font-style="italic" font-weight="700">y</text>
+            <text x="26" y="28" font-size="13" fill="#64748b">O</text>
+
+            <!-- 变形前直角 PAB -->
+            <circle cx="115" cy="80" r="4" fill="#2563eb"/>
+            <text x="100" y="76" font-size="13.5" font-weight="700" fill="#1e3a8a">P</text>
+            <line x1="115" y1="80" x2="265" y2="80" stroke="#1e293b" stroke-width="3"/>
+            <line x1="115" y1="80" x2="115" y2="205" stroke="#1e293b" stroke-width="3"/>
+            <text x="190" y="72" font-size="13" font-style="italic" fill="#1e293b">dx</text>
+            <text x="272" y="76" font-size="13.5" font-weight="700" fill="#1e3a8a">A</text>
+            <text x="95" y="148" font-size="13" font-style="italic" fill="#1e293b">dy</text>
+            <text x="96" y="216" font-size="13.5" font-weight="700" fill="#1e3a8a">B</text>
+
+            <!-- P -> P' 位移虚线与标注 -->
+            <line x1="115" y1="125" x2="175" y2="125" stroke="#475569" stroke-width="1.2"/>
+            <text x="145" y="120" text-anchor="middle" font-size="12.5" font-style="italic" fill="#1e293b">u</text>
+            <line x1="88" y1="80" x2="88" y2="125" stroke="#475569" stroke-width="1.2"/>
+            <text x="77" y="106" font-size="12.5" font-style="italic" fill="#1e293b">v</text>
+
+            <!-- 辅助参考线从 P' 出发 -->
+            <line x1="175" y1="125" x2="380" y2="125" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,4"/>
+            <line x1="175" y1="125" x2="175" y2="268" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,4"/>
+
+            <!-- 变形后 P'A' 与 P'B' -->
+            <circle cx="175" cy="125" r="4.5" fill="#0f766e"/>
+            <text x="157" y="140" font-size="13.5" font-weight="700" fill="#0f766e">P'</text>
+
+            <line x1="175" y1="125" x2="355" y2="172" stroke="#06b6d4" stroke-width="3"/>
+            <line x1="175" y1="125" x2="225" y2="255" stroke="#06b6d4" stroke-width="3"/>
+            <circle cx="355" cy="172" r="4" fill="#0f766e"/>
+            <text x="364" y="176" font-size="13.5" font-weight="700" fill="#0f766e">A'</text>
+            <circle cx="225" cy="255" r="4" fill="#0f766e"/>
+            <text x="234" y="260" font-size="13.5" font-weight="700" fill="#0f766e">B'</text>
+
+            <!-- 角度 α 与 β -->
+            <path d="M 245 125 A 70 70 0 0 1 242 142" fill="none" stroke="#dc2626" stroke-width="2"/>
+            <text x="255" y="142" font-size="14" font-style="italic" font-weight="800" fill="#dc2626">α</text>
+            <path d="M 175 190 A 65 65 0 0 0 198 185" fill="none" stroke="#dc2626" stroke-width="2"/>
+            <text x="184" y="206" font-size="14" font-style="italic" font-weight="800" fill="#dc2626">β</text>
+
+            <!-- 位移投影标注 -->
+            <line x1="265" y1="80" x2="265" y2="125" stroke="#94a3b8" stroke-width="1"/>
+            <line x1="355" y1="80" x2="355" y2="172" stroke="#94a3b8" stroke-width="1"/>
+            <text x="320" y="54" text-anchor="middle" font-size="12" fill="#92400e">u + (∂u/∂x)dx</text>
+            <text x="366" y="148" font-size="11.5" fill="#92400e">v + (∂v/∂x)dx</text>
+
+            <line x1="115" y1="205" x2="115" y2="255" stroke="#94a3b8" stroke-width="1"/>
+            <text x="64" y="256" font-size="11.5" fill="#92400e">v+(∂v/∂y)dy</text>
+            <text x="172" y="284" text-anchor="middle" font-size="11.5" fill="#92400e">u + (∂u/∂y)dy</text>
+
+            <!-- 右侧推导总结框 -->
+            <rect x="468" y="22" width="336" height="256" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="488" y="50" font-size="14.5" font-weight="800" fill="#16325c">小变形近似下的三步推导</text>
+            <text x="488" y="78" font-size="12.8" font-weight="700" fill="#2563eb">① 线应变（投影长度改变量 / 原长）：</text>
+            <text x="502" y="100" font-size="12.5" fill="#334155">εₓ = [(u + ∂u/∂x·dx) - u] / dx = ∂u/∂x</text>
+            <text x="502" y="122" font-size="12.5" fill="#334155">εᵧ = [(v + ∂v/∂y·dy) - v] / dy = ∂v/∂y</text>
+
+            <text x="488" y="154" font-size="12.8" font-weight="700" fill="#dc2626">② 切应变（直角减小量 α + β）：</text>
+            <text x="502" y="176" font-size="12.5" fill="#334155">α ≈ tanα = (∂v/∂x · dx) / dx = ∂v/∂x</text>
+            <text x="502" y="198" font-size="12.5" fill="#334155">β ≈ tanβ = (∂u/∂y · dy) / dy = ∂u/∂y</text>
+            <text x="502" y="220" font-size="12.8" font-weight="700" fill="#0f766e">⇒ γₓᵧ = α + β = ∂v/∂x + ∂u/∂y</text>
+
+            <text x="488" y="252" font-size="11.8" fill="#64748b">注：用原长 dx, dy 替代伸长后投影即用了小变形假定。</text>
+          </svg>
+          <div class="figure-caption"><strong>图 3（原理示意图）：</strong>微元直角线段 $PA, PB$ 变形前后的几何位置与二维几何方程推导。</div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-label">几何方程（2D 平面 3 式 + 3D 空间推广 6 式）</div>
+          $$\text{平面几何方程：}\quad \varepsilon_x = \frac{\partial u}{\partial x}, \qquad \varepsilon_y = \frac{\partial v}{\partial y}, \qquad \gamma_{xy} = \frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}$$
+          $$\text{三维补充 3 式：}\quad \varepsilon_z = \frac{\partial w}{\partial z}, \qquad \gamma_{yz} = \frac{\partial w}{\partial y} + \frac{\partial v}{\partial z}, \qquad \gamma_{zx} = \frac{\partial u}{\partial z} + \frac{\partial w}{\partial x}$$
+        </div>
+
+        <h4>2. 位移与应变的单向性及刚体位移表达式（P60–P62）</h4>
+        <p>
+          由几何方程可见：<strong>已知位移 $(u, v)$，求偏导即可唯一确定应变；反之，已知应变不能唯一确定位移</strong>——因为存在无变形的刚体运动（$\varepsilon_x = \varepsilon_y = \gamma_{xy} = 0$）。
+        </p>
+        <div class="formula-box">
+          <div class="formula-label">刚体位移表达式推导（分离变量法）</div>
+          $$\begin{cases}\dfrac{\partial u}{\partial x}=0 \implies u = f_1(y) \\ \dfrac{\partial v}{\partial y}=0 \implies v = f_2(x)\end{cases} \xrightarrow{\text{代入 }\frac{\partial v}{\partial x}+\frac{\partial u}{\partial y}=0} -\frac{df_1(y)}{dy} = \frac{df_2(x)}{dx} = \omega\text{（常数）}$$
+          $$\text{积分得平面刚体位移：}\quad \begin{cases} u = u_0 - \omega y \\ v = v_0 + \omega x \end{cases}$$
+        </div>
+
+        <!-- SVG 4: 刚体转动几何证明示意图 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 820 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="刚体位移中转动分量ω的几何意义示意图">
+            <defs>
+              <marker id="r4-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+              </marker>
+              <marker id="r4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+              </marker>
+              <marker id="r4-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+              </marker>
+            </defs>
+
+            <!-- 坐标系 -->
+            <line x1="75" y1="32" x2="365" y2="32" stroke="#1e293b" stroke-width="2" marker-end="url(#r4-arr)"/>
+            <line x1="75" y1="32" x2="75" y2="208" stroke="#1e293b" stroke-width="2" marker-end="url(#r4-arr)"/>
+            <text x="372" y="36" font-size="14" font-style="italic" font-weight="700">x</text>
+            <text x="68" y="222" font-size="14" font-style="italic" font-weight="700">y</text>
+            <text x="58" y="28" font-size="13.5" font-style="italic" font-weight="700">O</text>
+
+            <!-- P 点与矢径 OP -->
+            <line x1="75" y1="32" x2="265" y2="118" stroke="#1e293b" stroke-width="2.4"/>
+            <circle cx="265" cy="118" r="4.5" fill="#16325c"/>
+            <text x="275" y="114" font-size="14" font-weight="700" fill="#16325c">P(x, y)</text>
+            <text x="160" y="92" font-size="14" font-style="italic" font-weight="700" fill="#16325c">r</text>
+
+            <!-- P 坐标投影虚线 -->
+            <line x1="265" y1="32" x2="265" y2="118" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <line x1="75" y1="118" x2="265" y2="118" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <text x="250" y="75" font-size="12.5" font-style="italic" fill="#475569">y</text>
+            <text x="195" y="112" font-size="12.5" font-style="italic" fill="#475569">x</text>
+
+            <!-- u = -ωy (向左), v = ωx (向下) -->
+            <line x1="265" y1="118" x2="225" y2="118" stroke="#d97706" stroke-width="2.2" marker-end="url(#r4-amber)"/>
+            <text x="235" y="135" font-size="13" font-style="italic" font-weight="700" fill="#b45309">ωy</text>
+
+            <line x1="265" y1="118" x2="265" y2="205" stroke="#d97706" stroke-width="2.2" marker-end="url(#r4-amber)"/>
+            <text x="274" y="168" font-size="13" font-style="italic" font-weight="700" fill="#b45309">ωx</text>
+
+            <!-- 合成总位移 ωr (⊥ OP) -->
+            <line x1="225" y1="205" x2="265" y2="205" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="225" y1="118" x2="225" y2="205" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="265" y1="118" x2="225" y2="205" stroke="#dc2626" stroke-width="2.8" marker-end="url(#r4-red)"/>
+            <text x="200" y="176" font-size="14" font-style="italic" font-weight="800" fill="#dc2626">ωr</text>
+
+            <!-- β 角 -->
+            <path d="M 265 162 A 44 44 0 0 1 247 157" fill="none" stroke="#06b6d4" stroke-width="2"/>
+            <text x="249" y="178" font-size="13" font-style="italic" font-weight="700" fill="#0891b2">β</text>
+
+            <!-- 右侧三情况讨论卡 -->
+            <rect x="412" y="18" width="390" height="194" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="430" y="45" font-size="14.5" font-weight="800" fill="#16325c">刚体位移三常数物理意义</text>
+            <text x="430" y="72" font-size="13" fill="#334155"><tspan font-weight="700" fill="#2563eb">(1) u₀ ≠ 0, v₀=ω=0：</tspan>全体仅沿 x 方向平移 u₀</text>
+            <text x="430" y="96" font-size="13" fill="#334155"><tspan font-weight="700" fill="#2563eb">(2) v₀ ≠ 0, u₀=ω=0：</tspan>全体仅沿 y 方向平移 v₀</text>
+            <text x="430" y="122" font-size="13" fill="#dc2626" font-weight="700">(3) ω ≠ 0, u₀=v₀=0：u = -ωy, v = ωx</text>
+            <text x="444" y="144" font-size="12.5" fill="#334155">• 位移大小 √(u²+v²) = ω√(x²+y²) = ωr</text>
+            <text x="444" y="166" font-size="12.5" fill="#334155">• tanβ = (ωy)/(ωx) = y/x ⇒ 位移矢量 ⊥ OP（切向）</text>
+            <text x="444" y="188" font-size="12.5" font-weight="700" fill="#0f766e">• 结论：ω 为绕原点 O 转过的刚性转动角（弧度）</text>
+          </svg>
+          <div class="figure-caption"><strong>图 4（几何证明图）：</strong>刚体位移中转动项 $(-\omega y,\; \omega x)$ 与矢径 $OP$ 正交，且切向弧长等于 $\omega r$。</div>
+        </div>
+
+        <h4>3. 应变张量与工程剪应变的 $1/2$ 转换关系（P63）</h4>
+        <div class="formula-box">
+          <div class="formula-label">三维应变张量矩阵（务必注意非对角项系数 $1/2$）</div>
+          $$[\varepsilon] = \begin{bmatrix} \varepsilon_x & \varepsilon_{xy} & \varepsilon_{xz} \\ \varepsilon_{yx} & \varepsilon_y & \varepsilon_{yz} \\ \varepsilon_{zx} & \varepsilon_{zy} & \varepsilon_z \end{bmatrix} = \begin{bmatrix} \varepsilon_x & \frac{1}{2}\gamma_{xy} & \frac{1}{2}\gamma_{xz} \\ \frac{1}{2}\gamma_{yx} & \varepsilon_y & \frac{1}{2}\gamma_{yz} \\ \frac{1}{2}\gamma_{zx} & \frac{1}{2}\gamma_{zy} & \varepsilon_z \end{bmatrix}, \qquad (\gamma_{xy}=\gamma_{yx},\; \gamma_{yz}=\gamma_{zy},\; \gamma_{zx}=\gamma_{xz})$$
+        </div>
+
+        <!-- 2.3 -->
+        <h3 id="sec-2-3">2.3 斜方向的应变、夹角改变与 45° 应变花应用（P64–P72）</h3>
+        <p>
+          已知一点的应变分量 $(\varepsilon_x, \varepsilon_y, \gamma_{xy})$，同样可以求出过该点任意斜线段 $PN$（原长 $dr$，方向余弦 $l, m$，即 $dx = ldr,\; dy = mdr$）的线应变 $\varepsilon_N$ 以及任意两斜线段 $PN, PN'$ 夹角的改变量：
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-label">斜方向线应变与两线段夹角改变量公式</div>
+          $$\text{① 任一方向线应变：}\quad \varepsilon_N = l^2\varepsilon_x + m^2\varepsilon_y + lm\gamma_{xy}$$
+          $$\text{② 两斜线段夹角变化：}\quad \cos\theta_1 = \cos\theta(1 + \varepsilon_N - \varepsilon_{N'}) + 2(l'l\varepsilon_x + m'm\varepsilon_y) + (lm' + l'm)\gamma_{xy}$$
+          <div class="footnote">推导要点：利用 $N$ 点三项泰勒展开与 $dr'=dr(1+\varepsilon_N)$，略去二阶小量并利用 $l^2+m^2=1$ 即可得①；利用一阶泰勒展开 $\frac{1}{1+\varepsilon_N}\approx 1-\varepsilon_N$ 算出变形后方向余弦 $(l_1, m_1)$、$(l'_1, m'_1)$，代入 $\cos\theta_1 = l'_1l_1 + m'_1m_1$ 得②（再求出 $\theta_1 - \theta$）。注：课件 P70–P71 原式写作 $(1+\varepsilon_N-\varepsilon_{N'})$，按严格代数展开应为 $(1-\varepsilon_N-\varepsilon_{N'})$。</div>
+        </div>
+
+        <!-- SVG 5: 斜方向应变推导与45°应变花应用示意图 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="斜方向应变公式与45度应变花工程测量示意图">
+            <defs>
+              <marker id="s5-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+              </marker>
+            </defs>
+
+            <!-- 左框：斜线段 PN 变形 -->
+            <rect x="14" y="14" width="380" height="222" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="204" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#16325c">斜方向 PN(l, m) 线应变几何模型</text>
+
+            <line x1="56" y1="54" x2="255" y2="54" stroke="#1e293b" stroke-width="1.6" marker-end="url(#s5-arr)"/>
+            <line x1="56" y1="54" x2="56" y2="210" stroke="#1e293b" stroke-width="1.6" marker-end="url(#s5-arr)"/>
+            <text x="262" y="58" font-size="13" font-style="italic" font-weight="700">x</text>
+            <text x="50" y="224" font-size="13" font-style="italic" font-weight="700">y</text>
+
+            <!-- PN 原线段 -->
+            <circle cx="105" cy="86" r="4" fill="#2563eb"/>
+            <text x="86" y="80" font-size="12.5" font-weight="700" fill="#1e3a8a">P(x,y)</text>
+            <line x1="105" y1="86" x2="215" y2="118" stroke="#1e293b" stroke-width="2.4"/>
+            <text x="158" y="116" font-size="13" font-style="italic" font-weight="700" fill="#dc2626">dr</text>
+            <text x="220" y="122" font-size="12.5" font-weight="700" fill="#1e3a8a">N</text>
+
+            <!-- P1N1 变形后线段 -->
+            <line x1="105" y1="86" x2="105" y2="188" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="3,3"/>
+            <line x1="105" y1="176" x2="178" y2="176" stroke="#475569" stroke-width="1.1"/>
+            <text x="142" y="170" text-anchor="middle" font-size="12.5" font-style="italic">u</text>
+            <line x1="230" y1="86" x2="230" y2="138" stroke="#475569" stroke-width="1.1"/>
+            <text x="240" y="115" font-size="12.5" font-style="italic">v</text>
+
+            <circle cx="178" cy="138" r="4" fill="#0f766e"/>
+            <text x="160" y="142" font-size="12.5" font-weight="700" fill="#0f766e">P₁</text>
+            <line x1="178" y1="138" x2="296" y2="186" stroke="#0f766e" stroke-width="2.6"/>
+            <text x="235" y="178" font-size="13" font-style="italic" font-weight="700" fill="#0f766e">dr'</text>
+            <text x="302" y="192" font-size="12.5" font-weight="700" fill="#0f766e">N₁</text>
+
+            <text x="204" y="222" text-anchor="middle" font-size="12" fill="#475569">已知 (εₓ, εᵧ, γₓᵧ) ⇒ 求任意 (l, m) 线应变 ε_N 及主应变</text>
+
+            <!-- 右框：45° 应变花反求应变分量 -->
+            <rect x="412" y="14" width="434" height="222" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.6"/>
+            <text x="629" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">实验逆应用：45° 应变花测表面应变分量</text>
+
+            <!-- 应变花示意图 -->
+            <line x1="472" y1="86" x2="582" y2="86" stroke="#1e293b" stroke-width="1.8" marker-end="url(#s5-arr)"/>
+            <line x1="472" y1="86" x2="472" y2="204" stroke="#1e293b" stroke-width="1.8" marker-end="url(#s5-arr)"/>
+            <line x1="472" y1="86" x2="564" y2="178" stroke="#1e293b" stroke-width="1.5"/>
+            <text x="588" y="90" font-size="13" font-style="italic" font-weight="700">x</text>
+            <text x="466" y="218" font-size="13" font-style="italic" font-weight="700">y</text>
+
+            <!-- 3 个蓝色应变片 -->
+            <rect x="498" y="79" width="46" height="14" rx="2" fill="#2563eb" stroke="#1e3a8a"/>
+            <text x="521" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">ε_N1 (0°)</text>
+
+            <rect x="465" y="116" width="14" height="46" rx="2" fill="#2563eb" stroke="#1e3a8a"/>
+            <text x="456" y="140" text-anchor="end" font-size="12" font-weight="700" fill="#1e40af">ε_N2</text>
+            <text x="456" y="155" text-anchor="end" font-size="11" fill="#1e40af">(90°)</text>
+
+            <rect x="506" y="112" width="40" height="13" rx="2" fill="#0f766e" stroke="#115e59" transform="rotate(45 506 112)"/>
+            <text x="546" y="158" font-size="11.5" font-weight="700" fill="#0f766e">ε_N3 (45°)</text>
+
+            <!-- 45° 弧线 -->
+            <path d="M 556 86 A 84 84 0 0 1 531 145" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="556" y="119" font-size="11.5" font-weight="700" fill="#dc2626">45°</text>
+
+            <!-- 右侧换算公式 -->
+            <rect x="614" y="56" width="220" height="162" rx="8" fill="#fff" stroke="#99f6e4"/>
+            <text x="626" y="79" font-size="12.5" font-weight="700" fill="#16325c">代入三组方向余弦：</text>
+            <text x="626" y="99" font-size="11.8" fill="#475569">① (l₁,m₁) = (1, 0)</text>
+            <text x="626" y="117" font-size="11.8" fill="#475569">② (l₂,m₂) = (0, 1)</text>
+            <text x="626" y="135" font-size="11.8" fill="#475569">③ (l₃,m₃) = (√2/2, √2/2)</text>
+            <line x1="626" y1="146" x2="822" y2="146" stroke="#e2e8f0"/>
+            <text x="626" y="166" font-size="12.5" font-weight="800" fill="#0f766e">εₓ = ε_N1 ,  εᵧ = ε_N2</text>
+            <text x="626" y="188" font-size="12.5" font-weight="800" fill="#dc2626">γₓᵧ = 2ε_N3 - ε_N1 - ε_N2</text>
+            <text x="626" y="208" font-size="11.2" fill="#64748b">再代入本构即得 σₓ, σᵧ, τₓᵧ</text>
+          </svg>
+          <div class="figure-caption"><strong>图 5（工程应用图）：</strong>由斜方向线应变公式既可正求任意方向极值（主应变），也可在岩石试样表面贴 $45^\circ$ 应变花反求完整平面应变分量。</div>
+        </div>
+
+        <!-- 2.4 -->
+        <h3 id="sec-2-4">2.4 平衡微分方程与剪应力互等定理（P73–P77）</h3>
+        <p>
+          平衡微分方程建立<strong>内部应力分量</strong>与<strong>体力分量 $(X, Y, Z)$</strong> 之间的静力学平衡关系。
+          在 $P$ 点附近取出长 $dx$、宽 $dy$、$z$ 向单位厚度 $1$ 的微元体 $PABC$：由于存在体力 $(X, Y)$，对边 $AC$ 和 $BC$ 上的应力不再与左侧/上侧负面相等，须按<strong>泰勒一阶展开</strong>计入空间增量：
+        </p>
+
+        <!-- SVG 6: 二维微元体 PABC 应力增量与平衡示意图 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 840 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="微元体PABC应力增量与平衡微分方程推导示意图">
+            <defs>
+              <marker id="b6-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+              </marker>
+              <marker id="b6-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ca8a04"/>
+              </marker>
+              <marker id="b6-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0891b2"/>
+              </marker>
+              <marker id="b6-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+              </marker>
+            </defs>
+
+            <!-- 坐标轴 -->
+            <line x1="48" y1="30" x2="290" y2="30" stroke="#1e293b" stroke-width="1.8" marker-end="url(#b6-arr)"/>
+            <line x1="48" y1="30" x2="48" y2="265" stroke="#1e293b" stroke-width="1.8" marker-end="url(#b6-arr)"/>
+            <text x="298" y="34" font-size="14" font-style="italic" font-weight="700">x</text>
+            <text x="42" y="280" font-size="14" font-style="italic" font-weight="700">y</text>
+            <text x="32" y="28" font-size="13" fill="#64748b">O</text>
+
+            <!-- 微元体矩形 PABC -->
+            <rect x="165" y="110" width="110" height="100" fill="#dbeafe" stroke="#16325c" stroke-width="2.2"/>
+            <text x="150" y="106" font-size="13" font-weight="700" fill="#dc2626">P</text>
+            <text x="280" y="106" font-size="13" font-weight="700" fill="#dc2626">A</text>
+            <text x="150" y="224" font-size="13" font-weight="700" fill="#dc2626">B</text>
+            <text x="280" y="224" font-size="13" font-weight="700" fill="#dc2626">C</text>
+            <circle cx="220" cy="160" r="3" fill="#16325c"/>
+            <text x="204" y="158" font-size="13" font-style="italic" font-weight="700" fill="#16325c">D</text>
+
+            <!-- 体力 X, Y -->
+            <line x1="220" y1="160" x2="255" y2="160" stroke="#1d4ed8" stroke-width="2" marker-end="url(#b6-blue)"/>
+            <line x1="220" y1="160" x2="220" y2="195" stroke="#1d4ed8" stroke-width="2" marker-end="url(#b6-blue)"/>
+            <text x="255" y="153" font-size="12.5" font-style="italic" font-weight="700" fill="#1d4ed8">X</text>
+            <text x="226" y="198" font-size="12.5" font-style="italic" font-weight="700" fill="#1d4ed8">Y</text>
+
+            <!-- 左面 PB (负面负向为正) -->
+            <line x1="165" y1="160" x2="122" y2="160" stroke="#ca8a04" stroke-width="2.2" marker-end="url(#b6-gold)"/>
+            <text x="98" y="164" font-size="14" font-style="italic" font-weight="700" fill="#a16207">σₓ</text>
+            <line x1="154" y1="192" x2="154" y2="128" stroke="#ca8a04" stroke-width="2.2" marker-end="url(#b6-gold)"/>
+            <text x="122" y="135" font-size="13.5" font-style="italic" font-weight="700" fill="#a16207">τₓᵧ</text>
+
+            <!-- 上面 PA (负面负向为正) -->
+            <line x1="220" y1="110" x2="220" y2="66" stroke="#ca8a04" stroke-width="2.2" marker-end="url(#b6-gold)"/>
+            <text x="228" y="75" font-size="14" font-style="italic" font-weight="700" fill="#a16207">σᵧ</text>
+            <line x1="252" y1="98" x2="188" y2="98" stroke="#ca8a04" stroke-width="2.2" marker-end="url(#b6-gold)"/>
+            <text x="184" y="88" font-size="13.5" font-style="italic" font-weight="700" fill="#a16207">τᵧₓ</text>
+
+            <!-- 右面 AC (正面正向 + 泰勒增量) -->
+            <line x1="275" y1="160" x2="322" y2="160" stroke="#0891b2" stroke-width="2.2" marker-end="url(#b6-cyan)"/>
+            <text x="328" y="156" font-size="13" font-weight="700" fill="#0e7490">σₓ + (∂σₓ/∂x)dx</text>
+            <line x1="286" y1="128" x2="286" y2="194" stroke="#0891b2" stroke-width="2.2" marker-end="url(#b6-cyan)"/>
+            <text x="296" y="196" font-size="13" font-weight="700" fill="#0e7490">τₓᵧ + (∂τₓᵧ/∂x)dx</text>
+
+            <!-- 下面 BC (正面正向 + 泰勒增量) -->
+            <line x1="220" y1="210" x2="220" y2="255" stroke="#0891b2" stroke-width="2.2" marker-end="url(#b6-cyan)"/>
+            <text x="232" y="256" font-size="13" font-weight="700" fill="#0e7490">σᵧ + (∂σᵧ/∂y)dy</text>
+            <line x1="188" y1="222" x2="252" y2="222" stroke="#0891b2" stroke-width="2.2" marker-end="url(#b6-cyan)"/>
+            <text x="108" y="246" font-size="13" font-weight="700" fill="#0e7490">τᵧₓ + (∂τᵧₓ/∂y)dy</text>
+
+            <!-- 右侧推导卡片 -->
+            <rect x="462" y="18" width="362" height="278" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+            <text x="482" y="45" font-size="14.5" font-weight="800" fill="#16325c">平衡方程列式两步法（厚度取 1）</text>
+
+            <rect x="480" y="60" width="326" height="84" rx="8" fill="#fff" stroke="#fde68a"/>
+            <text x="494" y="82" font-size="13" font-weight="700" fill="#b45309">① 绕中心 D 力矩平衡 ∑M_D = 0：</text>
+            <text x="494" y="102" font-size="12" fill="#334155">正应力与体力均过 D 点无力臂，仅剪应力贡献力矩：</text>
+            <text x="494" y="122" font-size="12.2" fill="#334155">τₓᵧ + ½(∂τₓᵧ/∂x)dx = τᵧₓ + ½(∂τᵧₓ/∂y)dy</text>
+            <text x="494" y="138" font-size="12.2" font-weight="800" fill="#dc2626">当 dx→0, dy→0 ⇒ τₓᵧ = τᵧₓ（剪应力互等定理）</text>
+
+            <rect x="480" y="156" width="326" height="126" rx="8" fill="#fff" stroke="#99f6e4"/>
+            <text x="494" y="178" font-size="13" font-weight="700" fill="#0f766e">② 合力平衡 ∑Fₓ = 0, ∑Fᵧ = 0：</text>
+            <text x="494" y="198" font-size="12" fill="#334155">应力 × 面积(dx·1 或 dy·1) + 体力 × 体积(dx·dy·1) = 0</text>
+            <text x="494" y="218" font-size="12" fill="#334155">同除以 dx·dy 后整理得平衡微分方程：</text>
+            <text x="494" y="242" font-size="12.8" font-weight="800" fill="#16325c">∂σₓ/∂x + ∂τᵧₓ/∂y + X = 0</text>
+            <text x="494" y="264" font-size="12.8" font-weight="800" fill="#16325c">∂τₓᵧ/∂x + ∂σᵧ/∂y + Y = 0</text>
+          </svg>
+          <div class="figure-caption"><strong>图 6（微元平衡图）：</strong>计入体力的微元体 $PABC$ 受力分析。绕中心 $D$ 取矩导得剪应力互等定理，沿坐标轴合力平衡导得平衡微分方程。</div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-label">平衡微分方程（2D 平面 2 式 + 3D 空间 3 式）与记忆口诀</div>
+          $$\text{平面问题：}\quad \begin{cases} \dfrac{\partial \sigma_x}{\partial x} + \dfrac{\partial \tau_{yx}}{\partial y} + X = 0 \\[8pt] \dfrac{\partial \tau_{xy}}{\partial x} + \dfrac{\partial \sigma_y}{\partial y} + Y = 0 \end{cases} \qquad\qquad (\tau_{xy} = \tau_{yx})$$
+          $$\text{三维推广：}\quad \begin{cases} \dfrac{\partial \sigma_x}{\partial x} + \dfrac{\partial \tau_{yx}}{\partial y} + \dfrac{\partial \tau_{zx}}{\partial z} + X = 0 \\[8pt] \dfrac{\partial \sigma_y}{\partial y} + \dfrac{\partial \tau_{zy}}{\partial z} + \dfrac{\partial \tau_{xy}}{\partial x} + Y = 0 \\[8pt] \dfrac{\partial \sigma_z}{\partial z} + \dfrac{\partial \tau_{xz}}{\partial x} + \dfrac{\partial \tau_{yz}}{\partial y} + Z = 0 \end{cases}$$
+          <div class="footnote"><strong>老师课堂记忆口诀</strong>：某方向（如 $x$ 方向）的平衡方程中，所有项都是<strong>指向 $x$ 方向</strong>的力（$\sigma_x, \tau_{yx}, \tau_{zx}$ 及体力 $X$），且每个应力都对它<strong>所在截面的法线方向</strong>求偏导。</div>
+        </div>
+
+        <!-- 2.5 -->
+        <h3 id="sec-2-5">2.5 本构方程（物理方程）：广义胡克定律（P78–P81）</h3>
+        <p>
+          本构方程也称物理方程或物性方程，建立应力与应变之间的联系。与前两个靠纯理论推导的方程不同，本构参数<strong>必须由力学实验测定</strong>。
+          在完全弹性与各向同性假定下，各向同性弹性体的物理方程即为<strong>广义胡克（Hooke）定律</strong>，仅由 <strong>2 个独立弹性常数</strong>决定：
+        </p>
+        <ul>
+          <li><strong>弹性模量 $E$</strong>（拉压弹性模量）：通过单轴拉伸试验测得，$\sigma\text{–}\varepsilon$ 加载曲线斜率即 $E$，满足 $\varepsilon_x = \dfrac{\sigma_x}{E}$。</li>
+          <li><strong>泊松比 $\mu$</strong>（侧向收缩系数，由法国力学家 Poisson 提出）：反映横向变形，定义为横向线应变与纵向线应变比值的负值（加负号使 $\mu > 0$）：
+            $$\mu = -\frac{\varepsilon_y}{\varepsilon_x} = -\frac{\varepsilon_z}{\varepsilon_x}$$
+          </li>
+          <li><strong>剪切弹性模量 $G$</strong>（非独立常数）：$G = \dfrac{E}{2(1+\mu)}$，联系剪应力与工程剪应变。</li>
+        </ul>
+
+        <!-- SVG 7: 单轴试验测定 E, μ 与三轴叠加推导广义胡克定律流程图 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="单轴拉伸试验与三轴叠加推导广义胡克定律流程图">
+            <defs>
+              <marker id="h7-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+              </marker>
+              <marker id="h7-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+              </marker>
+            </defs>
+
+            <!-- 第1列：单轴拉伸试验直观示意 -->
+            <rect x="14" y="14" width="215" height="246" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+            <text x="121" y="38" text-anchor="middle" font-size="13.8" font-weight="800" fill="#1e3a8a">Step 1：单轴拉伸实验</text>
+            <!-- 试件变形前后 -->
+            <rect x="64" y="64" width="114" height="54" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,3"/>
+            <rect x="44" y="71" width="154" height="40" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2"/>
+            <line x1="198" y1="91" x2="222" y2="91" stroke="#dc2626" stroke-width="2.2" marker-end="url(#h7-blue)"/>
+            <line x1="44" y1="91" x2="20" y2="91" stroke="#dc2626" stroke-width="2.2" marker-end="url(#h7-blue)"/>
+            <text x="208" y="80" font-size="12.5" font-style="italic" font-weight="700" fill="#1e40af">σₓ</text>
+            <text x="121" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">x 拉长 · y,z 横缩</text>
+
+            <rect x="28" y="136" width="187" height="108" rx="8" fill="#fff" stroke="#bfdbfe"/>
+            <text x="121" y="158" text-anchor="middle" font-size="12.5" font-weight="700" fill="#16325c">测得两个独立常数：</text>
+            <text x="40" y="182" font-size="12.2" fill="#334155">• 斜率 ⇒ 弹性模量 E</text>
+            <text x="40" y="204" font-size="12.2" fill="#334155">• 横/纵应变比 ⇒ 泊松比 μ</text>
+            <text x="40" y="226" font-size="11.8" font-weight="700" fill="#0f766e">  εᵧ = ε_z = -μ·εₓ = -μσₓ/E</text>
+
+            <line x1="229" y1="138" x2="262" y2="138" stroke="#0f766e" stroke-width="2" marker-end="url(#h7-arr)"/>
+
+            <!-- 第2列：三向单独加载 -->
+            <rect x="270" y="14" width="265" height="246" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+            <text x="402" y="38" text-anchor="middle" font-size="13.8" font-weight="800" fill="#16325c">Step 2：三轴分别单独施加</text>
+
+            <rect x="284" y="54" width="237" height="58" rx="7" fill="#fff" stroke="#e2e8f0"/>
+            <text x="296" y="74" font-size="12.5" font-weight="700" fill="#2563eb">仅受 σₓ：</text>
+            <text x="296" y="96" font-size="12" fill="#334155">εₓ=σₓ/E,  εᵧ=-μσₓ/E,  ε_z=-μσₓ/E</text>
+
+            <rect x="284" y="122" width="237" height="58" rx="7" fill="#fff" stroke="#e2e8f0"/>
+            <text x="296" y="142" font-size="12.5" font-weight="700" fill="#0f766e">仅受 σᵧ：</text>
+            <text x="296" y="164" font-size="12" fill="#334155">εₓ=-μσᵧ/E,  εᵧ=σᵧ/E,  ε_z=-μσᵧ/E</text>
+
+            <rect x="284" y="190" width="237" height="58" rx="7" fill="#fff" stroke="#e2e8f0"/>
+            <text x="296" y="210" font-size="12.5" font-weight="700" fill="#7c3aed">仅受 σ_z：</text>
+            <text x="296" y="232" font-size="12" fill="#334155">εₓ=-μσ_z/E,  εᵧ=-μσ_z/E,  ε_z=σ_z/E</text>
+
+            <line x1="535" y1="138" x2="574" y2="138" stroke="#0f766e" stroke-width="2" marker-end="url(#h7-arr)"/>
+            <text x="554" y="128" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f766e">叠加</text>
+
+            <!-- 第3列：广义胡克定律 -->
+            <rect x="582" y="14" width="264" height="246" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+            <text x="714" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">Step 3：三维广义胡克定律</text>
+            <text x="714" y="58" text-anchor="middle" font-size="11.5" fill="#115e59">（小变形 + 线弹性叠加原理）</text>
+
+            <rect x="596" y="72" width="236" height="106" rx="8" fill="#fff" stroke="#5eead4"/>
+            <text x="610" y="96" font-size="12.8" font-weight="700" fill="#16325c">εₓ = [σₓ - μ(σᵧ + σ_z)] / E</text>
+            <text x="610" y="122" font-size="12.8" font-weight="700" fill="#16325c">εᵧ = [σᵧ - μ(σ_z + σₓ)] / E</text>
+            <text x="610" y="148" font-size="12.8" font-weight="700" fill="#16325c">ε_z = [σ_z - μ(σₓ + σᵧ)] / E</text>
+            <text x="610" y="168" font-size="11.2" fill="#64748b">（正应力只引起线应变，互不交叉）</text>
+
+            <rect x="596" y="188" width="236" height="60" rx="8" fill="#fff" stroke="#5eead4"/>
+            <text x="714" y="210" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0f766e">γ_yz=τ_yz/G · γ_zx=τ_zx/G · γ_xy=τ_xy/G</text>
+            <text x="714" y="234" text-anchor="middle" font-size="11.8" fill="#334155">其中 G = E / [2(1 + μ)]</text>
+          </svg>
+          <div class="figure-caption"><strong>图 7（实验与叠加流程图）：</strong>通过单轴拉伸实验测定 $E, \mu$，再利用小变形线性叠加原理合成三维广义胡克定律。</div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-label">各向同性弹性体三维本构方程（广义胡克定律 6 式）</div>
+          $$\begin{cases}
+          \varepsilon_x = \dfrac{1}{E}\left[\sigma_x - \mu(\sigma_y + \sigma_z)\right] \\[8pt]
+          \varepsilon_y = \dfrac{1}{E}\left[\sigma_y - \mu(\sigma_z + \sigma_x)\right] \\[8pt]
+          \varepsilon_z = \dfrac{1}{E}\left[\sigma_z - \mu(\sigma_x + \sigma_y)\right]
+          \end{cases} \qquad\qquad
+          \begin{cases}
+          \gamma_{yz} = \dfrac{1}{G}\tau_{yz} \\[8pt]
+          \gamma_{zx} = \dfrac{1}{G}\tau_{zx} \\[8pt]
+          \gamma_{xy} = \dfrac{1}{G}\tau_{xy}
+          \end{cases} \qquad \left(G = \frac{E}{2(1+\mu)}\right)$$
+        </div>
+      </section>
+
+      <!-- 三、重点与考点 -->
+      <section class="card" id="sec-exam">
+        <h2><span class="sec-badge">03</span>三、重点与考点</h2>
+        <div class="exam-list">
+          <div class="exam-item">
+            <div class="exam-num">1</div>
+            <div>
+              <strong>弹性力学五大基本假定及其简化作用</strong><br/>
+              能准确区分<strong>均匀性（与位置无关）</strong>与<strong>各向同性（与方向无关）</strong>；重点掌握<strong>小变形假定</strong>的两大作用（用变形前尺寸列平衡条件；略去高阶小量使几何方程线性化）。
+            </div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">2</div>
+            <div>
+              <strong>三大基本方程的表达式、推导与来源差异</strong><br/>
+              几何方程（2D/3D，已知位移唯一求应变，已知应变差刚体位移 $u=u_0-\omega y,\; v=v_0+\omega x$）、平衡微分方程（2D/3D + 剪应力互等定理 $\tau_{xy}=\tau_{yx}$）、本构方程（广义胡克定律 6 式，<strong>必须由实验测定 $E, \mu$</strong>，且 $G=\frac{E}{2(1+\mu)}$）。
+            </div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">3</div>
+            <div>
+              <strong>应变张量与工程剪应变的 $1/2$ 系数关系</strong><br/>
+              写成张量矩阵 $[\varepsilon]$ 时，非对角线元素为张量剪应变 $\varepsilon_{xy} = \frac{1}{2}\gamma_{xy}$，后续数值计算与张量公式转换时切勿漏掉 $1/2$。
+            </div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">4</div>
+            <div>
+              <strong>斜方向应变公式与 $45^\circ$ 应变花反算</strong><br/>
+              熟记 $\varepsilon_N = l^2\varepsilon_x + m^2\varepsilon_y + lm\gamma_{xy}$，能根据 $0^\circ, 90^\circ, 45^\circ$ 实测应变推算出 $\gamma_{xy} = 2\varepsilon_{N3} - \varepsilon_{N1} - \varepsilon_{N2}$。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 四、课后待办 -->
+      <section class="card" id="sec-todo">
+        <h2><span class="sec-badge">04</span>四、课后待办与下节预告</h2>
+        <ul>
+          <li><strong>课后练习</strong>：独立默写三维几何方程（6 式）、三维平衡微分方程（3 式）与广义胡克定律（6 式），并复习刚体转动角 $\omega$ 的几何证明与 $45^\circ$ 应变花换算。</li>
+          <li><strong>下节课预告（对应课件 P82 起）</strong>：两类平面问题（平面应力问题与平面应变问题的区分、物理方程转换）、边界条件（位移边界、应力边界、混合边界）、圣维南原理、弹性力学平面问题按位移求解与按应力求解，以及偏应力不变量、三向 Mohr 圆与 Lode 应力参数。</li>
+        </ul>
+      </section>
+
+      <footer>
+        弹塑性力学 C2 课堂笔记 · 整理：白玖 · 2026-12-11 · 基于校对发言稿与课程课件（P48–P81）生成
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      const links = Array.from(document.querySelectorAll("#toc a"));
+      const sections = links
+        .map(a => document.querySelector(a.getAttribute("href")))
+        .filter(Boolean);
+
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = "#" + entry.target.id;
+              links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === id));
+            }
+          });
+        },
+        { rootMargin: "-15% 0px -70% 0px", threshold: 0 }
+      );
+      sections.forEach(sec => observer.observe(sec));
+    });
+  </script>
+</body>
+</html>
