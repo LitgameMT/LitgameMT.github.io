@@ -12,7 +12,7 @@ export const SITE = {
   author: '白玖',
   tagline: '工科学习记录 · 课程笔记库 · 随笔与技术折腾',
   description: '记录专业课程笔记、数学推导、数值模拟与个人技术探索。支持公式渲染、独立交互式讲义与全站检索。',
-  githubUrl: '',
+  githubUrl: 'https://github.com/LitgameMT/LitgameMT.github.io',
 };
 
 // 配置 Giscus 后填入对应值即可启用评论区
