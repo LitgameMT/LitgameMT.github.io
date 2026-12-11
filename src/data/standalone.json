@@ -16,6 +16,22 @@
     "urlPath": "standalone/elastoplasticity/c1-intro.html"
   },
   {
+    "title": "三大基本方程与广义胡克定律（含 7 张 SVG 图示）",
+    "course": "弹塑性力学",
+    "courseSlug": "elastoplasticity",
+    "lesson": "第 2 次课 (C2)",
+    "lessonOrder": 2,
+    "dateLabel": "12-11",
+    "teacher": "张婷",
+    "summary": "课前C1要点回顾、弹性力学五大基本假定、几何方程与刚体位移、斜方向应变与45°应变花、平衡微分方程与剪应力互等、广义胡克定律。",
+    "tags": [
+      "弹塑性力学",
+      "专业课笔记"
+    ],
+    "slug": "elastoplasticity/c2-equations",
+    "urlPath": "standalone/elastoplasticity/c2-equations.html"
+  },
+  {
     "title": "数值分析 · 知识大赏（交互式幻灯片）",
     "course": "数值分析",
     "courseSlug": "numerical-analysis",
