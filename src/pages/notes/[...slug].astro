@@ -1,0 +1,95 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CourseSidebar from '../../components/CourseSidebar.astro';
+import TocAside from '../../components/TocAside.astro';
+import Giscus from '../../components/Giscus.astro';
+import { SITE, withBase } from '../../data/site';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  return notes.map((note) => ({
+    params: { slug: note.id },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content, headings } = await render(note);
+---
+
+<BaseLayout
+  title={`${note.data.title} · ${note.data.course} · ${SITE.author}`}
+  description={note.data.summary || note.data.title}
+  activeNav="notes"
+>
+  <main class="container-wide">
+    <div class="notes-shell">
+      <CourseSidebar currentSlug={note.id} currentCourseSlug={note.data.courseSlug} />
+
+      <div style="min-width:0;">
+        <article class="card prose" data-pagefind-body>
+          <div class="note-toolbar no-print" data-pagefind-ignore>
+            <div class="breadcrumb">
+              <a href={withBase('notes/')}>笔记库</a>
+              <span>/</span>
+              <a href={withBase(`notes/#${note.data.courseSlug}`)}>{note.data.course}</a>
+              <span>/</span>
+              <span>{note.data.lesson}</span>
+            </div>
+            <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+          </div>
+
+          <h1>{note.data.title}</h1>
+
+          <div class="note-meta-bar" data-pagefind-ignore>
+            <span class="badge badge-md">{note.data.course} · {note.data.lesson}</span>
+            {note.data.teacher && <span>授课：{note.data.teacher}</span>}
+            {note.data.dateLabel && <span>日期：{note.data.dateLabel}</span>}
+            {note.data.tags.map((t) => (
+              <a class="tag-chip" href={withBase(`tags/${encodeURIComponent(t)}/`)}># {t}</a>
+            ))}
+          </div>
+
+          <Content />
+        </article>
+
+        <Giscus />
+      </div>
+
+      <TocAside headings={headings} />
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .note-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    color: var(--text-light);
+    font-weight: 600;
+  }
+  .note-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+    font-size: 13.2px;
+    color: var(--text-muted);
+  }
+</style>

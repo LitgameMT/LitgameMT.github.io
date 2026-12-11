@@ -1,0 +1,34 @@
+[
+  {
+    "title": "弹塑性力学绪论与基本概念（含 9 张 SVG 图示）",
+    "course": "弹塑性力学",
+    "courseSlug": "elastoplasticity",
+    "lesson": "第 1 次课 (C1)",
+    "lessonOrder": 1,
+    "dateLabel": "12-09",
+    "teacher": "张婷",
+    "summary": "绪论、弹塑性本构区别、9 个应力分量与正负规定、斜截面应力与主应力、莫尔-库伦极限平衡、岩土材料 9 大特性与 4 条基本假设。",
+    "tags": [
+      "弹塑性力学",
+      "专业课笔记"
+    ],
+    "slug": "elastoplasticity/c1-intro",
+    "urlPath": "standalone/elastoplasticity/c1-intro.html"
+  },
+  {
+    "title": "数值分析 · 知识大赏（交互式幻灯片）",
+    "course": "数值分析",
+    "courseSlug": "numerical-analysis",
+    "lesson": "知识大赏",
+    "lessonOrder": 90,
+    "dateLabel": "总览",
+    "teacher": "洪倩颖",
+    "summary": "1280×720 交互式幻灯片讲义，串联误差理论、插值逼近与核心公式直观图景。",
+    "tags": [
+      "数值分析",
+      "数学推导"
+    ],
+    "slug": "numerical-analysis/knowledge-showcase",
+    "urlPath": "standalone/numerical-analysis/knowledge-showcase.html"
+  }
+]

@@ -1,0 +1,159 @@
+---
+import { withBase } from '../data/site';
+const pagefindCss = withBase('pagefind/pagefind-ui.css');
+const pagefindJs = withBase('pagefind/pagefind-ui.js');
+---
+
+<div id="searchModal" class="search-modal" aria-hidden="true" data-pagefind-ignore>
+  <div class="search-backdrop" id="searchBackdrop"></div>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="站内全文搜索">
+    <div class="search-head">
+      <span>全站检索（支持 Markdown 笔记、博客文章与独立 HTML 讲义）</span>
+      <button type="button" class="search-close" id="closeSearchBtn">ESC 关闭</button>
+    </div>
+    <div id="pagefindContainer" class="search-body">
+      <div class="search-tip">正在加载搜索索引…</div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .search-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 9vh;
+  }
+  .search-modal.open { display: flex; }
+  .search-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(4px);
+  }
+  .search-dialog {
+    position: relative;
+    z-index: 2;
+    width: min(740px, calc(100vw - 28px));
+    max-height: 78vh;
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .search-head {
+    padding: 12px 18px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #475569;
+    font-weight: 600;
+  }
+  .search-close {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 12px;
+    color: #334155;
+    cursor: pointer;
+  }
+  .search-body {
+    padding: 16px 18px;
+    overflow-y: auto;
+  }
+  .search-tip {
+    font-size: 13.5px;
+    color: #64748b;
+    padding: 12px 0;
+  }
+</style>
+
+<script define:vars={{ pagefindCss, pagefindJs }}>
+  (() => {
+    const modal = document.getElementById('searchModal');
+    const openBtn = document.getElementById('openSearchBtn');
+    const closeBtn = document.getElementById('closeSearchBtn');
+    const backdrop = document.getElementById('searchBackdrop');
+    const container = document.getElementById('pagefindContainer');
+    let initialized = false;
+
+    async function loadPagefind() {
+      if (initialized) return;
+      initialized = true;
+      try {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = pagefindCss;
+        document.head.appendChild(link);
+
+        await new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = pagefindJs;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+
+        container.innerHTML = '';
+        if (window.PagefindUI) {
+          new window.PagefindUI({
+            element: '#pagefindContainer',
+            showSubResults: true,
+            showImages: false,
+            translations: {
+              placeholder: '输入关键词，如：莫尔库伦、三次样条、岩爆、条分法…',
+              zero_results: '未找到与 [SEARCH_TERM] 相关的笔记或文章',
+              many_results: '找到 [COUNT] 条相关结果',
+              one_result: '找到 1 条相关结果',
+            },
+          });
+          setTimeout(() => {
+            const input = container.querySelector('input');
+            if (input) input.focus();
+          }, 60);
+        }
+      } catch {
+        container.innerHTML =
+          '<div class="search-tip">当前为开发预览模式（尚未生成 Pagefind 静态索引）。执行 <code>npm run build</code> 后即可启用全站全文搜索。</div>';
+      }
+    }
+
+    function openSearch() {
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      loadPagefind().then(() => {
+        const input = container.querySelector('input');
+        if (input) input.focus();
+      });
+    }
+
+    function closeSearch() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    if (openBtn) openBtn.addEventListener('click', openSearch);
+    if (closeBtn) closeBtn.addEventListener('click', closeSearch);
+    if (backdrop) backdrop.addEventListener('click', closeSearch);
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.classList.contains('open')) closeSearch();
+        else openSearch();
+      } else if (e.key === 'Escape' && modal.classList.contains('open')) {
+        closeSearch();
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,35 @@
+---
+import { GISCUS_CONFIG } from '../data/site';
+
+const configured = Boolean(
+  GISCUS_CONFIG.repo && GISCUS_CONFIG.repoId && GISCUS_CONFIG.categoryId
+);
+---
+
+<section class="giscus-wrap card" style="margin-top: 24px;" data-pagefind-ignore>
+  <h3 style="margin-top:0;border-left-color:#16325c;">💬 交流与讨论（Giscus）</h3>
+  {configured ? (
+    <div class="giscus-container">
+      <script
+        src="https://giscus.app/client.js"
+        data-repo={GISCUS_CONFIG.repo}
+        data-repo-id={GISCUS_CONFIG.repoId}
+        data-category={GISCUS_CONFIG.category}
+        data-category-id={GISCUS_CONFIG.categoryId}
+        data-mapping={GISCUS_CONFIG.mapping}
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="light"
+        data-lang={GISCUS_CONFIG.lang}
+        crossorigin="anonymous"
+        async
+      ></script>
+    </div>
+  ) : (
+    <div style="font-size:14px;color:#475569;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:14px 16px;">
+      评论区组件已集成（基于 GitHub Discussions，零后端）。仓库上线并填入 <code>src/data/site.ts</code> 的 <code>GISCUS_CONFIG</code> 参数后即可使用 GitHub 账号直接留言讨论。
+    </div>
+  )}
+</section>

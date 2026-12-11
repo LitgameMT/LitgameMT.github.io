@@ -1,0 +1,90 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const tocItems = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+{tocItems.length > 0 && (
+  <aside class="toc-aside sticky-panel" data-pagefind-ignore>
+    <div class="panel-title">本页大纲</div>
+    <ul class="toc-list" id="pageTocList">
+      {tocItems.map((h) => (
+        <li class={h.depth === 3 ? 'depth-3' : 'depth-2'}>
+          <a href={`#${h.slug}`}>{h.text}</a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}
+
+<style>
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .toc-list li { margin: 2px 0; }
+  .toc-list a {
+    display: block;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12.8px;
+    line-height: 1.45;
+    color: var(--text-muted);
+    border-left: 2px solid transparent;
+  }
+  .toc-list li.depth-3 a {
+    padding-left: 18px;
+    font-size: 12.2px;
+    color: var(--text-light);
+  }
+  .toc-list a:hover {
+    background: #f1f5f9;
+    color: var(--navy);
+  }
+  .toc-list a.active {
+    background: #eff6ff;
+    color: var(--navy);
+    font-weight: 600;
+    border-left-color: var(--teal);
+  }
+</style>
+
+<script>
+  (() => {
+    const links = Array.from(document.querySelectorAll('#pageTocList a'));
+    if (!links.length) return;
+    const targets = links
+      .map((a) => {
+        const href = a.getAttribute('href') || '';
+        const id = decodeURIComponent(href.replace(/^#/, ''));
+        return document.getElementById(id);
+      })
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const targetId = entry.target.id;
+            links.forEach((a) => {
+              const id = decodeURIComponent((a.getAttribute('href') || '').replace(/^#/, ''));
+              a.classList.toggle('active', id === targetId);
+            });
+          }
+        }
+      },
+      { rootMargin: '-15% 0px -75% 0px', threshold: 0 }
+    );
+    targets.forEach((el) => observer.observe(el));
+  })();
+</script>

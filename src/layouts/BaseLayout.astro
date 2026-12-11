@@ -1,0 +1,59 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import SearchModal from '../components/SearchModal.astro';
+import { SITE, withBase } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  activeNav?: 'home' | 'blog' | 'notes' | 'about';
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  activeNav = 'home',
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+  </head>
+  <body>
+    <header class="site-header" data-pagefind-ignore>
+      <div class="header-inner">
+        <a class="brand" href={withBase('')}>
+          <span class="brand-mark">玖</span>
+          <span>白玖 · Notes &amp; Blog</span>
+        </a>
+
+        <nav class="nav-links" aria-label="主导航">
+          <a class={`nav-link ${activeNav === 'home' ? 'active' : ''}`} href={withBase('')}>首页</a>
+          <a class={`nav-link ${activeNav === 'blog' ? 'active' : ''}`} href={withBase('blog/')}>博客</a>
+          <a class={`nav-link ${activeNav === 'notes' ? 'active' : ''}`} href={withBase('notes/')}>笔记库</a>
+          <a class={`nav-link ${activeNav === 'about' ? 'active' : ''}`} href={withBase('about/')}>关于</a>
+        </nav>
+
+        <button class="search-trigger" id="openSearchBtn" type="button" aria-label="站内搜索">
+          <span>🔍 搜索笔记与文章</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="site-footer" data-pagefind-ignore>
+      <div>© {new Date().getFullYear()} {SITE.author} · 个人博客与课程笔记库 · 由 Astro &amp; GitHub Pages 驱动</div>
+    </footer>
+
+    <SearchModal />
+  </body>
+</html>
