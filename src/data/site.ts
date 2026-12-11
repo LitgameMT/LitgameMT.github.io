@@ -17,10 +17,10 @@ export const SITE = {
 
 // 配置 Giscus 后填入对应值即可启用评论区
 export const GISCUS_CONFIG = {
-  repo: '', // 例如 'username/baijiu-notes'
-  repoId: '',
+  repo: 'LitgameMT/LitgameMT.github.io',
+  repoId: 'R_kgDOWPMXAg',
   category: 'Announcements',
-  categoryId: '',
+  categoryId: 'DIC_kwDOWPMXAs4DNMyQ',
   mapping: 'pathname',
   lang: 'zh-CN',
 };
