@@ -6,8 +6,8 @@ const configured = Boolean(
 );
 ---
 
-<section class="giscus-wrap card" style="margin-top: 24px;" data-pagefind-ignore>
-  <h3 style="margin-top:0;border-left-color:#16325c;">💬 交流与讨论（Giscus）</h3>
+<section class="giscus-wrap sheet" style="margin-top: 24px;" data-pagefind-ignore>
+  <h3 class="giscus-title">交流与讨论</h3>
   {configured ? (
     <div class="giscus-container">
       <script
@@ -21,15 +21,32 @@ const configured = Boolean(
         data-reactions-enabled="1"
         data-emit-metadata="0"
         data-input-position="top"
-        data-theme="light"
+        data-theme="preferred_color_scheme"
         data-lang={GISCUS_CONFIG.lang}
         crossorigin="anonymous"
         async
       ></script>
     </div>
   ) : (
-    <div style="font-size:14px;color:#475569;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:14px 16px;">
+    <div class="giscus-placeholder">
       评论区组件已集成（基于 GitHub Discussions，零后端）。仓库上线并填入 <code>src/data/site.ts</code> 的 <code>GISCUS_CONFIG</code> 参数后即可使用 GitHub 账号直接留言讨论。
     </div>
   )}
 </section>
+
+<style>
+  .giscus-title {
+    margin: 0 0 14px;
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
+    color: var(--ink);
+  }
+  .giscus-placeholder {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    background: var(--surface-soft);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+</style>

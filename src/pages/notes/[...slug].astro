@@ -28,7 +28,7 @@ const { Content, headings } = await render(note);
       <CourseSidebar currentSlug={note.id} currentCourseSlug={note.data.courseSlug} />
 
       <div style="min-width:0;">
-        <article class="card prose" data-pagefind-body>
+        <article class="sheet prose" data-pagefind-body>
           <div class="note-toolbar no-print" data-pagefind-ignore>
             <div class="breadcrumb">
               <a href={withBase('notes/')}>笔记库</a>
@@ -37,17 +37,17 @@ const { Content, headings } = await render(note);
               <span>/</span>
               <span>{note.data.lesson}</span>
             </div>
-            <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+            <button type="button" class="btn-outline" onclick="window.print()">打印 / 导出 PDF</button>
           </div>
 
           <h1>{note.data.title}</h1>
 
           <div class="note-meta-bar" data-pagefind-ignore>
-            <span class="badge badge-md">{note.data.course} · {note.data.lesson}</span>
+            <span>{note.data.course} · {note.data.lesson}</span>
             {note.data.teacher && <span>授课：{note.data.teacher}</span>}
             {note.data.dateLabel && <span>日期：{note.data.dateLabel}</span>}
             {note.data.tags.map((t) => (
-              <a class="tag-chip" href={withBase(`tags/${encodeURIComponent(t)}/`)}># {t}</a>
+              <a class="tag-link" href={withBase(`tags/${encodeURIComponent(t)}/`)}># {t}</a>
             ))}
           </div>
 
@@ -68,28 +68,26 @@ const { Content, headings } = await render(note);
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     flex-wrap: wrap;
   }
   .breadcrumb {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 13.5px;
-    color: var(--text-light);
+    font-size: var(--text-sm);
+    color: var(--ink-faint);
     font-weight: 600;
   }
   .note-meta-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 14px;
-    padding: 10px 14px;
-    border-radius: 10px;
-    background: var(--surface-soft);
-    border: 1px solid var(--border);
-    margin-bottom: 18px;
-    font-size: 13.2px;
-    color: var(--text-muted);
+    gap: 10px 18px;
+    padding: 10px 0 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
   }
 </style>
