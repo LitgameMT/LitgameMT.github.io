@@ -4,25 +4,25 @@ import { SITE } from '../data/site';
 ---
 
 <BaseLayout title={`关于 · ${SITE.author}`} activeNav="about">
-  <main class="container">
-    <article class="card prose">
-      <h1>关于白玖与这个网站</h1>
+  <main class="container" style="padding: 40px 0 64px;">
+    <article class="sheet prose">
+      <h1>关于白玖与这个空间</h1>
       <p>
-        你好，我是<strong>白玖</strong>。这个网站同时承担两个角色：一是记录学习方法、技术探索与生活随想的<strong>个人博客</strong>，二是收纳整理多门专业课讲义的<strong>线上课程笔记库</strong>。
+        你好，我是<strong>白玖</strong>。白天研究岩土工程、弹塑性本构与数值计算推导，晚上折腾前端架构、自动化脚本与东方 Project 二次元技术企划。
       </p>
 
       <h2>为什么采用「Markdown + 独立 HTML」双轨架构？</h2>
       <ul>
-        <li><strong>Markdown 轨道</strong>：大部分课程笔记（如数值分析、采矿前沿、地质灾害与防治、新中特）以结构化 Markdown 维护，构建时通过 <code>remark-math</code> + <code>rehype-katex</code> 渲染规范数学公式，并统一生成三栏目录树与大纲。</li>
-        <li><strong>独立 HTML 轨道</strong>：对于包含大量定制 SVG 逻辑关系图、力学原理示意图或交互式幻灯片的讲义（如《弹塑性力学 C1》《数值分析 · 知识大赏》），原样保留其独立视觉交互体验，同时自动注入返回导航条并纳入 Pagefind 全站全文检索。</li>
+        <li><strong>Markdown 轨道</strong>：大部分课程笔记（数值分析、采矿前沿、地质灾害与防治、新中特）以结构化 Markdown 维护，构建时通过 <code>remark-math</code> + <code>rehype-katex</code> 渲染数学公式，并统一生成课程目录树与本页大纲。</li>
+        <li><strong>独立 HTML 轨道</strong>：包含大量定制 SVG 逻辑关系图、力学原理示意图或交互式幻灯片的讲义（如《弹塑性力学 C1》《数值分析 · 知识大赏》），原样保留独立交互体验，并自动注入返回导航条纳入 Pagefind 全站检索。</li>
       </ul>
 
       <h2>站点技术栈</h2>
       <ul>
+        <li><strong>视觉与交互</strong>：博丽和纸昼色与红魔夜宴暗色双主题、Canvas 2D 极坐标东方弹幕结界引擎</li>
         <li><strong>静态生成</strong>：Astro 5 + Shiki 代码高亮 + 本地打包 KaTeX</li>
         <li><strong>全文检索</strong>：Pagefind 纯静态客户端索引（支持 <code>Ctrl + K</code> 快捷唤醒）</li>
-        <li><strong>托管与评论</strong>：GitHub Pages 自动部署 + Giscus（基于 GitHub Discussions）</li>
-        <li><strong>同步脚本</strong>：通过本地一键同步脚本从课程源目录拉取、自动脱敏隐私字段并触发推送上线</li>
+        <li><strong>移动客户端与部署</strong>：GitHub Actions 自动部署 GitHub Pages，并提供纯 Java WebView Android APK 套壳客户端</li>
       </ul>
     </article>
   </main>

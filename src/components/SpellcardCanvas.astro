@@ -1,0 +1,262 @@
+<div class="spellcard-stage" id="spellcardStage">
+  <canvas id="danmakuCanvas" aria-hidden="true"></canvas>
+  <div class="spellcard-vignette" aria-hidden="true"></div>
+</div>
+
+<style>
+  .spellcard-stage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  #danmakuCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .spellcard-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at 50% 48%,
+      transparent 34%,
+      var(--bg) 94%
+    );
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const canvas = document.getElementById('danmakuCanvas');
+    const stage = document.getElementById('spellcardStage');
+    if (!canvas || !stage) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let mode = 'seal';
+    let paused = reduceMotion;
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let t = 0;
+    let rafId = 0;
+
+    const pointer = { x: -9999, y: -9999, active: false };
+
+    function getPalette() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      return dark
+        ? {
+            accent: 'rgba(232, 74, 60, ',
+            violet: 'rgba(157, 132, 214, ',
+            gold: 'rgba(235, 193, 118, ',
+            line: 'rgba(234, 230, 220, ',
+          }
+        : {
+            accent: 'rgba(201, 55, 44, ',
+            violet: 'rgba(94, 70, 143, ',
+            gold: 'rgba(180, 122, 34, ',
+            line: 'rgba(24, 25, 29, ',
+          };
+    }
+
+    function resize() {
+      const rect = stage.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function applyGraze(px, py) {
+      if (!pointer.active) return { x: px, y: py };
+      const dx = px - pointer.x;
+      const dy = py - pointer.y;
+      const dist = Math.hypot(dx, dy);
+      const radius = 150;
+      if (dist > 1 && dist < radius) {
+        const push = ((radius - dist) / radius) * 22;
+        return {
+          x: px + (dx / dist) * push,
+          y: py + (dy / dist) * push,
+        };
+      }
+      return { x: px, y: py };
+    }
+
+    function drawRingTicks(cx, cy, r, count, rot, color) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.stroke();
+      for (let i = 0; i < count; i++) {
+        const a = (i / count) * Math.PI * 2;
+        const len = i % 4 === 0 ? 10 : 4;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * (r - len), Math.sin(a) * (r - len));
+        ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawSeal(cx, cy, baseR, pal) {
+      drawRingTicks(cx, cy, baseR * 0.96, 64, t * 0.12, pal.line + '0.14)');
+      drawRingTicks(cx, cy, baseR * 0.68, 32, -t * 0.18, pal.accent + '0.22)');
+
+      // Rose curve r = R * cos(4 * theta)
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(t * 0.08);
+      ctx.beginPath();
+      const steps = 240;
+      for (let i = 0; i <= steps; i++) {
+        const th = (i / steps) * Math.PI * 2;
+        const r = baseR * 0.78 * Math.cos(4 * th);
+        const x = Math.cos(th) * r;
+        const y = Math.sin(th) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = pal.accent + '0.26)';
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+      ctx.restore();
+
+      // Orbiting danmaku pellets
+      const arms = 8;
+      for (let a = 0; a < arms; a++) {
+        for (let k = 1; k <= 7; k++) {
+          const angle = (a / arms) * Math.PI * 2 + t * 0.32 + Math.sin(t * 0.7 + k * 0.45) * 0.25;
+          const dist = ((k / 7 + (t * 0.09) % 1) % 1) * baseR * 0.94;
+          const rawX = cx + Math.cos(angle) * dist;
+          const rawY = cy + Math.sin(angle) * dist;
+          const p = applyGraze(rawX, rawY);
+          const alpha = (1 - dist / (baseR * 1.02)) * 0.72;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, k % 2 === 0 ? 3.2 : 2.1, 0, Math.PI * 2);
+          ctx.fillStyle = (a % 2 === 0 ? pal.accent : pal.violet) + alpha.toFixed(2) + ')';
+          ctx.fill();
+        }
+      }
+    }
+
+    function drawSpark(cx, cy, baseR, pal) {
+      drawRingTicks(cx, cy, baseR * 0.94, 48, t * 0.15, pal.gold + '0.24)');
+      drawRingTicks(cx, cy, baseR * 0.56, 24, -t * 0.25, pal.accent + '0.24)');
+
+      // Octagram Hakkero geometry
+      for (let g = 0; g < 2; g++) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(t * 0.12 * (g === 0 ? 1 : -1) + (g * Math.PI) / 4);
+        const r = baseR * 0.62;
+        ctx.beginPath();
+        for (let i = 0; i <= 4; i++) {
+          const a = (i / 4) * Math.PI * 2;
+          const x = Math.cos(a) * r;
+          const y = Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = pal.gold + '0.28)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 8-way star streams
+      const rays = 12;
+      for (let i = 0; i < rays; i++) {
+        const baseAngle = (i / rays) * Math.PI * 2 + t * 0.22;
+        for (let j = 0; j < 9; j++) {
+          const progress = ((j / 9 + t * 0.18) % 1);
+          const dist = progress * baseR * 0.98;
+          const curve = baseAngle + progress * 0.55;
+          const p = applyGraze(cx + Math.cos(curve) * dist, cy + Math.sin(curve) * dist);
+          const alpha = Math.sin(progress * Math.PI) * 0.78;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.8 - progress * 1.1, 0, Math.PI * 2);
+          ctx.fillStyle = (i % 3 === 0 ? pal.gold : pal.accent) + alpha.toFixed(2) + ')';
+          ctx.fill();
+        }
+      }
+    }
+
+    function drawBoundary(cx, cy, baseR, pal) {
+      drawRingTicks(cx, cy, baseR * 0.96, 72, -t * 0.08, pal.violet + '0.24)');
+      const goldenAngle = 2.399963229728653;
+      const count = 130;
+      for (let i = 1; i <= count; i++) {
+        const frac = i / count;
+        const r = Math.sqrt(frac) * baseR * 0.92;
+        const theta = i * goldenAngle + t * 0.28 + Math.sin(t * 0.9 + frac * 5) * 0.16;
+        const p = applyGraze(cx + Math.cos(theta) * r, cy + Math.sin(theta) * r);
+        const alpha = (1 - frac * 0.45) * 0.72;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 1.8 + (1 - frac) * 1.9, 0, Math.PI * 2);
+        ctx.fillStyle = (i % 5 === 0 ? pal.accent : pal.violet) + alpha.toFixed(2) + ')';
+        ctx.fill();
+      }
+    }
+
+    function renderFrame() {
+      ctx.clearRect(0, 0, width, height);
+      const pal = getPalette();
+      const cx = width * 0.5;
+      const cy = height * 0.48;
+      const baseR = Math.min(width, height) * 0.44;
+
+      if (mode === 'seal') drawSeal(cx, cy, baseR, pal);
+      else if (mode === 'spark') drawSpark(cx, cy, baseR, pal);
+      else drawBoundary(cx, cy, baseR, pal);
+    }
+
+    function tick() {
+      if (!paused) {
+        t += 0.016;
+        renderFrame();
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('resize', () => {
+      resize();
+      renderFrame();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+      pointer.active = pointer.y >= 0 && pointer.y <= rect.height;
+    }, { passive: true });
+
+    window.addEventListener('baijiu-theme-change', () => renderFrame());
+
+    window.addEventListener('baijiu-spell-mode', (e) => {
+      if (e.detail && e.detail.mode) {
+        mode = e.detail.mode;
+        renderFrame();
+      }
+      if (e.detail && typeof e.detail.paused === 'boolean') {
+        paused = e.detail.paused;
+        renderFrame();
+      }
+    });
+
+    resize();
+    renderFrame();
+    rafId = requestAnimationFrame(tick);
+  })();
+</script>

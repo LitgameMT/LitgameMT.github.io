@@ -8,12 +8,14 @@ interface Props {
   title?: string;
   description?: string;
   activeNav?: 'home' | 'blog' | 'notes' | 'about';
+  isHeroTop?: boolean;
 }
 
 const {
   title = SITE.title,
   description = SITE.description,
   activeNav = 'home',
+  isHeroTop = false,
 } = Astro.props;
 ---
 
@@ -25,35 +27,111 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('baijiu-theme');
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch {}
+      })();
+    </script>
   </head>
   <body>
-    <header class="site-header" data-pagefind-ignore>
+    <header class={`site-header ${isHeroTop ? 'is-hero-top' : ''}`} id="siteHeader" data-pagefind-ignore>
       <div class="header-inner">
         <a class="brand" href={withBase('')}>
-          <span class="brand-mark">玖</span>
-          <span>白玖 · Notes &amp; Blog</span>
+          <svg class="brand-seal" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.8" />
+            <path d="M16 2 A14 14 0 0 1 16 30 A7 7 0 0 1 16 16 A7 7 0 0 0 16 2 Z" fill="currentColor" opacity="0.92" />
+            <circle cx="16" cy="9" r="2.2" fill="var(--bg)" />
+            <circle cx="16" cy="23" r="2.2" fill="currentColor" />
+          </svg>
+          <span>白玖</span>
+          <span class="brand-sub">// gensokyo.dev</span>
         </a>
 
         <nav class="nav-links" aria-label="主导航">
-          <a class={`nav-link ${activeNav === 'home' ? 'active' : ''}`} href={withBase('')}>首页</a>
-          <a class={`nav-link ${activeNav === 'blog' ? 'active' : ''}`} href={withBase('blog/')}>博客</a>
+          <a class={`nav-link ${activeNav === 'home' ? 'active' : ''}`} href={withBase('')}>主页</a>
+          <a class={`nav-link ${activeNav === 'blog' ? 'active' : ''}`} href={withBase('blog/')}>随笔</a>
           <a class={`nav-link ${activeNav === 'notes' ? 'active' : ''}`} href={withBase('notes/')}>笔记库</a>
           <a class={`nav-link ${activeNav === 'about' ? 'active' : ''}`} href={withBase('about/')}>关于</a>
         </nav>
 
-        <button class="search-trigger" id="openSearchBtn" type="button" aria-label="站内搜索">
-          <span>🔍 搜索笔记与文章</span>
-          <span class="kbd">Ctrl K</span>
-        </button>
+        <div class="header-actions">
+          <button class="icon-btn" id="openSearchBtn" type="button" aria-label="站内搜索">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <span class="search-label-text">搜索</span>
+            <span class="kbd">Ctrl K</span>
+          </button>
+
+          <button class="icon-btn theme-toggle" id="themeToggleBtn" type="button" aria-label="切换昼夜主题" title="切换昼/宵主题">
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
     <slot />
 
     <footer class="site-footer" data-pagefind-ignore>
-      <div>© {new Date().getFullYear()} {SITE.author} · 个人博客与课程笔记库 · 由 Astro &amp; GitHub Pages 驱动</div>
+      <div class="container footer-inner">
+        <span>© {new Date().getFullYear()} {SITE.author} · 博丽和纸与幻想乡技术手记</span>
+        <span>Built with Astro &amp; KaTeX · <a href={SITE.githubUrl} target="_blank" rel="noopener">GitHub</a></span>
+      </div>
     </footer>
 
     <SearchModal />
+
+    <style>
+      html[data-theme='dark'] .icon-sun { display: none; }
+      html:not([data-theme='dark']) .icon-moon { display: none; }
+    </style>
+
+    <script is:inline>
+      (() => {
+        const header = document.getElementById('siteHeader');
+        if (header && header.classList.contains('is-hero-top')) {
+          const onScroll = () => {
+            header.classList.toggle('is-hero-top', window.scrollY < 24);
+          };
+          window.addEventListener('scroll', onScroll, { passive: true });
+          onScroll();
+        }
+
+        const toggleBtn = document.getElementById('themeToggleBtn');
+        toggleBtn?.addEventListener('click', () => {
+          const curr = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          const next = curr === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('baijiu-theme', next); } catch {}
+          window.dispatchEvent(new CustomEvent('baijiu-theme-change', { detail: { theme: next } }));
+
+          const giscusFrame = document.querySelector('iframe.giscus-frame');
+          if (giscusFrame && giscusFrame.contentWindow) {
+            giscusFrame.contentWindow.postMessage(
+              { giscus: { setConfig: { theme: next === 'dark' ? 'dark_dimmed' : 'light' } } },
+              'https://giscus.app'
+            );
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

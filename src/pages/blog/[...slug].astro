@@ -21,18 +21,18 @@ const { Content, headings } = await render(post);
   <main class="container">
     <div class="blog-shell">
       <div style="min-width:0;">
-        <article class="card prose" data-pagefind-body>
-          <div class="post-top-meta no-print">
-            <a href={withBase('blog/')}>← 返回博客列表</a>
-            <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+        <article class="sheet prose" data-pagefind-body>
+          <div class="post-top-meta no-print" data-pagefind-ignore>
+            <a href={withBase('blog/')}>← 返回随笔列表</a>
+            <button type="button" class="btn-outline" onclick="window.print()">打印 / 导出 PDF</button>
           </div>
 
           <h1>{post.data.title}</h1>
-          <div class="article-submeta">
+          <div class="article-submeta" data-pagefind-ignore>
             <span>作者：{SITE.author}</span>
             <span>发布：{post.data.pubDate.toISOString().slice(0, 10)}</span>
             {post.data.tags.map((t) => (
-              <a class="tag-chip" href={withBase(`tags/${encodeURIComponent(t)}/`)}># {t}</a>
+              <a class="tag-link" href={withBase(`tags/${encodeURIComponent(t)}/`)}># {t}</a>
             ))}
           </div>
           <hr />
@@ -52,17 +52,17 @@ const { Content, headings } = await render(post);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
-    font-size: 13.5px;
+    margin-bottom: 18px;
+    font-size: var(--text-sm);
     font-weight: 600;
   }
   .article-submeta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px 14px;
-    font-size: 13.5px;
-    color: var(--text-light);
-    margin-bottom: 10px;
+    gap: 10px 16px;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    margin-bottom: 12px;
   }
 </style>

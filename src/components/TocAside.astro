@@ -36,26 +36,27 @@ const tocItems = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
   .toc-list a {
     display: block;
     padding: 4px 8px;
-    border-radius: 6px;
-    font-size: 12.8px;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
     line-height: 1.45;
-    color: var(--text-muted);
+    color: var(--ink-muted);
     border-left: 2px solid transparent;
+    transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
   }
   .toc-list li.depth-3 a {
     padding-left: 18px;
-    font-size: 12.2px;
-    color: var(--text-light);
+    font-size: 0.8125rem;
+    color: var(--ink-faint);
   }
   .toc-list a:hover {
-    background: #f1f5f9;
-    color: var(--navy);
+    background: var(--surface-soft);
+    color: var(--ink);
   }
   .toc-list a.active {
-    background: #eff6ff;
-    color: var(--navy);
-    font-weight: 600;
-    border-left-color: var(--teal);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    border-left-color: var(--accent);
   }
 </style>
 

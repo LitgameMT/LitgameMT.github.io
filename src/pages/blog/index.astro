@@ -10,38 +10,35 @@ const posts = (await getCollection('blog'))
 const allTags = Array.from(new Set(posts.flatMap((p) => p.data.tags))).sort();
 ---
 
-<BaseLayout title={`博客随笔 · ${SITE.author}`} activeNav="blog">
-  <main class="container">
-    <div class="card" style="margin-bottom: 22px;">
-      <h1 style="margin:0 0 8px;font-size:26px;color:var(--navy);">博客随笔</h1>
-      <p style="margin:0 0 14px;color:var(--text-muted);">
-        记录学习方法、工具链折腾、论文阅读感悟与日常开发随笔。
-      </p>
+<BaseLayout title={`随笔 · ${SITE.author}`} activeNav="blog">
+  <main class="container page-wrap">
+    <header class="page-head">
+      <h1>博客随笔</h1>
+      <p>记录学习方法、工具链折腾、论文阅读感悟与日常开发手记。</p>
       {allTags.length > 0 && (
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <div class="tag-bar">
           {allTags.map((tag) => (
-            <a class="tag-chip" href={withBase(`tags/${encodeURIComponent(tag)}/`)}># {tag}</a>
+            <a class="tag-link" href={withBase(`tags/${encodeURIComponent(tag)}/`)}># {tag}</a>
           ))}
         </div>
       )}
-    </div>
+    </header>
 
-    <div class="blog-list">
+    <div class="post-index">
       {posts.map((post) => (
-        <article class="card blog-item">
-          <div class="blog-meta">
-            <time>{post.data.pubDate.toISOString().slice(0, 10)}</time>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <article class="post-row">
+          <time class="post-date">{post.data.pubDate.toISOString().slice(0, 10)}</time>
+          <div class="post-main">
+            <h2>
+              <a href={withBase(`blog/${post.id}/`)}>{post.data.title}</a>
+            </h2>
+            <p>{post.data.description}</p>
+            <div class="post-tags">
               {post.data.tags.map((t) => (
-                <a class="tag-chip" href={withBase(`tags/${encodeURIComponent(t)}/`)}># {t}</a>
+                <a class="tag-link" href={withBase(`tags/${encodeURIComponent(t)}/`)}># {t}</a>
               ))}
             </div>
           </div>
-          <h2 style="margin:8px 0 8px;font-size:21px;">
-            <a href={withBase(`blog/${post.id}/`)}>{post.data.title}</a>
-          </h2>
-          <p style="margin:0 0 12px;color:var(--text-muted);">{post.data.description}</p>
-          <a class="read-more" href={withBase(`blog/${post.id}/`)}>阅读全文 →</a>
         </article>
       ))}
     </div>
@@ -49,15 +46,74 @@ const allTags = Array.from(new Set(posts.flatMap((p) => p.data.tags))).sort();
 </BaseLayout>
 
 <style>
-  .blog-list { display: grid; gap: 16px; }
-  .blog-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 13px;
-    color: var(--text-light);
-    flex-wrap: wrap;
+  .page-wrap {
+    padding: 40px 0 64px;
   }
-  .read-more { font-size: 14px; font-weight: 700; }
+  .page-head {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .page-head h1 {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .page-head p {
+    margin: 0 0 16px;
+    color: var(--ink-muted);
+    max-width: 60ch;
+  }
+  .tag-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .post-index {
+    display: flex;
+    flex-direction: column;
+  }
+  .post-row {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .post-date {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--ink-faint);
+    padding-top: 4px;
+  }
+  .post-main h2 {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
+    line-height: 1.35;
+  }
+  .post-main h2 a {
+    color: var(--ink);
+  }
+  .post-main h2 a:hover {
+    color: var(--accent);
+  }
+  .post-main p {
+    margin: 0 0 12px;
+    color: var(--ink-muted);
+    max-width: 65ch;
+  }
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  @media (max-width: 720px) {
+    .post-row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
 </style>
