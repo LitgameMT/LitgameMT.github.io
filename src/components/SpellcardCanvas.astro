@@ -235,6 +235,14 @@
       renderFrame();
     });
 
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => {
+        resize();
+        renderFrame();
+      });
+      ro.observe(stage);
+    }
+
     window.addEventListener('mousemove', (e) => {
       const rect = canvas.getBoundingClientRect();
       pointer.x = e.clientX - rect.left;

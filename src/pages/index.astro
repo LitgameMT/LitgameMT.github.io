@@ -55,7 +55,7 @@ const craftProjects = [
   {
     name: '双轨课程知识库',
     meta: 'Astro 5 / KaTeX / Pagefind',
-    desc: '将课堂录音转写、板书推演与定制 SVG 交互讲义收束进同一静态检索结界。',
+    desc: '将课堂录音转写、板书推演与定制 SVG 交互讲义收束进同一静态检索系统。',
     href: withBase('notes/'),
   },
   {
@@ -71,9 +71,9 @@ const craftProjects = [
     href: withBase('notes/numerical-analysis/c1/'),
   },
   {
-    name: '东方几何弹幕引擎',
-    meta: 'Canvas 2D / 极坐标参数方程',
-    desc: '上方实时运行的三套符卡轨迹，使用极坐标玫瑰线与黄金角螺旋离散生成。',
+    name: '极坐标弹幕几何实验',
+    meta: 'Canvas 2D / 参数方程离散',
+    desc: '上方实时运行的三套平面几何轨迹，使用玫瑰线与黄金角螺旋离散生成。',
     href: '#spellcardControls',
   },
 ];
@@ -84,31 +84,31 @@ const craftProjects = [
     <SpellcardCanvas />
 
     <div class="container hero-inner">
-      <h1 class="hero-title">代码、公式与幻想乡的笔记结界</h1>
+      <h1 class="hero-title">代码、公式与工程手记</h1>
       <p class="hero-copy">
-        白玖的个人主页。写工程代码、推导专业公式，也用数学与前端重构东方二次元灵感的空间。
+        白玖的个人主页。记录软件工程实践、专业课程推导，以及一点极坐标几何与交互实验。
       </p>
 
       <div class="hero-action-row">
         <a class="btn-primary" href={withBase('notes/')}>进入课程笔记库 →</a>
       </div>
 
-      <div class="spell-bar" id="spellcardControls" role="group" aria-label="弹幕符卡阵型切换">
-        <div class="segmented" role="tablist" aria-label="选择符卡数学模型">
+      <div class="spell-bar" id="spellcardControls" role="group" aria-label="几何轨迹模型切换">
+        <div class="segmented" role="tablist" aria-label="选择极坐标几何模型">
           <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-spell="seal">
-            灵符「梦想封印」
+            四叶玫瑰
           </button>
           <button type="button" class="seg-btn" role="tab" aria-selected="false" data-spell="spark">
-            恋符「Master Spark」
+            八芒星轨
           </button>
           <button type="button" class="seg-btn" role="tab" aria-selected="false" data-spell="boundary">
-            境符「波与粒的境界」
+            黄金螺旋
           </button>
         </div>
 
         <div class="spell-meta">
           <code id="spellFormula">r = R·cos(4θ)</code>
-          <button type="button" class="spell-pause" id="spellPauseBtn" aria-pressed="false">暂停阵型</button>
+          <button type="button" class="spell-pause" id="spellPauseBtn" aria-pressed="false">暂停</button>
         </div>
       </div>
     </div>
@@ -117,8 +117,8 @@ const craftProjects = [
   <main class="container home-main">
     <section class="home-section">
       <div class="section-header">
-        <h2>技术栈与个人企划</h2>
-        <a href={withBase('about/')}>了解架构细节 →</a>
+        <h2>项目与技术栈</h2>
+        <a href={withBase('about/')}>架构说明 →</a>
       </div>
       <div class="craft-grid">
         {craftProjects.map((item) => (
@@ -135,8 +135,8 @@ const craftProjects = [
 
     <section class="home-section">
       <div class="section-header">
-        <h2>课程笔记结界</h2>
-        <a href={withBase('notes/')}>全部课程目录 →</a>
+        <h2>课程笔记库</h2>
+        <a href={withBase('notes/')}>全部目录 →</a>
       </div>
       <div class="course-index">
         {courseCards.map((c) => (
@@ -199,10 +199,10 @@ const craftProjects = [
     <section class="home-section omikuji-section">
       <div class="omikuji-panel">
         <div class="omikuji-info">
-          <h2>博丽神社 · 程序员御神签</h2>
-          <p id="omikujiResult">点击右侧按钮摇动签筒，抽取今日编码运势与幻想乡幸运符卡。</p>
+          <h2>今日编码宜忌</h2>
+          <p id="omikujiResult">随机抽取一条今日开发提示。</p>
         </div>
-        <button type="button" class="btn-outline omikuji-btn" id="drawOmikujiBtn">摇一摇签筒</button>
+        <button type="button" class="btn-outline omikuji-btn" id="drawOmikujiBtn">抽一条</button>
       </div>
     </section>
   </main>
@@ -229,12 +229,12 @@ const craftProjects = [
   .hero-title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 6vw, 4.6rem);
+    font-size: clamp(2.5rem, 6vw, 4.4rem);
     font-weight: 700;
-    line-height: 1.08;
+    line-height: 1.1;
     letter-spacing: -0.03em;
     color: var(--ink);
-    max-width: 16ch;
+    max-width: 22ch;
   }
   .hero-copy {
     margin: 22px auto 0;
@@ -505,8 +505,29 @@ const craftProjects = [
 
   @media (max-width: 820px) {
     .hero-stage {
-      padding: 118px 0 56px;
+      padding: 108px 0 48px;
       min-height: auto;
+    }
+    .hero-title {
+      font-size: clamp(1.85rem, 7.2vw, 2.5rem);
+      max-width: 14ch;
+    }
+    .hero-copy {
+      font-size: 0.9375rem;
+      margin-top: 14px;
+    }
+    .spell-bar {
+      margin-top: 28px;
+      gap: 10px;
+    }
+    .segmented {
+      flex-wrap: nowrap;
+      max-width: 100%;
+    }
+    .seg-btn {
+      padding: 6px 10px;
+      font-size: 0.8125rem;
+      white-space: nowrap;
     }
     .craft-grid,
     .split-editorial {
@@ -515,10 +536,6 @@ const craftProjects = [
     .editorial-item {
       grid-template-columns: 1fr;
       gap: 4px;
-    }
-    .segmented {
-      flex-wrap: wrap;
-      justify-content: center;
     }
   }
 </style>
@@ -537,7 +554,7 @@ const craftProjects = [
     let isPaused = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (pauseBtn && isPaused) {
-      pauseBtn.textContent = '运行阵型';
+      pauseBtn.textContent = '运行';
       pauseBtn.setAttribute('aria-pressed', 'true');
     }
 
@@ -556,18 +573,18 @@ const craftProjects = [
 
     pauseBtn?.addEventListener('click', () => {
       isPaused = !isPaused;
-      pauseBtn.textContent = isPaused ? '运行阵型' : '暂停阵型';
+      pauseBtn.textContent = isPaused ? '运行' : '暂停';
       pauseBtn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
       window.dispatchEvent(new CustomEvent('baijiu-spell-mode', { detail: { paused: isPaused } }));
     });
 
     const fortunes = [
-      '【大吉 · 灵符「梦想封印」】今日代码一次编译通过，边界条件如博丽大结界般滴水不漏。宜：重构核心模块。',
-      '【大吉 · 恋符「Master Spark」】思路如魔理沙的魔炮般笔直贯通，疑难 Bug 一击清屏。宜：攻克复杂公式推导。',
-      '【中吉 · 境符「波与粒的境界」】在离散与连续之间游刃有余，适合处理数值插值与数据结构优化。宜：整理课程笔记。',
-      '【中吉 · 冻符「Perfect Freeze」】即使遇到阻塞也只需冷静冻结现场，逐行排查即可解冻。宜：写单元测试。',
-      '【小吉 · 幻世「The World」】时间仿佛在调试器断点处静止，耐心单步跟进必能捕获根因。宜：备份与清理临时文件。',
-      '【吉 · 奇术「Misdirection」】别被表象报错误导，真正的问题往往藏在异步回调与环境前缀里。宜：喝杯红茶再看日志。',
+      '【大吉】今日代码一次编译通过，边界条件滴水不漏。宜：重构核心模块。',
+      '【大吉】思路贯通，疑难 Bug 一击定位。宜：攻克复杂公式推导。',
+      '【中吉】在离散与连续之间游刃有余，适合处理数值插值与数据结构优化。',
+      '【中吉】遇到阻塞时冷静冻结现场，逐行排查即可解冻。宜：写单元测试。',
+      '【小吉】在调试器断点处耐心单步跟进，必能捕获根因。宜：清理临时文件。',
+      '【吉】别被表象报错误导，真正的问题往往藏在异步回调与环境变量里。宜：喝杯茶再看日志。',
     ];
 
     const omikujiBtn = document.getElementById('drawOmikujiBtn');

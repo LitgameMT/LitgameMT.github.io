@@ -23,7 +23,7 @@ const {
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
@@ -55,7 +55,7 @@ const {
             <circle cx="16" cy="23" r="2.2" fill="currentColor" />
           </svg>
           <span>白玖</span>
-          <span class="brand-sub">// gensokyo.dev</span>
+          <span class="brand-sub">// dev &amp; notes</span>
         </a>
 
         <nav class="nav-links" aria-label="主导航">
@@ -84,7 +84,22 @@ const {
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
             </svg>
           </button>
+
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="展开导航菜单" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
         </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobileDrawer" hidden>
+        <a class={`mobile-nav-link ${activeNav === 'home' ? 'active' : ''}`} href={withBase('')}>主页</a>
+        <a class={`mobile-nav-link ${activeNav === 'blog' ? 'active' : ''}`} href={withBase('blog/')}>随笔</a>
+        <a class={`mobile-nav-link ${activeNav === 'notes' ? 'active' : ''}`} href={withBase('notes/')}>笔记库</a>
+        <a class={`mobile-nav-link ${activeNav === 'about' ? 'active' : ''}`} href={withBase('about/')}>关于</a>
       </div>
     </header>
 
@@ -92,7 +107,7 @@ const {
 
     <footer class="site-footer" data-pagefind-ignore>
       <div class="container footer-inner">
-        <span>© {new Date().getFullYear()} {SITE.author} · 博丽和纸与幻想乡技术手记</span>
+        <span>© {new Date().getFullYear()} {SITE.author} · 个人博客与课程笔记库</span>
         <span>Built with Astro &amp; KaTeX · <a href={SITE.githubUrl} target="_blank" rel="noopener">GitHub</a></span>
       </div>
     </footer>
@@ -129,6 +144,20 @@ const {
               { giscus: { setConfig: { theme: next === 'dark' ? 'dark_dimmed' : 'light' } } },
               'https://giscus.app'
             );
+          }
+        });
+
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const drawer = document.getElementById('mobileDrawer');
+        menuBtn?.addEventListener('click', () => {
+          if (!drawer) return;
+          const isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
           }
         });
       })();
