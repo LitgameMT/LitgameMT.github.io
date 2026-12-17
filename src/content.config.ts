@@ -29,4 +29,19 @@ const notes = defineCollection({
   }),
 });
 
-export const collections = { blog, notes };
+const transcripts = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/transcripts' }),
+  schema: z.object({
+    title: z.string(),
+    course: z.string(),
+    courseSlug: z.string(),
+    lesson: z.string(),
+    lessonOrder: z.number().default(99),
+    dateLabel: z.string().default(''),
+    teacher: z.string().default(''),
+    summary: z.string().default(''),
+    charCount: z.number().default(0),
+  }),
+});
+
+export const collections = { blog, notes, transcripts };

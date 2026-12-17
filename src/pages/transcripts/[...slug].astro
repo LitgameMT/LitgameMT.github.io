@@ -1,0 +1,91 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TranscriptSidebar from '../../components/TranscriptSidebar.astro';
+import TocAside from '../../components/TocAside.astro';
+import Giscus from '../../components/Giscus.astro';
+import { SITE, withBase } from '../../data/site';
+
+export async function getStaticPaths() {
+  const transcripts = await getCollection('transcripts');
+  return transcripts.map((item) => ({
+    params: { slug: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const { Content, headings } = await render(item);
+---
+
+<BaseLayout
+  title={`${item.data.title} · 原稿备查 · ${SITE.author}`}
+  description={item.data.summary || item.data.title}
+  activeNav="transcripts"
+>
+  <main class="container-wide">
+    <div class="notes-shell">
+      <TranscriptSidebar currentSlug={item.id} currentCourseSlug={item.data.courseSlug} />
+
+      <div style="min-width:0;">
+        <article class="sheet prose" data-pagefind-body>
+          <div class="note-toolbar no-print" data-pagefind-ignore>
+            <div class="breadcrumb">
+              <a href={withBase('transcripts/')}>原稿备查</a>
+              <span>/</span>
+              <a href={withBase(`transcripts/#${item.data.courseSlug}`)}>{item.data.course}</a>
+              <span>/</span>
+              <span>{item.data.lesson}</span>
+            </div>
+            <button type="button" class="btn-outline" onclick="window.print()">打印 / 导出 PDF</button>
+          </div>
+
+          <h1>{item.data.title}</h1>
+
+          <div class="note-meta-bar" data-pagefind-ignore>
+            <span>{item.data.course} · {item.data.lesson}</span>
+            {item.data.teacher && <span>主讲：{item.data.teacher}</span>}
+            {item.data.dateLabel && <span>日期：{item.data.dateLabel}</span>}
+            <span>约 {(item.data.charCount / 1000).toFixed(1)}k 字</span>
+          </div>
+
+          <Content />
+        </article>
+
+        <Giscus />
+      </div>
+
+      <TocAside headings={headings} />
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .note-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-sm);
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+  .note-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    padding: 10px 0 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+</style>

@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NOTES_OUT = ROOT / "src" / "content" / "notes"
+TRANSCRIPTS_OUT = ROOT / "src" / "content" / "transcripts"
 ASSETS_OUT = ROOT / "public" / "note-assets"
 STANDALONE_OUT = ROOT / "public" / "standalone"
 STANDALONE_JSON = ROOT / "src" / "data" / "standalone.json"
@@ -25,6 +26,7 @@ SOURCES = [
         "defaultTeacher": "张婷",
         "tags": ["弹塑性力学", "专业课笔记"],
         "md_dirs": [],
+        "transcript_dirs": [Path(r"g:\ai-study\弹塑性力学\原稿")],
         "asset_dirs": [],
         "html_dir": Path(r"g:\ai-study\弹塑性力学\笔记"),
         "standalone": [
@@ -48,6 +50,16 @@ SOURCES = [
                 "summary": "课前C1要点回顾、弹性力学五大基本假定、几何方程与刚体位移、斜方向应变与45°应变花、平衡微分方程与剪应力互等、广义胡克定律。",
                 "mode": "article",
             },
+            {
+                "src": Path(r"g:\ai-study\弹塑性力学\笔记\C3-两类平面问题、边界条件与按位移求解.html"),
+                "slug": "c3-plane-problems",
+                "lesson": "第 3 次课 (C3)",
+                "lessonOrder": 3,
+                "dateLabel": "12-16",
+                "title": "两类平面问题、边界条件与按位移求解",
+                "summary": "平面应力与平面应变问题、物理方程与弹性常数转换、三类边界条件与例题、圣维南原理与按位移求解（位移法）。",
+                "mode": "article",
+            },
         ],
     },
     {
@@ -56,6 +68,7 @@ SOURCES = [
         "defaultTeacher": "洪倩颖",
         "tags": ["数值分析", "数学推导"],
         "md_dirs": [Path(r"g:\ai-study\数值分析\教材+练习\课程笔记")],
+        "transcript_dirs": [Path(r"G:\workai\数值分析\原稿")],
         "asset_dirs": [Path(r"G:\workai\数值分析\笔记\assets")],
         "standalone": [
             {
@@ -76,6 +89,7 @@ SOURCES = [
         "defaultTeacher": "张健智",
         "tags": ["地质灾害", "岩爆预测", "科研方法论"],
         "md_dirs": [Path(r"g:\ai-study\地质灾害与防治\笔记")],
+        "transcript_dirs": [Path(r"g:\ai-study\地质灾害与防治\原稿")],
         "asset_dirs": [],
         "standalone": [],
     },
@@ -85,6 +99,7 @@ SOURCES = [
         "defaultTeacher": "胡建华 / 喻智 等",
         "tags": ["采矿前沿", "智能采矿"],
         "md_dirs": [Path(r"G:\workai\采矿前沿\笔记")],
+        "transcript_dirs": [Path(r"G:\workai\采矿前沿\原稿")],
         "asset_dirs": [],
         "standalone": [],
     },
@@ -94,6 +109,7 @@ SOURCES = [
         "defaultTeacher": "思政专题",
         "tags": ["新中特", "专题笔记"],
         "md_dirs": [Path(r"G:\workai\新中特\笔记")],
+        "transcript_dirs": [Path(r"G:\workai\新中特\原稿")],
         "asset_dirs": [],
         "standalone": [],
     },
@@ -342,10 +358,26 @@ def parse_html_meta(html_file: Path, raw_html: str) -> dict:
     }
 
 
+def parse_transcript_meta(filename: str):
+    m = re.match(r"^(\d+\.\d+)\s*C(\d+).*\.md$", filename, re.I)
+    if m:
+        date_str = m.group(1).replace(".", "-")
+        num = int(m.group(2))
+        return f"C{num}", num, date_str
+    m2 = re.match(r"^C(\d+).*\.md$", filename, re.I)
+    if m2:
+        num = int(m2.group(1))
+        return f"C{num}", num, ""
+    return Path(filename).stem, 99, ""
+
+
 def main():
     if NOTES_OUT.exists():
         shutil.rmtree(NOTES_OUT)
     NOTES_OUT.mkdir(parents=True, exist_ok=True)
+    if TRANSCRIPTS_OUT.exists():
+        shutil.rmtree(TRANSCRIPTS_OUT)
+    TRANSCRIPTS_OUT.mkdir(parents=True, exist_ok=True)
     if ASSETS_OUT.exists():
         shutil.rmtree(ASSETS_OUT)
     ASSETS_OUT.mkdir(parents=True, exist_ok=True)
@@ -355,6 +387,7 @@ def main():
 
     standalone_entries = []
     md_count = 0
+    tr_count = 0
 
     for cfg in SOURCES:
         c_slug = cfg["courseSlug"]
@@ -449,11 +482,61 @@ def main():
             })
             print(f"[HTML] {c_name} | {src.name} -> {out_file.relative_to(ROOT)}")
 
+        # 3. 教师课堂原稿（仅导入校对后的 *.md，排除原始语音转写 .txt 与组会）
+        tr_out_dir = TRANSCRIPTS_OUT / c_slug
+        tr_out_dir.mkdir(parents=True, exist_ok=True)
+        for tr_dir in cfg.get("transcript_dirs", []):
+            if not tr_dir.exists():
+                continue
+            for tr_file in sorted(tr_dir.glob("*.md")):
+                raw = tr_file.read_text(encoding="utf-8-sig", errors="replace")
+                raw = sanitize_text(raw)
+                lesson_label, lesson_order, date_label = parse_transcript_meta(tr_file.name)
+                lines = raw.splitlines()
+                if lines and lines[0].startswith("# "):
+                    title = f"{c_name} {lesson_label} · {lines[0][2:].strip()}"
+                    body = "\n".join(lines[1:]).lstrip()
+                else:
+                    title = f"{c_name} {lesson_label} · 教师课堂原稿"
+                    body = raw
+
+                # 防止原稿里出现同课程同课次前缀重复
+                if lines and lines[0].startswith("# ") and c_name in lines[0]:
+                    title = lines[0][2:].strip()
+                    if lesson_label not in title:
+                        title = f"{lesson_label} · {title}"
+
+                teacher = extract_teacher(raw, cfg["defaultTeacher"])
+                summary = extract_summary(body)
+                body = copy_note_images(body, tr_dir, cfg["asset_dirs"], c_slug)
+                body = normalize_inline_math(body)
+                char_count = len(re.sub(r"\s+", "", body))
+
+                slug_name = f"c{lesson_order}" if lesson_order < 99 else tr_file.stem.lower().replace(" ", "-")
+                frontmatter = "\n".join([
+                    "---",
+                    f"title: {yaml_escape(title)}",
+                    f"course: {yaml_escape(c_name)}",
+                    f"courseSlug: {yaml_escape(c_slug)}",
+                    f"lesson: {yaml_escape(lesson_label)}",
+                    f"lessonOrder: {lesson_order}",
+                    f"dateLabel: {yaml_escape(date_label)}",
+                    f"teacher: {yaml_escape(teacher)}",
+                    f"summary: {yaml_escape(summary)}",
+                    f"charCount: {char_count}",
+                    "---",
+                    "",
+                ])
+                out_path = tr_out_dir / f"{slug_name}.md"
+                out_path.write_text(frontmatter + body.rstrip() + "\n", encoding="utf-8")
+                tr_count += 1
+                print(f"[TR] {c_name} | {tr_file.name} -> {out_path.relative_to(ROOT)}")
+
     STANDALONE_JSON.write_text(
         json.dumps(standalone_entries, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"\n完成！共导入 {md_count} 篇 Markdown 笔记 + {len(standalone_entries)} 篇独立 HTML 讲义。")
+    print(f"\n完成！共导入 {md_count} 篇 Markdown 笔记 + {len(standalone_entries)} 篇独立 HTML 讲义 + {tr_count} 份教师原稿。")
 
 
 if __name__ == "__main__":

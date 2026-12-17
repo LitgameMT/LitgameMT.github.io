@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="《弹塑性力学》第3次课：两类平面问题（平面应力与平面应变）、物理方程与参数转换、三类边界条件与例题、圣维南原理与按位移求解（位移法）课堂笔记。" />
+  <title>弹塑性力学 C3：两类平面问题、边界条件与按位移求解 — 课堂笔记</title>
+
+  <!-- Inter & Noto Sans SC 字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX 数学公式渲染 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --navy: #142d52;
+      --navy-mid: #1e4278;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --crimson: #b91c1c;
+      --crimson-soft: #fef2f2;
+      --crimson-border: #fecaca;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.78;
+      font-size: 15.5px;
+      overflow-x: hidden;
+    }
+
+    /* 主体两栏布局 */
+    .layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      gap: 28px;
+      padding: 24px 24px 64px;
+    }
+
+    /* 左侧粘性目录 */
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 8px 12px;
+    }
+
+    .sidebar-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-light);
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .print-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+    }
+
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc li {
+      margin: 2px 0;
+    }
+
+    .toc a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      line-height: 1.45;
+      border-left: 3px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .toc a:hover {
+      background: #f1f5f9;
+      color: var(--navy);
+    }
+
+    .toc a.active {
+      background: #eff6ff;
+      color: var(--navy);
+      font-weight: 700;
+      border-left-color: var(--navy);
+    }
+
+    .toc .toc-sub a {
+      padding-left: 22px;
+      font-size: 12.8px;
+      color: var(--text-light);
+    }
+
+    .toc .toc-sub a.active {
+      color: var(--navy-mid);
+      background: #f0f9ff;
+      border-left-color: var(--teal);
+    }
+
+    /* 右侧主内容区 */
+    .main {
+      min-width: 0;
+      width: 100%;
+    }
+
+    /* 课程 Hero 头图 */
+    .hero {
+      background: linear-gradient(135deg, #0f2342 0%, #1c3d6e 55%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 32px 36px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(15, 35, 66, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -48px;
+      top: -48px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      font-size: 14.8px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 68ch;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.94);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 14px;
+    }
+
+    .hero-meta span strong {
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    /* 内容卡片 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 30px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 20.5px;
+      font-weight: 800;
+      color: var(--navy);
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      margin: 24px 0 12px;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--navy-mid);
+      padding-left: 11px;
+      border-left: 4px solid var(--teal);
+    }
+
+    h4 {
+      margin: 18px 0 8px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    p {
+      margin: 8px 0 12px;
+    }
+
+    ul, ol {
+      margin: 8px 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    /* 提示框与公式框 */
+    .callout {
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0 18px;
+      border-left: 4px solid var(--navy);
+      background: var(--surface-subtle);
+      font-size: 14.5px;
+    }
+
+    .callout.teal {
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      border-left: 4px solid var(--teal);
+    }
+
+    .callout.amber {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+    }
+
+    .callout.indigo {
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      border-left: 4px solid var(--indigo);
+    }
+
+    .callout.crimson {
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+      border-left: 4px solid var(--crimson);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .callout.teal .callout-title { color: var(--teal); }
+    .callout.amber .callout-title { color: var(--amber); }
+    .callout.indigo .callout-title { color: var(--indigo); }
+    .callout.crimson .callout-title { color: var(--crimson); }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--indigo);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0 16px;
+      overflow-x: auto;
+    }
+
+    .formula-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .footnote {
+      font-size: 12.8px;
+      color: var(--text-light);
+      border-top: 1px dashed var(--border-strong);
+      margin-top: 10px;
+      padding-top: 8px;
+      line-height: 1.6;
+    }
+
+    /* 表格样式 */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: #ffffff;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 13px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.62;
+    }
+
+    th {
+      background: #eff6ff;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #fafcff;
+    }
+
+    /* SVG 图示容器 */
+    .figure-box {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 16px 16px 12px;
+      margin: 18px 0 22px;
+      text-align: center;
+    }
+
+    .figure-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .figure-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-light);
+      line-height: 1.55;
+    }
+
+    .figure-caption strong {
+      color: var(--navy);
+    }
+
+    /* 重点考点列表 */
+    .exam-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .exam-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .exam-num {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ea580c;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 28px;
+      line-height: 1.6;
+    }
+
+    /* 移动端与平板响应式适配 */
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 14px 14px 48px;
+        gap: 18px;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+
+      .card {
+        padding: 20px 18px;
+      }
+
+      .hero {
+        padding: 24px 20px;
+      }
+
+      .hero h1 {
+        font-size: 22px;
+      }
+    }
+
+    /* 打印友好样式 */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .sidebar,
+      .print-btn {
+        display: none !important;
+      }
+
+      .layout {
+        display: block;
+        max-width: 100%;
+        padding: 0;
+        gap: 0;
+      }
+
+      .hero {
+        background: #142d52 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        box-shadow: none;
+        padding: 20px 24px;
+        margin-bottom: 16px;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        padding: 18px 20px;
+        margin-bottom: 16px;
+        break-inside: avoid-page;
+      }
+
+      .figure-box,
+      .formula-box,
+      .callout,
+      .exam-item,
+      .table-wrap {
+        break-inside: avoid;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- injected by sync-notes.py -->
+<style>
+  .baijiu-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .baijiu-top-bar a {
+    color: #16325c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .baijiu-top-bar a:hover { color: #0f766e; }
+  .baijiu-print-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .baijiu-print-btn:hover { border-color: #16325c; color: #16325c; }
+  @media print { .baijiu-top-bar { display: none !important; } }
+</style>
+<div class="baijiu-top-bar" data-pagefind-ignore>
+  <a href="../../notes/">← 返回白玖课程笔记库</a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span style="font-size:12.5px;color:#64748b;">独立交互 HTML 讲义</span>
+    <button type="button" class="baijiu-print-btn" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+  </div>
+</div>
+
+  <div class="layout">
+    <!-- 左侧粘性目录 -->
+    <aside class="sidebar" aria-label="课程目录">
+      <div class="sidebar-header">
+        <span class="sidebar-title">本节目录</span>
+        <button type="button" class="print-btn" onclick="window.print()" title="打印或导出 PDF">打印讲义</button>
+      </div>
+      <ul class="toc" id="toc">
+        <li><a href="#sec-overview">一、课堂概要与课前回顾</a></li>
+        <li><a href="#sec-detail">二、知识点详解与例题</a></li>
+        <li class="toc-sub"><a href="#sec-2-1">2.1 平面应力问题（薄板）</a></li>
+        <li class="toc-sub"><a href="#sec-2-2">2.2 平面应变问题（柱体）</a></li>
+        <li class="toc-sub"><a href="#sec-2-3">2.3 物理方程与常数转换</a></li>
+        <li class="toc-sub"><a href="#sec-2-4">2.4 三类边界条件与例题</a></li>
+        <li class="toc-sub"><a href="#sec-2-5">2.5 圣维南原理与水坝例题</a></li>
+        <li class="toc-sub"><a href="#sec-2-6">2.6 按位移求解（位移法）</a></li>
+        <li><a href="#sec-exam">三、重点与考点</a></li>
+        <li><a href="#sec-todo">四、课后待办与下节预告</a></li>
+      </ul>
+    </aside>
+
+    <!-- 右侧主内容 -->
+    <main data-pagefind-body class="main">
+      <header class="hero">
+        <div class="hero-kicker">弹塑性力学 · 第 3 次课课堂整理</div>
+        <h1>《弹塑性力学》第 3 次课：两类平面问题、边界条件与按位移求解</h1>
+        <p class="hero-sub">
+          基于课堂转写校对稿（C3P1 + C3P2）与教学课件（P82–P112）整理，系统梳理两类平面问题判别与物理方程转换、三类边界条件及典型算例、圣维南原理与位移法求解过程。
+        </p>
+        <div class="hero-meta">
+          <span><strong>授课教师：</strong>张婷</span>
+          <span><strong>上课日期：</strong>2026-12-16</span>
+          <span><strong>笔记整理：</strong>白玖</span>
+          <span><strong>课件范围：</strong>P82–P112</span>
+        </div>
+      </header>
+
+      <!-- 一、课堂概要与课前回顾 -->
+      <section class="card" id="sec-overview">
+        <h2><span class="sec-badge">01</span>一、课堂概要与课前回顾</h2>
+        <p>
+          本次课围绕<strong>平面问题</strong>展开，重点解决两个核心问题：<strong>三维弹性力学问题在什么条件下可以简化为二维平面问题</strong>，以及<strong>在给定边界条件下如何求解平面问题</strong>。张婷老师首先对比了<strong>平面应力问题</strong>与<strong>平面应变问题</strong>的几何、受力和变形/应力特征，推导出各自的物理方程与弹性常数转换关系；接着梳理了平面问题 <strong>8 个未知量与 8 个基本方程</strong>的闭环，讲解了<strong>位移、应力、混合三类边界条件</strong>及<strong>圣维南原理</strong>；最后引入<strong>按位移求解（位移法）</strong>的消元思路，并通过一维杆件算例演示了位移法的具体求解步骤。
+        </p>
+
+        <div class="callout teal">
+          <div class="callout-title">课前回顾要点（三维到二维的过渡与提问）</div>
+          <ul style="margin: 0;">
+            <li><strong>三维几何方程（6 式）</strong>：在平面 3 式（$\varepsilon_x, \varepsilon_y, \gamma_{xy}$）之外，补充 $z$ 向线应变 $\varepsilon_z = \frac{\partial w}{\partial z}$ 及两个切应变 $\gamma_{yz} = \frac{\partial w}{\partial y} + \frac{\partial v}{\partial z}$、$\gamma_{zx} = \frac{\partial u}{\partial z} + \frac{\partial w}{\partial x}$。</li>
+            <li><strong>平衡微分方程记忆规律</strong>：考察某方向（如 $x$ 方向）平衡时，对应应力分量第二个下标均为 $x$（$\sigma_x, \tau_{yx}, \tau_{zx}$），分别对所在面法线方向求偏导，加上体力 $X$ 等于 $0$。</li>
+            <li><strong>本节引出的问题</strong>：平衡方程与几何方程退化到二维相对直接，但广义胡克定律（物理方程）无法直接“盲删”分量，必须先区分“平面应力”与“平面应变”。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 二、知识点详解与例题 -->
+      <section class="card" id="sec-detail">
+        <h2><span class="sec-badge">02</span>二、知识点详解与例题</h2>
+
+        <!-- 2.1 平面应力问题 -->
+        <h3 id="sec-2-1">2.1 平面应力问题（薄板问题）</h3>
+        <p>
+          将三维物体简化为<strong>平面应力问题</strong>，需同时满足尺寸（几何）与受力两方面的特征：
+        </p>
+        <ul>
+          <li><strong>尺寸（几何）特征</strong>：一个方向（厚度方向 $z$）的尺寸比另外两个方向（$x, y$）小得多（$t \ll a,\; t \ll b$），即<strong>薄板</strong>，且平面尺寸沿厚度方向不发生变化。</li>
+          <li><strong>受力特征</strong>：外力（体力、面力）和约束仅<strong>平行于板面作用</strong>，且沿厚度方向（$z$ 方向）不发生变化。</li>
+        </ul>
+
+        <div class="callout amber">
+          <div class="callout-title">课堂辨析：薄板“平放”与“立起”</div>
+          以一张薄板（如纸张或薄平板）为例：若将其<strong>平放</strong>在桌面上，重力和支持力均<strong>垂直于板面</strong>，不符合“外力和约束仅平行于板面作用”，因此<strong>不属于</strong>平面应力问题；只有将其<strong>立起来</strong>，外力和约束平行于板面时，才满足平面应力问题的特征。
+        </div>
+
+        <p>
+          <strong>应力特征推导</strong>：以板的中面为 $xy$ 平面，垂直于中面的直线为 $z$ 轴。由于两个板面（$z = \pm \frac{t}{2}$）不受力，板面处有 $(\sigma_z)_{z=\pm t/2} = (\tau_{zx})_{z=\pm t/2} = (\tau_{zy})_{z=\pm t/2} = 0$。因板很薄且外力沿 $z$ 方向不变，可认为<strong>整个薄板各点</strong>均满足：
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-label">平面应力问题应力特征</div>
+          $$\sigma_z = 0, \qquad \tau_{zx} = \tau_{xz} = 0, \qquad \tau_{zy} = \tau_{yz} = 0$$
+          <div class="footnote">由剪应力互等定理 $\tau_{xy}=\tau_{yx}$，平面应力问题只有 <strong>3 个独立非零应力分量</strong> $\sigma_x(x,y),\; \sigma_y(x,y),\; \tau_{xy}(x,y)$，且均与 $z$ 无关。</div>
+        </div>
+
+        <!-- 2.2 平面应变问题 -->
+        <h3 id="sec-2-2">2.2 平面应变问题（无限长柱体问题）</h3>
+        <p>
+          <strong>平面应变问题</strong>同样从几何特征与外力特征两方面界定：
+        </p>
+        <ul>
+          <li><strong>几何特征</strong>：一个方向（长度方向 $z$）的尺寸比另外两个方向大得多，且沿长度方向几何形状和尺寸不变化，可近似看作<strong>无限长等截面柱体</strong>（如重力坝、滚柱、厚壁圆筒、煤矿巷道、挡土墙）。</li>
+          <li><strong>受力特征</strong>：外力（体力、面力）和约束均<strong>平行于横截面作用</strong>，且沿长度方向 $z$ 不发生变化（与平面应力问题的受力特征本质相同，两类问题最大差别在于<strong>几何形状</strong>）。</li>
+        </ul>
+
+        <p>
+          <strong>变形（应变）特征推导</strong>：由于物体近似无限长，任意一个 $xy$ 横截面均可看作<strong>对称面</strong>。根据对称性，各质点在 $z$ 方向的位移恒为零（$w \equiv 0$），所有质点只在 $xy$ 平面内移动，沿 $z$ 方向无变化率，且与 $z$ 轴垂直的线段变形后仍与 $z$ 轴垂直，直角改变量为零：
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-label">平面应变问题应变特征</div>
+          $$\varepsilon_z = \frac{\partial w}{\partial z} \equiv 0, \qquad \gamma_{zy} = \gamma_{yz} \equiv 0, \qquad \gamma_{zx} = \gamma_{xz} \equiv 0$$
+          <div class="footnote">非零独立应变分量只有 <strong>3 个</strong>：$\varepsilon_x(x,y),\; \varepsilon_y(x,y),\; \gamma_{xy}(x,y)$。但因 $z$ 向受约束不准变形，<strong>$\sigma_z = \mu(\sigma_x+\sigma_y) \neq 0$</strong>。</div>
+        </div>
+
+        <!-- SVG 图示 1：两类平面问题与判别 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 250" width="860" height="250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="平面应力问题、平面应变问题与非平面问题对比示意图">
+            <defs>
+              <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+              </marker>
+              <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+              </marker>
+              <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+              </marker>
+            </defs>
+
+            <!-- 左卡片：平面应力 -->
+            <rect x="16" y="16" width="260" height="218" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="146" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#142d52">(a) 平面应力问题</text>
+            <text x="146" y="62" text-anchor="middle" font-size="12" fill="#475569">薄板（t ≪ a, b），力平行板面</text>
+            <polygon points="82,92 196,92 214,158 100,158" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" />
+            <polygon points="196,92 204,96 222,162 214,158" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
+            <line x1="196" y1="125" x2="236" y2="125" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)" />
+            <line x1="82" y1="125" x2="44" y2="125" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)" />
+            <text x="146" y="190" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">σz = 0，但 εz ≠ 0</text>
+            <text x="146" y="212" text-anchor="middle" font-size="11.5" fill="#64748b">例：立放薄板、受径向力薄圆环</text>
+
+            <!-- 中卡片：平面应变 -->
+            <rect x="300" y="16" width="260" height="218" rx="10" fill="#f0fdfa" stroke="#99f6e4" />
+            <text x="430" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">(b) 平面应变问题</text>
+            <text x="430" y="62" text-anchor="middle" font-size="12" fill="#475569">无限长柱体，力平行截面且 z 不变</text>
+            <rect x="364" y="92" width="66" height="66" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+            <polygon points="430,92 504,92 504,158 430,158" fill="#99f6e4" fill-opacity="0.55" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="4,3" />
+            <line x1="397" y1="74" x2="397" y2="90" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-dark)" />
+            <line x1="397" y1="176" x2="397" y2="160" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-dark)" />
+            <text x="430" y="190" text-anchor="middle" font-size="12.5" font-weight="700" fill="#142d52">εz = 0，但 σz ≠ 0</text>
+            <text x="430" y="212" text-anchor="middle" font-size="11.5" fill="#64748b">例：重力坝、挡土墙、长圆筒</text>
+
+            <!-- 右卡片：非平面问题 -->
+            <rect x="584" y="16" width="260" height="218" rx="10" fill="#fffbeb" stroke="#fde68a" />
+            <text x="714" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#b45309">(c) 非平面问题判别</text>
+            <text x="714" y="62" text-anchor="middle" font-size="12" fill="#475569">外力/约束沿 z 变化或垂直板面</text>
+            <rect x="646" y="92" width="136" height="64" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+            <line x1="668" y1="74" x2="668" y2="90" stroke="#b45309" stroke-width="1.5" marker-end="url(#arr-amber)" />
+            <line x1="714" y1="72" x2="714" y2="90" stroke="#b45309" stroke-width="2" marker-end="url(#arr-amber)" />
+            <line x1="760" y1="70" x2="760" y2="90" stroke="#b45309" stroke-width="2.5" marker-end="url(#arr-amber)" />
+            <text x="714" y="190" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">不能简化为平面问题</text>
+            <text x="714" y="212" text-anchor="middle" font-size="11.5" fill="#64748b">例：薄板平放受重力、变荷载 q(z)</text>
+          </svg>
+          <div class="figure-caption">
+            <strong>图 1：</strong>平面应力问题（薄板）、平面应变问题（无限长柱体）与非平面情形对比（对应课件 P82–P86）。图内各标注与箭头均留有充足安全边距。
+          </div>
+        </div>
+
+        <!-- 2.3 物理方程与常数转换 -->
+        <h3 id="sec-2-3">2.3 两类平面问题对比与物理方程转换</h3>
+        <p>
+          平面应力问题与平面应变问题的<strong>平衡微分方程</strong>和<strong>几何方程</strong>完全相同，<strong>唯一不同的是物理方程（本构方程）</strong>。将各自特征代入三维广义胡克定律，可得两类问题的物理方程及材料弹性常数的互换规则：
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 19%;">对比项目</th>
+                <th style="width: 40.5%;">平面应力问题（薄板）</th>
+                <th style="width: 40.5%;">平面应变问题（无限长柱体）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>几何特征</strong></td>
+                <td>厚度方向尺寸远小于平面尺寸（$t \ll a, b$）</td>
+                <td>长度方向（$z$）远大于截面尺寸，近似无限长</td>
+              </tr>
+              <tr>
+                <td><strong>受力特征</strong></td>
+                <td colspan="2" style="text-align: center;">外力（体力、面力）与约束均平行于 $xy$ 平面，且沿 $z$ 方向不发生变化</td>
+              </tr>
+              <tr>
+                <td><strong>基本方程一致性</strong></td>
+                <td colspan="2" style="text-align: center;"><strong>平衡微分方程</strong>（2 式）与<strong>几何方程</strong>（3 式）完全相同，仅<strong>物理方程</strong>不同</td>
+              </tr>
+              <tr>
+                <td><strong>零分量与非零分量</strong></td>
+                <td>$\sigma_z=\tau_{zx}=\tau_{zy}=0$；<br/>$\varepsilon_z = -\dfrac{\mu}{E}(\sigma_x+\sigma_y) \neq 0$</td>
+                <td>$\varepsilon_z=\gamma_{zx}=\gamma_{zy}=0$；<br/>$\sigma_z = \mu(\sigma_x+\sigma_y) \neq 0$</td>
+              </tr>
+              <tr>
+                <td><strong>物理方程（应变表征）</strong></td>
+                <td>
+                  $\varepsilon_x = \dfrac{1}{E}(\sigma_x - \mu\sigma_y)$<br/>
+                  $\varepsilon_y = \dfrac{1}{E}(\sigma_y - \mu\sigma_x)$<br/>
+                  $\gamma_{xy} = \dfrac{2(1+\mu)}{E}\tau_{xy}$
+                </td>
+                <td>
+                  $\varepsilon_x = \dfrac{1-\mu^2}{E}\left(\sigma_x - \dfrac{\mu}{1-\mu}\sigma_y\right)$<br/>
+                  $\varepsilon_y = \dfrac{1-\mu^2}{E}\left(\sigma_y - \dfrac{\mu}{1-\mu}\sigma_x\right)$<br/>
+                  $\gamma_{xy} = \dfrac{2(1+\mu)}{E}\tau_{xy}$
+                </td>
+              </tr>
+              <tr>
+                <td><strong>物理方程（应力表征）</strong></td>
+                <td>
+                  $\sigma_x = \dfrac{E}{1-\mu^2}(\varepsilon_x + \mu\varepsilon_y)$<br/>
+                  $\sigma_y = \dfrac{E}{1-\mu^2}(\varepsilon_y + \mu\varepsilon_x)$<br/>
+                  $\tau_{xy} = \dfrac{E}{2(1+\mu)}\gamma_{xy}$
+                </td>
+                <td>
+                  将右侧“平面应力 → 平面应变”弹性常数代入左式即可得到
+                </td>
+              </tr>
+              <tr>
+                <td><strong>弹性常数转换</strong></td>
+                <td><strong>转为平面应变</strong>：<br/>$E \longrightarrow \dfrac{E}{1-\mu^2},\quad \mu \longrightarrow \dfrac{\mu}{1-\mu}$</td>
+                <td><strong>转为平面应力</strong>：<br/>$E \longrightarrow \dfrac{E(1+2\mu)}{(1+\mu)^2},\quad \mu \longrightarrow \dfrac{\mu}{1+\mu}$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2.4 三类边界条件与例题 -->
+        <h3 id="sec-2-4">2.4 平面问题基本方程与三类边界条件</h3>
+        <p>
+          弹性力学平面问题共有 <strong>8 个未知量</strong>（$\sigma_x, \sigma_y, \tau_{xy}, \varepsilon_x, \varepsilon_y, \gamma_{xy}, u, v$）与 <strong>8 个基本方程</strong>（平衡方程 2 个 + 几何方程 3 个 + 物理方程 3 个）。由于控制方程为偏微分方程组，求解时必须引入<strong>边界条件</strong>才能得到确定解。
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-label">位移边界条件与应力边界条件</div>
+          $$\text{位移边界：}\begin{cases} u_s = \overline{u} \\ v_s = \overline{v} \end{cases} \qquad\qquad \text{应力边界：}\begin{cases} l(\sigma_x)_s + m(\tau_{xy})_s = \overline{X} \\ m(\sigma_y)_s + l(\tau_{xy})_s = \overline{Y} \end{cases}$$
+          <div class="footnote">
+            式中 $l = \cos(N, x),\; m = \cos(N, y)$ 为边界<strong>外法线方向</strong> $N$ 的方向余弦；$(\overline{X}, \overline{Y})$ 为外表面已知面力分量。<strong>面力</strong>作用于物体外表面（量纲 $\text{N/m}^2$），<strong>应力</strong>作用于物体内部；无外力也无约束的<strong>自由边界</strong>属于 $\overline{X}=\overline{Y}=0$ 的应力边界，必须写出。
+          </div>
+        </div>
+
+        <!-- SVG 图示 2：斜边界微元与例1/例2边界条件 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 250" width="860" height="250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="应力边界斜微元体平衡与例1矩形悬臂梁边界条件示意图">
+            <defs>
+              <marker id="arr-b2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+              </marker>
+              <marker id="arr-r2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#be185d" />
+              </marker>
+              <marker id="arr-c2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0e7490" />
+              </marker>
+            </defs>
+
+            <!-- 左侧：斜边界微元平衡 -->
+            <rect x="16" y="16" width="396" height="218" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="214" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#142d52">应力边界微元体平衡（外法线 N 与面力 X̄, Ȳ）</text>
+            <polygon points="122,82 264,82 122,192" fill="#e0f2fe" stroke="#1d4ed8" stroke-width="2.2" />
+            <text x="108" y="78" font-size="12.5" font-weight="700" fill="#142d52">P</text>
+            <text x="270" y="78" font-size="12.5" font-weight="700" fill="#142d52">A</text>
+            <text x="108" y="204" font-size="12.5" font-weight="700" fill="#142d52">B</text>
+
+            <!-- 边界中点外法线与面力 -->
+            <line x1="193" y1="137" x2="254" y2="184" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr-b2)" />
+            <text x="262" y="194" font-size="12" font-weight="700" fill="#1e293b">N(l, m)</text>
+            <line x1="193" y1="137" x2="266" y2="137" stroke="#be185d" stroke-width="2.2" marker-end="url(#arr-r2)" />
+            <text x="274" y="141" font-size="12.5" font-weight="700" fill="#be185d">X̄</text>
+            <line x1="193" y1="137" x2="193" y2="202" stroke="#be185d" stroke-width="2.2" marker-end="url(#arr-r2)" />
+            <text x="175" y="214" font-size="12.5" font-weight="700" fill="#be185d">Ȳ</text>
+
+            <!-- 内部应力 -->
+            <line x1="122" y1="137" x2="72" y2="137" stroke="#0e7490" stroke-width="2" marker-end="url(#arr-c2)" />
+            <text x="46" y="141" font-size="12.5" font-weight="700" fill="#0e7490">σx</text>
+            <line x1="193" y1="82" x2="193" y2="56" stroke="#0e7490" stroke-width="2" marker-end="url(#arr-c2)" />
+            <text x="203" y="68" font-size="12.5" font-weight="700" fill="#0e7490">σy</text>
+
+            <!-- 右侧：例1 悬臂梁示意图 -->
+            <rect x="432" y="16" width="412" height="218" rx="10" fill="#f0fdfa" stroke="#99f6e4" />
+            <text x="638" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">例 1：矩形悬臂梁（y ∈ [-h, +h]，x ∈ [0, a]）</text>
+
+            <!-- 固定端 x = 0 -->
+            <line x1="494" y1="78" x2="494" y2="184" stroke="#1e293b" stroke-width="3" />
+            <rect x="494" y="96" width="236" height="68" fill="#3b82f6" fill-opacity="0.22" stroke="#1d4ed8" stroke-width="2" />
+
+            <!-- 上端均布荷载 q -->
+            <text x="612" y="74" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">均布荷载 q（y = -h, m = -1）</text>
+            <line x1="518" y1="78" x2="518" y2="94" stroke="#b45309" stroke-width="2" marker-end="url(#arr-amber)" />
+            <line x1="565" y1="78" x2="565" y2="94" stroke="#b45309" stroke-width="2" marker-end="url(#arr-amber)" />
+            <line x1="612" y1="78" x2="612" y2="94" stroke="#b45309" stroke-width="2" marker-end="url(#arr-amber)" />
+            <line x1="659" y1="78" x2="659" y2="94" stroke="#b45309" stroke-width="2" marker-end="url(#arr-amber)" />
+            <line x1="706" y1="78" x2="706" y2="94" stroke="#b45309" stroke-width="2" marker-end="url(#arr-amber)" />
+
+            <text x="488" y="134" text-anchor="end" font-size="11.5" font-weight="700" fill="#b91c1c">us=vs=0</text>
+            <text x="738" y="128" font-size="11.5" font-weight="700" fill="#0f766e">自由边</text>
+            <text x="738" y="144" font-size="11.5" fill="#0f766e">σx=τxy=0</text>
+            <text x="612" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">下自由边（y = +h, m = +1）：σy = 0, τxy = 0</text>
+            <text x="612" y="206" text-anchor="middle" font-size="11.5" fill="#475569">上边（y = -h）推出：(σy)s = -q，(τxy)s = 0</text>
+          </svg>
+          <div class="figure-caption">
+            <strong>图 2：</strong>应力边界斜微元体平衡关系（左）与例 1 矩形悬臂梁四条边界条件示意（右）。
+          </div>
+        </div>
+
+        <h4>边界条件典型例题汇总</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 18%;">例题来源</th>
+                <th style="width: 24%;">边界区段与几何</th>
+                <th style="width: 24%;">外法线余弦与面力</th>
+                <th style="width: 34%;">边界条件方程</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="4"><strong>例 1：矩形悬臂梁</strong><br/>（课件 P94，长 $a$，高 $2h$，$y\in[-h,h]$，$x$ 向右，$y$ 向下）</td>
+                <td>左端固定边（$x=0$）</td>
+                <td>位移边界</td>
+                <td>$u_s = 0,\quad v_s = 0$</td>
+              </tr>
+              <tr>
+                <td>右端自由边（$x=a$）</td>
+                <td>$l=1,\; m=0$；$\overline{X}=\overline{Y}=0$</td>
+                <td>$(\sigma_x)_s = 0,\quad (\tau_{xy})_s = 0$</td>
+              </tr>
+              <tr>
+                <td>上端面（$y=-h$，均布荷载 $q$ 向下）</td>
+                <td>$l=0,\; m=-1$；$\overline{X}=0,\; \overline{Y}=q$</td>
+                <td>$(\sigma_y)_s = -q,\quad (\tau_{xy})_s = 0$（负号表示受压）</td>
+              </tr>
+              <tr>
+                <td>下端自由边（$y=+h$）</td>
+                <td>$l=0,\; m=+1$；$\overline{X}=\overline{Y}=0$</td>
+                <td>$(\sigma_y)_s = 0,\quad (\tau_{xy})_s = 0$</td>
+              </tr>
+              <tr>
+                <td rowspan="3"><strong>例 2：三角形楔形体</strong><br/>（课件 P95–P96，$x$ 向右，$y$ 向下）</td>
+                <td>顶边 $AB$（$y=0$，向上线性分布荷载 $p(x)=\frac{x}{l}p_0$）</td>
+                <td>$l=0,\; m=-1$；$\overline{X}=0,\; \overline{Y}=-\frac{x}{l}p_0$</td>
+                <td>$\tau_{xy}|_{y=0} = 0,\quad \sigma_y|_{y=0} = p(x) = \dfrac{x}{l}p_0$</td>
+              </tr>
+              <tr>
+                <td>右边 $BC$（$x=l$，固定）</td>
+                <td>位移边界</td>
+                <td>$u|_{x=l} = 0,\quad v|_{x=l} = 0$</td>
+              </tr>
+              <tr>
+                <td>斜边 $AC$（$y=x\tan\beta$，自由）</td>
+                <td>$l=\cos(90^\circ+\beta)=-\sin\beta$，$m=\cos\beta$；$\overline{X}=\overline{Y}=0$</td>
+                <td>$-\sigma_x\sin\beta + \tau_{xy}\cos\beta = 0$<br/>$\sigma_y\cos\beta - \tau_{xy}\sin\beta = 0$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2.5 圣维南原理与水坝例题 -->
+        <h3 id="sec-2-5">2.5 圣维南原理与矩形水坝例题</h3>
+        <p>
+          <strong>问题的提出</strong>：集中力 $P$ 作用在一点上，无法直接写成单位面积的“面力”去代入应力边界条件公式。为此引入<strong>静力等效</strong>与<strong>圣维南原理</strong>：
+        </p>
+        <ul>
+          <li><strong>静力等效</strong>：若两个力系的<strong>主矢量 $R=\sum F$</strong> 与<strong>主矩 $M_O=\sum m_O(F_i)$</strong> 相等，则称它们为静力等效力系。</li>
+          <li><strong>圣维南原理</strong>：若把物体<strong>一小部分边界</strong>上的面力，变换为分布不同但<strong>静力等效</strong>的面力，则<strong>近处</strong>的应力分布将有显著改变，而<strong>远处</strong>所受的影响可忽略不计。</li>
+        </ul>
+
+        <div class="callout crimson">
+          <div class="callout-title">圣维南原理应用注意事项</div>
+          <ol style="margin: 0;">
+            <li><strong>必须满足静力等效条件</strong>（合力与合力矩均相等）；</li>
+            <li><strong>只能在“次要边界”上使用，不能在“主要边界”上使用</strong>（如长条形边界属于次要边界可用，尺寸很大的边界属于主要边界不可用）；</li>
+            <li>等效假设的边界分布应力<strong>必须按正向假设</strong>。</li>
+          </ol>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-label">例 7：矩形截面水坝上端面（次要边界）圣维南等效方程（课件 P101）</div>
+          设宽 $2h$ 的矩形水坝，原点 $O$ 在顶面中点，$x$ 向左、$y$ 向下，上端面（$y=0$）在 $x=\frac{h}{2}$ 处受斜向集中力 $P$（与 $x$ 轴夹角 $\alpha$）：
+          $$x\text{ 方向力等效：}\int_{-h}^{h} (\tau_{yx})_{y=0}\,dx = -P\cos\alpha$$
+          $$y\text{ 方向力等效：}\int_{-h}^{h} (\sigma_y)_{y=0}\,dx = -P\sin\alpha$$
+          $$\text{对 }O\text{ 点力矩等效：}\int_{-h}^{h} (\sigma_y)_{y=0}\,x\,dx = -P\sin\alpha \cdot \frac{h}{2}$$
+          <div class="footnote">水坝右侧面受静水压力、左侧面为自由边界，分别按应力边界条件公式代入外法线方向余弦与面力列写。</div>
+        </div>
+
+        <!-- 2.6 按位移求解（位移法） -->
+        <h3 id="sec-2-6">2.6 按位移求解（位移法）与一维杆件算例</h3>
+        <p>
+          求解弹性力学平面问题的基本思路是<strong>消元法</strong>，分为<strong>按位移求解（位移法）</strong>与<strong>按应力求解（应力法）</strong>。本次课重点讲解<strong>位移法</strong>：
+        </p>
+        <ol>
+          <li>取位移分量 $u, v$ 为基本未知函数；</li>
+          <li>利用<strong>几何方程</strong>将应变 $\varepsilon_x, \varepsilon_y, \gamma_{xy}$ 用 $u, v$ 表示；</li>
+          <li>将几何方程代入<strong>物理方程</strong>，将应力 $\sigma_x, \sigma_y, \tau_{xy}$ 也用 $u, v$ 表示；</li>
+          <li>将应力表达式代入<strong>平衡微分方程</strong>，得到只含 $u, v$ 的 <strong>2 个位移平衡微分方程</strong>，并配合相应的位移/应力边界条件求解。</li>
+        </ol>
+
+        <div class="callout indigo">
+          <div class="callout-title">位移法优缺点</div>
+          <strong>缺点</strong>：直接求解析函数式较困难；<strong>优点</strong>：<strong>适用性极广</strong>（可适用于任何边界条件），在有限单元法（FEM）、有限差分法、变分法等数值计算中应用最为广泛。
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-label">算例：两端固定一维杆件仅受自重（课件 P109–P112）</div>
+          考虑长为 $l$ 的一维竖直杆件（$y$ 轴向下），仅受自重 $f_x=0,\; f_y=\rho g$。取 $\mu=0,\; u=0,\; v=v(y)$，代入位移法基本方程：
+          $$E\frac{d^2 v}{dy^2} + \rho g = 0 \implies \frac{d^2 v}{dy^2} = -\frac{\rho g}{E}$$
+          积分两次得通解：$v(y) = -\dfrac{\rho g}{2E}y^2 + Ay + B$。
+          <ul>
+            <li><strong>(a) 两端固定</strong>（$v(0)=0,\; v(l)=0$）：解得 $B=0,\; A=\dfrac{\rho g l}{2E}$，从而：
+              $$v(y) = \frac{\rho g}{2E}(ly - y^2), \qquad \varepsilon_y = \frac{dv}{dy} = \frac{\rho g}{2E}(l - 2y), \qquad \sigma_y = E\varepsilon_y = \frac{\rho g}{2}(l - 2y)$$
+              在杆件中点 $y=\dfrac{l}{2}$ 处，正应力 $\sigma_y = 0$。
+            </li>
+            <li><strong>(b) 上端固定、下端自由</strong>（$v(0)=0,\; \sigma_y(l)=0$）：由 $v(0)=0$ 得 $B=0$，由下端自由边 $\sigma_y(l)=0 \implies \left.\frac{dv}{dy}\right|_{y=l}=0$ 得 $A=\dfrac{\rho g l}{E}$。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 三、重点与考点 -->
+      <section class="card" id="sec-exam">
+        <h2><span class="sec-badge">03</span>三、重点与考点</h2>
+        <div class="exam-list">
+          <div class="exam-item">
+            <div class="exam-num">1</div>
+            <div>
+              <strong>平面应力 vs 平面应变的区别与特征</strong>：最大差别在于<strong>几何形状</strong>（薄板 vs 无限长柱体）。平面应力问题 $\sigma_z=0$ 但 <strong>$\varepsilon_z \neq 0$</strong>；平面应变问题 $\varepsilon_z=0$ 但 <strong>$\sigma_z = \mu(\sigma_x+\sigma_y) \neq 0$</strong>。
+            </div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">2</div>
+            <div>
+              <strong>物理方程差异与弹性常数互换</strong>：两类平面问题的平衡方程和几何方程完全相同，<strong>只有物理方程不同</strong>，需熟练掌握 $E, \mu$ 的转换关系。
+            </div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">3</div>
+            <div>
+              <strong>应力边界条件列写与常见易错点</strong>：掌握 $l(\sigma_x)_s+m(\tau_{xy})_s=\overline{X}$ 与 $m(\sigma_y)_s+l(\tau_{xy})_s=\overline{Y}$；准确判断边界外法线方向余弦 $(l,m)$ 与面力正负号，<strong>自由边界（$\overline{X}=\overline{Y}=0$）不可漏写</strong>。
+            </div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">4</div>
+            <div>
+              <strong>圣维南原理适用条件与位移法步骤</strong>：圣维南原理须同时满足<strong>静力等效</strong>与<strong>次要边界</strong>；位移法以 $u, v$ 为基本未知函数，消去应变与应力后联立边界条件求解。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 四、课后待办与下节预告 -->
+      <section class="card" id="sec-todo">
+        <h2><span class="sec-badge">04</span>四、课后待办与下节预告</h2>
+        <ul>
+          <li><strong>课后复习与练习</strong>：独立完成悬臂梁（例 1）、三角形楔形体（例 2）及水坝（例 7）的边界条件列写，重点核对外法线余弦 $(l,m)$ 与坐标正负号约定。</li>
+          <li><strong>下节课预告</strong>：讲授<strong>按应力求解（应力法）</strong>平面问题，并衔接后续应力张量分解、偏应力不变量、三向 Mohr 圆与 Lode 应力参数。</li>
+        </ul>
+      </section>
+
+      <footer>
+        《弹塑性力学》第 3 次课课堂笔记 · 授课：张婷 · 整理：白玖 · 日期：2026-12-16
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // 渲染页面内所有 LaTeX 公式
+      if (typeof window.renderMathInElement === "function") {
+        window.renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      // 左侧目录滚动高亮
+      const tocLinks = Array.from(document.querySelectorAll("#toc a"));
+      const targetSections = tocLinks
+        .map(function (link) {
+          const href = link.getAttribute("href");
+          return href ? document.querySelector(href) : null;
+        })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window && targetSections.length > 0) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                const activeHref = "#" + entry.target.id;
+                tocLinks.forEach(function (link) {
+                  link.classList.toggle("active", link.getAttribute("href") === activeHref);
+                });
+              }
+            });
+          },
+          {
+            rootMargin: "-14% 0px -72% 0px",
+            threshold: 0
+          }
+        );
+
+        targetSections.forEach(function (sec) {
+          observer.observe(sec);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
