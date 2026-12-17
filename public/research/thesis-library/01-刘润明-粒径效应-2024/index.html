@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>刘润明《粒径效应对生物固化效果的影响及其机制研究》· 精读版</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#ffffff;
+  --ink:#1a2129; --ink2:#48535f; --ink3:#7b8794; --line:#e3e8ee;
+  --accent:#4338ca; --accent-soft:#e8e7fb;
+  --orig-bg:#f8fafc; --orig-bar:#8fa3b5; --orig-tag:#5b7286;
+  --mine-bg:#fffbf0; --mine-bar:#e8a33d; --mine-tag:#b8730e;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size:15.5px;line-height:1.85;}
+a{color:var(--accent);text-decoration:none}
+.wrap{display:flex;gap:32px;max-width:1240px;margin:0 auto;padding:0 24px 120px}
+nav.toc{position:sticky;top:24px;align-self:flex-start;width:216px;flex:0 0 216px;
+  max-height:calc(100vh - 48px);overflow-y:auto;padding:18px 0;font-size:13px}
+nav.toc h4{margin:14px 0 6px;font-size:11px;letter-spacing:.12em;color:var(--ink3);font-weight:600}
+nav.toc a{display:block;padding:3px 10px;color:var(--ink2);border-left:2px solid transparent;border-radius:0 6px 6px 0}
+nav.toc a:hover{background:#eef2f5;color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--accent-soft);color:#322a9e;font-weight:600}
+main{flex:1;min-width:0;padding-top:24px}
+@media(max-width:1000px){nav.toc{display:none}.wrap{padding:0 14px 80px}}
+header.hero{background:linear-gradient(135deg,#26216b 0%,#4338ca 55%,#5b50d6 100%);
+  color:#fff;border-radius:20px;padding:38px 40px 34px;margin-bottom:22px;
+  box-shadow:0 10px 30px rgba(38,33,107,.18);position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.06)}
+header.hero .kicker{font-size:12px;letter-spacing:.18em;opacity:.75;margin-bottom:12px}
+header.hero h1{font-size:26px;line-height:1.45;margin:0 0 16px;font-weight:700}
+header.hero .meta{font-size:13.5px;opacity:.88;display:flex;flex-wrap:wrap;gap:6px 22px}
+header.hero .meta b{font-weight:600;opacity:.7;margin-right:4px}
+section{background:var(--card);border-radius:var(--radius);padding:30px 34px;margin-bottom:22px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.035)}
+@media(max-width:640px){section{padding:22px 18px}}
+h2{font-size:20px;margin:0 0 6px;font-weight:700}
+h2 .num{font-size:12px;color:var(--accent);background:var(--accent-soft);padding:2px 9px;border-radius:20px;margin-right:10px;vertical-align:3px;font-weight:600;letter-spacing:.06em}
+h3{font-size:16px;margin:30px 0 10px;padding-left:11px;border-left:3px solid var(--accent);font-weight:700}
+h4{font-size:14.5px;margin:20px 0 8px;font-weight:600}
+p{margin:9px 0;color:var(--ink2)}
+.lead{color:var(--ink2);font-size:14.5px}
+ul,ol{margin:8px 0 12px;padding-left:22px;color:var(--ink2)}
+li{margin:4px 0}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:92%;font-family:Consolas,monospace}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+/* 双轨 */
+.orig,.mine{border-radius:0 10px 10px 0;padding:13px 18px 14px;margin:14px 0;font-size:14.5px;position:relative}
+.orig{background:var(--orig-bg);border-left:4px solid var(--orig-bar)}
+.mine{background:var(--mine-bg);border-left:4px dashed var(--mine-bar)}
+.orig p,.mine p{margin:5px 0}
+.orig p{color:#3f4c58}
+.mine p{color:#5c4415}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;
+  padding:2px 8px;border-radius:5px;margin-bottom:7px;vertical-align:2px}
+.orig .tag{background:#e5ebf0;color:var(--orig-tag)}
+.mine .tag{background:#fbe9c6;color:var(--mine-tag)}
+.orig .tag::before{content:"原文 "}
+.mine .tag::before{content:"我的解读 · 非原文 "}
+.cite{font-size:12px;color:var(--ink3);margin-left:6px;font-weight:400;letter-spacing:0}
+figcaption{font-size:12.8px;color:var(--ink3);text-align:center;margin-top:9px;line-height:1.7}
+figcaption b{color:var(--ink2);font-weight:600}
+figure{margin:22px 0 26px;padding:0}
+figure img{width:auto;max-width:100%;height:auto;display:block;margin:0 auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+figure a.zoom{display:block;line-height:0;cursor:zoom-in}
+.duo figure img{width:100%}
+.backlink{display:block;margin:0 0 10px 10px;font-size:12px;color:#7b8794}
+.backlink:hover{color:#4338ca}
+.legend{display:flex;gap:14px;flex-wrap:wrap;background:#eef2f7;border:1px dashed #c8cee0;border-radius:12px;padding:13px 18px;margin:0 0 22px;font-size:13px;color:var(--ink2)}
+.legend .k{display:flex;align-items:center;gap:7px}
+.legend .sw{width:22px;height:13px;border-radius:3px;flex:0 0 auto}
+.legend .sw.o{background:var(--orig-bg);border-left:3px solid var(--orig-bar)}
+.legend .sw.m{background:var(--mine-bg);border-left:3px dashed var(--mine-bar)}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:linear-gradient(180deg,#fbfcff,#f2f3fb);border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+.kpi .v{font-size:22px;font-weight:700;color:#322a9e;line-height:1.25}
+.kpi .v small{font-size:12.5px;font-weight:600;color:var(--ink2);margin-left:2px}
+.kpi .l{font-size:12px;color:var(--ink3);margin-top:4px;line-height:1.5}
+/* 表 */
+.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f3f4fa;font-weight:600;color:#37454f;font-size:12.8px;white-space:nowrap}
+td{color:var(--ink2)}
+tbody tr:nth-child(even) td{background:#fbfcfd}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bad{color:#b4441f;font-weight:600}
+.good{color:#0f766e;font-weight:600}
+.mid{color:#a16207;font-weight:600}
+/* CSS 图 */
+.chart{margin:18px 0 8px}
+.chart .row{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.chart .name{color:var(--ink2);text-align:right;line-height:1.4}
+.chart .track{background:#eef2f5;border-radius:6px;height:20px;overflow:hidden}
+.chart .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#5b50d6,#4338ca);
+  display:flex;align-items:center;justify-content:flex-end;padding-right:7px;color:#fff;font-size:11px;font-weight:600;min-width:2px}
+.chart .fill.warm{background:linear-gradient(90deg,#e8a33d,#c9822a)}
+.chart .fill.red{background:linear-gradient(90deg,#d4744f,#b4441f)}
+.chart .fill.gray{background:linear-gradient(90deg,#a9b6c1,#8b9aa7)}
+.chart .val{color:var(--ink2);font-variant-numeric:tabular-nums;font-size:12.5px}
+.grad{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.grad .step{flex:1 1 46px;text-align:center;background:#f1f1fb;border:1px solid #d6d5ef;border-radius:7px;padding:7px 3px;font-size:12px;color:#322a9e;font-variant-numeric:tabular-nums;line-height:1.35}
+.grad .step.zero{background:#f4f5f7;border-color:#e0e3e8;color:var(--ink3)}
+.grad .step.hi{background:#e9f7f1;border-color:#bfe3d3;color:#0f766e;font-weight:700}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:16px 0}
+.flow .node{flex:1 1 140px;background:#f7f8fb;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:13px;color:var(--ink2);line-height:1.6}
+.flow .node b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:3px}
+.flow .ar{align-self:center;color:#b3c0ca;font-size:16px;flex:0 0 auto}
+.flow .node.hot{background:var(--mine-bg);border-color:#eed4a4}
+.flow .node.ok{background:#eefaf6;border-color:#bfe3d8}
+/* 对照 */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:16px 0}
+.cmp .side{background:#f7f8fb;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.cmp .side.after{background:#eefaf6;border-color:#bfe3d8}
+.cmp .side .t{font-size:11.5px;letter-spacing:.1em;color:var(--ink3);margin-bottom:6px}
+.cmp .side .big{font-size:19px;font-weight:700;color:#322a9e}
+.cmp .side .d{font-size:12.5px;color:var(--ink2);margin-top:4px;line-height:1.6}
+.cmp .arrow{color:#b3c0ca;font-size:20px}
+@media(max-width:640px){.cmp{grid-template-columns:1fr;gap:8px}.cmp .arrow{transform:rotate(90deg);text-align:center}}
+/* 双论文对照 */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:16px 0}
+@media(max-width:760px){.vs{grid-template-columns:1fr}}
+.vs .col{background:#fbfcfd;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px}
+.vs .col.b{border-color:#d3d1f0;background:#fbfaff}
+.vs .col .h{font-size:12px;letter-spacing:.08em;color:var(--ink3);margin-bottom:8px;font-weight:600}
+.vs .col b{color:var(--ink)}
+.note{border-left:3px solid #cbd5df;background:#f7f9fb;padding:11px 16px;border-radius:0 8px 8px 0;font-size:13.5px;color:var(--ink2);margin:14px 0}
+.note.warn{border-left-color:#d99a6c;background:#fdf7f3}
+.note .h{font-weight:700;color:var(--ink);font-size:13px;display:block;margin-bottom:3px}
+/* 尺子卡 */
+.ruler{background:linear-gradient(135deg,#f7f6ff,#f2f1fd);border:1px solid #dcdaf5;border-radius:14px;padding:18px 20px;margin:16px 0}
+.ruler .rt{font-size:11.5px;letter-spacing:.12em;color:#6d63c9;font-weight:700;margin-bottom:8px}
+.ruler .big{font-size:17px;font-weight:700;color:#322a9e;margin-bottom:6px}
+.ruler p{font-size:13.5px;margin:5px 0}
+footer{text-align:center;color:var(--ink3);font-size:12.5px;padding:30px 0 10px;line-height:2}
+.splitbtn{position:fixed;right:20px;bottom:24px;z-index:60;display:inline-flex;align-items:center;gap:7px;
+  background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;padding:11px 17px;border-radius:26px;
+  font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 8px 22px rgba(15,118,110,.34);
+  transition:transform .15s,box-shadow .15s}
+.splitbtn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,118,110,.42);color:#fff}
+.splitbtn small{font-size:11px;opacity:.78;font-weight:400}
+@media(max-width:700px){.splitbtn{right:12px;bottom:14px;padding:10px 14px;font-size:12px}}
+.embed-hide .splitbtn{display:none!important}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../../research/blog-theme-bridge.css" />
+<script>
+(() => {
+  try {
+    const s = localStorage.getItem('baijiu-theme');
+    const d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', s === 'dark' || s === 'light' ? s : (d ? 'dark' : 'light'));
+  } catch {}
+})();
+</script>
+
+</head>
+<body>
+
+<!-- injected by sync-research.py -->
+<div class="bj-research-bar" data-pagefind-ignore>
+  <div class="bj-research-bar-left">
+    <a href="../../../research/">← 返回科研板块</a>
+    <span class="bj-research-crumb">/</span><a href="../index.html">师兄论文精读库</a>
+    <span class="bj-research-crumb">/ 01-刘润明-粒径效应-2024</span>
+  </div>
+  <div class="bj-research-actions">
+    <button type="button" class="bj-bar-btn" onclick="(() => { const c=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; const n=c==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme', n); try{localStorage.setItem('baijiu-theme', n)}catch{} })()">昼/宵</button>
+    <button type="button" class="bj-bar-btn" onclick="window.print()">打印</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<nav class="toc" id="toc">
+  <a class="backlink" href="../index.html">← 论文库</a>
+  <h4>骨架</h4>
+  <a href="#s0">一页速览</a>
+  <a href="#s1">摘要 → 结论 → 建议</a>
+  <a href="#s2">三个概念先立住</a>
+  <h4>正文精读</h4>
+  <a href="#s3">第二章 · 迁移与吸附</a>
+  <a href="#s3-1">13 种粒径怎么切</a>
+  <a href="#s3-2">两个临界粒径</a>
+  <a href="#s3-3">0.425 这条线</a>
+  <a href="#s4">第三章 · 强度增长机理</a>
+  <a href="#s4-1">堵塞的定量证据</a>
+  <a href="#s4-2">有效与无效碳酸钙</a>
+  <a href="#s4-3">粒径决定什么</a>
+  <a href="#s5">第四章 · 剪切变形</a>
+  <h4>落到用处</h4>
+  <a href="#s6">两把尺子怎么用</a>
+  <a href="#s7">回头看裴嘉龙</a>
+  <a href="#s8">可追问</a>
+  <a href="#s9">图表索引</a>
+</nav>
+
+<main data-pagefind-body>
+
+<header class="hero">
+  <div class="kicker">硕士论文精读 · 第二篇 · 福州大学紫金地质与矿业学院</div>
+  <h1>粒径效应对生物固化效果的<br>影响及其机制研究</h1>
+  <div class="meta">
+    <span><b>作者</b>刘润明</span>
+    <span><b>导师</b>赖汉江 教授</span>
+    <span><b>领域</b>资源与环境 / 地质工程</span>
+    <span><b>答辩</b>2024 年 6 月</span>
+    <span><b>篇幅</b>90 页 / 图 40 幅 / 表 4 张</span>
+  </div>
+</header>
+
+<div class="legend">
+  <div class="k"><span class="sw o"></span>灰色块 = <b>论文原文</b>（师兄写的，含原文图注）</div>
+  <div class="k"><span class="sw m"></span>琥珀块 = <b>我的解读</b>（雪豹加的讲解，不在原文里）</div>
+  <div class="k">图片为 <b>原文原图</b>，按图号从 PDF 无损提取</div>
+</div>
+
+<!-- ===== 0 ===== -->
+<section id="s0">
+  <h2><span class="num">00</span>一页速览</h2>
+  <p class="lead">一句话：他把砂子按粒径切成 13 段，用三种"尿素水解媒介"各浇一遍，量出"什么粒径的土，用哪种技术才浇得进去、浇得匀"。结论是两个门槛数字和一条判别标准。</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">13<small>种</small></div><div class="l">粒径组（<0.075 ~ 8 mm），逐段筛分</div></div>
+    <div class="kpi"><div class="v">3<small>类</small></div><div class="l">媒介：菌 / 菌源脲酶 / 大豆粗脲酶</div></div>
+    <div class="kpi"><div class="v">0.25<small>mm</small></div><div class="l">MICP、BEICP 的适用粒径下限</div></div>
+    <div class="kpi"><div class="v">0.425<small>mm</small></div><div class="l">PEICP 的适用粒径下限（杂质所致）</div></div>
+    <div class="kpi"><div class="v">45.30<small>NTU</small></div><div class="l">大豆粗脲酶液浊度（乙醇法提取）</div></div>
+    <div class="kpi"><div class="v">6.7<small>MPa</small></div><div class="l">0.425~0.6 mm 粒径、CCC≈30% 时强度</div></div>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这篇的骨架和裴嘉龙那篇不一样。裴嘉龙是"机理 → 工程 → 环境"纵向三级；刘润明是横向切一刀：<b>固定一个变量（粒径），把它从 0.075 一直拉到 8 mm，看三种技术各自的响应曲线</b>。整篇论文其实只在回答一个问题——"粒径到底通过什么路径影响固化效果"，答案是两条：一条是酶/菌进不进得去（迁移），一条是进去了以后晶体落在哪（有效胶结）。</p>
+    <p>所以读这篇的正确姿势不是记结论，而是记住他这两条路径的<b>判别依据</b>：迁移看"底部滤液脲酶活性"，胶结看"碳酸钙在柱内的分层含量"。这两个指标一立，后面所有结论就都是自然推论。</p>
+  </div>
+</section>
+
+<!-- ===== 1 ===== -->
+<section id="s1">
+  <h2><span class="num">01</span>骨架：摘要 → 结论 → 建议</h2>
+
+  <h3>摘要的三条结论（原文）</h3>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">中文摘要，原文第 I 页</span>
+    <p>（1）土体粒径对细菌（或脲酶）在土体内的迁移与吸附规律的影响，与细菌细胞（或脲酶分子）尺寸和土体内孔喉尺寸的兼容性密切相关……过小的孔喉尺寸，不利于细菌（或脲酶）在土体内的迁移；而过大的孔喉尺寸，则不利于细菌（或脲酶）在土体内的吸附。基于产脲酶菌的 MICP 技术和基于菌源脲酶的 BEICP 技术较适用于粒径大于 0.25 mm 土体的加固处理；而受大豆粗脲酶液中杂质的影响，PEICP 技术较适用于粒径大于 0.425 mm 土体的加固处理。</p>
+    <p>（2）在碳酸钙晶体分布相对较均匀的条件下，较小土体粒径生物固化试样的强度要比相同碳酸钙含量的较大土体粒径生物固化试样的高，其原因是单位体积较小粒径土体内的颗粒接触数多、颗粒间孔隙尺寸小，更有利于形成有效碳酸钙晶体。但另一方面，较小粒径土体更易在注浆过程中引起生物堵塞（尤其是在较高胶结水平条件下），造成碳酸钙晶体分布不均匀。</p>
+    <p>（3）随着土体粒径的减小，固化试样的脆性特征愈加明显，试样在加载初期表现出更显著的剪缩特性。而同一粒径条件下，胶结水平的提高则会导致试样的脆性特征及加载后期的剪胀特性更为显著。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>注意结论（2）里的那个"但"字，这是全篇最要紧的一处转折：<b>小粒径在"胶结效率"上占优，在"注浆可行性"上吃亏</b>。两个优势方向相反，所以必然存在一个最优点。第三章后面量出来这个点是 0.425~0.6 mm——不是"越细越好"，也不是"越粗越透越好"。</p>
+    <p>这跟一般想象的"细粒土更好固化"不一样。细粒土确实每克能出更多强度，但前提是浆液进得去；进不去的话，前面所有优势都归零。所以后面那条 0.425 的线，本质是"能不能进去"把"效率高不高"卡住了。</p>
+  </div>
+
+  <h3>三章各管一段（结论摘录）</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>章</th><th>核心问题</th><th>主要结论（原文）</th></tr></thead>
+    <tbody>
+      <tr><td><b>二</b></td><td>粒径怎么影响菌/酶的迁移与吸附</td><td>MICP 土体脲酶活性随粒径先增后减，EICP 随粒径增大而减小；粒径过大或过小都不利；小粒径易堵塞，大粒径抓不住酶</td></tr>
+      <tr><td><b>三</b></td><td>粒径怎么影响强度增长</td><td>强度提升靠"有效碳酸钙"；小粒径接触点多、孔隙小，利于形成有效晶体（桥胶结比例大）；大粒径多在颗粒表面形成"外壳"，即非有效碳酸钙</td></tr>
+      <tr><td><b>四</b></td><td>粒径怎么影响剪切变形</td><td>粒径越小脆性越明显、初期剪缩越显著；胶结水平越高脆性与后期剪胀越显著；破坏模式由鼓胀转为剪切</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>建议留的三个口子（原文）</h3>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">5.2 进一步研究建议，原文第 68 页</span>
+    <p>（1）定性分析了三种生物固化技术的差异性，但缺少对不同生物固化技术不同应用场景的研究。</p>
+    <p>（2）虽然对不同土体粒径的均匀性进行了定量分析……但还需进一步针对不同工况均匀性的具体试验研究。</p>
+    <p>（3）探讨了不同土体粒径及不同胶结水平菌源脲酶固化砂的三轴剪切变形特性，但设置的胶结水平程度相对较低（碳酸钙含量 CCC&lt;10 %），还需对不同梯度碳酸钙含量的生物固化砂的剪切变形特性开展研究。</p>
+  </div>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>第三条自己点破了第四章的短板：三轴试验的胶结水平普遍偏低（CCC&lt;10%），而第三章已经证明强度在 CCC&gt;15% 才真正起飞。所以第四章关于"脆性、剪胀"的结论，严格说只适用于低胶结水平区间。<b>这种自己交代边界范围的写法，比硬撑成普适规律更可信</b>，也给后面的人留了活。</p>
+    <p>第一条是三种技术的"应用场景"——正好是裴嘉龙那篇接手的地方（把 PEICP 用到铅锌尾矿这个具体场景）。两篇论文在这条建议上接上了。</p>
+  </div>
+</section>
+
+<!-- ===== 2 ===== -->
+<section id="s2">
+  <h2><span class="num">02</span>三个概念先立住</h2>
+  <p class="lead">这篇论文的门槛不在试验，在术语。三个概念没搞清楚，后面所有图表都读不懂。所以先花一屏把它们钉住。</p>
+
+  <h3>概念一：三种"尿素水解媒介"</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>技术</th><th>媒介</th><th>尺寸</th><th>制备</th><th>本文浊度/特征</th></tr></thead>
+    <tbody>
+      <tr><td><b>MICP</b><br>微生物固化</td><td>巴氏芽孢杆菌（活菌）</td><td class="n">细胞 0.5~3.0 μm</td><td>培养基培养，30 ℃、150 r/min</td><td>粒径大，最容易被土"筛"住</td></tr>
+      <tr><td><b>BEICP</b><br>菌源脲酶固化</td><td>从菌液里超声破碎提取的胞内脲酶</td><td class="n">脲酶分子约 12 nm</td><td>"超声破碎—冷却"循环，OD<sub>600</sub> 降到 0.2 以下</td><td>几乎无大颗粒杂质，不易堵</td></tr>
+      <tr><td><b>PEICP</b><br>植物源脲酶固化</td><td>大豆粗脲酶液（本文用乙醇+水 7:3 提取）</td><td class="n">脲酶约 12 nm，<b>但杂质大</b></td><td>豆粉:溶剂 1:10 搅拌 30 min，4 ℃ 静置 12 h，10000 r/min 离心 15 min</td><td class="bad">浊度 45.30 NTU，含大颗粒有机物</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这张表是全文的底层设定。三种媒介的差别可以压缩成一句话：<b>尺寸从 3 μm 降到 12 nm，杂质从几乎没有到一大堆</b>。尺寸决定"能不能进得去土",杂质决定"进去的路上会不会被自己堵死"。</p>
+    <p>记住 12 nm 这个数。它意味着从纯几何上看，脲酶分子可以穿过任何砂土——最细的 S1 组（&lt;0.075 mm）孔喉也远大于 12 nm。所以后面所有"细粒土进不去"的现象，<b>都不是分子被筛住，而是被杂质或被提前生成的碳酸钙封住</b>。这个区分很重要，它决定了你该去解决"分子尺寸"还是"杂质与反应时序"。</p>
+  </div>
+
+  <h3>概念二：有效 / 非有效碳酸钙</h3>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">3.1 引言，原文第 35 页（引自 Cui 等 2017）</span>
+    <p>根据碳酸钙晶体是否起到胶结相邻岩土体的作用将其划分为有效碳酸钙晶体和非有效碳酸钙晶体。有效碳酸钙晶体即为能够起到胶结相邻岩土体作用的碳酸钙晶体，非有效碳酸钙晶体为仅起到填充岩土间孔隙而未起到胶结相邻岩土体的碳酸钙晶体。</p>
+  </div>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这是整篇论文最有用的一把尺子，也是它比多数同类研究高明的地方。多数论文把"碳酸钙含量 CCC"当成固化效果的代理指标，但 CCC 只统计了"有多少"，没区分"在哪"。同样 10% 的碳酸钙，全糊在颗粒表面和全堆在接触点上，强度能差一个数量级。</p>
+    <p>有效碳酸钙又分两种形式：<b>接触胶结</b>（晶体长在颗粒接触点上）和<b>桥接胶结</b>（晶体在相邻颗粒间搭成"桥"）。前者取决于颗粒接触数，后者取决于孔隙尺寸和胶结水平——这两个决定因素，恰好都是粒径的函数。所以"粒径 → 有效碳酸钙 → 强度"这条链就成立了。</p>
+  </div>
+  <figure>
+    <a class="zoom" href="img/fig3-14.png" target="_blank" title="点击查看原图"><img src="img/fig3-14.png" alt="图3-14 生物胶结砂中有效和非有效胶结碳酸钙晶体示意图"></a>
+    <figcaption><b>原文图 3-14　生物胶结砂中有效和非有效胶结碳酸钙晶体示意图</b>（原文第 52 页）<br>蓝点＝非有效碳酸钙（沉积在颗粒表面）；红点＝有效碳酸钙（接触点或桥接处）</figcaption>
+  </figure>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这张示意图把"量"和"位置"彻底分开了。上半行（低胶结水平）：两颗粒之间已经有晶体，但<b>大部分是蓝的</b>，沿颗粒表面铺开，真正卡在接触点上的红点只有寥寥几颗——这个状态下试样几乎没有强度。下半行（高胶结水平）：晶体变多以后，接触点和"桥"的位置被红点填满，这才叫胶结。</p>
+    <p>所以"有效"不是一种晶体种类，而是一个<b>位置属性</b>：同一颗晶体，长在颗粒表面就是非有效，长在接触点就是有效。这也解释了为什么"多层多次注浆"有效——不是简单地把量堆上去，而是让后续晶体有机会填进已经形成的"桥"骨架里，完成从蓝到红的转换。</p>
+  </div>
+
+  <h3>概念三：生物堵塞</h3>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">1.2.2 节，原文第 6 页</span>
+    <p>单相注浆法是将菌液（或脲酶液）和胶结液混合后直接注入土体内，因水解尿素诱导碳酸钙沉积的过程会在菌液（或脲酶液）与胶结液接触后立即开始，因此该方法易在注浆口附近区域发生生物堵塞。两相注浆法是先注入菌液或脲酶溶液，静置一段时间后再注入胶结液，可避免单相注浆法存在的生物堵塞问题，但后续注入的胶结液会将部分的细菌（或脲酶）冲出，导致钙离子转化效率降低。</p>
+  </div>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这篇给"生物堵塞"下的定义，比裴嘉龙那篇要早一年、也完整得多：<b>堵塞发生在"注浆口附近"，成因是"反应在浆液还没走完路的时候就开始了"</b>。这句话把堵塞从"现象"变成了"时序问题"——不是材料不好，是反应太早。</p>
+    <p>据此，四条对策的排序也就清楚了：单相注浆（反应与输送同时）→ 最容易堵；两相注浆（先酶后钙）→ 不堵但酶被冲走；三相（加固定液）→ 折中；单相低 pH（先把 pH 压低、让反应滞后）→ 既保留单相的便利又推迟反应。本文第二章用单相低 pH（MICP/BEICP），PEICP 因豆酶液本身 pH≈6.5 直接单相注浆。<b>这个细节解释了为什么裴嘉龙的三工况全是"单相注浆"却没有任何抑速措施——他继承的是 PEICP 的单相路线，而这条路线天生就带着堵塞的基因。</b></p>
+  </div>
+</section>
+<!-- ===== 3 ===== -->
+<section id="s3">
+  <h2><span class="num">03</span>第二章 · 粒径怎么决定"进不进得去"</h2>
+  <p class="lead">13 种粒径 × 3 种媒介 × 2 类试验（渗滤 + 固化），一共 78 个工况。这一章的信息量最大，但逻辑很简单：先看酶有没有留在土里，再看碳酸钙有没有长匀。</p>
+
+  <h3 id="s3-1">13 种粒径是怎么切的</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>组别</th><th>粒径 (mm)</th><th>e<sub>max</sub></th><th>e<sub>min</sub></th><th>D<sub>r</sub> (%)</th><th>归类</th></tr></thead>
+    <tbody>
+      <tr><td>S1</td><td class="n">&lt;0.075</td><td class="n">1.480</td><td class="n">0.758</td><td class="n">70.2</td><td>粉土级</td></tr>
+      <tr><td>S2</td><td class="n">0.075~0.105</td><td class="n">1.435</td><td class="n">0.781</td><td class="n">70.6</td><td rowspan="6">细砂</td></tr>
+      <tr><td>S3</td><td class="n">0.105~0.15</td><td class="n">1.284</td><td class="n">0.768</td><td class="n">60.2</td></tr>
+      <tr><td>S4</td><td class="n">0.15~0.20</td><td class="n">1.198</td><td class="n">0.754</td><td class="n">57.2</td></tr>
+      <tr><td>S5</td><td class="n">0.20~0.25</td><td class="n">1.204</td><td class="n">0.736</td><td class="n">59.6</td></tr>
+      <tr><td>S6</td><td class="n">0.25~0.30</td><td class="n">1.172</td><td class="n">0.712</td><td class="n">65.6</td></tr>
+      <tr><td>S7</td><td class="n">0.30~0.425</td><td class="n">1.218</td><td class="n">0.703</td><td class="n">64.1</td></tr>
+      <tr><td>S8</td><td class="n">0.425~0.60</td><td class="n">1.211</td><td class="n">0.694</td><td class="n">62.5</td><td rowspan="3" class="good">中砂（最优区）</td></tr>
+      <tr><td>S9</td><td class="n">0.60~0.85</td><td class="n">1.145</td><td class="n">0.702</td><td class="n">73.8</td></tr>
+      <tr><td>S10</td><td class="n">0.85~1.18</td><td class="n">1.052</td><td class="n">0.630</td><td class="n">55.4</td></tr>
+      <tr><td>S11</td><td class="n">1.18~2.36</td><td class="n">0.965</td><td class="n">0.613</td><td class="n">60.2</td><td rowspan="3">粗砂 / 砾</td></tr>
+      <tr><td>S12</td><td class="n">2.36~4.75</td><td class="n">0.988</td><td class="n">0.561</td><td class="n">47.5</td></tr>
+      <tr><td>S13</td><td class="n">4.75~8.00</td><td class="n">1.070</td><td class="n">0.527</td><td class="n">58.4</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div style="font-size:12.5px;color:#7b8794">原文表 2-1（原文第 12 页）。“归类”一列为我按 GB/T 50145 粒径划分补注，非原文内容。</div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>切法的两个讲究：<b>① 相邻组首尾相接、不留空档</b>（0.075~0.105 接 0.105~0.15），保证 0.075 到 8 mm 是连续的，任何粒径的土都能在曲线上找到对应点；<b>② 细段切得密、粗段切得疏</b>——0.075~0.425 之间切了 6 组，0.425 以上只切 5 组。因为细粒径区间是"堵塞"的高发区，变化剧烈，需要密采样；粗粒径区间响应平缓，几组就够。</p>
+    <p>这个"疏密跟着预期变化率走"的原则，和裴嘉龙设 Pb/Zn 耐受性梯度时用的是同一套思路（Zn 步长 0.3、Pb 步长 0.5~1）。<b>看到梯度疏密不均，先别以为是随意切的，那里往往藏着作者的预判。</b></p>
+    <p>相对密实度 D<sub>r</sub> 在 47.5~73.8% 之间波动，没有强行调成同一个值。这是个小瑕疵：不同粒组的初始密实状态不同，跨粒组比较时会有额外误差。但相对密实度本来就难以对所有粒组统一控制（细粒土的落雨法上限有限），所以这个处理在文献里算正常。读的时候只要记住"跨粒组比较时，D<sub>r</sub> 不是完全可比的"就行。</p>
+  </div>
+
+  <h3>渗滤试验：怎么判断酶"留住了"</h3>
+  <div class="flow">
+    <div class="node"><b>① 注入</b>从柱顶注入 120 ml 媒介液，静置 5 min</div>
+    <div class="ar">→</div>
+    <div class="node"><b>② 接滤液</b>拔底塞，收集底部流出液</div>
+    <div class="ar">→</div>
+    <div class="node"><b>③ 拆模取样</b>上 / 中 / 下三段各取土</div>
+    <div class="ar">→</div>
+    <div class="node ok"><b>④ 双指标</b>滤液脲酶活性（漏了多少）+ 土体脲酶活性（留了多少）</div>
+  </div>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">2.3.1、2.3.2，原文第 14–15 页</span>
+    <p>砂柱渗滤试验步骤：1）从砂柱顶部注入 120 ml 的产脲酶菌菌液、菌源脲酶液或大豆脲酶液，静置 5 min；2）拔开底部孔塞，从试样底部收集滤液，并测定其脲酶活性；3）拆模，并分别从砂柱上部、中部、底部取少量土样测试其脲酶活性，而后将其烘干、称取其重量，并计算单位质量砂土的脲酶活性。</p>
+    <p>脲酶活性采用电导率法测定：UA = 10 × K × A，其中 K 为电导率变化率（mS/min），A 取 11.1（1 mS/min 对应 11.1 mM urea/min）。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这个"双指标"设计是本章全部结论的地基，值得单独说。只看土体活性，你分不清"酶少"是因为"没进来"还是"进来了又流走"；只看滤液活性，你分不清"漏得多"是因为"抓不住"还是"根本注不进去"。两个一起看，四种组合各自指向不同诊断：</p>
+    <ul>
+      <li><b>滤液低 + 土体上高下低</b> → 酶被拦在入口（堵塞），这是小粒径的典型</li>
+      <li><b>滤液高 + 土体普遍低</b> → 酶全流走了（抓不住），这是大粒径的典型</li>
+      <li><b>滤液适中 + 土体均匀</b> → 理想状态，这是中间粒径</li>
+      <li><b>滤液低 + 土体普遍低</b> → 注浆根本没推开（浆液太稠），PEICP 在某些细粒组会出现</li>
+    </ul>
+    <p>以后自己判读尾矿注浆数据，先把这两个数摆在一起，比单看任何一个都省事。</p>
+  </div>
+
+  <h3>图 2-7：三种媒介的"漏与留"</h3>
+  <figure>
+    <a class="zoom" href="img/fig2-7a.png" target="_blank" title="点击查看原图"><img src="img/fig2-7a.png" alt="图2-7(a) MICP 底部滤液及试样不同位置土体脲酶活性"></a>
+    <figcaption><b>原文图 2-7(a)　MICP：底部滤液及试样不同位置土体脲酶活性</b>（原文第 17 页）</figcaption>
+  </figure>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">2.4.1，原文第 16–17 页</span>
+    <p>对于基于产脲酶菌的 MICP 技术，底部滤液的脲酶活性随砂土粒径的减小而呈减小趋势，且对于粒径小于 0.2 mm 的工况（即 S1~S4 组）底部滤液的脲酶活性几乎为零，表明该工况下几乎没有细菌从试样的底部排出，即所有注入试样的细菌均被土体“捕获”。对于粒径大于 1.18 mm 的工况（即 S11~S13 组），底部滤液的脲酶活性（13.3 U/ml）略低于原菌液的脲酶活性（17.7 U/ml），而试样不同位置土体的脲酶活性均极低（几乎可忽略不计），即注入试样的细菌几乎未被土体“捕获”，全部从试样中排出。</p>
+  </div>
+
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig2-7b.png" target="_blank" title="点击查看原图"><img src="img/fig2-7b.png" alt="图2-7(b) BEICP 脲酶活性分布"></a>
+      <figcaption><b>原文图 2-7(b)</b>　BEICP：菌源脲酶</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig2-7c.png" target="_blank" title="点击查看原图"><img src="img/fig2-7c.png" alt="图2-7(c) PEICP 脲酶活性分布"></a>
+      <figcaption><b>原文图 2-7(c)</b>　PEICP：大豆粗脲酶</figcaption>
+    </figure>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>三张图并排看，重点不在"哪根柱子高"，在<b>滤液柱（最右那根黑柱）随粒径的变化趋势</b>：</p>
+    <p><b>MICP</b>：S1~S4 滤液几乎为零（菌全被截住），S11 之后滤液猛涨到 13 U/ml（菌全跑了），而土体里几乎没有——一头堵死、一头漏光，中间 S5~S10 才是可用区间。<br>
+    <b>BEICP</b>：滤液从头到尾都在 12~19 U/ml 之间，几乎不随粒径变化——因为脲酶分子只有 12 nm，什么土都拦不住它，也什么土都留不住它。<br>
+    <b>PEICP</b>：S1 滤液极低（0.4），说明豆酶液中的杂质在细粒土里把通道封住了；S9~S12 滤液升到 1~2 U/ml；到 S13（4.75~8 mm）土体四段活性全部趋零，滤液也降下来——大粒径下酶既抓不住、也没多少可抓的地方。</p>
+    <p>所以"三种技术各适合什么粒径"这个结论，本质是从<b>滤液曲线的拐点位置</b>读出来的，不是从土体活性的高低读出来的。这一点原文在 2.5 节写得很清楚："以底部滤液的脲酶活性不受土体粒径影响或影响可忽略为依据"。</p>
+  </div>
+
+  <h3 id="s3-2">两个临界粒径，别搞混</h3>
+  <p class="lead">这一节是全文最容易读串的地方。作者给了<u>两套</u>临界粒径，判据不同、数值也不同，用错就会得出相反结论。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>判据</th><th>看什么</th><th>MICP</th><th>BEICP</th><th>PEICP</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>① 迁移临界</b><br>（能不能进出）</td>
+        <td>底部滤液活性是否随粒径变化</td>
+        <td class="n">0.25 mm</td>
+        <td class="n">&lt;0.075 mm</td>
+        <td class="n">0.105 mm</td>
+        <td>纯渗滤条件下，低于这个粒径浆液就走不动</td>
+      </tr>
+      <tr>
+        <td><b>② 分布临界</b><br>（长得匀不匀）</td>
+        <td>碳酸钙沿柱高的分布均匀性</td>
+        <td class="n bad">0.425 mm</td>
+        <td class="n mid">0.6 mm</td>
+        <td class="n bad">0.85 mm</td>
+        <td>单相低 pH 注浆条件下，低于这个粒径分布就不均匀</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div style="font-size:12.5px;color:#7b8794">数据取自原文 2.5 节（原文第 32 页）；后两个数值在正文中以“临近粒径”表述。</div>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">2.5 节，原文第 32 页</span>
+    <p>以底部滤液的脲酶活性不受土体粒径影响或影响可忽略为依据，在采用渗透注浆方法条件下，基于产脲酶菌的 MICP 技术、基于菌源脲酶的 BEICP 技术和基于大豆粗脲酶的 PEICP 技术，其影响细菌（或脲酶）在岩土体内迁移的临近粒径分别为 0.25 mm、&lt;0.075 mm 和 0.105 mm……然而，因细菌（或脲酶）尺寸小、质量轻，其在岩土体内的迁移还可能受其他因素的影响，比如溶液中离子浓度。因此，在采用一相低 pH 值渗透注浆法对砂柱进行灌浆处理时，细菌（或脲酶）在待固化岩土体内迁移受限的临界粒径要比渗滤试验中的要大。以碳酸钙晶体分布均匀性为依据……其临近粒径分别为 0.425 mm、0.6 mm 和 0.85 mm。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这套双临界值的逻辑，是全文方法学上最漂亮的一处。为什么同一批材料、同一个粒径，会读出两个不同的门槛？因为<b>判据换了，物理过程也换了</b>：</p>
+    <p>渗滤试验里只有媒介液，没有胶结液，所以测的是"纯几何通道"——分子/细胞能不能穿过去。这时 PEICP 的临界只有 0.105 mm，看着比 MICP 好很多（0.25），于是容易得出"酶法更适合细粒土"的结论。</p>
+    <p>但一到真实注浆（单相低 pH，酶和胶结液一起进），反应在浆液还在走路的时候就开始了，碳酸钙就地生成、就地堵路，<b>几何通道被自己的产物吃掉</b>。这时 PEICP 的临界反而最差（0.85 mm），BEICP 居中（0.6），MICP 最好（0.425）。</p>
+    <p>所以原文那句"似乎基于脲酶的 EICP 技术未必比基于产脲酶菌的 MICP 技术更适合于小粒径土体的处理"，用的是"似乎"两个字——这是全文最诚实的一句。它承认了两个判据给出的结论是矛盾的，并且选择了用真实注浆条件下的分布判据作为工程依据。<b>读论文时这种"两个指标打架"的地方，往往就是别人没做透、你可以接着做的地方。</b></p>
+    <p>顺带一提：本文最终写进摘要的 0.25 mm / 0.425 mm，是<b>迁移临界</b>那一套（MICP 与 BEICP 合并成 0.25，PEICP 0.425）。但 0.425 这个数在两套判据里都出现了，只是含义不同——摘要里指的是 PEICP 的"适用粒径下限"，而 2.5 节里 PEICP 的分布临界是 0.85。这两个数字容易混，我后面"回头读裴嘉龙"那一节会讲清楚该用哪个。</p>
+  </div>
+
+  <h3 id="s3-3">0.425 这条线：强度图上的硬证据</h3>
+  <figure>
+    <a class="zoom" href="img/fig2-12c.png" target="_blank" title="点击查看原图"><img src="img/fig2-12c.png" alt="图2-12(c) PEICP 多次处理条件下无侧限抗压强度"></a>
+    <figcaption><b>原文图 2-12(c)　多次处理条件下 PEICP 固化砂柱无侧限抗压强度</b>（原文第 28 页）<br>柱＝强度（左轴）；圆点＝碳酸钙含量（右轴）</figcaption>
+  </figure>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">2.4.3，原文第 27–28 页</span>
+    <p>PEICP 固化组 S1~S7 工况试样的 q<sub>uc</sub> 基本上仍可忽略不计，其主要原因是沿试样高度方向碳酸钙分布不均匀。对 MICP 固化组 S5~S13 工况、BEICP 固化组 S6~S13 工况和 PEICP 固化组 S8~S13 工况，经多轮次处理后，强度均得到大幅提升。</p>
+    <p>尽管 BEICP 固化组 S12~S13 工况碳酸钙含量较 S9~S11 工况更高，碳酸钙分布也相对较为均匀，强度却较低……PEICP 固化组 S8~S13 工况总碳酸钙含量呈增长趋势，粒径较大工况试样的碳酸钙分布也相对较为均匀，但 S8~S13 工况的 q<sub>uc</sub> 则呈降低趋势，该现象与固化试样的有效碳酸钙含量密切相关。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这张图有两个信息，而且互相矛盾着出现，正是全文最值得咀嚼的地方：</p>
+    <p><b>①门槛是断崖式的。</b>S1~S7（&lt;0.425 mm）强度全部贴着零轴，S8 一步跳到约 2000 kPa。不是渐变，是断崖。这说明 0.425 不是一个"效率衰减"的软边界，而是一个"能不能成型"的硬开关——低于它，注浆液进不去，再多轮次都白搭。<b>所以判读尾矿数据时，粒径低于 0.425 mm 的尾矿用 PEICP，"强度低"是预期结果，不是配方没调好。</b></p>
+    <p><b>②含量和强度反向走。</b>圆点（碳酸钙含量）从 S1 到 S13 单调上升（1% → 16%），柱子（强度）却在 S8 之后掉下去（2000 → 1200 → 1950 → 1250 → 300 → 50）。S13 的碳酸钙含量最高（约 16%），强度几乎为零。<b>这就是"非有效碳酸钙"最直白的证据</b>：粗颗粒孔隙大、接触点少，晶体全糊在颗粒表面形成"壳"，看着含量很高，实际一点都没把颗粒连起来。</p>
+    <p>把这张图记住。以后任何人跟你说"碳酸钙含量达到多少多少就说明固化效果好"，你把这张图甩出来就够了。</p>
+  </div>
+
+  <h3>三种技术横向比：谁强、谁在哪强</h3>
+  <figure>
+    <a class="zoom" href="img/fig2-13.png" target="_blank" title="点击查看原图"><img src="img/fig2-13.png" alt="图2-13 不同固化工况下试样无侧限抗压强度随碳酸钙含量的变化"></a>
+    <figcaption><b>原文图 2-13　不同固化工况下试样无侧限抗压强度随碳酸钙含量的变化</b>（原文第 29 页，粒径 0.6~0.85 mm）</figcaption>
+  </figure>
+  <div class="orig">
+    <span class="tag"></span>
+    <p>MICP、BEICP 和 PEICP 固化砂柱的无侧限抗压强度基本上随着碳酸钙含量的增加而呈现近似指数规律增长。在相同处理水平下，MICP 技术所诱导生成的碳酸钙含量高于 BEICP 技术，而 PEICP 技术的碳酸钙沉积率最低。在相同的碳酸钙含量条件下，BEICP 技术和 PEICP 技术所固化试样的无侧限抗压强度几乎相同，且均显著高于 MICP 技术所固化试样的无侧限抗压强度。</p>
+  </div>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这个结论反直觉，值得停一下：<b>MICP 产的碳酸钙最多，但同样含量下强度最低</b>。为什么？因为细菌细胞本身占体积、且胞内水解会在晶体里留下孔隙（原文在 2.4.4 节提到 MICP 晶团"多孔状"，推测是巴氏芽孢杆菌有氧呼吸产生 CO₂ 逸出形成）。孔隙多的晶体，胶结效率自然低。</p>
+    <p>而 BEICP 和 PEICP 的曲线几乎重合，说明<b>只要碳酸钙含量和分布一样，酶来自菌还是来自大豆，对强度没有影响</b>。这个结论对工程选型很关键：豆酶便宜、易得、不用养菌，既然强度等效，那选 PEICP 的唯一顾虑就只剩一个——杂质带来的堵塞。而堵塞恰好是可以通过降浊、改注浆工艺缓解的（裴嘉龙那篇做的正是这件事）。</p>
+  </div>
+
+  <h3>吸附机制：三种"留下来"的方式</h3>
+  <figure>
+    <a class="zoom" href="img/fig2-15.png" target="_blank" title="点击查看原图"><img src="img/fig2-15.png" alt="图2-15 细菌吸附机制示意图"></a>
+    <figcaption><b>原文图 2-15　细菌吸附机制示意图</b>（原文第 33 页）</figcaption>
+  </figure>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">2.5 节，原文第 32–33 页</span>
+    <p>产脲酶菌可通过以下三种方式吸附（或保留）在岩土体内：i）细菌表面负电荷吸附……ii）岩土体“捕获”。一定程度上，可将岩土体视为一过滤系统……该“捕获”作用主要取决于细菌尺寸与岩土体内孔喉尺寸间的关系，会随着孔喉尺寸的增大而逐渐减弱；iii）附着载体吸附。</p>
+    <p>脲酶分子因其尺寸小和吸附能力弱，难以通过自身吸附和附着载体吸附的方式保留在岩土体内，但添加载体有助于提高岩土体“捕获”脲酶分子的能力。</p>
+  </div>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这段解释了一个容易被忽略的问题：<b>细菌和脲酶"留下来"的机制根本不同</b>。细菌有三条路（电荷吸附、被捕获、挂载体），脲酶只有一条半——电荷吸附弱、挂载体难，基本只能靠"被土体捕获"。而"捕获"又强依赖孔喉尺寸，孔喉一大就抓不住。</p>
+    <p>所以脲酶法的困境是结构性的：<b>粒径细，能抓住但进不去；粒径粗，进得去但抓不住</b>。这也是为什么后面所有优化手段（加载体、降浊、低 pH 抑速、多轮次）本质上都在做同一件事——在不改变粒径的前提下，人为地给脲酶创造"可被捕获"的条件。裴嘉龙用铝盐降浊，等于把豆酶液里的杂质减少，让孔喉别被杂质提前占满；这也可以理解成一种"改善捕获条件"的努力。</p>
+  </div>
+</section>
+<!-- ===== 4 ===== -->
+<section id="s4">
+  <h2><span class="num">04</span>第三章 · 强度增长机理：晶体落在哪</h2>
+  <p class="lead">第二章问"进不进得去"，这一章问"进去了以后落在哪"。用 5 种粒径 × 不同胶结水平 × 无侧限强度 + SEM，把"有效碳酸钙"这个概念量化出来。</p>
+
+  <h3 id="s4-1">堵塞的定量证据：孔隙率曲线</h3>
+  <figure>
+    <a class="zoom" href="img/fig3-1.png" target="_blank" title="点击查看原图"><img src="img/fig3-1.png" alt="图3-1 不同粒组工况试样孔隙率随注浆次数的变化"></a>
+    <figcaption><b>原文图 3-1　不同粒组工况试样孔隙率随注浆次数的变化</b>（原文第 38 页）</figcaption>
+  </figure>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">3.4.1，原文第 37–38 页</span>
+    <p>粒径较小的土体（0.105~0.15 mm）经 5 次处理后，试样孔隙率仅减小了 8.68 %，其它粒径的试样在经过 10 次注浆处理后，试样孔隙率分别减小了 24.25 %（0.3~0.425 mm）、32.22 %（0.425~0.6 mm）、16.84 %（0.6~0.85 mm）、21.14 %（1.18~2.36 mm）。值得注意的是，各粒组砂样经过多次处理，试样孔隙率逐渐下降。但在注浆过程中，土体粒径为 0.425~0.6 mm 的砂样展现出了良好的渗透性，并未发生生物堵塞现象。而土体粒径为 0.6~0.85 mm 的试样在注浆后期（7 次和 10 次）孔隙率基本持平，显示出显著的生物堵塞现象。</p>
+  </div>
+
+  <div class="chart">
+    <div class="row"><div class="name">0.105~0.15</div><div class="track"><div class="fill gray" style="width:23.7%">−8.68%</div></div><div class="val">N=5</div></div>
+    <div class="row"><div class="name">0.3~0.425</div><div class="track"><div class="fill" style="width:66.2%">−24.25%</div></div><div class="val">N=10</div></div>
+    <div class="row"><div class="name">0.425~0.6</div><div class="track"><div class="fill warm" style="width:88%">−32.22%</div></div><div class="val">N=10</div></div>
+    <div class="row"><div class="name">0.6~0.85</div><div class="track"><div class="fill red" style="width:46%">−16.84%</div></div><div class="val">N=10</div></div>
+    <div class="row"><div class="name">1.18~2.36</div><div class="track"><div class="fill" style="width:57.7%">−21.14%</div></div><div class="val">N=10</div></div>
+  </div>
+  <div style="font-size:12px;color:#7b8794;margin-top:6px">孔隙率降幅（原文 3.4.1 节数据重绘）。条形长度按各粒组降幅等比缩放，最长为 −32.22%</div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这张图是全文判断"堵塞"最硬的证据，也是我认为最该背下来的一张。它的妙处在于：<b>孔隙率是一个"只降不升"的量</b>（碳酸钙只会往里填，不会自己跑出来），所以一旦孔隙率停止下降甚至回升，就说明<b>浆液根本没有再进去</b>——这比测强度、测分布都更直接。</p>
+    <p>看橙色菱形那条线（0.6~0.85 mm）：从 45% 一路降到 7 次的 35%，然后 10 次<b>回升到 37.5%</b>。孔隙率怎么会回升？因为试样在后期被内部结晶顶胀、或者局部崩解，同时新浆液进不去，测出来的孔隙率就反弹了。这就是"后期堵塞"的典型曲线形状。</p>
+    <p>而 0.425~0.6 那条（红三角）一路降到 32%，全组最低，说明它<b>从头到尾都进得去、填得实</b>。这条线的形状和 0.6~0.85 完全相反——一个是"越想填越填不进"，一个是"一直填到满"。</p>
+    <p>这里有个反直觉的地方值得留意：<b>0.6~0.85 比 0.425~0.6 更粗、孔喉更大，为什么反而堵？</b>如果按"孔喉越大越不容易堵"的直觉，应该反过来才对。原文没有正面解释这个矛盾。我的理解是：孔喉大意味着渗透快，浆液迅速穿过、在注入端附近完成反应，晶体优先在入口段析出（速控步骤是反应而不是渗透）；而 0.425~0.6 的孔喉与晶体尺寸匹配最好，晶体能长在粒间而不封住通道。这个解释需要更细的孔隙结构数据才能证实，<b>属于我的推测，原文没有说</b>。</p>
+  </div>
+
+  <h3 id="s4-2">有效与无效：SEM 上的演化</h3>
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig3-15a.png" target="_blank" title="点击查看原图"><img src="img/fig3-15a.png" alt="图3-15(a) BEICP 低胶结水平 SEM"></a>
+      <figcaption><b>原文图 3-15(a)</b>　低胶结水平（CCC 低）</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig3-15b.png" target="_blank" title="点击查看原图"><img src="img/fig3-15b.png" alt="图3-15(b) BEICP 高胶结水平 SEM"></a>
+      <figcaption><b>原文图 3-15(b)</b>　高胶结水平（CCC 高）</figcaption>
+    </figure>
+  </div>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">3.5 节，原文第 52 页</span>
+    <p>低胶结水平下，沉积的碳酸钙晶体量少、尺寸小，且多沉积在砂土颗粒表面，即为非有效碳酸钙晶体；而在高胶结水平下，碳酸钙晶体多、尺寸大，且可明显观察到颗粒间胶结的碳酸钙晶体，即为“桥接”形式的有效碳酸钙晶体。上述现象验证了碳酸钙晶体胶结形式随胶结水平提高的演化规律。</p>
+  </div>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这两张图要并排看才有效。低胶结水平那张，晶体像撒了一层霜，颗粒轮廓还很清楚，颗粒之间是<b>空着的</b>；高胶结水平那张，颗粒之间被晶体连成了整体，轮廓已经糊掉。同一个放大倍率、同一批材料，差别只在"注了几次"。</p>
+    <p>这组图的价值在于它让"有效/无效"从定义变成了可见的东西。<b>如果只看 CCC 数字，这两张图代表的试样可能只差几个百分点；但强度可能差十倍。</b>所以凡是给固化土做微观分析，一定要在报告 CCC 的同时说明"这些钙长在哪"——SEM 分区照片比一张全貌图有用得多。</p>
+  </div>
+
+  <h3 id="s4-3">粒径到底决定了什么</h3>
+  <figure>
+    <a class="zoom" href="img/fig3-16a.png" target="_blank" title="点击查看原图"><img src="img/fig3-16a.png" alt="图3-16(a) 小粒径土体有效碳酸钙晶体形成机理"></a>
+    <figcaption><b>原文图 3-16(a)　小粒径：土体粒径对有效碳酸钙晶体形成机理的影响</b>（原文第 54 页）</figcaption>
+  </figure>
+  <figure>
+    <a class="zoom" href="img/fig3-16b.png" target="_blank" title="点击查看原图"><img src="img/fig3-16b.png" alt="图3-16(b) 大粒径土体有效碳酸钙晶体形成机理"></a>
+    <figcaption><b>原文图 3-16(b)　大粒径：同一示意图对比</b>（原文第 54 页）<br>两图的前提是“土体面积及碳酸钙晶体数量相同”</figcaption>
+  </figure>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">3.5 节，原文第 53 页</span>
+    <p>土体粒径越小，单位体积土体内土颗粒数及颗粒间接触数越多、颗粒间孔隙尺寸越小，越有利于形成有效碳酸钙晶体。相反，土体粒径越大，单位体积土体内土颗粒数及颗粒间接触数越少、颗粒间孔隙尺寸越大，越不利于有效碳酸钙晶体的形成。胶结水平（即碳酸钙含量）较低的条件下，大部分诱导沉积的碳酸钙晶体都以非有效碳酸钙晶体的形式沉积在砂土颗粒表面，尤其是对于粒径较大的土体。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这两张示意图是全文的思想核心，而且它的前提写得很小、很容易被忽略——<b>"土体面积及碳酸钙晶体数量相同"</b>。也就是说：给同样多的碳酸钙，粒径不同，能"用在刀刃上"的比例完全不同。</p>
+    <p>小粒径图：颗粒多、接触点多，一颗晶体只要落在附近就有很大概率卡在接触点上（红点密集）。同样的晶体总量，被"浪费"在包壳上的少。<br>
+    大粒径图：颗粒少、接触点少，绝大部分晶体只能沿颗粒表面铺开（蓝圈），真正搭成"桥"的只有中间那一小块红。同样的晶体总量，浪费掉一大半。</p>
+    <p>所以"粒径效应"的最终解释可以压缩成一句话：<b>粒径改变的不是碳酸钙的产量，而是碳酸钙的"命中率"</b>。这句话可以直接拿来判读任何一组固化土数据——如果强度低，先问"钙产得少"还是"钙打偏了"，两者的处置方式完全相反：前者加注浆轮次，后者改粒径或改注浆方式。</p>
+  </div>
+
+  <h4>强度-含量关系：为什么指数型</h4>
+  <figure>
+    <a class="zoom" href="img/fig3-6.png" target="_blank" title="点击查看原图"><img src="img/fig3-6.png" alt="图3-6 不同粒组工况碳酸钙含量与无侧限抗压强度的关系"></a>
+    <figcaption><b>原文图 3-6　不同粒组工况碳酸钙含量与无侧限抗压强度的关系</b>（原文第 44 页）</figcaption>
+  </figure>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">3.4.3，原文第 43–44 页</span>
+    <p>除粒径较小的土体(0.105~0.15 mm)外，其余粒组的固化试样的无侧限抗压强度均随碳酸钙含量的增加而增长。其中粒径为 0.425~0.6 mm 的试样无侧限抗压强度在经 10 次注浆处理后强度达到最高，其余粒组试样的无侧限抗压强度均低于 3 MPa。当 5 %≤CCC&lt;10 % 时，同一碳酸钙含量下，除土体粒径为 0.105~0.15 mm 的砂土外，土体颗粒粒径越小，试样的无侧限抗压强度越大。</p>
+    <p>0.105~0.15 mm 试样的无侧限抗压强度随着碳酸钙含量的增加基本没有明显变化，试样强度基本上均低于 50 kPa。这表明显了对于土体粒径较小的土体，随着碳酸钙含量的增加，试样的抗压强度变化较为有限。</p>
+  </div>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>CCC 区间</th><th>同含量下谁更强</th><th>例外</th></tr></thead>
+    <tbody>
+      <tr><td class="n">5% ~ 10%</td><td class="good">粒径越小越强</td><td>0.105~0.15 mm 除外（始终 &lt;50 kPa）</td></tr>
+      <tr><td class="n">10% ~ 15%</td><td>粒径越大反而越弱</td><td>1.18~2.36 mm 强度较小</td></tr>
+      <tr><td class="n">15% ~ 25%</td><td>——</td><td class="bad">0.3~0.425 mm 强度较低（已开始堵塞）</td></tr>
+      <tr><td class="n">≥ 25%</td><td>——</td><td>只有 0.425~0.6 mm 还能继续注（未达预定次数）</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>把这张表竖着读一遍，会发现一个 U 形：<b>低胶结水平时小粒径赢，高胶结水平时中粒径赢，而最细的那一档永远输</b>。原因不复杂：低水平时拼的是"命中率"（小粒径占优）；高水平时拼的是"能不能继续注进去"（0.425~0.6 不堵，所以能一路涨到 30% 含量、6.7 MPa，其他粒组早在 3 MPa 以下就注不动了）。</p>
+    <p>最细的 0.105~0.15 为什么永远输？原文解释是它 CCC 已经很高（5 次处理达 9.0%）但强度始终低于 50 kPa，因为<b>钙全堆在顶部、底下几乎没有</b>——这是"分布"问题，不是"量"的问题。这也说明：CCC 这个平均值在严重不均匀的试样上会彻底骗人。</p>
+    <p>指数型增长的物理含义也值得说一句：强度不是随碳酸钙线性叠加的，而是随着"接触点被逐个占领"加速上升的。低含量时晶体只填了少数接触点，试样还没有形成连续受力骨架，所以强度增长慢；一旦接触点连成网络，强度就陡增。<b>这解释了工程上"注到临界量之后突然成型"的观感</b>，也解释了为什么"少注几次先看看"往往看不到任何效果。</p>
+  </div>
+
+  <h4>两个辅助指标：变异系数与标准差</h4>
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig3-4a.png" target="_blank" title="点击查看原图"><img src="img/fig3-4a.png" alt="图3-4(a) 0.105~0.15mm 碳酸钙含量空间变异系数"></a>
+      <figcaption><b>原文图 3-4(a)</b>　0.105~0.15 mm：空间变异系数（越大越不均）</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig3-4c.png" target="_blank" title="点击查看原图"><img src="img/fig3-4c.png" alt="图3-4(c) 0.425~0.6mm 碳酸钙含量空间变异系数"></a>
+      <figcaption><b>原文图 3-4(c)</b>　0.425~0.6 mm：空间变异系数</figcaption>
+    </figure>
+  </div>
+  <div class="orig">
+    <span class="tag"></span>
+    <p>粒径为 0.105~0.15 mm 的土体不同胶结水平下试样的碳酸钙分布的均匀性均较差，中上部碳酸钙含量较高，随着处理次数的增加，各位置碳酸钙含量的空间变异系数均较大。粒径为 0.425~0.6 mm 的土体在不同胶结水平下各位置的碳酸钙含量差异较小，均匀性较好，在不同胶结水平下试样的 CCC 变异系数相对较小。粒径为 1.18~2.36 mm 的土体的均匀性良好，试样的 CCC 变异系数均较小，低于 10 %。</p>
+  </div>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>原文用"标准差 + 变异系数"两个指标量化均匀性，这比只用一张分层柱状图要硬气得多。<b>变异系数＝标准差/均值</b>，好处是无量纲，可以直接跨粒组比较（0.105 mm 组的均值 9%、0.425 mm 组的均值 20%，用标准差没法比，用变异系数可以）。</p>
+    <p>注意 1.18~2.36 mm 那组的变异系数低于 10%，均匀性最好，但强度并不高。这又一次印证同一件事：<b>均匀 ≠ 强</b>。均匀只说明晶体没堆在一处，但晶体可能均匀地全部糊在表面。均匀性是必要条件，不是充分条件——必须和"是否落在接触点上"一起看。</p>
+  </div>
+</section>
+
+<!-- ===== 5 ===== -->
+<section id="s5">
+  <h2><span class="num">05</span>第四章 · 剪切变形：一个补充结论</h2>
+  <p class="lead">这一章用 3 种粒径（0.3~0.425、0.425~0.6、0.6~0.85）× 1~3 次注浆，做 CU 三轴（围压 100 kPa）。相比前两章，它更像是一个"顺带完成"的补充研究，但它给出了一个前两章给不出的信息：破坏模式。</p>
+
+  <figure>
+    <a class="zoom" href="img/fig4-2.png" target="_blank" title="点击查看原图"><img src="img/fig4-2.png" alt="图4-2 BEICP固化砂试样CU试验破坏模式图"></a>
+    <figcaption><b>原文图 4-2　BEICP 固化砂试样 CU 试验破坏模式图（围压 100 kPa）</b>（原文第 59 页）</figcaption>
+  </figure>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">4.4.1，原文第 58–59 页</span>
+    <p>单次处理条件下，三种不同土体粒径的 BEICP 固化砂柱试样均为鼓胀破坏模式。随着处理次数的增加，试样的破坏模式也逐渐转变为剪切破坏。对于胶结程度高的试样，试样在加载过程中，顶部开始出现变形，随着轴向应变的增加，固化砂中具有胶结作用的有效碳酸钙晶体逐渐断裂，试样的中上部形成一条剪切带……胶结水平越高，剪切破坏范围越小。</p>
+  </div>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>控制条件</th><th>粒径变小</th><th>胶结水平提高</th></tr></thead>
+    <tbody>
+      <tr><td>脆性特征</td><td class="mid">更明显（峰值后跌落更快）</td><td class="mid">更明显</td></tr>
+      <tr><td>初期剪缩</td><td class="mid">更显著</td><td>减弱</td></tr>
+      <tr><td>后期剪胀</td><td>减弱</td><td class="mid">更显著</td></tr>
+      <tr><td>破坏模式</td><td colspan="2">鼓胀型 → 剪切型（随胶结水平提高）</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div style="font-size:12.5px;color:#7b8794">据原文 4.4.2 节与 4.5 节小结整理</div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这一章的实用价值在于"脆性"这两个字。生物固化砂是典型的结构性土，加荷到峰值后强度会突然跌落，而不是像松砂那样缓慢变形。工程上这意味着<b>按峰值强度设计会偏危险</b>——需要看残余强度或者留足够安全系数。</p>
+    <p>更值得注意的是它与粒径的关系：粒径越小，脆性越明显。联系第三章，小粒径的"桥"胶结比例大、接触点密集，一旦剪切带贯穿，整片胶结网络同时失效，所以跌落陡；大粒径以包壳为主，失效是逐渐剥离的。这就是"微观胶结形式"能直接翻译成"宏观破坏形态"的一条完整链条——也是这篇论文最见功力的地方，虽然原文没有把这两章显式地连起来说。</p>
+    <p>另外提醒一处局限：这一章所有试样的 CCC 都在 10% 以下（作者自己在建议里承认了）。而第三章已经证明强度在 CCC &gt;15% 才起飞，所以这里关于"脆性、剪胀"的结论，<b>只适用于低胶结水平区间，不能外推到高胶结水平</b>。</p>
+  </div>
+</section>
+<!-- ===== 6 ===== -->
+<section id="s6">
+  <h2><span class="num">06</span>两把尺子：以后判读尾矿数据怎么用</h2>
+  <p class="lead">这篇论文对后来者最大的价值，不是 40 张图，是两个可以直接拿去用的判据。把它们写清楚，比记住任何一条结论都有用。</p>
+
+  <div class="ruler">
+    <div class="rt">尺子一 · 粒径门槛</div>
+    <div class="big">PEICP 看 0.425 mm，MICP / BEICP 看 0.25 mm</div>
+    <p>低于门槛 → 注入端堆积 → 分层含量呈"上高下低" → 强度要么为零要么极低。<b>这时"强度不够"不是配方问题，是几何问题，再调浓度也无解。</b></p>
+    <p>判据要分清用途：<b>纯渗滤条件</b>（只看能不能穿透）用 0.25 / &lt;0.075 / 0.105 那一套；<b>真实单相注浆</b>（酶与钙同时进）用 0.425 / 0.6 / 0.85 那一套。后者才是工程判据。</p>
+  </div>
+
+  <div class="ruler">
+    <div class="rt">尺子二 · 有效 / 非有效碳酸钙</div>
+    <div class="big">CCC 只说明"有多少"，不说明"在哪"</div>
+    <p>看到"碳酸钙含量达到 X%，强度 Y kPa"，第一反应应该是问三件事：<b>① 分层含量差多少</b>（顶部/中部/底部）；<b>② 变异系数多大</b>；<b>③ 晶体是包在颗粒表面还是长在接触点上</b>（SEM 看）。</p>
+    <p>三个都正常，强度还低，才轮到怀疑配方或养护。</p>
+  </div>
+
+  <h3>判读流程（我按两篇论文整理的）</h3>
+  <div class="flow">
+    <div class="node"><b>① 先看粒径</b>d<sub>10</sub>、d<sub>50</sub>、d<sub>60</sub> 摆出来，对一遍门槛</div>
+    <div class="ar">→</div>
+    <div class="node"><b>② 再看分布</b>分层含量 + 变异系数，判断堵没堵</div>
+    <div class="ar">→</div>
+    <div class="node"><b>③ 再看形态</b>SEM 判断有效/非有效比例</div>
+    <div class="ar">→</div>
+    <div class="node ok"><b>④ 最后才看总量</b>CCC 是结果指标，不是原因指标</div>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这个顺序和大多数论文的叙述顺序是反的（论文通常先报 CCC，再报强度，最后解释）。但判读的时候必须反过来：<b>CCC 是整条链的末端产物，先看它会被它误导</b>。碳酸钙含量高但强度低，成因至少有三种——分布不均、有效比例低、或者胶结被后期破坏，三者的处理方式完全不同。</p>
+    <p>用这个流程走一遍任何一组数据，两分钟就能定位问题在哪一环。这比逐条比对文献结论快得多。</p>
+  </div>
+</section>
+
+<!-- ===== 7 ===== -->
+<section id="s7">
+  <h2><span class="num">07</span>回头看裴嘉龙：三个第二层理解</h2>
+  <p class="lead">这一节是我把两篇并排读之后的对照，全部属于我的解读，原文里没有。三个点，都指向同一件事：裴嘉龙那篇遇到的麻烦，在这篇里已经被预判过了。</p>
+
+  <h3>第一层：堵塞这件事，刘润明给了"判据"，裴嘉龙给了"后果"</h3>
+  <div class="vs">
+    <div class="col">
+      <div class="h">刘润明（2024）· 机理侧</div>
+      <p><b>定义：</b>单相注浆时，反应在浆液输送途中就开始 → 晶体在注浆口附近析出 → 堵塞（1.2.2 节）。</p>
+      <p><b>判据：</b>孔隙率停止下降甚至回升＝堵塞已经发生（图 3-1，0.6~0.85 mm 在 7→10 次间反弹）。</p>
+      <p><b>结论：</b>粒径越细越容易堵；PEICP 因豆酶液含大颗粒杂质，堵塞门槛最高（0.85 mm 分布判据）。</p>
+    </div>
+    <div class="col b">
+      <div class="h">裴嘉龙（2025）· 效果侧</div>
+      <p><b>现象：</b>三工况全部出现"顶部多、底部少"，B 工况 5 次后顶部 6.15%、底部 2.49%（图 3-3b）。</p>
+      <p><b>解释：</b>豆酶液浊度高、尾矿粒径小 → 脲酶分子在注浆端聚集 → 该区域优先沉积（3.4.2 节）。</p>
+      <p><b>处置：</b>换硫酸铝提取降浊（200~300 → 60~80），强度 339.80 → 736.73 kPa。</p>
+    </div>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>两篇说的是同一件事，但用的是不同的观测口径：<b>刘润明用"沿柱高的分层含量 + 孔隙率"看堵塞，裴嘉龙用"顶/中/底三层含量"看堵塞</b>。判断标准其实同源——都是看"注入端是否富集、远端是否停滞"。</p>
+    <p>差别在结论的落点。刘润明把堵塞当成<b>选型的约束条件</b>（堵了就别用这种土/这种技术）；裴嘉龙把堵塞当成<b>可优化的工艺缺陷</b>（堵了就降浊、降速）。两种态度都对，取决于你站在哪个位置：做机理的人要画边界，做工程的人要推边界。</p>
+    <p>这也解释了为什么裴嘉龙要花整整 3.5 节去论证"是尾矿特性还是注浆液特性"——因为刘润明已经把"粒径太细"这条解释立在那儿了，他必须先把这条排除掉，才能说"是我的浊度问题，而且我能改"。换句话说，<b>第二章那组硅砂对照，本质上是在跟这篇论文对话</b>。</p>
+  </div>
+
+  <h3>第二层：裴嘉龙的尾矿，正好踩在门槛上</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>指标</th><th>裴嘉龙尾矿</th><th>刘润明的判据</th><th>判定</th></tr></thead>
+    <tbody>
+      <tr><td>d<sub>10</sub></td><td class="n">0.172 mm</td><td rowspan="2">PEICP 分布临界 0.425 mm<br>（迁移临界 0.105 mm）</td><td class="bad">d<sub>10</sub> 远低于 0.425</td></tr>
+      <tr><td>d<sub>30</sub></td><td class="n">0.367 mm</td><td class="bad">仍低于 0.425</td></tr>
+      <tr><td>d<sub>60</sub></td><td class="n">0.674 mm</td><td>高于 0.425</td><td class="mid">部分满足</td></tr>
+      <tr><td>中位粒径 d<sub>50</sub></td><td class="n">≈0.45 mm（图上读数）</td><td>0.425 mm</td><td class="mid">刚好压线</td></tr>
+      <tr><td>C<sub>u</sub> / C<sub>c</sub></td><td class="n">3.85 / 1.14</td><td>——</td><td>级配连续、粗细混杂</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div style="font-size:12.5px;color:#7b8794">尾矿粒径数据取自裴嘉龙论文图 3-1 及图内标注；d<sub>50</sub> 为从级配曲线读数，非原文给出。</div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这张对照表说明了一件很要紧的事：<b>裴嘉龙的尾矿，按刘润明的判据，本来就该堵。</b>d<sub>50</sub> 大约 0.45 mm，刚刚越过 0.425 的线，但 d<sub>10</sub> 只有 0.172 mm——也就是说有 10% 的颗粒细到 0.172 mm，这些细颗粒会填进粗颗粒之间的孔隙，把<b>实际孔喉尺寸</b>压到远低于 0.425 mm。连续级配土的孔喉是由细颗粒控制的，不是由 d<sub>50</sub> 控制的。</p>
+    <p>所以那个"三工况全部堵塞"的结果，不是三个配方都没调好，而是<b>材料本身就在门槛以下</b>。降浊之所以有效，是因为它把"杂质占据的那部分孔喉"还回来了，让有效孔喉勉强够用——这属于"在门槛以下硬挤过去"，不是"解决了门槛问题"。</p>
+    <p>这条推理的实用价值在于：如果裴嘉龙的尾矿再细一点（比如 d<sub>10</sub> 掉到 0.1 mm 以下），降浊可能就不够用了，得换注浆方式（两相、三相、低 pH 抑速）。<b>反过来说，如果谁拿到一份 d<sub>50</sub> &lt; 0.3 mm 的尾矿还想用 PEICP 单相注浆，那基本是注定失败——这个判断可以在做试验之前就下。</b></p>
+  </div>
+
+  <h3>第三层：浊度这条线，其实一年前就有更低的解法</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>方案</th><th>提取剂</th><th>浊度</th><th>出处</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>刘润明方案</td>
+        <td>乙醇 : 水 = 7 : 3（体积比）</td>
+        <td class="n good">45.30 NTU</td>
+        <td>2024 论文 2.2 节</td>
+      </tr>
+      <tr>
+        <td>裴嘉龙原方案</td>
+        <td>CaSO₄·2H₂O 2.5 g/L</td>
+        <td class="n bad">200 ~ 300（单位原文未标）</td>
+        <td>2025 论文 3.5.2 节</td>
+      </tr>
+      <tr>
+        <td>裴嘉龙改进方案</td>
+        <td>Al₂(SO₄)₃·18H₂O 2.5 g/L</td>
+        <td class="n mid">60 ~ 80（单位原文未标）</td>
+        <td>2025 论文 3.5.2 节</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这张表是我读第二篇时最直接的收获，也是我认为最该跟师兄确认的一件事：<b>裴嘉龙"优化后"的浊度（60~80），仍然高于刘润明一年前用的常规方案的浊度（45.30 NTU）。</b></p>
+    <p>如果两处浊度单位口径一致（都按 NTU 算），那意味着：裴嘉龙花了一整节篇幅论证、用硫酸铝絮凝 + 降酶量 + 降钙浓度换来的"大幅改善"，在浊度这个单项上其实还没达到乙醇提取法的水平。而他改用铝盐带来的额外风险（铝离子对酶活的潜在影响、残留铝）是可以避免的。</p>
+    <p>必须标注的不确定性：<b>裴嘉龙原文只写"浊度范围在 200~300 之间""60~80 之间"，没有写单位，也没有写测定方法</b>。如果他用的是另一种浊度单位或另一台仪器，两者不能直接比。这一点需要向他本人或查阅两篇论文的原始记录才能确认，我先把它标成"待核实"。</p>
+    <p>如果确认口径一致，那么给白玖的可执行建议就很清楚了：<b>做豆酶液时优先试乙醇-水 7:3 提取</b>（一步到位、不需要额外的絮凝剂、不引入铝），把硫酸铝当作备选而不是首选。乙醇法的机理是降低介电常数、让蛋白质类杂质更易沉淀分离，同时乙醇本身易挥发、不会残留在土里，这在环境岩土场景里是加分项。</p>
+  </div>
+
+  <h3>第四个对照：CCC 骗人这件事，两篇给出两种机制</h3>
+  <div class="vs">
+    <div class="col">
+      <div class="h">刘润明的版本：有效比例低</div>
+      <p>粒径大 → 接触点少 → 同样多的钙只能糊在颗粒表面 → "外壳"型非有效碳酸钙。<br>
+      <span style="color:#7b8794">证据：图 2-12(c) 中 S13 的 CCC 约 16%、强度几乎为 0。</span></p>
+    </div>
+    <div class="col b">
+      <div class="h">裴嘉龙的版本：分布不均</div>
+      <p>堵塞 → 钙全堆在顶部 → 整体含量看起来正常（5.7%），但底部只有 2.49%，试样内部根本没有连续胶结骨架。<br>
+      <span style="color:#7b8794">证据：图 3-3(b) 顶 6.15% / 底 2.49%，图 3-2 中 B 工况强度贴零。</span></p>
+    </div>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>两种机制，同一个结论：<b>CCC 高不等于强度高</b>。但成因不同，处置也完全不同——刘润明那边是"命中率"问题（要改粒径或提高胶结水平让晶体堆成桥），裴嘉龙那边是"分布"问题（要改注浆工艺或降浊）。</p>
+    <p>所以判读时第一步是分流：<b>先算分层含量的极差</b>。顶底差得大（比如 &gt;2 倍）→ 是分布问题，往堵塞方向查；顶底差不多但强度低 → 是有效比例问题，往晶体形态方向查。这一步分流做对了，后面能省掉大量无效试验。</p>
+    <p>这也是我把两篇放在一起读最大的收益：单独看任何一篇，你只知道"CCC 不可靠"；两篇一起看，你才知道"CCC 不可靠"有两种完全不同的病理，而且各有各的判据。</p>
+  </div>
+</section>
+
+<!-- ===== 8 ===== -->
+<section id="s8">
+  <h2><span class="num">08</span>可追问的五点</h2>
+  <p class="lead">以下全部是我的判断，不是论文观点。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:30px">#</th><th style="min-width:300px">问题</th><th style="width:150px">依据</th><th style="width:132px">严重程度</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="n">1</td>
+        <td><b>PEICP 没有做低 pH 抑速，门槛可能被人为抬高</b><br>BEICP 用单相低 pH 注浆（pH 调到 6.5 以抑制反应），PEICP 因豆酶液本身 pH≈6.5 就"无需调节"，直接单相注浆。但低 pH 的目的不是让 pH 好看，而是<b>推迟碳酸钙生成、给浆液留出渗透时间</b>。PEICP 少了这一步，堵塞被放大，0.425 这个门槛可能偏高。</td>
+        <td>2.3.1 节；对比 BEICP 与 PEICP 的注浆方式</td>
+        <td class="bad">较高<br><span style="font-weight:400;color:#7b8794;font-size:12px">补一组 pH≈5 的 PEICP 即可检验</span></td>
+      </tr>
+      <tr>
+        <td class="n">2</td>
+        <td><b>0.6~0.85 mm 反而堵，原文未解释</b><br>按"孔喉越大越不易堵"的直觉，0.6~0.85 应该比 0.425~0.6 更通畅，实测却相反（孔隙率在 7→10 次反弹）。原文只描述了现象，没有给出机理解释。</td>
+        <td>3.4.1 节；图 3-1</td>
+        <td class="mid">中等<br><span style="font-weight:400;color:#7b8794;font-size:12px">需要孔隙结构或注入压力数据</span></td>
+      </tr>
+      <tr>
+        <td class="n">3</td>
+        <td><b>两套临界粒径并存，摘要只用了其中一套</b><br>2.5 节给了两组数字（迁移临界 0.25 / &lt;0.075 / 0.105；分布临界 0.425 / 0.6 / 0.85），摘要只写 0.25 和 0.425。读者若不追到 2.5 节，很容易把 PEICP 的 0.425 当成"分布临界"，而原文那里写的是 0.85。</td>
+        <td>摘要 vs 2.5 节</td>
+        <td class="mid">中等<br><span style="font-weight:400;color:#7b8794;font-size:12px">表述问题，但影响引用准确性</span></td>
+      </tr>
+      <tr>
+        <td class="n">4</td>
+        <td><b>各粒组相对密实度未统一</b><br>D<sub>r</sub> 在 47.5%（S12）~ 73.8%（S9）之间，跨粒组比较固化效果时，初始密实状态是混杂变量。</td>
+        <td>表 2-1；落雨法控制</td>
+        <td class="good">较低<br><span style="font-weight:400;color:#7b8794;font-size:12px">细粒土 D<sub>r</sub> 难以统一，属行业通病</span></td>
+      </tr>
+      <tr>
+        <td class="n">5</td>
+        <td><b>第四章胶结水平偏低，结论不能外推</b><br>三轴试验试样的 CCC 普遍 &lt;10%，而第三章已证明强度在 CCC&gt;15% 才显著提升。所以"脆性、剪胀"的规律只覆盖低胶结区间。</td>
+        <td>5.2 节作者自述；图 3-6</td>
+        <td class="mid">中等<br><span style="font-weight:400;color:#7b8794;font-size:12px">作者已主动交代，属已知边界</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note warn">
+    <span class="h">两篇论文的浊度数据，我没有核实成功</span>
+    刘润明写"浊度 45.30 NTU"，裴嘉龙写"浊度范围在 200~300 之间"，<b>后者没有单位、也没有写测定方法</b>。我在正文里做了对照，但把它标成了"待核实"——因为如果两处单位或仪器不一致，这个对照就不成立。这是本次精读唯一一个我没能确认到底的环节。
+  </div>
+</section>
+
+<!-- ===== 9 ===== -->
+<section id="s9">
+  <h2><span class="num">09</span>图表索引</h2>
+  <p class="lead">全文 40 幅图，本文引用了 21 幅，均按图号从 PDF 无损提取。其余（各粒组的分层含量图、拟合图、三轴曲线等）按需查原文件。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>图号</th><th>图名（原文）</th><th>页码</th><th>文件</th><th>本文位置</th></tr></thead>
+    <tbody>
+      <tr><td>1-1</td><td>生物固化处理工程特性</td><td class="n">2</td><td><code>fig1-1.png</code></td><td>未引，备查</td></tr>
+      <tr><td>1-2</td><td>MICP 固化机制</td><td class="n">3</td><td><code>fig1-2.png</code></td><td>未引，备查</td></tr>
+      <tr><td>1-3</td><td>无侧限抗压强度与碳酸钙含量</td><td class="n">6</td><td><code>fig1-3.png</code></td><td>未引，备查</td></tr>
+      <tr><td>1-4</td><td>技术路线</td><td class="n">9</td><td><code>fig1-4.png</code></td><td>未引，备查</td></tr>
+      <tr><td>2-7</td><td>不同粒组工况底部滤液及试样不同位置土体脲酶活性（a~c）</td><td class="n">18</td><td><code>fig2-7a~c.png</code></td><td>§03 关键图</td></tr>
+      <tr><td>2-8</td><td>不同粒组工况的碳酸钙含量及钙离子转化效率（a~c）</td><td class="n">21</td><td><code>fig2-8a~c.png</code></td><td>未引，备查</td></tr>
+      <tr><td>2-9</td><td>单次处理条件下不同粒组固化砂柱不同位置碳酸钙含量（a~e）</td><td class="n">23</td><td><code>fig2-9a~e.png</code></td><td>未引，备查</td></tr>
+      <tr><td>2-10</td><td>多次处理条件下不同粒组固化砂柱不同位置碳酸钙含量（a~c）</td><td class="n">24</td><td><code>fig2-10a~c.png</code></td><td>未引，备查</td></tr>
+      <tr><td>2-11</td><td>单次处理条件下不同粒组固化砂柱无侧限抗压强度（a~e）</td><td class="n">26</td><td><code>fig2-11a~e.png</code></td><td>未引，备查</td></tr>
+      <tr><td>2-12</td><td>多次处理条件下不同粒组固化砂柱无侧限抗压强度（a~c）</td><td class="n">28</td><td><code>fig2-12a~c.png</code></td><td>§03 关键图（引 c）</td></tr>
+      <tr><td>2-13</td><td>不同固化工况下试样无侧限抗压强度随碳酸钙含量的变化</td><td class="n">29</td><td><code>fig2-13.png</code></td><td>§03</td></tr>
+      <tr><td>2-14</td><td>生物固化砂样 SEM（a~f）</td><td class="n">30–31</td><td><code>fig2-14a/b/e/f.png</code></td><td>未引，备查</td></tr>
+      <tr><td>2-15</td><td>细菌吸附机制示意图</td><td class="n">33</td><td><code>fig2-15.png</code></td><td>§03</td></tr>
+      <tr><td>3-1</td><td>不同粒组工况试样孔隙率随注浆次数的变化</td><td class="n">38</td><td><code>fig3-1.png</code></td><td>§04 关键图</td></tr>
+      <tr><td>3-2</td><td>不同粒组工况试样碳酸钙含量随注浆次数的变化（a~e）</td><td class="n">39</td><td><code>fig3-2a/c/d.png</code></td><td>未引，备查</td></tr>
+      <tr><td>3-3</td><td>不同粒组及不同胶结水平工况下试样不同位置碳酸钙含量（a~e）</td><td class="n">41</td><td><code>fig3-3a/c.png</code></td><td>未引，备查</td></tr>
+      <tr><td>3-4</td><td>不同粒组不同胶结水平工况试样碳酸钙含量空间变异系数（a~e）</td><td class="n">42</td><td><code>fig3-4a/c.png</code></td><td>§04</td></tr>
+      <tr><td>3-6</td><td>不同粒组工况碳酸钙含量与无侧限抗压强度的关系</td><td class="n">44</td><td><code>fig3-6.png</code></td><td>§04 关键图</td></tr>
+      <tr><td>3-7</td><td>不同粒组工况碳酸钙含量与无侧限抗压强度的拟合关系图（a~e）</td><td class="n">45</td><td><code>fig3-7a/c.png</code></td><td>未引，备查</td></tr>
+      <tr><td>3-8</td><td>不同粒组工况碳酸钙含量与强度标准差的关系</td><td class="n">46</td><td><code>fig3-8.png</code></td><td>未引，备查</td></tr>
+      <tr><td>3-9</td><td>不同粒组工况下菌源脲酶固化砂样 SEM 图（a~e）</td><td class="n">47–48</td><td><code>fig3-9a/c.png</code></td><td>未引，备查</td></tr>
+      <tr><td>3-12</td><td>不同粒组工况孔隙数量与面积特征图</td><td class="n">50</td><td><code>fig3-12.png</code></td><td>未引，备查</td></tr>
+      <tr><td>3-13</td><td>不同粒组工况孔隙面积</td><td class="n">50</td><td><code>fig3-13.png</code></td><td>未引，备查</td></tr>
+      <tr><td>3-14</td><td>生物胶结砂中有效和非有效胶结碳酸钙晶体示意图</td><td class="n">52</td><td><code>fig3-14.png</code></td><td>§02 概念核心</td></tr>
+      <tr><td>3-15</td><td>不同胶结水平菌源脲酶固化砂样 SEM 图（a~b）</td><td class="n">53</td><td><code>fig3-15a/b.png</code></td><td>§04</td></tr>
+      <tr><td>3-16</td><td>土体粒径对有效碳酸钙晶体形成机理影响的示意图（a~b）</td><td class="n">54</td><td><code>fig3-16a/b.png</code></td><td>§04 思想核心</td></tr>
+      <tr><td>4-1</td><td>GDS 三轴仪</td><td class="n">58</td><td><code>fig4-1.png</code></td><td>未引，备查</td></tr>
+      <tr><td>4-2</td><td>BEICP 固化砂试样 CU 试验破坏模式图</td><td class="n">59</td><td><code>fig4-2.png</code></td><td>§05</td></tr>
+      <tr><td>4-3</td><td>偏应力/孔隙水压力-轴向应变曲线（a~c）</td><td class="n">60</td><td><code>fig4-3b.png</code></td><td>未引，备查</td></tr>
+      <tr><td>4-5 / 4-6 / 4-7</td><td>碳酸钙含量随注浆数、峰值强度随碳酸钙含量、割线模量 E<sub>50</sub></td><td class="n">63–64</td><td><code>fig4-5~7.png</code></td><td>未引，备查</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note">
+    <span class="h">处理说明</span>
+    全部图片由 PyMuPDF 从原 PDF 逐页提取，未压缩、未重采样。子图顺序按版面坐标（x0, y0）确定。图号与页码的对应依据图索引（第 VII–VIII 页）与正文图注交叉核对。
+  </div>
+</section>
+
+<footer>
+  <div>精读整理：白玖　·　底稿：刘润明《粒径效应对生物固化效果的影响及其机制研究》（福州大学硕士学位论文，2024）</div>
+  <div style="font-size:12px;color:#9aa5b1">灰色块为论文原文摘录；琥珀块为阅读者（雪豹）所加的解读，不属于原文观点。引用原文数据请以 PDF 为准。</div>
+  <div style="font-size:12px;color:#9aa5b1">配套对照：<a href="../02-裴嘉龙-铅锌尾矿-2025/index.html">02 · 裴嘉龙《基于黄豆脲酶诱导矿化的铅锌尾矿处理效果及机理探讨》(2025)</a></div>
+</footer>
+
+</main>
+</div>
+
+<script>
+const links=[...document.querySelectorAll('nav.toc a[href^="#"]')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function spy(){
+  let idx=0;
+  secs.forEach((s,i)=>{ if(s.getBoundingClientRect().top<160) idx=i; });
+  links.forEach(a=>a.classList.remove('on'));
+  if(links[idx]) links[idx].classList.add('on');
+}
+document.addEventListener('scroll',spy,{passive:true}); spy();
+</script>
+<a class="splitbtn" href="../reader.html?doc=01&mode=split" target="_blank" rel="noopener">⊟ 分屏看原文 <small>左精读 · 右原文</small></a>
+<script>if(window.self!==window.top){document.documentElement.classList.add("embed-hide")}</script>
+</body>
+</html>

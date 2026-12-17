@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>裴嘉龙《基于黄豆脲酶诱导矿化的铅锌尾矿处理效果及机理探讨》· 精读版</title>
+<style>
+:root{
+  --bg:#f4f6f8;
+  --card:#ffffff;
+  --ink:#1a2129;
+  --ink2:#48535f;
+  --ink3:#7b8794;
+  --line:#e3e8ee;
+  --accent:#0e7490;
+  --accent-soft:#e0f2f5;
+  --orig-bg:#f8fafc;
+  --orig-bar:#8fa3b5;
+  --orig-tag:#5b7286;
+  --mine-bg:#fffbf0;
+  --mine-bar:#e8a33d;
+  --mine-tag:#b8730e;
+  --warn:#b4441f;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size:15.5px;line-height:1.85;
+}
+a{color:var(--accent);text-decoration:none}
+/* ---------- layout ---------- */
+.wrap{display:flex;gap:32px;max-width:1240px;margin:0 auto;padding:0 24px 120px}
+nav.toc{
+  position:sticky;top:24px;align-self:flex-start;width:216px;flex:0 0 216px;
+  max-height:calc(100vh - 48px);overflow-y:auto;padding:18px 0;font-size:13px;
+}
+nav.toc h4{margin:14px 0 6px;font-size:11px;letter-spacing:.12em;color:var(--ink3);font-weight:600}
+nav.toc a{display:block;padding:3px 10px;color:var(--ink2);border-left:2px solid transparent;border-radius:0 6px 6px 0}
+nav.toc a:hover{background:#eef2f5;color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--accent-soft);color:#0b5b70;font-weight:600}
+main{flex:1;min-width:0;padding-top:24px}
+@media(max-width:1000px){nav.toc{display:none}.wrap{padding:0 14px 80px}}
+/* ---------- header ---------- */
+header.hero{
+  background:linear-gradient(135deg,#0b4a5c 0%,#0e7490 55%,#12889f 100%);
+  color:#fff;border-radius:20px;padding:38px 40px 34px;margin-bottom:26px;
+  box-shadow:0 10px 30px rgba(11,74,92,.18);position:relative;overflow:hidden;
+}
+header.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.06)}
+header.hero .kicker{font-size:12px;letter-spacing:.18em;opacity:.75;margin-bottom:12px}
+header.hero h1{font-size:26px;line-height:1.45;margin:0 0 16px;font-weight:700}
+header.hero .meta{font-size:13.5px;opacity:.88;display:flex;flex-wrap:wrap;gap:6px 22px}
+header.hero .meta b{font-weight:600;opacity:.7;margin-right:4px}
+/* ---------- card / section ---------- */
+section{background:var(--card);border-radius:var(--radius);padding:30px 34px;margin-bottom:22px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.035)}
+@media(max-width:640px){section{padding:22px 18px}}
+h2{font-size:20px;margin:0 0 6px;font-weight:700;letter-spacing:.01em}
+h2 .num{font-size:12px;color:var(--accent);background:var(--accent-soft);padding:2px 9px;border-radius:20px;margin-right:10px;vertical-align:3px;font-weight:600;letter-spacing:.06em}
+h3{font-size:16px;margin:30px 0 10px;padding-left:11px;border-left:3px solid var(--accent);font-weight:700}
+h4{font-size:14.5px;margin:20px 0 8px;color:var(--ink);font-weight:600}
+p{margin:9px 0;color:var(--ink2)}
+.lead{color:var(--ink2);font-size:14.5px}
+ul,ol{margin:8px 0 12px;padding-left:22px;color:var(--ink2)}
+li{margin:4px 0}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:92%;font-family:Consolas,monospace}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+/* ---------- 原文 / 解读 双轨 ---------- */
+.orig,.mine{border-radius:0 10px 10px 0;padding:13px 18px 14px;margin:14px 0;font-size:14.5px;position:relative}
+.orig{background:var(--orig-bg);border-left:4px solid var(--orig-bar)}
+.mine{background:var(--mine-bg);border-left:4px dashed var(--mine-bar)}
+.orig p,.mine p{margin:5px 0}
+.orig p{color:#3f4c58}
+.mine p{color:#5c4415}
+.tag{
+  display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;
+  padding:2px 8px;border-radius:5px;margin-bottom:7px;vertical-align:2px;
+}
+.orig .tag{background:#e5ebf0;color:var(--orig-tag)}
+.mine .tag{background:#fbe9c6;color:var(--mine-tag)}
+.orig .tag::before{content:"原文 "}
+.mine .tag::before{content:"我的解读 · 非原文 "}
+.cite{font-size:12px;color:var(--ink3);margin-left:6px;font-weight:400;letter-spacing:0}
+/* 图注 */
+figcaption{font-size:12.8px;color:var(--ink3);text-align:center;margin-top:9px;line-height:1.7}
+figcaption b{color:var(--ink2);font-weight:600}
+figure{margin:22px 0 26px;padding:0}
+figure img{width:auto;max-width:100%;height:auto;display:block;margin:0 auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+figure a.zoom{display:block;line-height:0;cursor:zoom-in}
+.duo figure img{width:100%}
+/* 图例 */
+.backlink{display:block;margin:0 0 10px 10px;font-size:12px;color:#7b8794}
+.backlink:hover{color:#0e7490}
+.legend{display:flex;gap:14px;flex-wrap:wrap;background:#eef4f7;border:1px dashed #c5d6de;border-radius:12px;padding:13px 18px;margin:0 0 22px;font-size:13px;color:var(--ink2)}
+.legend .k{display:flex;align-items:center;gap:7px}
+.legend .sw{width:22px;height:13px;border-radius:3px;flex:0 0 auto}
+.legend .sw.o{background:var(--orig-bg);border-left:3px solid var(--orig-bar)}
+.legend .sw.m{background:var(--mine-bg);border-left:3px dashed var(--mine-bar)}
+/* ---------- 数据卡 ---------- */
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:linear-gradient(180deg,#fbfdfe,#f3f8fa);border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+.kpi .v{font-size:22px;font-weight:700;color:#0b5b70;line-height:1.25;letter-spacing:-.01em}
+.kpi .v small{font-size:12.5px;font-weight:600;color:var(--ink2);margin-left:2px}
+.kpi .l{font-size:12px;color:var(--ink3);margin-top:4px;line-height:1.5}
+/* ---------- 表格 ---------- */
+.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f2f6f8;font-weight:600;color:#37454f;font-size:12.8px;white-space:nowrap}
+td{color:var(--ink2)}
+tbody tr:nth-child(even) td{background:#fbfcfd}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bad{color:#b4441f;font-weight:600}
+.good{color:#0f766e;font-weight:600}
+.mid{color:#a16207;font-weight:600}
+/* ---------- 条形图（CSS） ---------- */
+.chart{margin:18px 0 8px}
+.chart .row{display:grid;grid-template-columns:104px 1fr 62px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.chart .name{color:var(--ink2);text-align:right;line-height:1.4}
+.chart .track{background:#eef2f5;border-radius:6px;height:20px;overflow:hidden;position:relative}
+.chart .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#12889f,#0e7490);display:flex;align-items:center;justify-content:flex-end;padding-right:7px;color:#fff;font-size:11px;font-weight:600;min-width:2px;transition:width .6s}
+.chart .fill.warm{background:linear-gradient(90deg,#e8a33d,#c9822a)}
+.chart .fill.red{background:linear-gradient(90deg,#d4744f,#b4441f)}
+.chart .fill.gray{background:linear-gradient(90deg,#a9b6c1,#8b9aa7)}
+.chart .val{color:var(--ink2);font-variant-numeric:tabular-nums;font-size:12.5px}
+/* 阶梯梯度 */
+.grad{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.grad .step{flex:1 1 52px;text-align:center;background:#eef7f9;border:1px solid #cfe4ea;border-radius:7px;padding:7px 4px;font-size:12.5px;color:#0b5b70;font-variant-numeric:tabular-nums}
+.grad .step.zero{background:#f2f4f6;border-color:#dfe4e9;color:var(--ink3)}
+.grad.pb .step{border-color:#d3e5f5;background:#eef6fd;color:#12557f}
+.grad.zn .step{border-color:#e0e6f0;background:#f0f2f8;color:#41507a}
+/* 流程 */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:16px 0}
+.flow .node{flex:1 1 130px;background:#f7fafb;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:13px;color:var(--ink2);line-height:1.6}
+.flow .node b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:3px}
+.flow .ar{align-self:center;color:#b3c0ca;font-size:16px;flex:0 0 auto}
+.flow .node.hot{background:var(--mine-bg);border-color:#eed4a4}
+/* 前后对比 */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:16px 0}
+.cmp .side{background:#f7fafb;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.cmp .side.after{background:#eefaf6;border-color:#bfe3d8}
+.cmp .side .t{font-size:11.5px;letter-spacing:.1em;color:var(--ink3);margin-bottom:6px}
+.cmp .side .big{font-size:19px;font-weight:700;color:#0b5b70}
+.cmp .side .d{font-size:12.5px;color:var(--ink2);margin-top:4px;line-height:1.6}
+.cmp .arrow{color:#b3c0ca;font-size:20px}
+@media(max-width:640px){.cmp{grid-template-columns:1fr;gap:8px}.cmp .arrow{transform:rotate(90deg);text-align:center}}
+/* 提示块 */
+.note{border-left:3px solid #cbd5df;background:#f7f9fb;padding:11px 16px;border-radius:0 8px 8px 0;font-size:13.5px;color:var(--ink2);margin:14px 0}
+.note.warn{border-left-color:#d99a6c;background:#fdf7f3}
+.note .h{font-weight:700;color:var(--ink);font-size:13px;display:block;margin-bottom:3px}
+/* 双列图 */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:720px){.duo{grid-template-columns:1fr}}
+/* 尾部 */
+footer{text-align:center;color:var(--ink3);font-size:12.5px;padding:30px 0 10px;line-height:2}
+.footer-mark{font-size:12px;letter-spacing:.05em}
+.splitbtn{position:fixed;right:20px;bottom:24px;z-index:60;display:inline-flex;align-items:center;gap:7px;
+  background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;padding:11px 17px;border-radius:26px;
+  font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 8px 22px rgba(15,118,110,.34);
+  transition:transform .15s,box-shadow .15s}
+.splitbtn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,118,110,.42);color:#fff}
+.splitbtn small{font-size:11px;opacity:.78;font-weight:400}
+@media(max-width:700px){.splitbtn{right:12px;bottom:14px;padding:10px 14px;font-size:12px}}
+.embed-hide .splitbtn{display:none!important}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../../research/blog-theme-bridge.css" />
+<script>
+(() => {
+  try {
+    const s = localStorage.getItem('baijiu-theme');
+    const d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', s === 'dark' || s === 'light' ? s : (d ? 'dark' : 'light'));
+  } catch {}
+})();
+</script>
+
+</head>
+<body>
+
+<!-- injected by sync-research.py -->
+<div class="bj-research-bar" data-pagefind-ignore>
+  <div class="bj-research-bar-left">
+    <a href="../../../research/">← 返回科研板块</a>
+    <span class="bj-research-crumb">/</span><a href="../index.html">师兄论文精读库</a>
+    <span class="bj-research-crumb">/ 02-裴嘉龙-铅锌尾矿-2025</span>
+  </div>
+  <div class="bj-research-actions">
+    <button type="button" class="bj-bar-btn" onclick="(() => { const c=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; const n=c==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme', n); try{localStorage.setItem('baijiu-theme', n)}catch{} })()">昼/宵</button>
+    <button type="button" class="bj-bar-btn" onclick="window.print()">打印</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<nav class="toc" id="toc">
+  <a class="backlink" href="../index.html">← 论文库</a>
+  <h4>骨架</h4>
+  <a href="#s0">一页速览</a>
+  <a href="#s1">摘要 → 结论 → 展望</a>
+  <h4>正文精读</h4>
+  <a href="#s2">技术路线</a>
+  <a href="#s3">第二章 · 液体层面</a>
+  <a href="#s3-1">耐受性梯度</a>
+  <a href="#s3-2">三种反应底物</a>
+  <a href="#s3-3">机理拼图</a>
+  <a href="#s4">第三章 · 砂柱层面</a>
+  <a href="#s4-1">三工况设计</a>
+  <a href="#s4-2">碳酸钙量≠强度</a>
+  <a href="#s4-3">堵塞的证据链</a>
+  <a href="#s4-4">降浊改善</a>
+  <a href="#s5">第四章 · 稳定性</a>
+  <h4>方法学</h4>
+  <a href="#s6">三年数据如何取舍</a>
+  <a href="#s7">可追问的五点</a>
+  <a href="#s8">图表索引</a>
+</nav>
+
+<main data-pagefind-body>
+
+<header class="hero">
+  <div class="kicker">硕士论文精读 · 福州大学紫金地质与矿业学院</div>
+  <h1>基于黄豆脲酶诱导矿化的铅锌尾矿<br>处理效果及机理探讨</h1>
+  <div class="meta">
+    <span><b>作者</b>裴嘉龙</span>
+    <span><b>导师</b>赖汉江 教授</span>
+    <span><b>专业</b>地质工程</span>
+    <span><b>方向</b>岩土体稳定性分析与治理</span>
+    <span><b>答辩</b>2025 年 6 月</span>
+    <span><b>篇幅</b>76 页 / 图 27 幅 / 表 4 张</span>
+  </div>
+</header>
+
+<div class="legend">
+  <div class="k"><span class="sw o"></span>灰色块 = <b>论文原文</b>（师兄写的，含原文图注）</div>
+  <div class="k"><span class="sw m"></span>琥珀块 = <b>我的解读</b>（雪豹加的讲解，不在原文里）</div>
+  <div class="k">所有图片均为 <b>原文原图</b>，按图号从 PDF 无损提取</div>
+</div>
+
+<!-- ============ 0 ============ -->
+<section id="s0">
+  <h2><span class="num">00</span>一页速览</h2>
+  <p class="lead">一句话：把黄豆磨成酶液，用来把尾矿里的铅锌"焊死"在碳酸钙里。三章分别回答三个问题——能不能反应、反应得怎么样、能撑多久。</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">99<small>%</small></div><div class="l">溶液中 Pb²⁺/Zn²⁺ 最高去除率（有尿素+钙源）</div></div>
+    <div class="kpi"><div class="v">70<small>%↓</small></div><div class="l">尾矿重金属浸出降幅（三种工况）</div></div>
+    <div class="kpi"><div class="v">339.80<small>kPa</small></div><div class="l">原三工况最高强度（被生物堵塞卡住）</div></div>
+    <div class="kpi"><div class="v">736.73<small>kPa</small></div><div class="l">降浊后最高强度，+116.81%</div></div>
+    <div class="kpi"><div class="v">8.60<small>%</small></div><div class="l">20 次干湿循环后强度降幅</div></div>
+    <div class="kpi"><div class="v">8.90<small>%</small></div><div class="l">pH 3.5 极端酸雨下强度降幅</div></div>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这篇论文的骨架是"三段递进 + 一次自我否定"。第一段（第二章）在纯液体里把机理讲清楚，得出"有钙源就能去 99%"这个漂亮的结论；第二段（第三章）把这个结论搬到真实尾矿砂柱里，结果强度只有 339.80 kPa，等于自己打了自己一巴掌；第三段（第四章）在修补后的最优工况上做耐久性，回答"能不能长期用"。</p>
+    <p>真正值得学的是第三章后半段：他没有把 339.80 kPa 藏起来或者换个说法，而是把"为什么不行"变成新的研究对象，于是有了硅砂对照、堵塞归因、降浊改性、736.73 kPa。负面结果成了全文的转折点。</p>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="num">01</span>骨架：摘要 → 结论 → 展望</h2>
+  <p class="lead">按建议的顺序先读这三块，能拿到全文的骨架和作者的自我定位，再进试验部分就不容易迷路。</p>
+
+  <h3>摘要里的三条结论（原文）</h3>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">中文摘要，原文第 I 页</span>
+    <p>（1）Pb²⁺、Zn²⁺ 均对豆酶活性具有明显的抑制作用，但 Pb²⁺ 的抑制作用具有时效性，而 Zn²⁺ 的抑制作用是即时的；豆酶液能够通过有机分子吸附螯合、重金属碳酸盐沉淀以及碳酸钙吸附重金属离子共沉淀等多种方式有效去除溶液中的 Pb²⁺、Zn²⁺；其中底物含尿素和钙源时去除率最高可达 99%。</p>
+    <p>（2）三种工况下，SEICP 技术通过诱导生成碳酸钙晶体填充包裹尾矿颗粒可降低 70% 的重金属浸出。但由于生物堵塞效应，矿化后的强度与碳酸钙分布欠佳。通过降低豆酶液浊度，能够有效改善矿化后的效果，矿化后的强度最高达到 736.73 kPa，同时降低了超过 90% 的重金属浸出。</p>
+    <p>（3）经过 20 次的干湿循环作用后，砂柱的强度降低至 655.39 kPa，降低幅度约 8.60%……在 pH 为 3.5 的极端酸雨作用下，砂柱强度降幅约 8.90%，依旧能够保持良好的强度，且铅锌的浸出浓度依旧在国标限值以内。</p>
+  </div>
+
+  <h3>把三段串成一条线</h3>
+  <div class="flow">
+    <div class="node"><b>① 液体</b>豆酶能不能在有铅锌的溶液里工作？<br>→ 能，但有钙源才够好</div>
+    <div class="ar">→</div>
+    <div class="node hot"><b>② 砂柱</b>搬进真实尾矿，行不行？<br>→ 浸出降了，强度不行（堵塞）</div>
+    <div class="ar">→</div>
+    <div class="node"><b>③ 环境</b>修好之后能撑多久？<br>→ 干湿、酸雨下都稳</div>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这三段不是并列的三个试验，而是<b>一条因果链上的三个环节</b>：可行性（能不能反应）→ 有效性（反应得好不好）→ 持久性（效果能留多久）。每一环都必须以前一环成立为前提，所以章节顺序不能换。这个结构在尾矿固化类论文里几乎可以直接套用：液体/纯体系验证机理，砂柱/土柱验证工程指标，环境模拟验证耐久性。</p>
+    <p>也因此，摘要里没有一句话是讲"文献综述发现了什么空白"的——综述只是给方法做背书，真正的主线是这条链。写自己的论文时，先把这条链画出来，再往里填数据，比先做实验再想怎么串要省力得多。</p>
+  </div>
+
+  <h3>展望留下的三个口子（原文）</h3>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">结论与展望，原文第 54 页</span>
+    <p>（1）不确定是否对于其它重金属依旧具有高效的处理能力。</p>
+    <p>（2）影响铅锌尾矿矿化效果的因素还有很多，例如矿化后的养护条件、矿化时的注浆工艺等，对这些因素的相关研究依旧欠缺。</p>
+    <p>（3）干湿循环和酸雨喷淋试验的参数设定均参考了福建省气候条件，对于更极端的干湿条件和酸雨条件还需要进一步的研究。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>三条展望对应三个"没做完的边界"：<b>金属种类单一</b>（只做 Pb/Zn）、<b>工艺变量单一</b>（只调了酶胶比和浓度，没调注浆速率、养护温度、间隔时间）、<b>环境条件单一</b>（只覆盖福建气候）。这三条恰好就是紧接着可以做的三个课题方向，而且都不需要重搭试验平台。</p>
+    <p>对刚进组的人来说，第三条最容易上手：同一批砂柱，把干湿循环的干燥温度、循环次数、酸雨 pH 往下压，就是新的一组数据。第一条最费事但最有故事（Cu 会让脲酶完全失活，文献 [33] 里已经有人踩过这个坑）。</p>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="num">02</span>技术路线：一张图看出三章的分工</h2>
+
+  <figure>
+    <a class="zoom" href="img/fig1-1.png" target="_blank" title="点击查看原图"><img src="img/fig1-1.png" alt="图1-1 技术路线"></a>
+    <figcaption><b>原文图 1-1　技术路线</b>（原文第 8 页）</figcaption>
+  </figure>
+
+  <div class="orig">
+    <span class="tag"></span>
+    <p>研究内容（1）：Pb²⁺、Zn²⁺ 耐受性试验 / 矿化试验 / 微观测试 → 探究抑制作用于矿化效果、产物与微观机理。</p>
+    <p>研究内容（2）：无侧限抗压强度 / 碳酸钙含量及分布 / 重金属浸出 / 微观测试 → 探究强度增长特性、重金属稳定效果、微观机理。</p>
+    <p>研究内容（3）：干湿循环试验 / 酸雨喷淋试验 → 探究干湿循环稳定性、抗酸雨稳定性。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这张图最值得抄的不是内容，是<b>左右两栏的对应关系</b>：左边一列写"做什么试验"，右边一列写"这个试验要回答什么问题"，中间用箭头硬绑。很多人的技术路线图只写左边一列（试验清单），读起来像排班表；加上右边一列，图就变成了论证结构——每个试验都有存在的理由，没有一个是"顺手做的"。</p>
+    <p>另外注意图里有个明显的排版缺陷：最左侧那一列方框是黑底，里面的字被压掉了，原图上根本看不见（推测是"文献调研/理论分析"之类）。这是用深色底图导出时的常见事故。读的时候不必纠结，看右两列就够。</p>
+  </div>
+</section>
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="num">03</span>第二章 · 液体层面：先把机理钉死</h2>
+  <p class="lead">这一章全部在试管里做，没有砂、没有柱。目的只有一个：在没有其它干扰的情况下，搞清楚豆酶和铅锌之间到底怎么相互作用。</p>
+
+  <h3>他挑的"空白"是什么</h3>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">2.1 引言，原文第 9 页</span>
+    <p>现有研究中对植物源脲酶对重金属的耐受性研究以及反应底物对矿化效果的影响研究较少，基于此现状本文采用自提取黄豆脲酶对铅锌重金属污染进行处理……</p>
+  </div>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这个"空白"挑得很克制：不否定前人（微生物 MICP 可行性已经做透了），也不硬说 EICP 没人做（Bian 2024、Li 2022 都在），只指出<b>两个具体缺口</b>——植物源脲酶的耐受性数据、底物配比的系统对比。缺口越小、越具体，越容易在一章之内补上。这是硕士论文选题的常见手法：不去开新战场，在原战场里的缝里插一脚。</p>
+  </div>
+
+  <h3>豆酶怎么来的</h3>
+  <div class="flow">
+    <div class="node"><b>① 浸泡</b>2.5 g/L CaSO₄·2H₂O 溶液</div>
+    <div class="ar">→</div>
+    <div class="node"><b>② 搅豆粉</b>固液比 1:10（100 g/L），500 r/min，30 min</div>
+    <div class="ar">→</div>
+    <div class="node"><b>③ 冷藏</b>4 ℃ 静置 12 h</div>
+    <div class="ar">→</div>
+    <div class="node"><b>④ 离心</b>4 ℃、10000 r/min、15 min，取上清液</div>
+  </div>
+  <div class="orig">
+    <span class="tag"></span>
+    <p>提取出的豆酶液放置在 4℃ 下保存备用。</p>
+  </div>
+
+  <h3 id="s3-1">耐受性梯度是怎么设的</h3>
+  <p class="lead">这一步的设计很朴素，但每个数字都有理由，值得逐个抠。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>要素</th><th>Pb²⁺ 组</th><th>Zn²⁺ 组</th><th>为什么这么设</th></tr></thead>
+    <tbody>
+      <tr><td>浓度梯度</td><td class="n">0 / 0.5 / 1 / 2 / 3 / 4 / 5 / 6 / 7 mmol/L<br><span style="color:#7b8794">共 9 档</span></td><td class="n">0 / 0.3 / 0.6 / 0.9 / 1.2 / 1.5 / 1.8 / 2.1 mmol/L<br><span style="color:#7b8794">共 8 档</span></td><td>Pb 从 0.5 起等差（1 之后步长 1），Zn 步长 0.3，两者量程差 3 倍多——因为 Zn 的抑制更"狠"，浓度抬到 2.1 就足够把活性压到底，再高没信息量</td></tr>
+      <tr><td>pH</td><td colspan="2" class="n">6.5 ± 0.1（0.1 mol/L HCl / NaOH 调）</td><td>与豆酶液自身 pH 近似，避免 pH 成为额外变量</td></tr>
+      <tr><td>混合比</td><td colspan="2" class="n">重金属液 : 豆酶液 = 1 : 3（体积）</td><td>与后面矿化试验保持同一比例，两章数据可比</td></tr>
+      <tr><td>温度</td><td colspan="2" class="n">4 ℃ 低温保存，分时取样</td><td>压住酶的自失活，让"重金属引起的失活"能被单独看见</td></tr>
+      <tr><td>观测量</td><td colspan="2" class="n">脲酶活性 UA（电导率法）随时间变化</td><td>电导率↑ = 尿素水解↑ = 酶活着；比测氨氮快得多</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>浓度阶梯直观版</h4>
+  <div class="grad pb">
+    <div class="step zero">0</div><div class="step">0.5</div><div class="step">1</div><div class="step">2</div><div class="step">3</div><div class="step">4</div><div class="step">5</div><div class="step">6</div><div class="step">7</div>
+  </div>
+  <div style="font-size:12px;color:#7b8794;margin:-4px 0 12px">Pb²⁺（mmol/L），9 档</div>
+  <div class="grad zn">
+    <div class="step zero">0</div><div class="step">0.3</div><div class="step">0.6</div><div class="step">0.9</div><div class="step">1.2</div><div class="step">1.5</div><div class="step">1.8</div><div class="step">2.1</div>
+  </div>
+  <div style="font-size:12px;color:#7b8794;margin:-4px 0 12px">Zn²⁺（mmol/L），8 档</div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>两组梯度量程不一样，不是随意定的。<b>Zn 组的上限 2.1 mmol/L 只有 Pb 组上限 7 的 30%</b>，说明他在预试验里已经知道锌更毒——正式试验只是把这个已知事实做成曲线。所以读梯度设计时，先看两组的量程比，量程比本身就是一条结论。</p>
+    <p>另一个细节：Zn 用 0.3 的细步长，Pb 用 0.5 起、之后跳到 1 的粗步长。细步长是为了抓住"活性从满到零"的那个陡降区间（图 2-1c 里确实在 0~0.9 之间就掉了一半）；Pb 的抑制是渐进的，粗步长足够画出趋势。<b>步长的疏密跟着"预期曲线的陡缓"走</b>，这是设梯度的通用原则。</p>
+  </div>
+
+  <figure>
+    <a class="zoom" href="img/fig2-1a.png" target="_blank" title="点击查看原图"><img src="img/fig2-1a.png" alt="图2-1(a) 不同Pb2+浓度下豆酶液脲酶活性变化"></a>
+    <figcaption><b>原文图 2-1(a)　不同 Pb²⁺ 浓度下豆酶液脲酶活性变化</b>（原文第 13 页）</figcaption>
+  </figure>
+
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig2-1b.png" target="_blank" title="点击查看原图"><img src="img/fig2-1b.png" alt="图2-1(b) Pb2+对豆酶液脲酶活性的影响"></a>
+      <figcaption><b>原文图 2-1(b)</b>　Pb²⁺ 对活性的影响（24 h 截面）</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig2-1d.png" target="_blank" title="点击查看原图"><img src="img/fig2-1d.png" alt="图2-1(d) Zn2+对豆酶液脲酶活性的影响"></a>
+      <figcaption><b>原文图 2-1(d)</b>　Zn²⁺ 对活性的影响（24 h 截面）</figcaption>
+    </figure>
+  </div>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">2.4.1，原文第 12–13 页</span>
+    <p>Pb²⁺、Zn²⁺ 都会导致豆酶液中脲酶活性的显著降低，并且这种降低的幅度与重金属离子的浓度成正比……在试验的初始时刻（t=0），不同 Pb²⁺ 浓度条件下的豆酶液中脲酶的活性基本上是相等的，经过 3 h 后逐渐趋于稳定。这表明 Pb²⁺ 对豆酶液中脲酶活性的影响具有一定的时效性。</p>
+    <p>而对于 Zn²⁺……在试验的初始时刻（t=0），豆酶液中脲酶的活性就已经出现了明显的降低。此后在不同浓度的 Zn²⁺ 条件下，脲酶活性随时间增长均保持了相对稳定的状态。这表明 Zn²⁺ 对脲酶活性的影响是即时的，一旦混合即会产生显著效果。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这两张截面图放在一起看，差别就在<b>t=0 那个点</b>：Pb 组 9 条曲线都从 3.2 mmol/(L·min) 附近出发，然后 3 小时内扇形散开；Zn 组在 0 时刻就已经分层了（0 mmol/L 还在 3.2，2.1 mmol/L 已经掉到 1.9 以下）。这个"起点分不分开"的差别，比给出多少百分比更有说服力——它区分的是<b>作用机制</b>，不只是作用强弱。</p>
+    <p>原文的机理解释是：Zn²⁺ 离子半径小、电荷密度高，扩散快，还能抢占酶的活性位点（锌本身就是很多酶的天然辅因子，属于竞争性抑制），所以一接触就中招；Pb²⁺ 半径大、空间位阻大，主要靠非特异性结合慢慢来。这个解释在文献里站得住，也解释了为什么 Zn 组的浓度量程只有 Pb 的三分之一。</p>
+    <p>但要注意一处表述张力：正文说"降低幅度与浓度成正比"，而图 2-1(b) 的 24 h 截面显示的是一条斜率逐渐变缓的曲线（高浓度端趋于平台），严格说是<b>正相关而非正比</b>。这类措辞在论文里很常见，自己写的时候注意别把"相关"写成"正比"。</p>
+  </div>
+
+  <h4>一个被图暴露出来的细节</h4>
+  <figure>
+    <a class="zoom" href="img/fig2-1c.png" target="_blank" title="点击查看原图"><img src="img/fig2-1c.png" alt="图2-1(c) 不同Zn2+浓度下豆酶液脲酶活性变化"></a>
+    <figcaption><b>原文图 2-1(c)　不同 Zn²⁺ 浓度下豆酶液脲酶活性变化</b>（原文第 13 页）</figcaption>
+  </figure>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>注意 Zn 组的 0 mmol/L 对照曲线：它同样随着时间缓慢下降（24 h 从 3.2 降到约 2.6）。这说明<b>豆酶在 4 ℃ 存放本身就有自失活</b>，不是完全稳定的。所以后面所有"Zn 引起活性下降"的判断，都是相对这条对照曲线而言的净效应，而不是绝对值。这层意思正文没有点破，但图里看得见——读别人论文时，先找对照组的时间曲线，再看实验组，能避免把自然衰减算到处理头上。</p>
+  </div>
+
+  <h3 id="s3-2">三种反应底物怎么比</h3>
+  <p class="lead">这是本章的核心设计：不是比较"加多少"，而是比较"加什么"。三种底物对应三条完全不同的去除路径。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>条件</th><th>重金属浓度</th><th>尿素</th><th>CaCl₂</th><th>预期去除路径</th></tr></thead>
+    <tbody>
+      <tr><td><b>A</b></td><td class="n">Pb 3.0 / Zn 1.5 mmol/L</td><td class="n">0</td><td class="n">0</td><td>只靠豆酶有机分子的吸附、螯合</td></tr>
+      <tr><td><b>B</b></td><td class="n">同上</td><td class="n">0.5 mol/L</td><td class="n">0</td><td>尿素水解 → CO₃²⁻ / OH⁻ → 重金属碳酸盐、氢氧化物沉淀</td></tr>
+      <tr><td><b>C</b></td><td class="n">同上</td><td class="n">0.5 mol/L</td><td class="n">0.5 mol/L</td><td>再加钙源 → 生成 CaCO₃，重金属与 CaCO₃ 共沉淀</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note">
+    <span class="h">原文表 2-1 的说明</span>
+    反应底物条件 A、B、C 分别指代反应底物中无尿素和钙源、仅含尿素以及含尿素和钙源三种情况。（原文第 11 页）
+  </div>
+
+  <h4>结果：加尿素反而变差</h4>
+  <div class="chart">
+    <div class="row"><div class="name">A · 无尿素无钙</div><div class="track"><div class="fill" style="width:92.3%">92.3%</div></div><div class="val">Pb</div></div>
+    <div class="row"><div class="name">B · 仅尿素</div><div class="track"><div class="fill red" style="width:59.3%">59.3%</div></div><div class="val">Pb</div></div>
+    <div class="row"><div class="name">C · 尿素+钙</div><div class="track"><div class="fill warm" style="width:99%">&gt;99%</div></div><div class="val">Pb</div></div>
+    <div class="row" style="margin-top:12px"><div class="name">A · 无尿素无钙</div><div class="track"><div class="fill gray" style="width:48.2%">48.2%</div></div><div class="val">Zn</div></div>
+    <div class="row"><div class="name">B · 仅尿素</div><div class="track"><div class="fill red" style="width:42.0%">42.0%</div></div><div class="val">Zn</div></div>
+    <div class="row"><div class="name">C · 尿素+钙</div><div class="track"><div class="fill warm" style="width:99%">&gt;99%</div></div><div class="val">Zn</div></div>
+  </div>
+  <div style="font-size:12px;color:#7b8794;margin-top:6px">数据取自原文 2.4.2 节与图 2-2，条形为按原文数值重绘</div>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">2.4.2，原文第 14 页</span>
+    <p>在 A 条件下，豆酶对 Pb²⁺ 的去除率高达 92.3%，而对 Zn²⁺ 的去除率也达到了 48.2%。</p>
+    <p>当反应底物中含有尿素（B 条件）时，去除效率却出现了明显的下降，Pb²⁺ 的去除率降至 59.3%，而 Zn²⁺ 的去除率也降低为 42.0%。这可能是由于豆酶在水解尿素的过程中生成了 NH₄⁺，而 NH₄⁺ 与部分 Pb²⁺ 和 Zn²⁺ 结合，形成了可溶于水的配位化合物 [Pb(NH₃)₆]²⁺ 和 [Zn(NH₃)₄]²⁺。</p>
+    <p>而反应底物中同时含有尿素和钙源（C 条件）时，豆酶对 Pb²⁺ 和 Zn²⁺ 的去除率均超过了 99%。</p>
+  </div>
+
+  <figure>
+    <a class="zoom" href="img/fig2-2a.png" target="_blank" title="点击查看原图"><img src="img/fig2-2a.png" alt="图2-2(a) 不同底物条件下Pb2+去除率"></a>
+    <figcaption><b>原文图 2-2(a)　不同底物条件下 Pb²⁺ 去除率</b>（原文第 15 页）</figcaption>
+  </figure>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这是全章最有价值的一组数据，因为它<b>反着来</b>：按文献 [69]（Li 2022）的结论，加尿素应该提高去除率；这里加了尿素反而从 92.3% 掉到 59.3%。他没有绕过去，而是找了个能自洽的解释——氨的配位。</p>
+    <p>解释的关键前提藏在 2.2 节：<b>铅锌溶液是用氯化铅、氯化锌配的</b>。高 pH 下 NH₃ 与 Pb²⁺/Zn²⁺ 形成可溶性氨配合物，把已经沉下去的重金属又"捞"回溶液里。所以 B 条件的失败不是酶的失败，是<b>阴离子体系带来的副作用</b>。</p>
+    <p>顺着这个逻辑往下推：如果换成硝酸盐或硫酸盐体系，氨络合照样存在（络合看的是 NH₃，不是 Cl⁻），但如果把 pH 压在 8 以下、不让尿素水解到底，B 条件的劣势可能会缩小。这个推论原文没有做，但试验条件已经给足了——只要改 pH 或改氨的生成速率，就能验证。这类"从原文条件里读出一个可做的试验"，是读师兄论文最实用的产出。</p>
+  </div>
+
+  <h3>pH 与产物：三条路径的指纹</h3>
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig2-3a.png" target="_blank" title="点击查看原图"><img src="img/fig2-3a.png" alt="图2-3(a) Pb2+矿化过程pH变化"></a>
+      <figcaption><b>原文图 2-3(a)</b>　Pb²⁺ 矿化过程 pH 变化</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig2-3b.png" target="_blank" title="点击查看原图"><img src="img/fig2-3b.png" alt="图2-3(b) Zn2+矿化过程pH变化"></a>
+      <figcaption><b>原文图 2-3(b)</b>　Zn²⁺ 矿化过程 pH 变化</figcaption>
+    </figure>
+  </div>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">2.4.2 节，原文第 15 页</span>
+    <p>A 条件下溶液 pH 基本稳定在 5.6 左右；B 条件下 pH 从 5.8 迅速上升至 9.1，随后放缓，最终稳定在约 9.6；C 条件下与 B 相似，但最终稳定在 8.0 左右，这是因为钙源与 CO₃²⁻ 结合生成碳酸钙，促进 CO₂ 溶解，消耗了 OH⁻。</p>
+  </div>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>三条 pH 曲线就是三条反应路径的"指纹"：<b>A 平</b>（没水解，纯吸附）、<b>B 冲高</b>（尿素水解到底，pH 直奔 9.6）、<b>C 冲到 8.0 就被拉住</b>（钙把 CO₃²⁻ 抢走了，OH⁻ 被消耗）。所以 pH 曲线在这里不只是辅助指标，它是判断"尿素到底有没有被水解完"的直接证据。</p>
+    <p>顺带一个可以借用的经验：如果自己的试验里 pH 冲到 9.5 以上，说明氨大量积累，重金属很可能正在以氨配合物的形式留在液相里——这时测出来的"去除率"会偏低，别急着怪酶。</p>
+  </div>
+
+  <figure>
+    <a class="zoom" href="img/fig2-4b.png" target="_blank" title="点击查看原图"><img src="img/fig2-4b.png" alt="图2-4(b) B条件下Pb2+沉积物XRD"></a>
+    <figcaption><b>原文图 2-4(b)　B 条件下 Pb²⁺ 沉积物 XRD</b>（原文第 18 页）：检出 3PbCO₃·2Pb(OH)₂·H₂O，结晶度约 1600 a.u.</figcaption>
+  </figure>
+  <figure>
+    <a class="zoom" href="img/fig2-4c.png" target="_blank" title="点击查看原图"><img src="img/fig2-4c.png" alt="图2-4(c) C条件下Pb2+沉积物XRD"></a>
+    <figcaption><b>原文图 2-4(c)　C 条件下 Pb²⁺ 沉积物 XRD</b>（原文第 19 页）：检出结晶度约 10000 a.u. 的方解石</figcaption>
+  </figure>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>两张 XRD 的对比价值在<b>结晶度差了 6 倍</b>（1600 vs 10000 a.u.）。B 条件确实生成了含铅的碳酸盐，但峰又矮又宽，说明晶体发育很差、可能是无定形或微晶——这类产物在环境里容易重新溶解。C 条件的方解石峰尖锐，说明长成了规整晶体。</p>
+    <p>也就是说，<b>"有没有沉淀"和"沉淀稳不稳"是两件事</b>。B 条件的问题不只是去除率低，更是产物质量差。这条线索其实已经预告了第三章的结局：晶体质量决定强度。</p>
+  </div>
+
+  <h4>SEM-EDS：三个条件的形貌差异</h4>
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig2-5a1.png" target="_blank" title="点击查看原图"><img src="img/fig2-5a1.png" alt="图2-5(a) A条件下矿化Pb2+的SEM"></a>
+      <figcaption><b>原文图 2-5(a)</b>　A 条件下矿化 Pb²⁺ 沉积物 SEM</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig2-5c1.png" target="_blank" title="点击查看原图"><img src="img/fig2-5c1.png" alt="图2-5(c) C条件下矿化Pb2+的SEM"></a>
+      <figcaption><b>原文图 2-5(c)</b>　C 条件下矿化 Pb²⁺ 沉积物 SEM</figcaption>
+    </figure>
+  </div>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">2.4.2 节，原文第 17 页</span>
+    <p>A、B 条件下沉积物晶体的形状并不规则，这是由于重金属含量较低，在该条件下沉积物中主要为豆酶等有机分子与重金属的吸附产物和杂质，其微观结构呈不规则状。而在 C 条件下，由于矿化反应中溶液中的钙含量较高，沉积物中含有大量的碳酸钙晶体，且其晶体形态主要呈球形。但 EDS 测试结果显示，不同矿化条件下沉积物中均检测到了相应的重金属元素。</p>
+  </div>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>C 条件那张 SEM 里成片的球形颗粒（200 倍、标尺 500 μm）就是碳酸钙团聚体。这里有个读图上的坑值得记住：<b>形貌不等于物相</b>。球形颗粒在碳酸钙里常被当作球霰石（vaterite）的标志，但同一样品的 XRD 只检出了方解石——说明这些球是方解石微晶的团聚体，不是球霰石。判物相只能靠 XRD，SEM 只能看"长什么样"。</p>
+    <p>另外，"EDS 均检出重金属"这个说法要打折看：原文自己也提到"含量相对较少，计数数目相对较低"。EDS 对低含量元素的定量本来就不可靠，它能证明"有"，不能证明"有多少"。所以"重金属被共沉淀进碳酸钙"这个结论，主要靠的是 XRD 物相 + 浸出数据，EDS 只是旁证。</p>
+  </div>
+
+  <h3 id="s3-3">机理拼成一张图</h3>
+  <div class="flow">
+    <div class="node"><b>豆酶液投入</b>脲酶 + 有机分子（蛋白、氨基酸）</div>
+    <div class="ar">→</div>
+    <div class="node"><b>路径① 吸附螯合</b>重金属挂在有机分子的 −COOH / −OH / −SH 上<br><span style="color:#7b8794">A 条件主力</span></div>
+    <div class="ar">+</div>
+    <div class="node"><b>路径② 碳酸盐沉淀</b>尿素水解 → CO₃²⁻ → ACO₃↓ / A(OH)₂↓<br><span style="color:#7b8794">B 条件主力</span></div>
+    <div class="ar">+</div>
+    <div class="node hot"><b>路径③ 共沉淀</b>Ca²⁺ 抢先成 CaCO₃，重金属被裹进去：CaA(CO₃)₂↓<br><span style="color:#7b8794">C 条件主力，&gt;99%</span></div>
+  </div>
+  <div class="note">
+    <span class="h">原文给出的反应式（2-4 ~ 2-10）</span>
+    CO(NH₂)₂ + H₂O →(enzyme) CO₂ + 2NH₃；NH₃ + H₂O → NH₄⁺ + OH⁻；CO₂ + 2OH⁻ → CO₃²⁻ + H₂O；A²⁺ + CO₃²⁻ → ACO₃↓；A²⁺ + 2OH⁻ → A(OH)₂↓；3A²⁺ + 2CO₃²⁻ + 2OH⁻ → 2ACO₃·A(OH)₂↓；A²⁺ + 2CO₃²⁻ + Ca²⁺ → CaA(CO₃)₂↓
+  </div>
+
+  <h4>本章小结（原文四条）</h4>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">2.6 本章小结，原文第 21–22 页</span>
+    <p>（1）Pb²⁺、Zn²⁺ 对豆酶活性具有明显的抑制作用……Pb²⁺ 具有时效性（3 h 内快速降低后趋稳），Zn²⁺ 是即时的。</p>
+    <p>（2）无尿素和钙源时，豆酶液可直接通过蛋白质络合作用去除 Pb²⁺ 和 Zn²⁺，去除率分别为 92.3% 和 48.2%。</p>
+    <p>（3）仅含尿素时，pH 快速上升，Pb²⁺、Zn²⁺ 可能与 NH₃ 络合生成配合物重新溶于水，降低处理效率。</p>
+    <p>（4）含尿素和钙源时，通过诱导生成碳酸钙与重金属共沉积，Pb²⁺、Zn²⁺ 去除率提高至超过 99%。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>注意这四条小结的排列：从"现象"（耐受性）→"纯物理化学"（A）→"失败案例"（B）→"最优方案"（C）。这不是按重要性排的，是按<b>因果递进</b>排的：A 说明豆酶自己就能干点活，B 说明半套装备会翻车，C 说明装备配齐才行。三条路径叠起来才是完整的机理，缺一条，C 的"99%"就只是一个数字，没有解释力。</p>
+    <p>这也是为什么后面第三章敢只做"尿素+钙源"一种底物：机理层面已经把另外两条路排除掉了，工程层面没必要再重复。这种"前面穷举、后面收窄"的写法，是让论文显得不啰嗦的关键。</p>
+  </div>
+</section>
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2><span class="num">04</span>第三章 · 砂柱层面：真实尾矿给的下马威</h2>
+  <p class="lead">从试管搬到砂柱，多出来的不只是"砂"，还有注浆路径、孔隙结构、重金属背景值。这一章是全文分量最重的部分，也是发现问题的地方。</p>
+
+  <h3>尾矿的基本盘</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>相对密度 G<sub>s</sub></th><th>最大干密度<br>ρ<sub>dmax</sub> (g/cm³)</th><th>最小干密度<br>ρ<sub>dmin</sub> (g/cm³)</th><th>孔隙率 n (%)</th><th>孔隙比 e</th><th>Pb 含量<br>(mg/kg)</th><th>Zn 含量<br>(mg/kg)</th></tr></thead>
+    <tbody><tr><td class="n">2.72</td><td class="n">2.13</td><td class="n">1.54</td><td class="n">38.80</td><td class="n">0.63</td><td class="n">462.6</td><td class="n">338.3</td></tr></tbody>
+  </table>
+  </div>
+
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig3-1.png" target="_blank" title="点击查看原图"><img src="img/fig3-1.png" alt="图3-1 尾矿砂级配曲线"></a>
+      <figcaption><b>原文图 3-1　尾矿砂级配曲线</b>（原文第 24 页）</figcaption>
+    </figure>
+    <div>
+      <div class="note" style="margin-top:18px">
+        <span class="h">为什么级配曲线值得单独看一眼</span>
+        孔隙率 38.8%、孔隙比 0.63，说明这是松散堆积。级配曲线越平缓（Cu 大），细颗粒填充越充分，注浆液能走的通道就越少——这一点在 3.5 节讨论"入渗差"时会被重新提起，不是无关的背景数据。
+      </div>
+      <div class="mine">
+        <span class="tag"></span>
+        <p>Pb 462.6 mg/kg、Zn 338.3 mg/kg，这两个数字在全文里出现了两次关键作用：一是解释为什么第一次矿化碳酸钙只有理论值的 35~40%（重金属抑制酶活性），二是解释为什么对照组第一次浸出的锌高达 120.09 mg/L。<b>背景值不是背景，它是后面所有异常的伏笔。</b></p>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="s4-1">三种工况是怎么设计出来的</h3>
+  <p class="lead">表面看是三个配方，实际上是"酶胶比 × 钙浓度"的两因素部分析因——三个点刚好能拆出两个独立效应。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>工况</th><th>豆酶液<br>(ml)</th><th>胶结液浓度<br>(mol/L)</th><th>胶结液<br>(ml)</th><th>混合后 Ca²⁺<br>(mol/L)</th><th>酶胶比</th><th>矿化次数</th></tr></thead>
+    <tbody>
+      <tr><td><b>A</b></td><td class="n">75</td><td class="n">2</td><td class="n">25</td><td class="n">0.5</td><td class="n">3 : 1</td><td class="n">1 ~ 5</td></tr>
+      <tr><td><b>B</b></td><td class="n">75</td><td class="n">4</td><td class="n">25</td><td class="n">1.0</td><td class="n">3 : 1</td><td class="n">1 ~ 5</td></tr>
+      <tr><td><b>C</b></td><td class="n">50</td><td class="n">2</td><td class="n">50</td><td class="n">1.0</td><td class="n">1 : 1</td><td class="n">1 ~ 5</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div style="font-size:12.5px;color:#7b8794">砂柱：内径 50 mm 亚克力管，直径 50 mm × 高 100 mm；每 24 h 注浆一次，注浆液 100 ml。</div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>把混合后的钙浓度算出来，三个工况的关系立刻清楚：</p>
+    <p><b>A → B：酶量不变（都 75 ml），钙浓度 0.5 → 1.0</b>。这是纯粹的"浓度效应"。<br>
+    <b>B → C：钙浓度都是 1.0，酶量 75 → 50</b>。这是纯粹的"酶量效应"。<br>
+    A 与 C 之间差了两个变量，所以严格说不能直接比。</p>
+    <p>这是典型的<b>两因素三水平的部分析因设计</b>：不需要做完整的 2×2，用三个点就能把两个主效应各分离一次。代价是拿不到交互作用项。写自己的试验方案时，如果预算只够三个工况，这个"留一个变量、动一个变量"的配对法比"随便挑三个浓度"要严谨得多，而且在答辩时能一句话说清"我这三个工况为什么是这三个"。</p>
+    <p>另外注意一件事：<b>胶结液的浓度是"原液浓度"，不是"混合后浓度"</b>。表 3-2 写 A 是 2 mol/L、B 是 4 mol/L，但图 3-2 的图例写的是 0.5 和 1.0 mol/L。两组数字不矛盾（一个是原液、一个是混合后），但读者极易混淆。看这类表时，先确认作者说的是哪一层浓度。</p>
+  </div>
+
+  <h4>结果一览</h4>
+  <div class="tw">
+  <table>
+    <thead><tr><th>指标</th><th>A（3:1，Ca 0.5）</th><th>B（3:1，Ca 1.0）</th><th>C（1:1，Ca 1.0）</th></tr></thead>
+    <tbody>
+      <tr><td>5 次后最高强度</td><td class="n">173.33 kPa</td><td class="n bad">多数拆模即破坏</td><td class="n good">339.80 kPa</td></tr>
+      <tr><td>5 次后最高碳酸钙含量</td><td class="n">4.45%</td><td class="n mid">5.66%</td><td class="n">5.49%</td></tr>
+      <tr><td>顶 / 底碳酸钙含量（5 次）</td><td class="n">—</td><td class="n bad">6.15% / 2.49%</td><td class="n good">分布较均匀</td></tr>
+      <tr><td>实测 / 理论（第 1 次）</td><td class="n good">85.64%</td><td class="n bad">38.10%</td><td class="n bad">35.40%</td></tr>
+      <tr><td>实测 / 理论（第 5 次）</td><td class="n good">61.50%</td><td class="n bad">40.23%</td><td class="n bad">38.78%</td></tr>
+      <tr><td>重金属浸出</td><td colspan="3" class="n good">1 次后 Pb ↓&gt;70%、Zn ↓&gt;80%；5 次后均低于地表水/地下水 Ⅴ 类标准</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="s4-2">最关键的一张图：碳酸钙量 ≠ 强度</h3>
+  <figure>
+    <a class="zoom" href="img/fig3-2.png" target="_blank" title="点击查看原图"><img src="img/fig3-2.png" alt="图3-2 无侧限抗压强度和碳酸钙含量的关系"></a>
+    <figcaption><b>原文图 3-2　无侧限抗压强度和碳酸钙含量的关系</b>（原文第 27 页）</figcaption>
+  </figure>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">3.4.1，原文第 26–27 页</span>
+    <p>除 B 工况外，对于同种矿化条件，砂柱强度与碳酸钙含量呈指数型增长……B、C 两种工况下碳酸钙的最大含量分别达到了 5.66% 和 5.49%。然而，尽管两种工况下的碳酸钙含量极为接近，但 B 工况下砂柱的矿化效果却远不及 C 工况。C 工况下最高强度为 339.80 kPa，而 B 工况下多数砂柱在拆模过程中便已发生破坏，其强度并未随碳酸钙含量的升高而相应增强。这主要是因为注浆过程中出现的生物堵塞现象，导致砂柱的矿化效果不均匀。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这张图的横向对比是全文最有杀伤力的一处：<b>蓝星（B 工况）的碳酸钙含量从 1.7% 一路涨到 5.7%，但强度从头到尾贴着零轴</b>；同一横坐标区间里，紫方（C 工况）能涨到 340 kPa。同样多的碳酸钙，一个成了石头，一个还是散沙。</p>
+    <p>这就否掉了"多注几遍就行"的直觉方案，也定义了全文后半段的真问题：<b>不是碳酸钙总量不够，是碳酸钙放错了地方</b>。一旦问题被改写成"分布"，解法的方向就全变了——不是加浓度，而是改善入渗。</p>
+    <p>顺带一个技术细节：A 工况 1、2 次矿化后强度记为 0 kPa，是因为"测试前砂柱已破坏"，不是测出来是零。图里那些贴在 x 轴上的空心圆其实是散点密度很大的表现，读图时容易误当成"强度极低"，实际是"试样没撑到测试"。</p>
+  </div>
+
+  <h3 id="s4-3">堵塞：证据链是四条拼起来的</h3>
+  <p class="lead">"生物堵塞"这四个字在论文里出现得很晚，但证据在前面已经铺好了。四条线索分开看都不够硬，拼起来才成立。</p>
+
+  <div class="flow">
+    <div class="node"><b>证据① 分布</b>顶底差越拉越大<br>B 工况 5 次：6.15% vs 2.49%</div>
+    <div class="ar">+</div>
+    <div class="node"><b>证据② 利用率</b>实测/理论比逐次下滑<br>B：38.10% → 40.23%</div>
+    <div class="ar">+</div>
+    <div class="node"><b>证据③ 生成速率</b>B 在纯溶液里最快<br>初始 2 h 斜率最大</div>
+    <div class="ar">+</div>
+    <div class="node hot"><b>证据④ 杂质</b>酶液带来的不溶物<br>B 1.38 g &gt; A 1.15 g &gt; C 0.75 g</div>
+  </div>
+
+  <h4>证据①：碳酸钙沿柱高怎么分布</h4>
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig3-3a.png" target="_blank" title="点击查看原图"><img src="img/fig3-3a.png" alt="图3-3(a) A工况碳酸钙含量分布"></a>
+      <figcaption><b>原文图 3-3(a)</b>　A 工况（3:1，Ca 0.5）碳酸钙分布</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig3-3b.png" target="_blank" title="点击查看原图"><img src="img/fig3-3b.png" alt="图3-3(b) B工况碳酸钙含量分布"></a>
+      <figcaption><b>原文图 3-3(b)</b>　B 工况（3:1，Ca 1.0）碳酸钙分布</figcaption>
+    </figure>
+  </div>
+  <figure>
+    <a class="zoom" href="img/fig3-3c.png" target="_blank" title="点击查看原图"><img src="img/fig3-3c.png" alt="图3-3(c) C工况碳酸钙含量分布"></a>
+    <figcaption><b>原文图 3-3(c)</b>　C 工况（1:1，Ca 1.0）碳酸钙分布（原文第 28 页）</figcaption>
+  </figure>
+
+  <div class="orig">
+    <span class="tag"></span>
+    <p>经过 1 次和 2 次矿化处理的砂柱，其内部碳酸钙含量沿砂柱高度方向的分布相对较为均匀。然而，随着矿化处理次数的不断增加，砂柱顶部和中部的碳酸钙含量增长速度明显快于底部……B 工况下，五次矿化处理后，底部含量仅 2.49%，顶部却高达 6.15%。</p>
+    <p>而 C 工况虽胶结液浓度与 B 工况相同，但因注浆液中豆酶含量较低，因此注浆液的浊度较小且碳酸钙生成速度较慢，减弱了生物堵塞现象，生成的碳酸钙分布更均匀。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>看 B 工况那张柱状图，最要紧的是<b>底部的灰色柱在 2 次之后就基本不动了</b>（2.49% 一直维持到第 5 次），而顶部还在往上冲。这说明从第 3 次注浆开始，注浆液已经上不去了——不是"底部分得少"，是"底部根本收不到货"。这两件事在工程上的含义完全不同：前者可以多注几次补，后者注多少次都没用。</p>
+    <p>同时注意红点（整体值）。B 工况的整体值到第 5 次是 5.7% 左右，看上去相当漂亮，因为整体值被顶部的高值拉高了。<b>只看整体含量，会得出"B 工况不差"的错误结论</b>——这正是为什么必须做分层取样。如果自己的试验只测整体碳酸钙含量，这个坑躲不掉。</p>
+  </div>
+
+  <h4>证据②：碳酸钙的利用率在下降</h4>
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig3-4b.png" target="_blank" title="点击查看原图"><img src="img/fig3-4b.png" alt="图3-4(b) B工况碳酸钙实测值与理论值"></a>
+      <figcaption><b>原文图 3-4(b)</b>　B 工况实测值与理论值</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig3-4a.png" target="_blank" title="点击查看原图"><img src="img/fig3-4a.png" alt="图3-4(a) A工况碳酸钙实测值与理论值"></a>
+      <figcaption><b>原文图 3-4(a)</b>　A 工况实测值与理论值</figcaption>
+    </figure>
+  </div>
+  <div class="chart">
+    <div class="row"><div class="name">A · 第 1 次</div><div class="track"><div class="fill" style="width:85.64%">85.64%</div></div><div class="val">实测/理论</div></div>
+    <div class="row"><div class="name">B · 第 1 次</div><div class="track"><div class="fill red" style="width:38.10%">38.10%</div></div><div class="val">实测/理论</div></div>
+    <div class="row"><div class="name">C · 第 1 次</div><div class="track"><div class="fill red" style="width:35.40%">35.40%</div></div><div class="val">实测/理论</div></div>
+    <div class="row" style="margin-top:12px"><div class="name">A · 第 5 次</div><div class="track"><div class="fill" style="width:61.50%">61.50%</div></div><div class="val">实测/理论</div></div>
+    <div class="row"><div class="name">B · 第 5 次</div><div class="track"><div class="fill red" style="width:40.23%">40.23%</div></div><div class="val">实测/理论</div></div>
+    <div class="row"><div class="name">C · 第 5 次</div><div class="track"><div class="fill red" style="width:38.78%">38.78%</div></div><div class="val">实测/理论</div></div>
+  </div>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">3.4.2，原文第 29 页</span>
+    <p>在经历单次矿化处理后，三种工况下的碳酸钙实测含量分别占理论值的 85.64%、38.10% 及 35.40%。这主要是由于尾矿中重金属元素富集，对生物酶促反应体系形成强烈抑制作用……当矿化处理次数增至五次时，三种工况下的碳酸钙实测含量分别占理论值的 61.50%、40.23% 及 38.78%，在该过程中钙源利用效率随处理次数增加而持续下降……使得生物堵塞效应逐渐加剧，进而反向抑制碳酸钙含量的实际增长。这种负反馈机制最终导致高浓度胶结液条件下实测值与理论值的偏差进一步扩大。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这一节是全文少见的"把机制写成负反馈"的地方，值得单独拎出来看：<b>碳酸钙本身在堵自己的路</b>。生成得越多 → 孔隙越小 → 下一轮进液越难 → 利用率越低。这是一个自限制系统，意味着"多注几次"这条路在物理上是走不通的。</p>
+    <p>而 A 工况的曲线形状恰好是反例：它第 1 次利用率最高（85.64%），然后缓慢降到 61.50%，下降得最平缓。因为它浓度低、生成慢，堵塞来得晚。所以三工况的差别不在"能不能生成"，在"生成得多快"——这个变量到 3.5 节才被正式提出来。</p>
+  </div>
+
+  <h4>证据③④：生成速率与杂质</h4>
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig3-8a.png" target="_blank" title="点击查看原图"><img src="img/fig3-8a.png" alt="图3-8(a) 矿化过程钙离子转化率"></a>
+      <figcaption><b>原文图 3-8(a)</b>　矿化过程钙离子转化率</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig3-8b.png" target="_blank" title="点击查看原图"><img src="img/fig3-8b.png" alt="图3-8(b) 碳酸钙生成质量"></a>
+      <figcaption><b>原文图 3-8(b)</b>　碳酸钙生成质量（含 2 h 局部放大）</figcaption>
+    </figure>
+  </div>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">3.4.5，原文第 34 页</span>
+    <p>在 B 工况下，在初始阶段碳酸钙的生成速度最快。而 A、C 两种工况由于胶结液浓度或豆酶占比相对较低，初始阶段碳酸钙的生成速度明显较为缓慢。碳酸钙生成速度越快，生成的碳酸钙晶体越容易堆积在注浆端，造成生物堵塞，进而影响砂柱的强度增长。</p>
+  </div>
+
+  <figure>
+    <a class="zoom" href="img/fig3-8c.png" target="_blank" title="点击查看原图"><img src="img/fig3-8c.png" alt="图3-8(c) 产物中碳酸钙和杂质质量"></a>
+    <figcaption><b>原文图 3-8(c)　产物中碳酸钙和杂质质量</b>（原文第 34 页）：杂质 A 1.15 g、B 1.38 g、C 0.75 g</figcaption>
+  </figure>
+  <div class="orig">
+    <span class="tag"></span>
+    <p>当豆酶含量较高时，其沉淀产物中的杂质质量也相对较高。在 A、B 两种工况下，杂质质量分别为 1.15 g 和 1.38 g；而对于 C 工况，杂质质量仅有 0.75 g。在注浆过程中，注浆液中的杂质越多，其入渗速度就越慢，越容易发生生物堵塞现象。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>图 3-8(c) 是整个第三章的<b>转轴</b>。前面所有分析都在说"堵塞"，到这里第一次点出堵塞物的来源：<b>杂质跟着豆酶液进来的，酶加得越多，杂质越多</b>（A、B 都加 75 ml 酶，杂质 1.15~1.38 g；C 只加 50 ml，杂质 0.75 g）。</p>
+    <p>这意味着解决方向不一定是"少加酶"——少加酶会牺牲强度。更好的方向是<b>把酶液里的杂质去掉，酶的用量不动</b>。这一步推论就是 3.5.2 节降浊试验的由来。所以"降浊改善"不是灵光一现，是沿着杂质这条证据链一路逼出来的唯一解。</p>
+    <p>补一句方法论上的提醒：图 3-8(c) 里"杂质"的测定方法是酸洗失重（0.5 mol/L 盐酸洗掉碳酸钙，剩下的算杂质）。这个方法把"酸不溶的有机残渣"全算成杂质，其中包括失活的酶蛋白本身——也就是说"杂质"里有一部分是酶，不全是豆渣。这个界定在原文里没有讨论，影响不大，但如果要复现，得先想清楚"杂质"定义。</p>
+  </div>
+
+  <h3>硅砂对照：为解释异常专门补的一组试验</h3>
+  <p class="lead">这一组试验不在最初的技术路线里，是为了回答"到底是尾矿特殊，还是我的注浆液有问题"才加的。控制变量的教科书用法。</p>
+
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig3-9a.png" target="_blank" title="点击查看原图"><img src="img/fig3-9a.png" alt="图3-9(a) 硅砂强度和碳酸钙含量"></a>
+      <figcaption><b>原文图 3-9(a)</b>　硅砂的强度与碳酸钙含量</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig3-9b.png" target="_blank" title="点击查看原图"><img src="img/fig3-9b.png" alt="图3-9(b) 硅砂XRD"></a>
+      <figcaption><b>原文图 3-9(b)</b>　硅砂矿化后 XRD（结晶强度约 12000 a.u.）</figcaption>
+    </figure>
+  </div>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">3.5.1，原文第 35 页</span>
+    <p>选用与尾矿粒径级配一致的硅砂开展相同的矿化试验进行对比验证……经过相同的矿化处理后，硅砂的强度和碳酸钙含量均显著高于尾矿。并且，在不同工况条件下，硅砂的无侧限强度与碳酸钙含量呈现出近似的线性正相关关系。</p>
+    <p>在硅砂环境中，豆酶诱导生成的碳酸钙晶体主要以片状和块状形态存在……而在尾矿环境中，豆酶诱导生成的碳酸钙晶体主要呈球状。尾矿环境不仅降低了碳酸钙的结晶强度，还改变了生成的碳酸钙晶体形态。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这组对照的真正作用不是"证明硅砂更好"，而是<b>把两条候选解释劈开</b>：</p>
+    <p>如果硅砂在同工况下也堵、也分布不均，那问题出在注浆液；如果硅砂表现正常，那问题出在尾矿。<br>
+    结果：硅砂强度线性增长、晶体片状块状、XRD 结晶度 12000 a.u.（尾矿只有 7000）——<b>尾矿的"重金属环境"只解释晶体质量和形态，解释不了分布不均</b>。</p>
+    <p>于是分布不均的责任只能落到注浆液头上。这一步排除做得干净，而且是在"已经有一个不合理结果"之后补做的，说明作者当时是真的在追因果，不是按计划走流程。论文里这段写得很平，但它是全文逻辑最关键的一次分流：没有它，3.5.2 的降浊试验就是无源之水。</p>
+    <p>一个可以借用的套路：<b>当你的试验出现"同量不同效"的异常时，先造一个"干净体系"（硅砂、标准砂、纯石英）跑同样的流程。</b>异常在干净体系里消失，说明是材料问题；不消失，说明是工艺问题。这比在真实材料上反复调参数效率高得多。</p>
+  </div>
+
+  <h4>归因表：两个变量各管什么</h4>
+  <div class="tw">
+  <table>
+    <thead><tr><th>变量来源</th><th>影响的指标</th><th>证据</th><th>能不能改</th></tr></thead>
+    <tbody>
+      <tr><td><b>尾矿特性</b><br>（重金属背景、颗粒形态复杂、级配）</td><td>碳酸钙结晶强度（7000 vs 12000 a.u.）、晶体形态（球状 vs 片状块状）、钙转化率</td><td>图 3-9 硅砂对照、图 3-6 与 3-9(b) 的 XRD 对比</td><td class="bad">不能改（尾矿是给定的）</td></tr>
+      <tr><td><b>注浆液特征</b><br>（酶量、钙浓度、浊度/杂质）</td><td>碳酸钙分布均匀性 → 强度</td><td>图 3-2、3-3、3-4、3-8</td><td class="good">能改（这就是优化空间）</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+<!-- ============ 4b ============ -->
+<section id="s4-4">
+  <h2><span class="num">04b</span>降浊改善：一个被排除法逼出来的方案</h2>
+  <p class="lead">"降低豆酶液浊度"这句话在摘要里只有一行，但它是整篇论文最聪明的一步。值得把推理过程完整拆一遍。</p>
+
+  <h3>第一步：把责任范围缩小</h3>
+  <div class="flow">
+    <div class="node"><b>现象</b>强度低、顶部多底部少、利用率下降</div>
+    <div class="ar">→</div>
+    <div class="node"><b>二选一</b>尾矿太特殊？注浆液不合适？</div>
+    <div class="ar">→</div>
+    <div class="node"><b>硅砂对照</b>干净体系下强度线性增长、晶体片状块状</div>
+    <div class="ar">→</div>
+    <div class="node hot"><b>结论</b>尾矿只影响晶体质量；分布不均归注浆液</div>
+  </div>
+
+  <h3>第二步：注浆液还剩几个变量</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>变量</th><th>是否已经试过</th><th>试的结果</th><th>还能怎么动</th></tr></thead>
+    <tbody>
+      <tr><td>钙浓度</td><td class="good">试过（0.5 → 1.0）</td><td>A→B：含量升了，强度反而没了</td><td class="bad">加浓度 → 堵得更凶</td></tr>
+      <tr><td>酶量（酶胶比）</td><td class="good">试过（3:1 → 1:1）</td><td>B→C：分布变好，但绝对强度仍只有 339.80 kPa</td><td class="bad">减酶 → 强度上限被压低</td></tr>
+      <tr><td>浊度 / 杂质</td><td class="bad">没动过</td><td>——</td><td class="good">唯一没被排除的变量</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这一步是全文推理的关键转折。<b>降浊不是"想到的"，是"剩下的"</b>：钙浓度和酶量这两个旋钮都试过了，往任何一边拧都会牺牲另一个指标（加浓度→堵，减酶→弱）。这时候如果还在这两个旋钮上打转，就是死循环。唯一的出路是找一个<b>不影响"生成量"、只影响"入渗能力"</b>的变量——浊度正好符合：杂质不参与胶结，但占孔隙。</p>
+    <p>3.5.1 节的收尾句写得很直白："在不更改尾矿的特性的前提下，能够通过降低注浆液的浊度，从而改善矿化后的碳酸钙分布均匀性和强度。"这句话前面有一长串排除，所以它读起来是结论而不是猜测。</p>
+  </div>
+
+  <h3>第三步：怎么降浊</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>提取剂</th><th>浊度范围</th><th>结果</th></tr></thead>
+    <tbody>
+      <tr><td>二水硫酸钙 CaSO₄·2H₂O（原方案）</td><td class="n bad">200 ~ 300</td><td>杂质多，入渗慢，易堵</td></tr>
+      <tr><td>十八水硫酸铝 Al₂(SO₄)₃·18H₂O（新方案，2.5 g/L）</td><td class="n good">60 ~ 80</td><td>杂质 0.35 g（原工况最低 0.75 g）</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">3.5.2，原文第 37 页</span>
+    <p>豆酶液是导致注浆液浊度较高的主要原因。原豆酶液的浊度范围在 200~300 之间，使用十八水合硫酸铝（Al₂(SO₄)₃·18H₂O）作为提取剂提取出的豆酶液浊度范围在 60~80 之间。因此，笔者利用 Al₂(SO₄)₃·18H₂O 作为提取剂进行黄豆脲酶的提取，以酶胶比为 1:1、胶结液浓度为 0.5 mol/L 的矿化工况条件进行新一轮的溶液矿化试验和铅锌尾矿矿化试验，验证上述猜想。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p><b>为什么铝盐能降浊——原文没有解释，以下是机制推测，需自行核实。</b>硫酸铝是水处理里最经典的絮凝剂：Al³⁺ 水解生成多核羟基络合物，带正电，能压缩豆渣胶体颗粒的双电层并电中和表面负电荷，再靠吸附架桥把细颗粒聚成絮团，离心时一起沉掉，上清液自然清。原方案用的 CaSO₄·2H₂O 只提供二价钙离子，电中和能力比铝弱得多，所以豆渣悬着不走。</p>
+    <p>如果这个推测成立，那么"降浊"的代价也清楚了：铝盐残留可能对脲酶活性有影响（Al³⁺ 对蛋白质也有结合能力），只是论文没有测新工况下的脲酶活性，所以这一点无法从数据上排除。这是读这类"改配方"型论文时要留的一个心眼——<b>改了提取剂，酶活有没有变化，应该补一组活性对照。</b></p>
+  </div>
+
+  <h3>第四步：前后对比</h3>
+  <div class="cmp">
+    <div class="side">
+      <div class="t">原三工况最优（C：1:1，Ca 1.0）</div>
+      <div class="big">339.80 kPa</div>
+      <div class="d">碳酸钙 5.49%　顶部 5.87 / 中部 5.72 / 底部 5.67<br>杂质 0.75 g　实测/理论（5 次）38.78%</div>
+    </div>
+    <div class="arrow">➜</div>
+    <div class="side after">
+      <div class="t">新工况（1:1，Ca 0.5，铝盐提取）</div>
+      <div class="big">736.73 kPa</div>
+      <div class="d">碳酸钙 5.90%　顶部 5.87 / 中部 5.72 / 底部 5.67<br>杂质 0.35 g　实测/理论（5 次）80.81%</div>
+    </div>
+  </div>
+
+  <figure>
+    <a class="zoom" href="img/fig3-11a.png" target="_blank" title="点击查看原图"><img src="img/fig3-11a.png" alt="图3-11(a) 新工况强度和碳酸钙含量关系"></a>
+    <figcaption><b>原文图 3-11(a)　新工况下无侧限抗压强度和碳酸钙含量关系</b>（原文第 38 页）</figcaption>
+  </figure>
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig3-11b.png" target="_blank" title="点击查看原图"><img src="img/fig3-11b.png" alt="图3-11(b) 新工况碳酸钙含量及分布"></a>
+      <figcaption><b>原文图 3-11(b)</b>　新工况碳酸钙含量及分布：顶/中/底 5.87 / 5.72 / 5.67</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig3-12.png" target="_blank" title="点击查看原图"><img src="img/fig3-12.png" alt="图3-12 新工况碳酸钙实测值和理论值"></a>
+      <figcaption><b>原文图 3-12</b>　新工况实测值与理论值（5 次仍达 80.81%）</figcaption>
+    </figure>
+  </div>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">3.5.2，原文第 38–39 页</span>
+    <p>经过五次矿化处理后，最高无侧限抗压强度达到了 736.73 kPa，相较于原三种工况的最高强度，提升幅度高达 116.81%。同时碳酸钙含量最高达到了 5.90%，比原方案的最高碳酸钙含量提高了 7.47%。……经过五次矿化处理后，砂柱的顶部、中部和底部的碳酸钙含量分别为 5.87%、5.72% 和 5.67%，整体均匀性良好。其中底部碳酸钙含量较原三种工况中的最优结果提升了 42.10%。</p>
+    <p>这一结果表明了在新的工况条件下，注浆液的浊度降低后，显著改善了碳酸钙的分布情况，并因此实现了以较小的碳酸钙含量增幅换取较大的强度增长的效果。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这组对比里最该记住的不是 736.73，而是<b>"5.49% → 5.90% 的碳酸钙，换来了 339.80 → 736.73 kPa 的强度"</b>。含量只涨了 7.47%，强度翻了一倍多。这个比例本身就证明了前文的判断：强度不是由总量决定的，是由分布决定的。假如当初按"多加碳酸钙"的思路去优化，永远不会得到这个结果。</p>
+    <p>图 3-11(b) 的柱状图也是全文最漂亮的一张：三根柱子（顶/中/底）从第 1 次到第 5 次几乎是并排往上走，中间的差值始终很小。对照 B 工况那张（顶部一路飞、底部趴着），同一套坐标、同一个指标，两张图放在一起，"均匀性改善"这件事根本不用文字解释。</p>
+    <p>不过这里有一个必须点出来的设计问题：<b>新工况同时改了两件事</b>——提取剂（降浊）和酶胶比/钙浓度（从 3:1、1.0 降到 1:1、0.5）。所以 116.81% 的提升，究竟有多少来自降浊、多少来自降速，数据上无法分离。原文把它写成"验证降浊猜想"，严格说证据不足。详见后面"可追问的五点"第 5 条。</p>
+  </div>
+
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig3-14a.png" target="_blank" title="点击查看原图"><img src="img/fig3-14a.png" alt="图3-14(a) 新工况XRD"></a>
+      <figcaption><b>原文图 3-14(a)</b>　新工况矿化后 XRD：方解石 + CaZn(CO₃)₂ 特征峰</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig3-13.png" target="_blank" title="点击查看原图"><img src="img/fig3-13.png" alt="图3-13 新工况重金属浸出浓度"></a>
+      <figcaption><b>原文图 3-13</b>　新工况重金属浸出浓度：1 次后 Pb、Zn 均降超 90%</figcaption>
+    </figure>
+  </div>
+  <figure>
+    <a class="zoom" href="img/fig3-14b.png" target="_blank" title="点击查看原图"><img src="img/fig3-14b.png" alt="图3-14(b) 新工况SEM"></a>
+    <figcaption><b>原文图 3-14(b)　新工况矿化五次后 SEM（500 μm → 100 μm → 30 μm 三级放大）</b>（原文第 40 页）</figcaption>
+  </figure>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>图 3-14(a) 里那个 CaZn(CO₃)₂ 峰是全文唯一<b>直接抓到"共沉淀"物相</b>的证据。前面第二章说"重金属与碳酸钙共沉淀"时，靠的是去除率和间接推断；到这里终于有了一个含锌的独立物相。这个峰的说服力比任何描述都强——它说明锌不是被"裹住"，而是进了晶格。</p>
+    <p>图 3-14(b) 的三级放大（500 → 100 → 30 μm）是很规范的 SEM 呈现方式：先给全景，再定位，再放大，读者能自己判断"碳酸钙到底填在哪"。原文说新工况晶体主要呈菱形、强度高于球形——但在这张图的 30 μm 倍率下，看到的主要是致密颗粒覆盖，菱形轮廓并不容易辨认。<b>晶体形态的判断我无法从这张图上独立复核，只能采信作者描述。</b>如果要复现，SEM 倍率至少要上到 5000× 以上才够看晶形。</p>
+  </div>
+
+  <h4>第三章小结（原文四条）</h4>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">3.6 本章小结，原文第 41 页</span>
+    <p>（1）不同矿化工况下均能有效降低尾矿重金属浸出浓度，一次矿化后 Pb、Zn 浸出浓度分别降低超过 70% 和 80%，五次后达到安全标准。</p>
+    <p>（2）A 工况和 C 工况五次后最高强度和碳酸钙含量分别为 173.33 kPa、4.45% 和 339.80 kPa、5.49%。B 工况碳酸钙含量虽较高，但强度较低且矿化效果不稳定。</p>
+    <p>（3）铅锌尾矿的重金属环境和注浆液特征均是影响因素：前者影响结晶强度和晶体形态，后者影响分布，进而影响强度。</p>
+    <p>（4）使用十八水合硫酸铝提取的豆酶液浊度较低……五次矿化后最高强度 736.73 kPa，最高碳酸钙含量 5.90%。</p>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2><span class="num">05</span>第四章 · 稳定性：给"能用"补一张凭证</h2>
+  <p class="lead">前两章证明"有效"，这一章证明"耐久"。参数全部照福建气候来定，这一点很重要——不是随便设的循环次数。</p>
+
+  <h3>两套环境模拟怎么设</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th></th><th>干湿循环</th><th>酸雨喷淋</th></tr></thead>
+    <tbody>
+      <tr><td>依据</td><td>福建省气候条件</td><td>福建省年均酸雨 pH 5.3；硫酸:硝酸 = 3:1（摩尔比）</td></tr>
+      <tr><td>参数</td><td class="n">45 ℃ 烘干至恒重 → 去离子水浸泡 12 h → 50 ℃ / 60% RH 干燥 12 h = 1 次循环</td><td class="n">母液稀释成 pH 3.5 / 4.5 / 5.6，对照 7.5；100 ml / 30 min，每 24 h 一次，共 7 次（累计 700 ml）</td></tr>
+      <tr><td>取样</td><td class="n">每 4 次测强度 + 浸出 + pH，共 20 次，每组 3 个试样</td><td class="n">每次喷淋收集浸出液测 ICP + pH；7 次后测强度，每组 3 个试样</td></tr>
+      <tr><td>试样</td><td colspan="2" class="n">第三章新工况（降浊后）制作的矿化砂柱</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>两个细节说明这套参数是想过的：<b>①烘干温度只有 45 ℃</b>，不是常规的 105 ℃——因为高温会把碳酸钙里的结合水烘掉、甚至改变晶型，45 ℃ 只脱水不伤产物。<b>②酸雨的硫酸:硝酸 = 3:1</b>，这是照着南方实际酸雨组成配的，不是随便用硫酸凑 pH。文献里大量的酸雨模拟只用硫酸，混合型酸雨的研究确实少，这也是他在 4.1 节自己点出的空白。</p>
+    <p>还有一点值得学：干湿循环把"增湿 12 h + 干燥 12 h"凑成整 24 h，一天一次循环，节奏可控；酸雨按"每次 100 ml、7 次共 700 ml"设定总量，正好对上福建年均降雨量里酸雨的那部分。<b>把自然过程折算成实验室可执行的时间表</b>，是耐久性试验设计的基本功。</p>
+  </div>
+
+  <h3>干湿循环：先涨后跌</h3>
+  <figure>
+    <a class="zoom" href="img/fig4-1a.png" target="_blank" title="点击查看原图"><img src="img/fig4-1a.png" alt="图4-1(a) 12次干湿循环后砂柱表面外观及破坏形式"></a>
+    <figcaption><b>原文图 4-1(a)　12 次干湿循环后砂柱表面外观变化及破坏形式</b>（原文第 44 页）</figcaption>
+  </figure>
+  <figure>
+    <a class="zoom" href="img/fig4-2.png" target="_blank" title="点击查看原图"><img src="img/fig4-2.png" alt="图4-2 干湿循环对砂柱质量损失影响"></a>
+    <figcaption><b>原文图 4-2　干湿循环对砂柱质量损失影响</b>（原文第 46 页）：4/8/12/16/20 次 = 0.20 / 0.42 / 0.68 / 0.78 / 0.87 %</figcaption>
+  </figure>
+
+  <div class="chart">
+    <div class="row"><div class="name">0 次（初始）</div><div class="track"><div class="fill" style="width:79.3%">717.02</div></div><div class="val">kPa</div></div>
+    <div class="row"><div class="name">4 次</div><div class="track"><div class="fill warm" style="width:84.6%">765.13</div></div><div class="val">kPa</div></div>
+    <div class="row"><div class="name">8 次</div><div class="track"><div class="fill" style="width:82.1%">742</div></div><div class="val">kPa</div></div>
+    <div class="row"><div class="name">12 次</div><div class="track"><div class="fill" style="width:77.4%">700</div></div><div class="val">kPa</div></div>
+    <div class="row"><div class="name">16 次</div><div class="track"><div class="fill" style="width:74.4%">672</div></div><div class="val">kPa</div></div>
+    <div class="row"><div class="name">20 次</div><div class="track"><div class="fill red" style="width:72.5%">655.39</div></div><div class="val">kPa</div></div>
+  </div>
+  <div style="font-size:12px;color:#7b8794;margin-top:6px">条形按图 4-3 读数重绘，8/12/16 次为估读值</div>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">4.3.3，原文第 46–47 页</span>
+    <p>经过 4 次循环作用后，砂柱的平均强度由初始值的 717.02 kPa 提升至 765.13 kPa，增幅达 6.71%；而后砂柱强度开始衰减，当循环次数增至 20 次时，强度衰减至 655.39 kPa，较初始状态降低 61.63 kPa，降幅约 8.60%。</p>
+    <p>该阶段虽伴随表层松散颗粒的剥落，但这些多为胶结效果较差的薄弱组分，对强度的损失几乎无影响。</p>
+  </div>
+
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig4-3.png" target="_blank" title="点击查看原图"><img src="img/fig4-3.png" alt="图4-3 干湿循环对砂柱强度影响"></a>
+      <figcaption><b>原文图 4-3</b>　干湿循环对砂柱强度影响（y 轴自 500 kPa 起）</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig4-4a.png" target="_blank" title="点击查看原图"><img src="img/fig4-4a.png" alt="图4-4(a) 重金属浸出量"></a>
+      <figcaption><b>原文图 4-4(a)</b>　重金属累计浸出量：20 次后 Pb 0.172 mg、Zn 0.105 mg</figcaption>
+    </figure>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>读图 4-3 有两件事要留意，都跟"怎么看"有关：</p>
+    <p><b>①纵轴从 500 kPa 起。</b>视觉上 20 次后的柱子和初始差不多高，但实际降了 8.60%。如果纵轴从 0 起，这条下降几乎看不出来。柱状图截断纵轴是常见的美化手段，不算造假，但会让读者低估变化幅度——自己画图时，如果想让读者看清差异，截断纵轴没问题；如果想让读者判断"稳不稳"，应该从 0 起。</p>
+    <p><b>②误差棒比趋势更值得看。</b>各组误差棒大约 ±40~55 kPa，而 4 次循环的"提升 6.71%"（+48 kPa）正好落在误差范围里。所以"初期强度上升"这个结论，靠单个数据点站不住，只能靠<b>4→20 次之间单调下降的整体趋势</b>（跨越多组误差棒）来支撑。原文引了三篇文献来支持"初期增强"这个现象，是聪明的做法——自己的数据不够硬时，用文献补。</p>
+  </div>
+
+  <figure>
+    <a class="zoom" href="img/fig4-4b.png" target="_blank" title="点击查看原图"><img src="img/fig4-4b.png" alt="图4-4(b) 浸泡液pH"></a>
+    <figcaption><b>原文图 4-4(b)　浸泡液 pH：7.62 → 7.04，由弱碱性转为中性</b>（原文第 48 页）</figcaption>
+  </figure>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>pH 从 7.62 掉到 7.04 这件事，原文的解释是"中性环境有利于矿化产物稳定"。但换个角度看，这个下降本身就是一个信号：<b>溶液的碱度在被消耗</b>。碳酸钙溶解会释放 Ca²⁺ 并消耗 H⁺…（实际上碳酸钙溶解会升高 pH）。pH 下降更可能是尾矿中残余的可交换态重金属水解、或空气中 CO₂ 溶入造成的。原文没有深究，这里只是提一句：pH 的变化方向与"产物稳定"不是必然的一一对应，别把"pH 在 7 附近"自动等同于"产物没被侵蚀"。</p>
+  </div>
+
+  <h3>酸雨：pH 越低，掉得越多</h3>
+  <figure>
+    <a class="zoom" href="img/fig4-5.png" target="_blank" title="点击查看原图"><img src="img/fig4-5.png" alt="图4-5 不同pH酸雨喷淋下砂柱强度"></a>
+    <figcaption><b>原文图 4-5　不同 pH 酸雨喷淋下尾矿砂砂柱强度</b>（原文第 49 页）：对照 756.41 → pH 5.6 741.75 → 4.5 700.11 → 3.5 689.08 kPa</figcaption>
+  </figure>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">4.4.1，原文第 48 页</span>
+    <p>与对照组砂柱的原始强度 756.41 kPa 相比，pH 为 5.6 酸雨作用后强度降至 741.75 kPa（降幅 1.94%）……pH 降至 4.5 时，强度减至 700.11 kPa（降幅 7.44%），而 pH 为 3.5 极端酸雨导致强度进一步降至 689.08 kPa（降幅 8.90%）。</p>
+    <p>福建省酸雨监测数据显示年均 pH 值为 5.3，介于试验设置的弱酸雨与中强酸雨等级之间。因此本研究结果可表明……在接近真实环境酸雨作用下，其强度保持率可达 98% 以上。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>"强度保持率 98% 以上"这句话的算法是拿 pH 5.3 在 5.6 和 4.5 之间插值，属于合理的外推，但严格说是一个推断而非实测（没有做 pH 5.3 的组）。写结论时这样处理可以接受，自己写的时候最好在句子里加"推算"两个字，避免被审稿人抓。</p>
+    <p>更有意思的是那根误差棒：pH 3.5 组的误差棒下沿已经伸到 650 kPa 附近，也就是说<b>最差的单个试样可能比"平均降 8.9%"要惨得多</b>。对于尾矿库这类工程，控制指标往往是"最不利工况"而不是"平均值"。这个角度原文没有展开，但它决定了"8.9%"到底是"可以接受"还是"需要留安全系数"。</p>
+  </div>
+
+  <h4>浸出：把总浓度和国标对上</h4>
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig4-6a.png" target="_blank" title="点击查看原图"><img src="img/fig4-6a.png" alt="图4-6(a) Pb累计浸出量"></a>
+      <figcaption><b>原文图 4-6(a)</b>　Pb 累计浸出量随喷淋体积变化</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig4-6c.png" target="_blank" title="点击查看原图"><img src="img/fig4-6c.png" alt="图4-6(c) 浸出液pH"></a>
+      <figcaption><b>原文图 4-6(c)</b>　浸出液 pH（各 pH 组最终均 &gt;7.0）</figcaption>
+    </figure>
+  </div>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>模拟液 pH</th><th>Pb 浸出总量 / mg</th><th>Zn 浸出总量 / mg</th></tr></thead>
+    <tbody>
+      <tr><td class="n">3.5</td><td class="n bad">0.314</td><td class="n bad">0.358</td></tr>
+      <tr><td class="n">4.5</td><td class="n">0.151</td><td class="n">0.182</td></tr>
+      <tr><td class="n">5.6</td><td class="n">0.099</td><td class="n">0.097</td></tr>
+      <tr><td class="n">7.5（对照）</td><td class="n good">0.030</td><td class="n good">0.032</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div style="font-size:12.5px;color:#7b8794">原文表 4-1　重金属浸出总量（原文第 50 页）</div>
+
+  <div class="orig">
+    <span class="tag"></span>
+    <p>当喷淋液 pH 值为 3.5 时，浸出液中 Pb、Zn 浓度分别为 0.445 mg/L 和 0.511 mg/L。参照《危险废物鉴别标准 浸出毒性鉴别》（GB 5085.3-2007）规定的限值标准（Pb ≤ 5 mg/L，Zn ≤ 100 mg/L），本试验测得的重金属浸出浓度分别为标准限值的 8.90% 和 0.51%。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这里我拿计算器验了一遍，数据是自洽的：<b>0.445 mg/L × 0.7 L = 0.3115 mg ≈ 表 4-1 的 0.314 mg</b>；<b>0.511 × 0.7 = 0.3577 ≈ 0.358 mg</b>。累计喷淋量正好 700 ml，所以"浓度"和"总量"两个口径对得上。这种交叉核对花不了两分钟，但能判断一组数据是不是真的，而不是拼出来的。</p>
+    <p>同时提一个表述上的小瑕疵：摘要写"铅、锌的浸出浓度分别为 0.172 mg 和 0.105 mg"，单位是 mg，但那实际是 20 次干湿循环的<b>累计浸出量</b>，不是浓度（mg/L）。同一份论文里"总量"和"浓度"混用单位，读者容易误读，尤其是摘要这种只被扫一眼的部分。自己写论文时，摘要里的每个数字都要带对单位。</p>
+  </div>
+
+  <h4>本章小结（原文四条）</h4>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">4.6 本章小结，原文第 51–52 页</span>
+    <p>（1）干湿循环作用下，砂柱表面胶结薄弱区发生脱落，形成强度软弱区，但整体结构未破坏。20 次循环后平均强度 655.39 kPa，降幅约 8.60%。</p>
+    <p>（2）20 次循环后 Pb、Zn 浸出量分别为 0.172 mg 和 0.105 mg，对周边环境污染较小。</p>
+    <p>（3）酸雨 pH 越低腐蚀性越强。pH 3.5 极端酸雨使强度降至 689.08 kPa，降幅约 8.90%；真实环境酸雨下强度保持率较高。</p>
+    <p>（4）pH 3.5 条件下 Pb、Zn 浸出浓度分别为 0.445 mg/L 和 0.511 mg/L，在国标限值范围内。</p>
+  </div>
+</section>
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2><span class="num">06</span>三年数据怎么取舍成一篇文章</h2>
+  <p class="lead">这部分是读完原文之后我自己抽出来的，不是论文里的内容。核心一句话：<b>按"结论链"组织，不按"实验批次"组织。</b></p>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>硕士三年做的试验，条目上一定远多于论文里呈现的这些。2 章 + 3 章 + 4 章 = 大约 60 个砂柱、3 组溶液试验、十几组微观测试，看起来不多，但背后被砍掉的试配、失败的批次、重复的验证，肯定不止这些。能从里面挑出一条完整的链，靠的不是"做得多"，而是"删得狠"。</p>
+  </div>
+
+  <h3>取舍清单</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>动作</th><th>具体做法</th><th>省下了什么</th><th>代价</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="good">留</td>
+        <td>三种反应底物（A / B / C）全保留，包括"加尿素反而变差"的 B</td>
+        <td>用一组负结果把"钙源是必要条件"顶成结论，不用另做试验去证明</td>
+        <td>多一张图、多一段解释</td>
+      </tr>
+      <tr>
+        <td class="good">留</td>
+        <td>三工况（A / B / C）全保留，包括强度近乎为零的 B</td>
+        <td>构成了"酶量 × 钙浓度"的部分析因，两个主效应各分离一次</td>
+        <td>要花篇幅解释失败，容易被问"为什么没做好"</td>
+      </tr>
+      <tr>
+        <td class="good">留</td>
+        <td>硅砂对照（不在原技术路线里）</td>
+        <td>把"尾矿特殊"和"注浆液有问题"两条解释劈开，是后面降浊试验的逻辑前提</td>
+        <td>多做一轮试验，多一张图</td>
+      </tr>
+      <tr>
+        <td class="good">留</td>
+        <td>新工况的完整四件套（强度 + 分布 + 实测/理论 + 微观）</td>
+        <td>让"改善"闭环，有物证（CaZn(CO₃)₂ 峰、菱形晶体）</td>
+        <td>又是十几个砂柱</td>
+      </tr>
+      <tr>
+        <td class="bad">砍</td>
+        <td>第二章只做<b>一次</b>矿化，不做 1~5 次</td>
+        <td>机理章只需一个干净的时点；多次会让变量叠加、机理说不清</td>
+        <td>无法在第二章讨论"次数效应"</td>
+      </tr>
+      <tr>
+        <td class="bad">砍</td>
+        <td>微观测试只取代表性样品（A 工况 5 次后、新工况 5 次后），不做全部 15 个组合</td>
+        <td>省下几十次 XRD/SEM，结论不受影响</td>
+        <td>无法比较不同工况的晶体形态差异</td>
+      </tr>
+      <tr>
+        <td class="bad">砍</td>
+        <td>第四章只做<b>新工况</b>的稳定性，不做三工况全做</td>
+        <td>稳定性回答的是"能不能用"，一个最优代表就够；三工况全做会稀释重点</td>
+        <td>无法说明"稳定性是否与工况有关"</td>
+      </tr>
+      <tr>
+        <td class="bad">砍</td>
+        <td>Cd / Cu / Cr 等多金属只在综述里出现，不进试验</td>
+        <td>把口子留在展望，不铺开战场</td>
+        <td>结论的适用范围被限定在 Pb-Zn</td>
+      </tr>
+      <tr>
+        <td class="bad">砍</td>
+        <td>注浆速度、注浆间隔、养护温度、干湿幅度等工艺参数全部固定</td>
+        <td>少了几十个变量组合</td>
+        <td>正好成为展望第 2、3 条</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>四个可迁移的动作</h3>
+
+  <h4>动作一：给每一章只留一个"待回答的问题"</h4>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>第二章问"怎么反应"，第三章问"行不行"，第四章问"撑多久"。每章一个问题，其余数据全部降为辅助。这条看着简单，实际最难做到——因为手头的数据总是横跨好几个问题，忍不住都想塞进去。检验方法：<b>把自己的每一章用一句话概括，如果一句话里出现了"并且"，说明这章塞了两个问题，该拆或该删。</b></p>
+  </div>
+
+  <h4>动作二：把负面结果留作转折点，而不是藏起来</h4>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>339.80 kPa 这个数字，如果只写"三种工况最高强度 339.80 kPa"，整章就是一个平庸的结果。但写成"只有 339.80 kPa，因为堵了；堵的原因是杂质；去掉杂质后 736.73 kPa"，同一个数字就变成了故事的起点。</p>
+    <p>关键在于<b>负面结果必须能被解释</b>。如果当初只是"强度低，原因不明"，那就只能藏；正因为找到了堵塞→杂质的链条，它才有资格留在正文里。所以不是"要不要保留失败数据"的问题，而是"有没有把失败解释到能用的程度"的问题。这一条对写小论文同样适用：审稿人最烦的不是低数值，是低数值没有解释。</p>
+  </div>
+
+  <h4>动作三：为异常补一个对照，别在异常体系里死磕</h4>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>硅砂对照是全文性价比最高的一次投入：一组试验，解决了"责任归属"这个卡了整章的问题。很多人的做法是在尾矿上继续调参数（换浓度、换次数、换酶量），调到强度上去为止——但那样即使调上去了，也说不清为什么，论文的机理部分就空了。</p>
+    <p>可迁移的操作：<b>当你发现"同量不同效"，先造一个干净体系跑一遍同一套流程</b>。干净体系复现了异常 → 工艺问题；没复现 → 材料问题。一次对照，省掉十次试错。</p>
+  </div>
+
+  <h4>动作四：把"没做的"写进展望，而不是假装没想到</h4>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>原文三条展望，条条都是真实没做的：其他金属、工艺参数、极端气候。写得很坦白，没有一条是"未来将进一步深入研究"这类空话。这样的好处是：<b>把论文的边界画清楚了，反而增加了可信度</b>。读者知道结论用到哪儿为止，也知道下一步做什么。</p>
+    <p>对照一下常见写法："由于时间和条件限制，本文存在不足之处，未来将……"——这种句式等于告诉审稿人"我没想清楚边界在哪"。改成"本文只覆盖 Pb-Zn 二元体系，Cu 体系中脲酶会完全失活（文献 [33]），故本结论不适用于含铜尾矿"，同样的信息量，专业度完全不同。</p>
+  </div>
+
+  <h3>如果要把这篇压成一篇期刊论文</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>保留</th><th>压缩 / 移入补充材料</th><th>理由</th></tr></thead>
+    <tbody>
+      <tr><td>第二章的 A/B/C 去除率与机理（一张图）</td><td>耐受性四张子图压成一张，pH 曲线并入机理图</td><td>期刊读者要结论，不需要逐步过程</td></tr>
+      <tr><td>第三章"碳酸钙量≠强度"+"堵塞→降浊→736.73 kPa"主线</td><td>图 3-4（实测/理论）三张压成一张；分层分布只留 B 与新工况对比</td><td>这是全文最有新意的部分，占最大篇幅</td></tr>
+      <tr><td>第四章核心数字（8.60% / 8.90% / 国标对照）</td><td>干湿循环的表面照片、逐次质量损失曲线移入补充材料</td><td>耐久性在期刊里通常一个表 + 一段话</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>学位论文和期刊论文的取舍逻辑不一样：学位论文要证明"我做了足够多的工作"，期刊论文要证明"我有一个别人不知道的发现"。所以学位论文里那些"完整但平庸"的图，在期刊里应该被压缩或移走，把版面让给"堵塞—降浊"这条线。</p>
+    <p>顺带说一句章间衔接：原文第二章结尾只是四条小结，没有一句把读者推向砂柱。这是学位论文靠固定结构撑着的写法。如果改成期刊论文，第二章末尾必须补一句过渡，例如"上述液体试验在无孔介质约束下成立，但在真实尾矿中注浆时，酶与底物的传输受孔隙结构控制，其效果尚不清楚"——一句话就把第三章的必要性立起来了。</p>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <h2><span class="num">07</span>可追问的五点</h2>
+  <p class="lead">以下全部是我的判断，不是论文的观点。列出来是为了组会上有的问，也为了自己写的时候避开同样的坑。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:30px">#</th><th style="min-width:300px">问题</th><th style="width:150px">依据</th><th style="width:132px">严重程度</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="n">1</td>
+        <td><b>新工况同时改了两个变量，无法分离"降浊"与"降速"的贡献</b><br>新工况 = 铝盐提取（降浊）+ 酶胶比 1:1 + 钙 0.5 mol/L。116.81% 的提升里，多少来自杂质减少、多少来自生成速率下降，数据上分不开。原文称"验证降浊猜想"，证据不足。</td>
+        <td>3.5.2 节试验设计；对比表 3-2 与新工况参数</td>
+        <td class="bad">较高<br><span style="font-weight:400;color:#7b8794;font-size:12px">补一组"铝盐提取 + 3:1 + 1.0"即可解决</span></td>
+      </tr>
+      <tr>
+        <td class="n">2</td>
+        <td><b>强度只报极值，不报均值与离散度</b><br>"最高强度 736.73 kPa""最高碳酸钙含量 5.90%"——极值能证明"可以达到"，但不能说明"通常是多少"。图 3-2、3-11 只有散点，没有误差棒。</td>
+        <td>3.4.1、3.5.2 的表述方式；图 3-2 无误差棒</td>
+        <td class="mid">中等<br><span style="font-weight:400;color:#7b8794;font-size:12px">工程应用更关心均值与最不利值</span></td>
+      </tr>
+      <tr>
+        <td class="n">3</td>
+        <td><b>"氨络合导致去除率下降"缺直接证据</b><br>B 条件去除率从 92.3% 掉到 59.3%，解释为生成 [Pb(NH₃)₆]²⁺ 等可溶配合物。但试验没有测氨氮、没有做配离子鉴定，属于间接推断（pH 曲线是旁证）。</td>
+        <td>2.4.2 与 2.5 节；图 2-3 的 pH 曲线</td>
+        <td class="mid">中等<br><span style="font-weight:400;color:#7b8794;font-size:12px">补测溶液中 NH₄⁺ 与残余 Pb 形态即可</span></td>
+      </tr>
+      <tr>
+        <td class="n">4</td>
+        <td><b>"菱形晶体强度高于球形"没有本文的力学证据</b><br>晶体形态与强度的关系是引用文献 [95] 的结论，本文并未对不同晶型的晶体单独做力学测试；且 30 μm 倍率下菱形轮廓不易辨认。</td>
+        <td>3.5.2 节微观讨论；图 3-14(b)</td>
+        <td class="mid">中等<br><span style="font-weight:400;color:#7b8794;font-size:12px">属合理推断，但不宜当作本文结论</span></td>
+      </tr>
+      <tr>
+        <td class="n">5</td>
+        <td><b>摘要里"总量"与"浓度"混用单位</b><br>"铅、锌的浸出浓度分别为 0.172 mg 和 0.105 mg"——实为 20 次干湿循环的累计浸出量（mg），不是浓度（mg/L）。</td>
+        <td>中文摘要第 I 页 vs 表 4-1、4.3.4 节</td>
+        <td class="good">较低<br><span style="font-weight:400;color:#7b8794;font-size:12px">表述问题，不影响结论</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note warn">
+    <span class="h">我做的一次交叉验算（结论：数据自洽）</span>
+    酸雨 pH 3.5 组：0.445 mg/L（浓度）× 0.7 L（累计喷淋 700 ml）= 0.3115 mg ≈ 表 4-1 的 0.314 mg；Zn：0.511 × 0.7 = 0.3577 ≈ 0.358 mg。两个口径完全对得上，说明表 4-1 与 4.4.2 节的数字来自同一批实测，不是拼凑的。这一点可以放心引用。
+  </div>
+
+  <h3>对当前课题的三点直接可用</h3>
+  <div class="flow">
+    <div class="node"><b>① 工艺变量</b>浊度是个被低估的旋钮：不改变生成量，只改变入渗。任何"注浆效果不均"的问题都值得先查这一项</div>
+    <div class="ar">→</div>
+    <div class="node"><b>② 指标配套</b>强度必须配分层碳酸钙分布。只测整体含量会得出错误结论（B 工况整体 5.7% 但底部 2.49%）</div>
+    <div class="ar">→</div>
+    <div class="node hot"><b>③ 对照意识</b>出现"同量不同效"时，先加一组干净体系（硅砂/标准砂）再谈机理</div>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <h2><span class="num">08</span>图表索引</h2>
+  <p class="lead">全部 27 幅图已按图号从 PDF 无损提取，存于 <code>img/</code> 目录。下表是本文实际引用的图，其余（SEM-EDS 的另外 10 张子图）按需查原文件。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>图号</th><th>图名（原文）</th><th>原文页码</th><th>文件</th><th>本文位置</th></tr></thead>
+    <tbody>
+      <tr><td>1-1</td><td>技术路线</td><td class="n">8</td><td><code>fig1-1.png</code></td><td>§02</td></tr>
+      <tr><td>2-1</td><td>Pb²⁺、Zn²⁺ 对豆酶液脲酶活性的影响（a~d）</td><td class="n">13</td><td><code>fig2-1a~d.png</code></td><td>§03</td></tr>
+      <tr><td>2-2</td><td>重金属去除率（a~b）</td><td class="n">15</td><td><code>fig2-2a~b.png</code></td><td>§03</td></tr>
+      <tr><td>2-3</td><td>生物矿化 Pb²⁺、Zn²⁺ 过程中 pH 变化（a~b）</td><td class="n">16</td><td><code>fig2-3a~b.png</code></td><td>§03</td></tr>
+      <tr><td>2-4</td><td>沉积物 XRD 结果（a~f）</td><td class="n">17–19</td><td><code>fig2-4a~f.png</code></td><td>§03（引 b、c）</td></tr>
+      <tr><td>2-5</td><td>沉积物 SEM-EDS 结果（a~f，含 12 张子图）</td><td class="n">19–21</td><td><code>fig2-5a1~f2.png</code></td><td>§03（引 a1、c1）</td></tr>
+      <tr><td>3-1</td><td>尾矿砂级配曲线</td><td class="n">24</td><td><code>fig3-1.png</code></td><td>§04</td></tr>
+      <tr><td>3-2</td><td>无侧限抗压强度和碳酸钙含量的关系</td><td class="n">27</td><td><code>fig3-2.png</code></td><td>§04 关键图</td></tr>
+      <tr><td>3-3</td><td>碳酸钙含量及分布（a~c）</td><td class="n">28</td><td><code>fig3-3a~c.png</code></td><td>§04</td></tr>
+      <tr><td>3-4</td><td>不同工况下碳酸钙实测值与理论值（a~c）</td><td class="n">30</td><td><code>fig3-4a~c.png</code></td><td>§04（引 a、b）</td></tr>
+      <tr><td>3-5</td><td>不同工况下重金属浸出浓度（a~c）</td><td class="n">31</td><td><code>fig3-5a~c.png</code></td><td>未引，备查</td></tr>
+      <tr><td>3-6</td><td>尾矿矿化前后 XRD 结果</td><td class="n">32</td><td><code>fig3-6.png</code></td><td>§04（文字引用）</td></tr>
+      <tr><td>3-7</td><td>尾矿矿化前后 SEM 结果（跨页拼合）</td><td class="n">32–33</td><td><code>fig3-7.png</code></td><td>未引，备查</td></tr>
+      <tr><td>3-8</td><td>不同工况下溶液矿化结果（a~c）</td><td class="n">34</td><td><code>fig3-8a~c.png</code></td><td>§04</td></tr>
+      <tr><td>3-9</td><td>硅砂试验结果（a~c）</td><td class="n">36</td><td><code>fig3-9a~c.png</code></td><td>§04</td></tr>
+      <tr><td>3-10</td><td>新工况下溶液矿化试验结果（a~b）</td><td class="n">37</td><td><code>fig3-10a~b.png</code></td><td>未引，备查</td></tr>
+      <tr><td>3-11</td><td>新工况下无侧限抗压强度和碳酸钙分布（a~b）</td><td class="n">38</td><td><code>fig3-11a~b.png</code></td><td>§04b</td></tr>
+      <tr><td>3-12</td><td>新工况下碳酸钙实测值和理论值</td><td class="n">39</td><td><code>fig3-12.png</code></td><td>§04b</td></tr>
+      <tr><td>3-13</td><td>新工况下重金属浸出浓度</td><td class="n">39</td><td><code>fig3-13.png</code></td><td>§04b</td></tr>
+      <tr><td>3-14</td><td>新工况下尾矿矿化后微观结果（a~b）</td><td class="n">40</td><td><code>fig3-14a~b.png</code></td><td>§04b</td></tr>
+      <tr><td>4-1</td><td>干湿循环后砂柱试样表面外观变化及破坏形式（a~b）</td><td class="n">44–45</td><td><code>fig4-1a~b.png</code></td><td>§05</td></tr>
+      <tr><td>4-2</td><td>干湿循环对砂柱质量损失影响</td><td class="n">46</td><td><code>fig4-2.png</code></td><td>§05</td></tr>
+      <tr><td>4-3</td><td>干湿循环对砂柱强度影响</td><td class="n">47</td><td><code>fig4-3.png</code></td><td>§05</td></tr>
+      <tr><td>4-4</td><td>干湿循环重金属浸出液特征（a~b）</td><td class="n">48</td><td><code>fig4-4a~b.png</code></td><td>§05</td></tr>
+      <tr><td>4-5</td><td>不同 pH 酸雨喷淋下尾矿砂砂柱强度</td><td class="n">49</td><td><code>fig4-5.png</code></td><td>§05</td></tr>
+      <tr><td>4-6</td><td>喷淋液浸出特征（a~c）</td><td class="n">50</td><td><code>fig4-6a~c.png</code></td><td>§05（引 a、c）</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note">
+    <span class="h">处理说明</span>
+    全部图片由 PyMuPDF 从原 PDF 逐页提取，未做压缩与重新采样。图 3-7 原图跨第 32–33 页被切成上下两半，已纵向拼合复原为 <code>fig3-7.png</code>。正文引用时保留原始图注文字，未改写。
+  </div>
+</section>
+
+<footer>
+  <div class="footer-mark">精读整理：白玖　·　底稿：裴嘉龙《基于黄豆脲酶诱导矿化的铅锌尾矿处理效果及机理探讨》（福州大学硕士学位论文，2025）</div>
+  <div style="font-size:12px;color:#9aa5b1">灰色块为论文原文摘录；琥珀块为阅读者（雪豹）所加的解读，不属于原文观点。引用原文数据请以 PDF 为准。</div>
+  <div style="font-size:12px;color:#9aa5b1">配套对照：<a href="../01-刘润明-粒径效应-2024/index.html">01 · 刘润明《粒径效应对生物固化效果的影响及其机制研究》(2024)</a></div>
+</footer>
+
+</main>
+</div>
+
+<script>
+const links=[...document.querySelectorAll('nav.toc a[href^="#"]')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function spy(){
+  let idx=0;
+  secs.forEach((s,i)=>{ if(s.getBoundingClientRect().top<160) idx=i; });
+  links.forEach(a=>a.classList.remove('on'));
+  if(links[idx]) links[idx].classList.add('on');
+}
+document.addEventListener('scroll',spy,{passive:true}); spy();
+</script>
+<a class="splitbtn" href="../reader.html?doc=02&mode=split" target="_blank" rel="noopener">⊟ 分屏看原文 <small>左精读 · 右原文</small></a>
+<script>if(window.self!==window.top){document.documentElement.classList.add("embed-hide")}</script>
+</body>
+</html>

@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实验步骤清单 · 实验专题</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#fff; --ink:#1a2129; --ink2:#48535f; --ink3:#7b8794; --line:#e3e8ee;
+  --teal:#0f766e; --indigo:#4338ca;
+  --orig-bg:#e7eef7; --mine-bg:#fff7e2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size:14.8px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.layout{max-width:1240px;margin:0 auto;padding:28px 22px 80px;display:grid;
+  grid-template-columns:206px minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr);padding:20px 14px 60px}}
+nav.toc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04)}
+nav.toc .back{display:block;font-size:12px;color:var(--ink3);margin:0 4px 10px}
+nav.toc .back:hover{color:var(--indigo)}
+nav.toc h4{font-size:10.5px;letter-spacing:.16em;color:var(--ink3);margin:0 4px 8px;font-weight:700}
+nav.toc a{display:block;padding:4px 8px;border-radius:7px;font-size:12.5px;color:var(--ink2);line-height:1.5}
+nav.toc a.t3{padding-left:18px;font-size:12px;color:var(--ink3)}
+nav.toc a:hover{background:#f1f4f7;color:var(--ink)}
+nav.toc a.on{background:#e6f4f1;color:#0b5f57;font-weight:600}
+@media(max-width:1000px){nav.toc{display:none}}
+
+header.hero{background:linear-gradient(135deg,#131f2b 0%,#24384a 55%,#2f4a5e 100%);
+  color:#fff;border-radius:18px;padding:30px 34px;margin-bottom:16px;
+  box-shadow:0 10px 30px rgba(19,31,43,.18);position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:250px;height:250px;
+  border-radius:50%;background:rgba(255,255,255,.05)}
+header.hero .kicker{font-size:11.5px;letter-spacing:.18em;opacity:.7;margin-bottom:10px}
+header.hero h1{font-size:24px;margin:0 0 8px;font-weight:700;line-height:1.4}
+header.hero p{margin:0;font-size:13.4px;opacity:.82;color:#fff}
+header.hero .stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;font-size:12px;opacity:.85}
+header.hero .stats div{white-space:nowrap}
+header.hero .stats b{display:block;font-size:18px;font-weight:700}
+
+.prog{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;
+  background:rgba(244,246,248,.94);backdrop-filter:blur(6px);
+  border:1px solid var(--line);border-radius:12px;padding:9px 14px;margin-bottom:16px;font-size:12.5px;color:var(--ink2)}
+.prog .bar{flex:1;height:6px;border-radius:4px;background:#e3e8ee;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0f766e,#2dd4bf);transition:width .2s}
+.prog b{font-weight:700;color:var(--ink)}
+.prog button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;
+  font-size:12px;color:var(--ink3);cursor:pointer;font-family:inherit}
+.prog button:hover{color:var(--indigo);border-color:#c7d2fe}
+
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:24px 28px 28px;margin-bottom:18px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.035)}
+@media(max-width:640px){section{padding:18px 15px 22px;border-radius:13px}}
+section>h2:first-child{margin-top:0}
+h2{font-size:19px;margin:26px 0 14px;padding-left:11px;border-left:3px solid #334155;
+  font-weight:700;line-height:1.5;scroll-margin-top:64px}
+h3{font-size:15.4px;margin:22px 0 10px;font-weight:700;color:#243040;scroll-margin-top:64px}
+h3.dayh{background:#eef4f8;border-left:3px solid var(--teal);border-radius:0 8px 8px 0;
+  padding:7px 12px;font-size:15.6px}
+p{margin:9px 0}
+ul,ol{margin:9px 0;padding-left:22px}
+li{margin:5px 0}
+li.task{list-style:none;margin:7px 0 7px -18px;display:flex;gap:9px;align-items:flex-start;line-height:1.75}
+li.task input{margin-top:6px;width:15px;height:15px;accent-color:#0f766e;flex:0 0 auto;cursor:pointer}
+li.task input:checked+span, li.task.done{opacity:.55}
+.mk{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:20px;font-weight:700;
+  margin-right:6px;vertical-align:1px;letter-spacing:.04em}
+.mk1{background:#e6f4f1;color:#0b5f57}
+.mk2{background:#eae8fb;color:#3a30a8}
+.who{display:inline-block;font-size:11px;padding:0 7px;border-radius:20px;background:#f0f3f7;
+  color:#6b7a89;margin-left:4px;vertical-align:1px}
+p.label{display:inline-block;font-size:11.5px;letter-spacing:.06em;color:#0b5f57;background:#e6f4f1;
+  border-radius:20px;padding:2px 11px;margin:14px 0 6px;font-weight:700}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:12.9px;background:#fff}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);
+  padding:8px 10px;text-align:left;vertical-align:top;line-height:1.65;word-break:break-word}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+th{background:#f3f5f8;font-size:12.3px;font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#fafcfd}
+blockquote{margin:12px 0;padding:9px 15px;border-left:3px solid #ecd9a8;background:#fffbf0;
+  border-radius:0 8px 8px 0;color:#6b5316;font-size:13.6px}
+hr{display:none}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.92em;font-family:Consolas,monospace}
+
+.fig{margin:20px 0 24px}
+.figwrap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+  border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px}
+.figinner{display:flex;justify-content:center}
+.figinner svg{display:block;max-width:100%;height:auto}
+.fig.tall .figinner svg{max-width:520px}
+.fig figcaption{font-size:12.6px;color:var(--ink3);text-align:center;margin-top:9px;line-height:1.7}
+.fig figcaption b{color:var(--ink2)}
+.fig-hint{display:none;font-size:11.4px;color:var(--ink3);text-align:center;margin-top:3px}
+@media(max-width:820px){.fig.wide .figinner{min-width:860px;justify-content:flex-start}.fig-hint{display:block}}
+
+li.task p{margin:0}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0 6px}
+@media(max-width:980px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.day{background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:11px 10px 12px;
+  display:flex;flex-direction:column;gap:3px;min-height:132px}
+.day.key{background:#eef7f5;border-color:#bfe0da}
+.day.end{background:#fffbf0;border-color:#ecd9a8}
+.day b{font-size:16px;font-weight:700;color:var(--ink)}
+.day span{font-size:11px;color:var(--ink3);letter-spacing:.02em}
+.day i{font-style:normal;font-size:12.8px;font-weight:700;color:#1b3b4a;line-height:1.45;margin-top:2px}
+.day em{font-style:normal;font-size:11.6px;color:var(--ink2);line-height:1.55}
+
+footer{text-align:center;color:var(--ink3);font-size:12.4px;padding:24px 0 0;line-height:2}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../../research/blog-theme-bridge.css" />
+<script>
+(() => {
+  try {
+    const s = localStorage.getItem('baijiu-theme');
+    const d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', s === 'dark' || s === 'light' ? s : (d ? 'dark' : 'light'));
+  } catch {}
+})();
+</script>
+
+</head>
+<body>
+
+<!-- injected by sync-research.py -->
+<div class="bj-research-bar" data-pagefind-ignore>
+  <div class="bj-research-bar-left">
+    <a href="../../../research/">← 返回科研板块</a>
+    <span class="bj-research-crumb">/</span><a href="../index.html">师兄论文精读库</a>
+    <span class="bj-research-crumb">/ 步骤清单</span>
+  </div>
+  <div class="bj-research-actions">
+    <button type="button" class="bj-bar-btn" onclick="(() => { const c=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; const n=c==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme', n); try{localStorage.setItem('baijiu-theme', n)}catch{} })()">昼/宵</button>
+    <button type="button" class="bj-bar-btn" onclick="window.print()">打印</button>
+  </div>
+</div>
+
+<div class="layout">
+<nav class="toc" id="toc">
+  <a class="back" href="index.html">← 实验专题</a>
+  <h4>骨架</h4>
+  <a class="t2" href="#s1">0 用这份文件的三个规矩</a>
+      <a class="t2" href="#s2">1 五个阶段的总览</a>
+      <a class="t2" href="#s3">2 阶段 0：备料与本底（第 1–2 周）</a>
+      <a class="t3" href="#s3-1">2.0 本阶段要用的仪器</a>
+      <a class="t3" href="#s3-2">2.1 取样与制样</a>
+      <a class="t3" href="#s3-3">2.2 必测的九个本底参数</a>
+      <a class="t3" href="#s3-4">2.3 胶凝材料与辅料</a>
+      <a class="t3" href="#s3-5">2.4 仪器到位与校准</a>
+      <a class="t3" href="#s3-6">2.5 阶段 0 的动脑活</a>
+      <a class="t3" href="#s3-7">2.6 阶段 0 停下来的检查点</a>
+      <a class="t2" href="#s4">3 阶段 1：化学体系（第 3–8 周）</a>
+      <a class="t3" href="#s4-1">3.0 本阶段要用的仪器</a>
+      <a class="t3" href="#s4-2">3.1 第一批豆酶液（先提出来备用）</a>
+      <a class="t3" href="#s4-3">3.2 重复性验证（最重要的门禁）</a>
+      <a class="t3" href="#s4-4">3.3 配比扫描（三轮，一轮只动一个变量）</a>
+      <a class="t3" href="#s4-5">3.4 流变与凝结的基线</a>
+      <a class="t3" href="#s4-6">3.5 阶段 1 的动脑活</a>
+      <a class="t3" href="#s4-7">3.6 阶段 1 停下来的检查点</a>
+      <a class="t2" href="#s5">4 阶段 2：引酶（第 9–14 周）</a>
+      <a class="t3" href="#s5-1">4.0 本阶段要用的仪器</a>
+      <a class="t3" href="#s5-2">4.1 第二批酶液（降浊版）</a>
+      <a class="t3" href="#s5-3">4.2 三条抑制线（这是本阶段的核心）</a>
+      <a class="t3" href="#s5-4">4.3 六组对照（一次做全）</a>
+      <a class="t3" href="#s5-5">4.4 两条引酶路径</a>
+      <a class="t3" href="#s5-6">4.5 氨氮专项</a>
+      <a class="t3" href="#s5-7">4.6 阶段 2 的动脑活</a>
+      <a class="t3" href="#s5-8">4.7 阶段 2 停下来的检查点</a>
+      <a class="t2" href="#s6">5 阶段 3：完整评价（第 15–22 周）</a>
+      <a class="t3" href="#s6-1">5.0 本阶段要用的仪器</a>
+      <a class="t3" href="#s6-2">5.1 每组的完整测试包</a>
+      <a class="t3" href="#s6-3">5.2 阶段 3 的动脑活</a>
+      <a class="t2" href="#s7">6 阶段 4：耐久与收尾（第 23–28 周）</a>
+      <a class="t3" href="#s7-1">6.0 本阶段要用的仪器</a>
+      <a class="t3" href="#s7-2">6.1 干湿循环</a>
+      <a class="t3" href="#s7-3">6.2 酸雨喷淋</a>
+      <a class="t3" href="#s7-4">6.3 收尾</a>
+      <a class="t2" href="#s8">7 每次试验的固定流程</a>
+      <a class="t2" href="#s9">8 动脑活单独列一遍</a>
+      <a class="t3" href="#s9-1">8.1 要读的</a>
+      <a class="t3" href="#s9-2">8.2 要算的</a>
+      <a class="t3" href="#s9-3">8.3 要写的</a>
+      <a class="t2" href="#s10">9 一周长什么样</a>
+      <a class="t2" href="#s11">10 最容易做错的六件事</a>
+      <a class="t2" href="#s12">附：数字速查</a>
+</nav>
+<main data-pagefind-body>
+<header class="hero">
+  <div class="kicker">LAB · 149 条勾选·五阶段</div>
+  <h1>实验步骤清单</h1>
+  <p>正式流程：五个阶段、两个硬门禁、149 条可勾选的步骤，动手项与动脑项分开标，每个阶段开头先列仪器。</p>
+  <div class="stats">
+    <div><b>5</b>个阶段</div>
+    <div><b>28</b>周</div>
+    <div><b>149</b>条步骤</div>
+    <div><b>2</b>个门禁</div>
+  </div>
+</header>
+
+<div class="prog">
+  <span>勾选进度</span>
+  <span class="bar"><i id="pbar"></i></span>
+  <b id="pnum">0 / 149</b>
+  <button id="prst" type="button">清空</button>
+</div>
+
+<section id="sec-intro">
+<p>配套文件：尾矿充填-生物矿化复现实验方案 v1.0<br>
+版本 v1.0　编制：白玖　日期：2026-10-28</p>
+<p>这份文件只回答一件事：明天到实验室，你具体做什么。</p>
+<p>每条前面有两个标记，一眼分清性质：</p>
+<p><span class="mk mk1">动手</span>穿实验服干的活。称料、拌和、装模、测数、记录。<br>
+<span class="mk mk2">动脑</span>坐电脑前干的事。读、算、判、写、画图。</p>
+<p>每条后面括号里写谁做：你、学弟A（流变）、学弟B（凝结）。</p>
+<p>看不明白的地方直接看括号里的白话解释，术语后面都跟了一句人话。</p>
+<hr>
+</section>
+<section id="sec-s1">
+<h2 id="s1">0 用这份文件的三个规矩</h2>
+<p>第一条，从上往下做，不要跳。阶段之间有门禁，前一段的数据不过关，后一段做了也是白做。</p>
+<p>第二条，动手项做完就把方框勾掉。勾完一项才做下一项，别攒着一起勾。</p>
+<p>第三条，每个阶段最后都有一个&quot;停下来看什么&quot;。看不过去就停，不要硬着头皮往下走。</p>
+<p>补一条：如果一周内就要交组会结果，别按这份从阶段 0 开始做，先看同目录的《短期试水方案-组会用.md》。那里把整套流程压成七天，砍到三组料、五个产出，仪器按天列清楚了，做完能撑起一次汇报。这份清单等试水跑通之后再用。</p>
+<hr>
+</section>
+<section id="sec-s2">
+<h2 id="s2">1 五个阶段的总览</h2>
+<figure class="fig tall"><div class="figwrap"><div class="figinner"><svg id="lb2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" viewBox="0 0 667.53125 998" role="graphics-document document" aria-roledescription="flowchart-v2" width="668" height="998"><style>#lb2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:15px;fill:#1a2129;}#lb2 .error-icon{fill:#fffbf0;}#lb2 .error-text{fill:#00040f;stroke:#00040f;}#lb2 .edge-thickness-normal{stroke-width:1px;}#lb2 .edge-thickness-thick{stroke-width:3.5px;}#lb2 .edge-pattern-solid{stroke-dasharray:0;}#lb2 .edge-thickness-invisible{stroke-width:0;fill:none;}#lb2 .edge-pattern-dashed{stroke-dasharray:3;}#lb2 .edge-pattern-dotted{stroke-dasharray:2;}#lb2 .marker{fill:#8fa3b5;stroke:#8fa3b5;}#lb2 .marker.cross{stroke:#8fa3b5;}#lb2 svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:15px;}#lb2 p{margin:0;}#lb2 .label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;color:#1a2129;}#lb2 .cluster-label text{fill:#00040f;}#lb2 .cluster-label span{color:#00040f;}#lb2 .cluster-label span p{background-color:transparent;}#lb2 .label text,#lb2 span{fill:#1a2129;color:#1a2129;}#lb2 .node rect,#lb2 .node circle,#lb2 .node ellipse,#lb2 .node polygon,#lb2 .node path{fill:#eef2f5;stroke:#b9c6d3;stroke-width:1px;}#lb2 .rough-node .label text,#lb2 .node .label text,#lb2 .image-shape .label,#lb2 .icon-shape .label{text-anchor:middle;}#lb2 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#lb2 .rough-node .label,#lb2 .node .label,#lb2 .image-shape .label,#lb2 .icon-shape .label{text-align:center;}#lb2 .node.clickable{cursor:pointer;}#lb2 .root .anchor path{fill:#8fa3b5!important;stroke-width:0;stroke:#8fa3b5;}#lb2 .arrowheadPath{fill:#0b0b0b;}#lb2 .edgePath .path{stroke:#8fa3b5;stroke-width:2.0px;}#lb2 .flowchart-link{stroke:#8fa3b5;fill:none;}#lb2 .edgeLabel{background-color:#ffffff;text-align:center;}#lb2 .edgeLabel p{background-color:#ffffff;}#lb2 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#lb2 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#lb2 .cluster rect{fill:#fbfcfd;stroke:#e3e8ee;stroke-width:1px;}#lb2 .cluster text{fill:#00040f;}#lb2 .cluster span{color:#00040f;}#lb2 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:12px;background:#fffbf0;border:1px solid #ecd9a8;border-radius:2px;pointer-events:none;z-index:100;}#lb2 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#1a2129;}#lb2 rect.text{fill:none;stroke-width:0;}#lb2 .icon-shape,#lb2 .image-shape{background-color:#ffffff;text-align:center;}#lb2 .icon-shape p,#lb2 .image-shape p{background-color:#ffffff;padding:2px;}#lb2 .icon-shape rect,#lb2 .image-shape rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#lb2 :root{--mermaid-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;}</style><g><marker id="lb2_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="lb2_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="lb2_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="lb2_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="lb2_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="lb2_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M471.105,50.5L471.105,54.833C471.105,59.167,471.105,67.833,471.176,75.917C471.247,84,471.388,91.5,471.459,95.251L471.53,99.001" id="L_P0_G1_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#lb2_flowchart-v2-pointEnd)"></path><path d="M443.388,177.282L429.936,188.11C416.485,198.938,389.582,220.594,376.131,236.964C362.68,253.333,362.68,264.417,362.68,269.958L362.68,275.5" id="L_G1_P1_1" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#lb2_flowchart-v2-pointEnd)"></path><path d="M499.823,177.282L513.108,188.11C526.393,198.938,552.962,220.594,566.247,236.964C579.531,253.333,579.531,264.417,579.531,269.958L579.531,275.5" id="L_G1_X0_2" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#lb2_flowchart-v2-pointEnd)"></path><path d="M362.68,322L362.68,326.333C362.68,330.667,362.68,339.333,362.75,347.417C362.821,355.5,362.963,363,363.033,366.751L363.104,370.501" id="L_P1_G2_3" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#lb2_flowchart-v2-pointEnd)"></path><path d="M313.06,589.381L304.118,603.859C295.176,618.337,277.291,647.294,268.349,667.313C259.406,687.333,259.406,698.417,259.406,703.958L259.406,709.5" id="L_G2_P2_4" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#lb2_flowchart-v2-pointEnd)"></path><path d="M413.299,589.381L422.075,603.859C430.85,618.337,448.402,647.294,457.177,667.313C465.953,687.333,465.953,698.417,465.953,703.958L465.953,709.5" id="L_G2_X1_5" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#lb2_flowchart-v2-pointEnd)"></path><path d="M211.287,756L197.229,762.208C183.171,768.417,155.054,780.833,140.996,794.458C126.938,808.083,126.938,822.917,126.938,830.333L126.938,837.75" id="L_P2_P3_6" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#lb2_flowchart-v2-pointEnd)"></path><path d="M126.938,884.25L126.938,890.458C126.938,896.667,126.938,909.083,126.938,918.958C126.938,928.833,126.938,936.167,126.938,939.833L126.938,943.5" id="L_P3_P4_7" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#lb2_flowchart-v2-pointEnd)"></path><path d="M307.525,756L321.584,762.208C335.642,768.417,363.758,780.833,377.817,792.583C391.875,804.333,391.875,815.417,391.875,820.958L391.875,826.5" id="L_P2_X2_8" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#lb2_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(362.6796875, 242.25)"><g class="label" transform="translate(-15, -11.25)"><foreignObject width="30" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>全过</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(579.53125, 242.25)"><g class="label" transform="translate(-30, -11.25)"><foreignObject width="60" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>一项不过</p></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(259.40625, 676.25)"><g class="label" transform="translate(-15, -11.25)"><foreignObject width="30" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>通过</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(465.953125, 676.25)"><g class="label" transform="translate(-15, -11.25)"><foreignObject width="30" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>不过</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(126.9375, 793.25)"><g class="label" transform="translate(-60, -11.25)"><foreignObject width="120" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>三条抑制线都理想</p></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(391.875, 793.25)"><g class="label" transform="translate(-30, -11.25)"><foreignObject width="60" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>都不理想</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default  " id="flowchart-P0-0" transform="translate(471.10546875, 29.25)"><rect class="basic label-container" style="" x="-95.8515625" y="-21.25" width="191.703125" height="42.5"></rect><g class="label" style="" transform="translate(-75.8515625, -11.25)"><rect></rect><foreignObject width="151.703125" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>阶段 0 备料　第 1-2 周</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-G1-1" transform="translate(471.10546875, 153.75)"><polygon points="51.25,0 102.5,-51.25 51.25,-102.5 0,-51.25" class="label-container" transform="translate(-51.25,51.25)"></polygon><g class="label" style="" transform="translate(-30, -11.25)"><rect></rect><foreignObject width="60" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>准入三项</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-P1-3" transform="translate(362.6796875, 300.75)"><rect class="basic label-container" style="" x="-110.8515625" y="-21.25" width="221.703125" height="42.5"></rect><g class="label" style="" transform="translate(-90.8515625, -11.25)"><rect></rect><foreignObject width="181.703125" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>阶段 1 化学体系　第 3-8 周</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-X0-5" transform="translate(579.53125, 300.75)"><rect class="basic label-container" style="" x="-80" y="-21.25" width="160" height="42.5"></rect><g class="label" style="" transform="translate(-60, -11.25)"><rect></rect><foreignObject width="120" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>换矿种或加预处理</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-G2-7" transform="translate(362.6796875, 506.5)"><polygon points="132.5,0 265,-132.5 132.5,-265 0,-132.5" class="label-container" transform="translate(-132.5,132.5)"></polygon><g class="label" style="" transform="translate(-100, -22.5)"><rect></rect><foreignObject width="200" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel "><p>CV 达标　28 d 不低于 1.0 MPa</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-P2-9" transform="translate(259.40625, 734.75)"><rect class="basic label-container" style="" x="-99.890625" y="-21.25" width="199.78125" height="42.5"></rect><g class="label" style="" transform="translate(-79.890625, -11.25)"><rect></rect><foreignObject width="159.78125" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>阶段 2 引酶　第 9-14 周</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-X1-11" transform="translate(465.953125, 734.75)"><rect class="basic label-container" style="" x="-80.65625" y="-21.25" width="161.3125" height="42.5"></rect><g class="label" style="" transform="translate(-60.65625, -11.25)"><rect></rect><foreignObject width="121.3125" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>留在阶段 1 调配比</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-P3-13" transform="translate(126.9375, 863)"><rect class="basic label-container" style="" x="-118.9375" y="-21.25" width="237.875" height="42.5"></rect><g class="label" style="" transform="translate(-98.9375, -11.25)"><rect></rect><foreignObject width="197.875" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>阶段 3 完整评价　第 15-22 周</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-P4-15" transform="translate(126.9375, 968.75)"><rect class="basic label-container" style="" x="-118.9375" y="-21.25" width="237.875" height="42.5"></rect><g class="label" style="" transform="translate(-98.9375, -11.25)"><rect></rect><foreignObject width="197.875" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>阶段 4 耐久收尾　第 23-28 周</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-X2-17" transform="translate(391.875, 863)"><rect class="basic label-container" style="" x="-120" y="-32.5" width="240" height="65"></rect><g class="label" style="" transform="translate(-100, -22.5)"><rect></rect><foreignObject width="200" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel "><p>只做化学胶凝　写成可行性边界研究</p></span></div></foreignObject></g></g></g></g></g></svg></div></div><figcaption><b>图 1　五个阶段与两个硬门禁</b>　灰线是通过路径，指向右侧的分支是不过关时的处置。阶段 0 与阶段 1 的门禁不过，就停在本阶段调，不带问题往下走。</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>周次</th>
+<th>一句话目标</th>
+<th>产出</th>
+<th>进下一阶段的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 备料</td>
+<td>第 1–2 周</td>
+<td>把这批尾矿摸清楚，判断能不能用</td>
+<td>一张材料本底表</td>
+<td>准入三项全过</td>
+</tr>
+<tr>
+<td>1 化学体系</td>
+<td>第 3–8 周</td>
+<td>找出不加酶也能站住的配比，并证明它能重复</td>
+<td>一条最优配比 + 重复性报告</td>
+<td>三个 CV 达标且 28 d ≥1.0 MPa</td>
+</tr>
+<tr>
+<td>2 引酶</td>
+<td>第 9–14 周</td>
+<td>搞清楚酶在这套体系里活不活，活多少</td>
+<td>活性保留率图 + 六组对照数据</td>
+<td>定下走同拌还是浸渗</td>
+</tr>
+<tr>
+<td>3 完整评价</td>
+<td>第 15–22 周</td>
+<td>按流变、凝结、输送三项把六组全测一遍</td>
+<td>三项指标全套数据</td>
+<td>三项数据齐、无缺失</td>
+</tr>
+<tr>
+<td>4 耐久与收尾</td>
+<td>第 23–28 周</td>
+<td>证明它泡水淋雨之后还站得住</td>
+<td>耐久数据 + 论文初稿</td>
+<td>论文定稿</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>门禁只有两个硬关口：阶段 0 进阶段 1（准入三项）、阶段 1 进阶段 2（重复性与强度）。这两个过不去就停在本阶段调，别往下走。后面两个是柔性条件，数据差一点可以先做再回来补。</p>
+<hr>
+</section>
+<section id="sec-s3">
+<h2 id="s3">2 阶段 0：备料与本底（第 1–2 周）</h2>
+<p>这个阶段的目标只有一个：搞清楚手上这堆尾矿到底是什么，能不能拿来做充填。</p>
+<h3 id="s3-1">2.0 本阶段要用的仪器</h3>
+<p>开做之前先把这些凑齐，缺一件就会卡住。标&quot;送测&quot;的不用自己操作，但要提前问清周期。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>仪器</th>
+<th>参数要求</th>
+<th>用途</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电子台秤</td>
+<td>0.1 g，量程 30 kg</td>
+<td>称样、缩分</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>分析天平</td>
+<td>0.0001 g</td>
+<td>称 20 g 样测含水率</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>电热烘箱</td>
+<td>室温到 200℃</td>
+<td>105℃ 烘至恒重</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>标准筛</td>
+<td>2 mm 与 0.075 mm 套筛</td>
+<td>过筛、筛分</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>比重瓶</td>
+<td>100 mL</td>
+<td>测相对密度 Gs</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>击实筒与量筒</td>
+<td>按 GB/T 50123</td>
+<td>测最大最小干密度</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>pH 计</td>
+<td>精度 0.01，两点校准</td>
+<td>测浸提液 pH</td>
+<td>现成，每天校</td>
+</tr>
+<tr>
+<td>电导率仪</td>
+<td>0 到 200 mS/cm，精度 0.01</td>
+<td>后面测酶活要用，先校准</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>浊度仪</td>
+<td>0 到 1000 NTU</td>
+<td>测豆酶液浊度</td>
+<td>要确认有没有</td>
+</tr>
+<tr>
+<td>磁力搅拌器</td>
+<td>500 r/min，配 5 L 容器</td>
+<td>提酶</td>
+<td>要确认</td>
+</tr>
+<tr>
+<td>台式离心机</td>
+<td>≥10000 r/min，50 mL 转子</td>
+<td>提酶</td>
+<td>要预约</td>
+</tr>
+<tr>
+<td>恒温振荡器</td>
+<td>振荡频率 110 次每分</td>
+<td>水浸提测可溶盐</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>激光粒度仪</td>
+<td>测 74 μm 以下</td>
+<td>级配曲线</td>
+<td>送测</td>
+</tr>
+<tr>
+<td>电感耦合等离子体光谱</td>
+<td>测七个重金属</td>
+<td>全量与形态</td>
+<td>送测</td>
+</tr>
+<tr>
+<td>X 射线荧光光谱</td>
+<td>测化学成分</td>
+<td>矿渣、磷石膏</td>
+<td>送测</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="s3-2">2.1 取样与制样</h3>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-1"> <span class="mk mk1">动手</span>去现场取尾矿 50 kg。要取正在排放的、未风化的，不要取表层结壳的。分 5 个点取，混在一起。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-2"> <span class="mk mk1">动手</span>摊在搪瓷盘里气干 3–5 天，别用烘箱，烘干会改变硫化物形态。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-3"> <span class="mk mk1">动手</span>过 2 mm 筛，去掉杂草石子。用四分法缩分到 10 kg 做试验，剩下的留样封存。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-4"> <span class="mk mk1">动手</span>分装 8 袋，每袋 1 kg，贴上&quot;日期-矿种-袋号&quot;。<span class="who">你</span></li>
+</ul>
+<h3 id="s3-3">2.2 必测的九个本底参数</h3>
+<p>每条都要出数，没有数的先空着，别猜。</p>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-5"> <span class="mk mk1">动手</span>含水率。每袋取 20 g，105℃ 烘 8 h 到恒重，算含水率。要测三次取平均。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-6"> <span class="mk mk1">动手</span>粒度。大于 74 μm 的用筛分，小于 74 μm 的送激光粒度。最后画出级配曲线，读出 d10、d50、d60。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-7"> <span class="mk mk1">动手</span>相对密度 Gs，用比重瓶法。这个数后面算孔隙率要用。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-8"> <span class="mk mk1">动手</span>最大干密度与最小干密度，按 GB/T 50123 做。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-9"> <span class="mk mk1">动手</span>重金属全量。王水消解后送 ICP，测 Pb、Zn、Cd、As、Cu、Cr、Ni 七个元素。（你 + 送测）</li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-10"> <span class="mk mk1">动手</span>重金属形态。做五步连续提取，分可交换态、碳酸盐结合态、铁锰氧化物结合态、有机结合态、残渣态。这一步决定后面酶会不会被抑制。（你 + 送测）</li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-11"> <span class="mk mk1">动手</span>硫化物与碳酸盐。测总硫和硫酸盐硫，用盐酸溶解法测碳酸钙当量，有条件再测净产酸势。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-12"> <span class="mk mk1">动手</span>可溶盐。按固液比 1:10 加水震荡 8 h，过滤后测氯离子、硫酸根、氟离子、可溶磷。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-13"> <span class="mk mk1">动手</span>pH 与电导率。同上浸提液，直接读。<span class="who">你</span></li>
+</ul>
+<h3 id="s3-4">2.3 胶凝材料与辅料</h3>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-14"> <span class="mk mk1">动手</span>矿渣粉。领 S95 级，记批号与出厂日期。送 XRF 看化学成分。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-15"> <span class="mk mk1">动手</span>磷石膏。领样，测附着水、pH、可溶磷（以五氧化二磷计）、氟离子。这四项是后面引酶的关键参数。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-16"> <span class="mk mk1">动手</span>生石灰或水泥。领料，密封防潮，记批号。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-17"> <span class="mk mk1">动手</span>黄豆粉。买 5 kg，要同一批号。豆粉批次不同活性差很多，一定要记批号。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-18"> <span class="mk mk1">动手</span>试剂。尿素、无水氯化钙、二水硫酸钙、十八水硫酸铝、浓盐酸、EDTA、氢氧化钠、纳氏试剂、二乙酰一肟。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-19"> <span class="mk mk1">动手</span>试模。φ75 mm×150 mm 圆柱试模 30 套，内壁要光滑。<span class="who">你</span></li>
+</ul>
+<h3 id="s3-5">2.4 仪器到位与校准</h3>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-20"> <span class="mk mk1">动手</span>天平（0.1 g 与 0.0001 g 各一台）用标准砝码校准，记录。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-21"> <span class="mk mk1">动手</span>pH 计用 4.00 和 6.86 两点校准，每天开机都校一次。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-22"> <span class="mk mk1">动手</span>电导率仪用 0.01 mol/L 氯化钾溶液校准。测脲酶活性全靠它，必须准。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-23"> <span class="mk mk1">动手</span>浊度仪开机预热，用标准液核对。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-24"> <span class="mk mk1">动手</span>流变仪。用标准粘度液（比如硅油）做三点核对，记录实测值与标称值的偏差。<span class="who">学弟A</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-25"> <span class="mk mk1">动手</span>压力试验机。空载走一遍，检查量程与加载速率是否可设到 1.0 mm/min。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-26"> <span class="mk mk1">动手</span>养护箱。设 20℃、湿度 90% 以上，放温湿度计实测 24 h 看稳不稳。<span class="who">学弟B</span></li>
+</ul>
+<h3 id="s3-6">2.5 阶段 0 的动脑活</h3>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-27"> <span class="mk mk2">动脑</span>填准入判定表。三项：粒径（d10 是否 ≥0.075 mm 或细粒含量 ≤30%）、硫化物（净产酸势是否为负）、可溶盐（氯 ≤5000、氟 ≤50、可溶磷 ≤100 mg/L）。三项全过才往下走。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-28"> <span class="mk mk2">动脑</span>算第一批配料表。按干基算，再按实测含水率折成湿基称量。做成 Excel，后面每盘直接改数。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-29"> <span class="mk mk2">动脑</span>定编号规则。建议&quot;日期-配比号-盘次&quot;，例如 261105-M2-03，所有试件都贴这个号。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-30"> <span class="mk mk2">动脑</span>把方案 2.5 的工艺路线图抄进开题报告，标注本课题走路线一。<span class="who">你</span></li>
+</ul>
+<h3 id="s3-7">2.6 阶段 0 停下来的检查点</h3>
+<p>看三件事：九个本底参数有没有齐；准入三项过不过；含水率是不是每袋都测了。</p>
+<p>准入有一项不过，先别往下走，回来讨论换矿种还是加预处理。</p>
+<hr>
+</section>
+<section id="sec-s4">
+<h2 id="s4">3 阶段 1：化学体系（第 3–8 周）</h2>
+<p>目标：找出一个不加酶也能站住、而且能重复做出来的配比。</p>
+<p>这个阶段的顺序不能颠倒：先提酶（备用）→ 先做重复性 → 再扫配比。</p>
+<h3 id="s4-1">3.0 本阶段要用的仪器</h3>
+<p>这一阶段的核心是拌和、成型、测强度，仪器集中在&quot;能拌、能装、能压&quot;三件事上。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>仪器</th>
+<th>参数要求</th>
+<th>用途</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>砂浆搅拌机</td>
+<td>容量 5 到 10 L</td>
+<td>拌和料浆，一次 6 L</td>
+<td>要预约，一整天占用</td>
+</tr>
+<tr>
+<td>试模</td>
+<td>φ75×150 mm，30 套</td>
+<td>成型试件</td>
+<td>要确认数量</td>
+</tr>
+<tr>
+<td>扩展度筒</td>
+<td>上口 50、下口 100、高 150 mm</td>
+<td>测流动度</td>
+<td>没有就用坍落度筒</td>
+</tr>
+<tr>
+<td>钢尺</td>
+<td>500 mm</td>
+<td>量扩展直径</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>量筒</td>
+<td>1000 mL，三个</td>
+<td>测泌水率</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>贯入阻力仪</td>
+<td>贯入针 100 mm²</td>
+<td>测初凝终凝</td>
+<td>要确认有没有</td>
+</tr>
+<tr>
+<td>旋转流变仪</td>
+<td>桨式转子，控温 25℃</td>
+<td>测屈服应力与粘度</td>
+<td>要预约，全流程瓶颈</td>
+</tr>
+<tr>
+<td>恒温水浴</td>
+<td>25±1℃</td>
+<td>流变杯保温</td>
+<td>要确认</td>
+</tr>
+<tr>
+<td>压力试验机</td>
+<td>量程覆盖 0.1 到 10 MPa，可设 1.0 mm/min</td>
+<td>测单轴抗压</td>
+<td>要预约</td>
+</tr>
+<tr>
+<td>标准养护箱</td>
+<td>20±2℃，湿度 &gt;90%</td>
+<td>养护试件</td>
+<td>提前 24 h 开机稳定</td>
+</tr>
+<tr>
+<td>游标卡尺</td>
+<td>量程 200 mm，精度 0.02 mm</td>
+<td>量试件尺寸</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>密封取样杯</td>
+<td>250 mL，20 个</td>
+<td>分装流变杯</td>
+<td>耗材，要买</td>
+</tr>
+<tr>
+<td>抹刀、捣棒、漏斗</td>
+<td>常规</td>
+<td>装模</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>磁力搅拌器</td>
+<td>500 r/min，配 5 L 容器</td>
+<td>提酶</td>
+<td>要确认</td>
+</tr>
+<tr>
+<td>台式离心机</td>
+<td>≥10000 r/min，50 mL 转子</td>
+<td>提酶</td>
+<td>要预约</td>
+</tr>
+<tr>
+<td>电导率仪</td>
+<td>0 到 200 mS/cm</td>
+<td>测脲酶活性</td>
+<td>每天校准</td>
+</tr>
+<tr>
+<td>浊度仪</td>
+<td>0 到 1000 NTU</td>
+<td>测豆酶液浊度</td>
+<td>要确认</td>
+</tr>
+<tr>
+<td>pH 计</td>
+<td>精度 0.01</td>
+<td>测豆酶液与料浆</td>
+<td>现成</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>一句话提醒：流变仪只有一台，三组料要排队。排时段时把素尾矿组排最后，它最不重要。</p>
+<h3 id="s4-2">3.1 第一批豆酶液（先提出来备用）</h3>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-31"> <span class="mk mk1">动手</span>配 2.5 g/L 的二水硫酸钙溶液 5 L。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-32"> <span class="mk mk1">动手</span>按固液比 1:10 加豆粉，即 5 L 水加 500 g 豆粉。用磁力搅拌器 500 r/min 搅 30 min。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-33"> <span class="mk mk1">动手</span>连容器放进 4℃ 冰箱静置 12 h。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-34"> <span class="mk mk1">动手</span>取上清液，4℃、10000 r/min 离心 15 min。离心后的液体就是豆酶液。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-35"> <span class="mk mk1">动手</span>分装 50 mL 离心管，4℃ 保存。留两管冻存做备份。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-36"> <span class="mk mk1">动手</span>测这批酶的三个数：活性（电导率法）、浊度、pH。写在管子上。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-37"> <span class="mk mk2">动脑</span>算活性。取 1 mL 酶液加 9 mL 1.11 mol/L 尿素，25℃ 下测电导率随时间变化，用 UA = 11.1×k×X/t 算。低于 5 U/mL 说明这批豆粉不行，换豆粉重提。<span class="who">你</span></li>
+</ul>
+<h3 id="s4-3">3.2 重复性验证（最重要的门禁）</h3>
+<p>这一步通不过，后面全部不作数。所以放在扫配比之前。</p>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-38"> <span class="mk mk1">动手</span>按基准配比（尾矿 100、矿渣 12、磷石膏 4、石灰 2，浓度 72%）独立拌 5 盘。注意是 5 次独立称料、独立搅拌，不是一盘分 5 份。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-39"> <span class="mk mk1">动手</span>每盘浇 3 个 φ75×150 试件，分三层装，每层插捣 25 下。（你 + 学弟B）</li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-40"> <span class="mk mk1">动手</span>每盘顺手测一次屈服应力和初凝时间。（学弟A 测流变，学弟B 测凝结）</li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-41"> <span class="mk mk1">动手</span>24 h 脱模，20℃、湿度 90% 养护到 7 d。<span class="who">学弟B</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-42"> <span class="mk mk1">动手</span>7 d 测单轴抗压，加载速率 1.0 mm/min，记录破坏荷载与破坏形态。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-43"> <span class="mk mk2">动脑</span>算三个变异系数：7 d 强度的、屈服应力的、初凝时间的。判据是强度 ≤15%、屈服应力 ≤10%、初凝 ≤10%。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-44"> <span class="mk mk2">动脑</span>超了先查四件事：含水率是否每盘都实测、称量偏差是否在 ±0.2%、搅拌是否满 180 s、养护箱温度是否真在 20±2℃。<span class="who">你</span></li>
+</ul>
+<h3 id="s4-4">3.3 配比扫描（三轮，一轮只动一个变量）</h3>
+<p>第一轮，定矿渣和磷石膏的比例。</p>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-45"> <span class="mk mk1">动手</span>拌 M1（矿渣:磷石膏 = 4:1）、M2（3:1）、M3（2:1）、M4（纯矿渣）四组，每组 3 件。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-46"> <span class="mk mk1">动手</span>测 7 d 与 28 d 强度。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-47"> <span class="mk mk1">动手</span>每组顺手测扩展度和泌水率。（学弟A 测扩展度，学弟B 测泌水）</li>
+</ul>
+<p>第二轮，定胶凝材料总量。</p>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-48"> <span class="mk mk1">动手</span>取第一轮最优比例，胶材总量扫 12%、15%、18%，各 3 件。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-49"> <span class="mk mk1">动手</span>测 7 d 与 28 d 强度。<span class="who">你</span></li>
+</ul>
+<p>第三轮，定浓度。</p>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-50"> <span class="mk mk1">动手</span>取前两轮最优，浓度扫 68%、72%、76%，各 3 件。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-51"> <span class="mk mk1">动手</span>测 7 d 与 28 d 强度。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-52"> <span class="mk mk1">动手</span>每组测屈服应力与泌水率。这两项对浓度最敏感。（学弟A + 学弟B）</li>
+</ul>
+<h3 id="s4-5">3.4 流变与凝结的基线</h3>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-53"> <span class="mk mk1">动手</span>取基准配比，一次拌 6 L，按 7.3 节的取用顺序分装 8 杯。（学弟A + 学弟B）</li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-54"> <span class="mk mk1">动手</span>8 杯分别在 5、20、40、60、90、120、180、240 min 各测一杯。每杯只测一次，测完不倒回。<span class="who">学弟A</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-55"> <span class="mk mk1">动手</span>剪切程序：先 50 s⁻¹ 预剪 30 s，再 0.1→100 s⁻¹ 分 10 级升速，每级 10 s 取末 5 s 平均，然后反向降速测触变环。<span class="who">学弟A</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-56"> <span class="mk mk2">动脑</span>用宾汉模型拟合，τ = τ0 + μ·γ̇，取 R² 大于 0.98 的。记录屈服应力 τ0、塑性粘度 μ、触变环面积。<span class="who">学弟A</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-57"> <span class="mk mk1">动手</span>另取一份料浆过 5 mm 筛，装 3 个试模测贯入阻力，每 30 min 一次。<span class="who">学弟B</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-58"> <span class="mk mk1">动手</span>试模中心埋热电偶，每分钟记一次温度，测 24 h。<span class="who">学弟B</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-59"> <span class="mk mk2">动脑</span>算初凝（贯入阻力 3.5 MPa）与终凝（28 MPa）时刻，以及扩展度降到 140 mm 的时刻。<span class="who">学弟B</span></li>
+</ul>
+<h3 id="s4-6">3.5 阶段 1 的动脑活</h3>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-60"> <span class="mk mk2">动脑</span>画三张图：强度-配比、强度-龄期、屈服应力-时间。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-61"> <span class="mk mk2">动脑</span>定最优配比，写一句话理由。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-62"> <span class="mk mk2">动脑</span>用实测数据校准可泵区间。方案里给的 50–300 Pa 是经验值，要用自己的数据改。<span class="who">学弟A</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-63"> <span class="mk mk2">动脑</span>写阶段小结 1 页：配比定了没有、重复性过了没有、流变与凝结的基线是多少。<span class="who">你</span></li>
+</ul>
+<h3 id="s4-7">3.6 阶段 1 停下来的检查点</h3>
+<p>两条同时满足才往下走：重复性三个 CV 全达标，且最优配比 28 d 强度 ≥1.0 MPa。</p>
+<p>有一条不满足就留在阶段 1 调，不要带着问题进阶段 2。</p>
+<hr>
+</section>
+<section id="sec-s5">
+<h2 id="s5">4 阶段 2：引酶（第 9–14 周）</h2>
+<p>目标：搞清楚酶在这套高碱性体系里到底活不活，活多少，然后决定怎么把它加进去。</p>
+<h3 id="s5-1">4.0 本阶段要用的仪器</h3>
+<p>上一阶段的仪器全部继续用，另加四类：测活性的、测氨氮尿素的、做浸出的、做浸渗的。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>仪器</th>
+<th>参数要求</th>
+<th>用途</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电导率仪</td>
+<td>0 到 200 mS/cm，精度 0.01</td>
+<td>测脲酶活性，本阶段主力</td>
+<td>每天校准</td>
+</tr>
+<tr>
+<td>恒温水浴</td>
+<td>25±1℃，可放离心管架</td>
+<td>活性测定控温</td>
+<td>必备</td>
+</tr>
+<tr>
+<td>pH 计</td>
+<td>精度 0.01</td>
+<td>六档 pH 耐受试验</td>
+<td>必备</td>
+</tr>
+<tr>
+<td>磁力搅拌器</td>
+<td>500 r/min</td>
+<td>配溶液、调 pH</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>台式离心机</td>
+<td>≥10000 r/min</td>
+<td>提酶、取上清</td>
+<td>要预约</td>
+</tr>
+<tr>
+<td>浊度仪</td>
+<td>0 到 1000 NTU</td>
+<td>降浊效果验证</td>
+<td>要确认</td>
+</tr>
+<tr>
+<td>分光光度计</td>
+<td>覆盖 420 nm 与 540 nm</td>
+<td>540 测尿素，420 测氨氮</td>
+<td>要确认波长范围</td>
+</tr>
+<tr>
+<td>分析天平</td>
+<td>0.0001 g</td>
+<td>称试剂、称尿素</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>恒温振荡器</td>
+<td>振荡频率 110 次每分，振幅 40 mm</td>
+<td>按 HJ 557 制浸出液</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>真空抽滤装置</td>
+<td>0.45 μm 滤膜</td>
+<td>浸出液过滤</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>药壶或浸渗槽</td>
+<td>能连续喷淋或浸泡试件</td>
+<td>走浸渗路径时用</td>
+<td>自制</td>
+</tr>
+<tr>
+<td>电感耦合等离子体光谱</td>
+<td>测七个重金属</td>
+<td>浸出液</td>
+<td>送测</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>两个容易忽略的：分光光度计要先确认能覆盖 540 nm，尿素测定用这个波长；恒温振荡器的频率要能到 110 次每分，达不到就手工摇，但要注明。</p>
+<h3 id="s5-2">4.1 第二批酶液（降浊版）</h3>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-64"> <span class="mk mk1">动手</span>提取剂换成十八水硫酸铝 2.5 g/L，其余步骤同 3.1。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-65"> <span class="mk mk1">动手</span>测活性、浊度、pH。目标浊度 ≤100 NTU（第一批通常 200–300）。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-66"> <span class="mk mk1">动手</span>测完 pH 一定要看。硫酸铝体系如果 pH 低于 4.25，酶已经失活，这批不能用。<span class="who">你</span></li>
+</ul>
+<h3 id="s5-3">4.2 三条抑制线（这是本阶段的核心）</h3>
+<p>第一条，重金属。</p>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-67"> <span class="mk mk1">动手</span>配铅溶液 9 个浓度：0、0.5、1、2、3、4、5、6、7 mmol/L。调 pH 到 6.5，与酶液 1:3 混合。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-68"> <span class="mk mk1">动手</span>配锌溶液 8 个浓度：0、0.3、0.6、0.9、1.2、1.5、1.8、2.1 mmol/L。同上。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-69"> <span class="mk mk1">动手</span>配铜溶液 5 个浓度：0、0.25、0.5、1、2 mmol/L。配镉 5 个浓度：0、0.25、0.5、0.75、1 mmol/L。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-70"> <span class="mk mk1">动手</span>每个混合液在 0、0.5、1、3、6、24 h 各取样测活性。铅的抑制三小时才趋稳，取样点必须密。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-71"> <span class="mk mk2">动脑</span>画活性-时间曲线，分金属画。看铅是不是三小时后才稳、锌是不是一混就掉、铜是不是直接归零。<span class="who">你</span></li>
+</ul>
+<p>第二条，碱性 pH。</p>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-72"> <span class="mk mk1">动手</span>配 pH 7、8、9、10、11、12 六个梯度，用氢氧化钠调。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-73"> <span class="mk mk1">动手</span>每档加酶液，25℃ 保温 2 h，测残余活性。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-74"> <span class="mk mk2">动脑</span>算活性保留率。pH 10 时保留率 ≥60% 是同盘拌和的门槛，低于就准备走浸渗。<span class="who">你</span></li>
+</ul>
+<p>第三条，磷石膏的磷和氟。</p>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-75"> <span class="mk mk1">动手</span>配可溶磷 0、10、50、100、200、500 mg/L 六个浓度（以五氧化二磷计），加酶液测活性。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-76"> <span class="mk mk1">动手</span>配氟离子 0、10、50、100、200、500 mg/L 六个浓度，同法测。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-77"> <span class="mk mk1">动手</span>再做一组磷氟复合，取各自中间浓度混合。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-78"> <span class="mk mk2">动脑</span>找边界。哪一个浓度开始活性掉一半，那就是上限。<span class="who">你</span></li>
+</ul>
+<h3 id="s5-4">4.3 六组对照（一次做全）</h3>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-79"> <span class="mk mk1">动手</span>按 G0 到 G6 拌七组（G6 选做），每组 9 个试件（3 龄期 × 3 件）。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-80"> <span class="mk mk1">动手</span>G0 尾矿加水；G1 尾矿加矿渣加水；G2 在 G1 基础上加磷石膏；G3 在 G2 基础上加豆酶和尿素（不加钙）；G4 在 G3 基础上加氯化钙；G5 在 G2 基础上只加尿素；G6 在 G2 基础上只加豆酶。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-81"> <span class="mk mk1">动手</span>每组顺手留 200 mL 料浆，离心取上清，测初始酶活、尿素、氨氮、pH。<span class="who">学弟A</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-82"> <span class="mk mk1">动手</span>每组测扩展度、泌水率、初凝终凝。（学弟A + 学弟B）</li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-83"> <span class="mk mk1">动手</span>24 h 脱模，养护到 3、7、28 d。<span class="who">学弟B</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-84"> <span class="mk mk1">动手</span>到龄期测强度、碳酸钙含量、浸出液。<span class="who">你</span></li>
+</ul>
+<h3 id="s5-5">4.4 两条引酶路径</h3>
+<p>路径甲，同盘拌和（pH 那条线过关才做）。</p>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-85"> <span class="mk mk1">动手</span>处理液按豆酶液与胶结液 1:1 体积混合，胶结液用尿素加氯化钙各 0.5 mol/L。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-86"> <span class="mk mk1">动手</span>处理液替代拌和水，做 10%、20%、30% 三档，各 9 件。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-87"> <span class="mk mk1">动手</span>测 3、7、28 d 强度，与 G2 对比。<span class="who">你</span></li>
+</ul>
+<p>路径乙，成型后浸渗（pH 那条线不过关就做）。</p>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-88"> <span class="mk mk1">动手</span>先按最优配比浇注成型，标准养护 7 d。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-89"> <span class="mk mk1">动手</span>脱模后浸入处理液，或用药壶喷淋，做 2 次，间隔 24 h。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-90"> <span class="mk mk1">动手</span>切开试件看浸渗深度，用酚酞或碳酸钙显色法定性看。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-91"> <span class="mk mk1">动手</span>测浸渗后的 28 d 强度，与未浸渗对比。<span class="who">你</span></li>
+</ul>
+<h3 id="s5-6">4.5 氨氮专项</h3>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-92"> <span class="mk mk1">动手</span>取 G1、G3、G4 的 28 d 浸出液，按 HJ 557 制样（100 g 试样加 1 L 水，震荡 8 h）。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-93"> <span class="mk mk1">动手</span>用纳氏试剂分光光度法测氨氮，每个样做三个平行。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-94"> <span class="mk mk1">动手</span>后处理三选一各做一组：淋洗（每 kg 试样 2 L 水淋三次）、吹脱（调 pH 到 11 以上曝气 2 h）、磷酸铵镁沉淀（加氯化镁与磷酸盐，镁氮磷摩尔比 1.2:1:1）。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-95"> <span class="mk mk1">动手</span>处理后重测氨氮，算去除率。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-96"> <span class="mk mk2">动脑</span>把实测值与方案 5.4 的预算表并排放，看差多少，差在氨挥发还是钙矾石固定。<span class="who">你</span></li>
+</ul>
+<h3 id="s5-7">4.6 阶段 2 的动脑活</h3>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-97"> <span class="mk mk2">动脑</span>画活性保留率-浓度族图，三条线（重金属、pH、磷氟）画在一张图上。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-98"> <span class="mk mk2">动脑</span>判路径。pH 10 保留率 ≥60% 走甲，否则走乙。写一句话说明依据。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-99"> <span class="mk mk2">动脑</span>算水解率。初始尿素减残余尿素，除以初始尿素。<span class="who">学弟A</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-100"> <span class="mk mk2">动脑</span>写阶段小结 1 页：酶活不活、走哪条路、氨氮超多少倍。<span class="who">你</span></li>
+</ul>
+<h3 id="s5-8">4.7 阶段 2 停下来的检查点</h3>
+<p>看三条：酶在体系里还有没有活性；引酶后 28 d 强度有没有掉（掉了超过 10% 就要重新想）；氨氮后处理能降到什么水平。</p>
+<p>如果三条都不理想，果断放弃引酶，把论文写成&quot;化学胶凝 + 生物改性可行性边界研究&quot;。这不是失败，是一个有数据支撑的否定结论，比硬凑数据有价值得多。</p>
+<hr>
+</section>
+<section id="sec-s6">
+<h2 id="s6">5 阶段 3：完整评价（第 15–22 周）</h2>
+<p>目标：把六组（或定下来的组）按三项指标全测一遍，数据能支撑一张完整的主表。</p>
+<h3 id="s6-1">5.0 本阶段要用的仪器</h3>
+<p>前两阶段的仪器全部沿用，另加三样表征设备（都是送测）和一件变形测量装置。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>仪器</th>
+<th>参数要求</th>
+<th>用途</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>压力试验机</td>
+<td>带位移计接口，可记录应力应变</td>
+<td>强度与变形</td>
+<td>要预约</td>
+</tr>
+<tr>
+<td>位移计或引伸计</td>
+<td>量程 20 mm，精度 0.01 mm</td>
+<td>测峰值应变</td>
+<td>要借</td>
+</tr>
+<tr>
+<td>压汞仪</td>
+<td>可测 3 nm 到 360 μm 孔径</td>
+<td>孔径分布</td>
+<td>送测</td>
+</tr>
+<tr>
+<td>核磁共振孔隙分析仪</td>
+<td>替代压汞时用</td>
+<td>孔径分布</td>
+<td>送测，二者选一</td>
+</tr>
+<tr>
+<td>X 射线衍射仪</td>
+<td>常规粉晶</td>
+<td>物相</td>
+<td>送测</td>
+</tr>
+<tr>
+<td>扫描电镜与能谱</td>
+<td>带元素分析</td>
+<td>形貌与产物</td>
+<td>送测</td>
+</tr>
+<tr>
+<td>电热烘箱</td>
+<td>105℃ 与 65℃ 两档</td>
+<td>烘干试样</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>干燥器</td>
+<td>配变色硅胶</td>
+<td>冷却防吸潮</td>
+<td>现成</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>压汞与核磁选一个就行。压汞能到纳米孔但会破坏试样，核磁无损但分辨率低一档。本课题看的是 1 到 100 μm 的充填体孔隙，两者都够用，哪个能用约哪个。</p>
+<h3 id="s6-2">5.1 每组的完整测试包</h3>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-101"> <span class="mk mk1">动手</span>流变。8 个时刻，每杯一次。<span class="who">学弟A</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-102"> <span class="mk mk1">动手</span>扩展度。4 个时刻：0、30、60、120 min。<span class="who">学弟A</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-103"> <span class="mk mk1">动手</span>泌水率。3 个时刻：30、60、120 min，读量筒泌水刻度。<span class="who">学弟B</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-104"> <span class="mk mk1">动手</span>凝结时间。贯入阻力，每 30 min 一次到终凝。<span class="who">学弟B</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-105"> <span class="mk mk1">动手</span>水化温升。热电偶，24 h。<span class="who">学弟B</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-106"> <span class="mk mk1">动手</span>沉缩比。按 GB/T 51450 附录 C 做。<span class="who">学弟B</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-107"> <span class="mk mk1">动手</span>密度。成型时测表观密度，脱模后测干密度。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-108"> <span class="mk mk1">动手</span>强度。3、7、28 d，每组 3 件。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-109"> <span class="mk mk1">动手</span>应力-应变曲线。加位移计，记峰值应变与破坏模式。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-110"> <span class="mk mk1">动手</span>碳酸钙含量。酸洗法，分上中下三层取样。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-111"> <span class="mk mk1">动手</span>浸出液。HJ 557 制样，送 ICP 测七个重金属。（你 + 送测）</li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-112"> <span class="mk mk1">动手</span>浸出液其他离子。氯、硫酸根、氟、可溶磷、氨氮、pH、电导率。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-113"> <span class="mk mk1">动手</span>孔隙结构。28 d 试件切小块，送压汞或核磁。（你 + 送测）</li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-114"> <span class="mk mk1">动手</span>物相与形貌。7 d 与 28 d 各一个样，送 XRD 与 SEM-EDS。（你 + 送测）</li>
+</ul>
+<h3 id="s6-3">5.2 阶段 3 的动脑活</h3>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-115"> <span class="mk mk2">动脑</span>把三项指标做成一张主表：组别 × 指标 × 龄期，一眼看全。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-116"> <span class="mk mk2">动脑</span>做方差分析，看组间差异是否显著。三个平行做不了统计就补做。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-117"> <span class="mk mk2">动脑</span>画三联图：屈服应力随时间、凝结随时间、水解率随时间，三条画在一个坐标系里。（学弟A + 学弟B 合作）</li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-118"> <span class="mk mk2">动脑</span>找交叉点。泵送窗口什么时候关、凝结什么时候开始，两者差多少。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-119"> <span class="mk mk2">动脑</span>写阶段小结 2 页，这一份要能直接放进论文。<span class="who">你</span></li>
+</ul>
+<hr>
+</section>
+<section id="sec-s7">
+<h2 id="s7">6 阶段 4：耐久与收尾（第 23–28 周）</h2>
+<h3 id="s7-1">6.0 本阶段要用的仪器</h3>
+<p>耐久试验的仪器不难，难在要连续占用恒温恒湿箱两三周，得提前排队。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>仪器</th>
+<th>参数要求</th>
+<th>用途</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>恒温恒湿箱</td>
+<td>50℃、湿度 60% 可控，容积能放 9 个试件</td>
+<td>干湿循环的干燥段</td>
+<td>要预约，占用时间长</td>
+</tr>
+<tr>
+<td>电热烘箱</td>
+<td>45℃ 可设</td>
+<td>烘干至恒重</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>浸泡容器</td>
+<td>能完全淹没试件</td>
+<td>增湿 12 h</td>
+<td>现成，塑料箱即可</td>
+</tr>
+<tr>
+<td>喷壶</td>
+<td>能控速在 100 mL/30 min</td>
+<td>酸雨喷淋</td>
+<td>要买，普通喷壶控不住速</td>
+</tr>
+<tr>
+<td>蠕动泵或滴流装置</td>
+<td>替代喷壶时用</td>
+<td>精确控速</td>
+<td>可选</td>
+</tr>
+<tr>
+<td>pH 计</td>
+<td>精度 0.01</td>
+<td>浸出液与喷淋液</td>
+<td>必备</td>
+</tr>
+<tr>
+<td>电子天平</td>
+<td>0.1 g</td>
+<td>每次循环称重</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>压力试验机</td>
+<td>同前</td>
+<td>循环后测强度</td>
+<td>要预约</td>
+</tr>
+<tr>
+<td>电感耦合等离子体光谱</td>
+<td>测重金属</td>
+<td>浸出液</td>
+<td>送测</td>
+</tr>
+<tr>
+<td>干燥器</td>
+<td>配变色硅胶</td>
+<td>冷却防吸潮</td>
+<td>现成</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>喷壶这一项别小看。方案要求 100 mL/30 min，普通喷壶一压就是几十毫升，速度根本控不住，喷淋量就不一致了。买个带刻度的气压式喷壶，或者用蠕动泵加滴头，先试喷一次量出流速再正式做。</p>
+<h3 id="s7-2">6.1 干湿循环</h3>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-120"> <span class="mk mk1">动手</span>取 28 d 试件，45℃ 烘干到恒重，称初始质量。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-121"> <span class="mk mk1">动手</span>完全泡进去离子水 12 h，水面要高于试件顶面。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-122"> <span class="mk mk1">动手</span>放进恒温箱，50℃、湿度 60%，干燥 12 h。这一泡一烘算一次循环。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-123"> <span class="mk mk1">动手</span>做 10 次循环（方案里写 20 次是照搬裴嘉龙，本课题先做 10 次看趋势）。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-124"> <span class="mk mk1">动手</span>每 2 次循环称一次质量，算质量损失率。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-125"> <span class="mk mk1">动手</span>每 5 次循环取 3 个测强度，同时测浸泡液的重金属与 pH。<span class="who">你</span></li>
+</ul>
+<h3 id="s7-3">6.2 酸雨喷淋</h3>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-126"> <span class="mk mk1">动手</span>配酸雨母液。硫酸与硝酸按摩尔比 3:1，再稀释成 pH 3.5、4.5、5.6 三档，另配 pH 7.5 的作对照。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-127"> <span class="mk mk1">动手</span>用喷壶以 100 mL/30 min 的速度喷 100 mL，每天一次，共 7 次。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-128"> <span class="mk mk1">动手</span>每次喷完收集浸出液，测重金属与 pH。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-129"> <span class="mk mk1">动手</span>7 次后测强度，每组 3 件。<span class="who">你</span></li>
+</ul>
+<h3 id="s7-4">6.3 收尾</h3>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-130"> <span class="mk mk1">动手</span>补拍照片。试件外观、破坏形态、SEM 图，都要原图存档。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-131"> <span class="mk mk2">动脑</span>画最终技术路线图，把实际做的路径标出来，与开题时的图对比。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-132"> <span class="mk mk2">动脑</span>写结论。分两条：强度与输送能不能达到充填要求；环境风险（重金属、氨氮）在什么条件下可控。<span class="who">你</span></li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-133"> <span class="mk mk2">动脑</span>写&quot;没做到的&quot;一节。设备限制、时间限制、参数没覆盖的，老实写。<span class="who">你</span></li>
+</ul>
+<hr>
+</section>
+<section id="sec-s8">
+<h2 id="s8">7 每次试验的固定流程</h2>
+<p>这一节是标准动作，每一盘料浆都照这个走。建议打印出来贴在拌和台旁边。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>步</th>
+<th>时刻</th>
+<th>动作</th>
+<th>谁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>前一天</td>
+<td>称好干料，分袋装，写好配比号</td>
+<td>你</td>
+</tr>
+<tr>
+<td>2</td>
+<td>T0 前 10 min</td>
+<td>测尾砂含水率，算湿基称量</td>
+<td>你</td>
+</tr>
+<tr>
+<td>3</td>
+<td>T0</td>
+<td>干料倒进搅拌锅，干拌 1 min</td>
+<td>你</td>
+</tr>
+<tr>
+<td>4</td>
+<td>T0 + 1 min</td>
+<td>加水（或处理液），开始计时，搅拌 180 s</td>
+<td>你</td>
+</tr>
+<tr>
+<td>5</td>
+<td>T0 + 0–1 min</td>
+<td>取料测扩展度</td>
+<td>学弟A</td>
+</tr>
+<tr>
+<td>6</td>
+<td>T0 + 1–2 min</td>
+<td>装 3 个凝结试模，封口，记装模时刻</td>
+<td>学弟B</td>
+</tr>
+<tr>
+<td>7</td>
+<td>T0 + 2–6 min</td>
+<td>浇 9 个强度试件，分三层，每层插捣 25 下</td>
+<td>你 + 学弟B</td>
+</tr>
+<tr>
+<td>8</td>
+<td>T0 + 6–8 min</td>
+<td>分装 8 个流变杯，封口，入 25℃ 水浴</td>
+<td>学弟A</td>
+</tr>
+<tr>
+<td>9</td>
+<td>T0 + 8 min</td>
+<td>留 200 mL 料浆，离心取上清，冻存</td>
+<td>你</td>
+</tr>
+<tr>
+<td>10</td>
+<td>T0 + 5 min 起</td>
+<td>第 1 杯流变</td>
+<td>学弟A</td>
+</tr>
+<tr>
+<td>11</td>
+<td>T0 + 30 min 起</td>
+<td>第 1 次贯入阻力</td>
+<td>学弟B</td>
+</tr>
+<tr>
+<td>12</td>
+<td>T0 + 24 h</td>
+<td>脱模，编号，称重，测尺寸，入养护箱</td>
+<td>学弟B</td>
+</tr>
+<tr>
+<td>13</td>
+<td>到龄期</td>
+<td>测强度，记录破坏模式，拍照</td>
+<td>你</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>三条铁律：</p>
+<p>第一，一次拌和的料浆必须一次用完。量不够就少做几个试件，绝对不要分两次拌和——两次拌和的料浆没有可比性。</p>
+<p>第二，测过的流变杯不倒回母料。每杯只测一次。</p>
+<p>第三，所有时刻写实际时间，不写计划时间。搅拌晚了两分钟就记晚了两分钟，这个偏差以后解释离散性时要用。</p>
+<hr>
+</section>
+<section id="sec-s9">
+<h2 id="s9">8 动脑活单独列一遍</h2>
+<p>上面散在各阶段，这里汇总，方便你按周排。这一章不用打动手标记，全部是动脑活。</p>
+<h3 id="s9-1">8.1 要读的</h3>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-134"> 裴嘉龙全文，重点第二、三、四章的试验方案与结果（已有提取稿）</li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-135"> GB/T 51450-2022 第 3 章，充填材料与料浆性能试验（重点 3.7、3.8）</li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-136"> GB 5085.3-2007 浸出毒性限值表</li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-137"> GB/T 14848-2017 表 1，重点看氨氮与重金属</li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-138"> GB/T 50080-2016 泌水率、凝结时间两节</li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-139"> 课题组九篇论文里与酶活、提取剂、阈值有关的章节（可查选题框架 2.1 与 2.6）</li>
+</ul>
+<h3 id="s9-2">8.2 要算的</h3>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-140"> 每盘配料表（干基转湿基）</li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-141"> 氨氮理论值（方案 2.4 的算法，按自己的尿素用量重算一遍）</li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-142"> 三个变异系数</li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-143"> 理论碳酸钙含量（按孔隙体积逐次折算）</li>
+<li class="task"><input type="checkbox" class="ck" data-k="steps-144"> 屈服应力与粘度的拟合参数</li>
+</ul>
+<h3 id="s9-3">8.3 要写的</h3>
+<ul>
+<li class="task">
+<p><input type="checkbox" class="ck" data-k="steps-145"> 开题报告：研究背景（方案第 2 章）、技术路线（方案 2.5 图）、预期指标</p>
+</li>
+<li class="task">
+<p><input type="checkbox" class="ck" data-k="steps-146"> 阶段小结 1（配比与重复性，1 页）</p>
+</li>
+<li class="task">
+<p><input type="checkbox" class="ck" data-k="steps-147"> 阶段小结 2（引酶与氨氮，1 页）</p>
+</li>
+<li class="task">
+<p><input type="checkbox" class="ck" data-k="steps-148"> 阶段小结 3（三项指标主表，2 页）</p>
+</li>
+<li class="task">
+<p><input type="checkbox" class="ck" data-k="steps-149"> 论文初稿</p>
+</li>
+</ul>
+<hr>
+</section>
+<section id="sec-s10">
+<h2 id="s10">9 一周长什么样</h2>
+<p>这是建议节奏，不是死规定，但头两个月按这个走能少走弯路。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>你</th>
+<th>学弟A</th>
+<th>学弟B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>周一上午</td>
+<td>排本周配比、称料</td>
+<td>仪器校准与预试验</td>
+<td>仪器校准与预试验</td>
+</tr>
+<tr>
+<td>周一下午</td>
+<td>拌和第一批</td>
+<td>同盘测流变</td>
+<td>同盘测凝结</td>
+</tr>
+<tr>
+<td>周二</td>
+<td>拌和第二批、拆模</td>
+<td>流变数据处理</td>
+<td>凝结数据处理</td>
+</tr>
+<tr>
+<td>周三</td>
+<td>送测、整理记录</td>
+<td>补测、重复性练习</td>
+<td>补测、泌水试验</td>
+</tr>
+<tr>
+<td>周四</td>
+<td>拌和第三批</td>
+<td>同盘测流变</td>
+<td>同盘测凝结</td>
+</tr>
+<tr>
+<td>周五</td>
+<td>测强度、写周报</td>
+<td>画图</td>
+<td>画图</td>
+</tr>
+<tr>
+<td>周五下午</td>
+<td>三人对账：本周数据齐不齐、下周配比定不定</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>每周五对账这一条别省。三个人的数据对不上，往往就是这一周没对账攒下来的。</p>
+<hr>
+</section>
+<section id="sec-s11">
+<h2 id="s11">10 最容易做错的六件事</h2>
+<p>第一条，含水率不测就按干基称料。尾矿含水率常有 5%–15%，不折算等于配比全错。</p>
+<p>第二条，重复性没做就扫配比。看起来省了两周，实际上后面所有对比都站不住。</p>
+<p>第三条，同一杯料浆反复测流变。测出来的是被剪过的料浆，不是真实演化，这条最容易犯。</p>
+<p>第四条，氨氮只测矿化组。不测 G1 就不知道矿渣本底贡献多少，增量算不出来。</p>
+<p>第五条，强度试件分两次拌和。宁可少做，不要分拌。</p>
+<p>第六条，把 736.73 kPa 当成自己的对照值。那是 φ50×100 砂柱五次注浆的结果，跟 φ75×150 一次成型不是一回事。要对比只能同工艺内比。</p>
+<hr>
+</section>
+<section id="sec-s12">
+<h2 id="s12">附：数字速查</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>数值</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>试件尺寸</td>
+<td>φ75×150 mm</td>
+<td>GB/T 51450 3.8.2</td>
+</tr>
+<tr>
+<td>每组试件数</td>
+<td>不少于 3 个</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>养护条件</td>
+<td>20±2℃，湿度 &gt;90%</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>龄期</td>
+<td>3、7、28 d</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>加载速率</td>
+<td>1.0 mm/min，破坏时间不少于 2 min</td>
+<td>GB/T 51450 3.8.6</td>
+</tr>
+<tr>
+<td>强度取值</td>
+<td>三个平均；一端差 15% 取中间值；两端都差则作废</td>
+<td>GB/T 51450 3.8.8</td>
+</tr>
+<tr>
+<td>实验室搅拌</td>
+<td>不少于 180 s</td>
+<td>GB/T 51450 3.3.4</td>
+</tr>
+<tr>
+<td>称量偏差</td>
+<td>集料 ±0.5%，胶材与水 ±0.2%</td>
+<td>GB/T 51450 3.3.3</td>
+</tr>
+<tr>
+<td>浸出制样</td>
+<td>固液比 1:10，震荡 8 h</td>
+<td>HJ 557</td>
+</tr>
+<tr>
+<td>初凝判据</td>
+<td>贯入阻力 3.5 MPa</td>
+<td>GB/T 50080</td>
+</tr>
+<tr>
+<td>终凝判据</td>
+<td>贯入阻力 28 MPa</td>
+<td>GB/T 50080</td>
+</tr>
+<tr>
+<td>氨氮限值</td>
+<td>0.50 mg/L（Ⅲ类）</td>
+<td>GB/T 14848</td>
+</tr>
+<tr>
+<td>铅浸出限值</td>
+<td>5 mg/L</td>
+<td>GB 5085.3</td>
+</tr>
+<tr>
+<td>锌浸出限值</td>
+<td>100 mg/L</td>
+<td>GB 5085.3</td>
+</tr>
+<tr>
+<td>可泵送终止</td>
+<td>扩展度降到 140 mm</td>
+<td>本方案内部判据</td>
+</tr>
+<tr>
+<td>屈服应力可泵区</td>
+<td>50–300 Pa</td>
+<td>经验值，需实测校准</td>
+</tr>
+<tr>
+<td>塑性粘度可泵区</td>
+<td>0.1–2.0 Pa·s</td>
+<td>经验值，需实测校准</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer>
+  编制：白玖　·　版本 v1.0　·　2026-10-28<br>
+  <span style="font-size:12px;color:#9aa5b1">勾选状态只保存在本机浏览器，换设备不跟随；清空按钮只影响本页。</span>
+</footer>
+</main>
+</div>
+
+<script>
+var KEY = 'lab-steps-';
+var boxes = [].slice.call(document.querySelectorAll('.ck'));
+var bar = document.getElementById('pbar');
+var num = document.getElementById('pnum');
+
+function paint(){
+  var n = boxes.filter(function(b){ return b.checked; }).length;
+  num.textContent = n + ' / ' + boxes.length;
+  bar.style.width = boxes.length ? (n / boxes.length * 100) + '%' : '0%';
+}
+boxes.forEach(function(b){
+  if (localStorage.getItem(KEY + b.dataset.k) === '1') b.checked = true;
+  b.addEventListener('change', function(){
+    if (b.checked) localStorage.setItem(KEY + b.dataset.k, '1');
+    else localStorage.removeItem(KEY + b.dataset.k);
+    paint();
+  });
+});
+document.getElementById('prst').addEventListener('click', function(){
+  boxes.forEach(function(b){ b.checked = false; localStorage.removeItem(KEY + b.dataset.k); });
+  paint();
+});
+paint();
+
+var links = [].slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+var secs = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+function spy(){
+  var idx = 0;
+  for (var i = 0; i < secs.length; i++){
+    var el = secs[i];
+    if (el && el.getBoundingClientRect().top < 150) idx = i;
+  }
+  links.forEach(function(a, i){ a.classList.toggle('on', i === idx); });
+}
+document.addEventListener('scroll', function(){ requestAnimationFrame(spy); }, {passive:true});
+spy();
+</script>
+</body>
+</html>

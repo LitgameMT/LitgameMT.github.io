@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>师兄论文精读库 · 赖汉江课题组</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#fff; --ink:#1a2129; --ink2:#48535f; --ink3:#7b8794; --line:#e3e8ee;
+  --teal:#0f766e; --indigo:#4338ca;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size:15.5px;line-height:1.8;}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 24px 90px}
+header.hero{background:linear-gradient(135deg,#1b2430 0%,#2c3a4a 55%,#37475c 100%);
+  color:#fff;border-radius:20px;padding:40px 42px;margin-bottom:26px;
+  box-shadow:0 10px 30px rgba(27,36,48,.18);position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.05)}
+header.hero .kicker{font-size:12px;letter-spacing:.18em;opacity:.7;margin-bottom:12px}
+header.hero h1{font-size:27px;margin:0 0 10px;font-weight:700;line-height:1.4}
+header.hero p{margin:0;font-size:14px;opacity:.82;color:#fff}
+.stats{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
+.stats div{font-size:12.5px;opacity:.8}
+.stats b{display:block;font-size:20px;font-weight:700;opacity:1;letter-spacing:-.01em}
+h2{font-size:16px;margin:34px 0 14px;padding-left:11px;border-left:3px solid #334155;font-weight:700}
+/* 论文卡 */
+.paper{display:grid;grid-template-columns:178px 1fr;gap:22px;background:var(--card);
+  border-radius:16px;padding:22px;margin-bottom:16px;border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.035);
+  transition:transform .18s,box-shadow .18s}
+.paper:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(16,24,40,.10)}
+@media(max-width:700px){.paper{grid-template-columns:1fr;gap:14px}}
+.paper .num-block{border-radius:12px;background:linear-gradient(150deg,#0f766e,#115e59);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:136px;gap:3px}
+.paper.b2 .num-block{background:linear-gradient(150deg,#4338ca,#3730a3)}
+.paper.b3 .num-block{background:linear-gradient(150deg,#15803d,#115e2f)}
+.paper.b4 .num-block{background:linear-gradient(150deg,#c2410c,#9a3412)}
+.paper .num-block b{font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.paper .num-block span{font-size:11.5px;opacity:.72;letter-spacing:.16em}
+.paper .no{font-size:11.5px;letter-spacing:.14em;color:var(--ink3);font-weight:700}
+.paper h3{margin:4px 0 6px;font-size:17px;line-height:1.5;font-weight:700}
+.paper h3 a{color:var(--ink)}
+.paper h3 a:hover{color:var(--teal)}
+.paper .who{font-size:12.8px;color:var(--ink3);margin-bottom:10px}
+.paper .who b{color:var(--ink2);font-weight:600}
+.paper .say{font-size:13.6px;color:var(--ink2);margin:0 0 10px}
+.paper .say i{font-style:normal;color:var(--ink3)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:11.5px;padding:3px 9px;border-radius:20px;background:#eef2f5;color:var(--ink2)}
+.tags span.k{background:#e6f4f1;color:#0b5f57}
+.tags span.i{background:#eae8fb;color:#3a30a8}
+.open{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:var(--teal)}
+.open::after{content:" →"}
+.paper.b1{border-top:3px solid var(--teal)}
+.paper.b2{border-top:3px solid var(--indigo)}
+/* 专题模块 */
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:4px}
+@media(max-width:720px){.mods{grid-template-columns:1fr}}
+.mod{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--teal);
+  border-radius:16px;padding:22px 24px 20px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.035);
+  transition:transform .18s,box-shadow .18s}
+.mod.m2{border-top-color:var(--indigo)}
+.mod.m3{border-top-color:#c2410c;grid-column:1/-1;display:grid;grid-template-columns:150px 1fr;gap:22px}
+@media(max-width:720px){.mod.m3{grid-template-columns:1fr;gap:10px}}
+.mod.m3 .lab{background:linear-gradient(150deg,#c2410c,#9a3412);border-radius:12px;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:118px;gap:3px}
+.mod.m3 .lab b{font-size:30px;font-weight:700;line-height:1}
+.mod.m3 .lab span{font-size:11px;opacity:.8;letter-spacing:.14em}
+.mod:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(16,24,40,.10)}
+.mod .kicker{font-size:10.8px;letter-spacing:.15em;color:var(--ink3);font-weight:700;margin-bottom:7px}
+.mod h3{margin:0 0 7px;font-size:16.5px;line-height:1.5}
+.mod h3 a:hover{color:var(--teal)}
+.mod p{margin:0 0 4px;font-size:13.6px;color:var(--ink2)}
+.mod .tags{margin-top:10px}
+/* spec (kept for future) */
+.spec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+.spec table{border-collapse:collapse;width:100%;font-size:13.2px;margin:10px 0}
+.spec td,.spec th{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
+.spec th{background:#f3f5f8;font-size:12.5px;white-space:nowrap}
+.spec code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:92%;font-family:Consolas,monospace}
+.spec p{font-size:13.3px;color:var(--ink2);margin:8px 0}
+footer{text-align:center;color:var(--ink3);font-size:12.5px;padding:34px 0 0;line-height:2}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../research/blog-theme-bridge.css" />
+<script>
+(() => {
+  try {
+    const s = localStorage.getItem('baijiu-theme');
+    const d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', s === 'dark' || s === 'light' ? s : (d ? 'dark' : 'light'));
+  } catch {}
+})();
+</script>
+
+</head>
+<body>
+
+<!-- injected by sync-research.py -->
+<div class="bj-research-bar" data-pagefind-ignore>
+  <div class="bj-research-bar-left">
+    <a href="../../research/">← 返回科研板块</a>
+    
+    <span class="bj-research-crumb">/ 师兄论文精读库</span>
+  </div>
+  <div class="bj-research-actions">
+    <button type="button" class="bj-bar-btn" onclick="(() => { const c=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; const n=c==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme', n); try{localStorage.setItem('baijiu-theme', n)}catch{} })()">昼/宵</button>
+    <button type="button" class="bj-bar-btn" onclick="window.print()">打印</button>
+  </div>
+</div>
+
+<div class="wrap" data-pagefind-body>
+
+<header class="hero">
+  <div class="kicker">PAPER LIBRARY · 赖汉江课题组</div>
+  <h1>师兄论文精读库</h1>
+  <p>把学位论文转成可读的网页，原文与解读分开标注，原图按图号提取。<br>每篇独立成目录，可直接打印或投屏。</p>
+  <div class="stats">
+    <div><b>4</b>已收录</div>
+    <div><b>253+</b>页原文</div>
+    <div><b>184</b>张原图</div>
+    <div><b>5</b>个门槛</div>
+    <div><b>3</b>个专题</div>
+  </div>
+  <p style="margin:18px 0 0;font-size:13.5px">
+    <a href="原文.html" style="display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;padding:8px 18px;border-radius:22px;font-weight:600;transition:background .15s"
+       onmouseover="this.style.background='rgba(255,255,255,.24)'" onmouseout="this.style.background='rgba(255,255,255,.14)'">📖 师兄原文 · 在线阅读四篇学位论文</a>
+  </p>
+</header>
+
+<h2>已收录</h2>
+
+<article class="paper b1">
+  <div class="num-block"><b>01</b><span>2024</span></div>
+  <div>
+    <div class="no">01 · 2024</div>
+    <h3><a href="01-刘润明-粒径效应-2024/index.html">粒径效应对生物固化效果的影响及其机制研究</a></h3>
+    <div class="who"><b>刘润明</b>　导师：赖汉江 教授　资源与环境 / 地质工程　90 页 · 40 图</div>
+    <p class="say">13 种粒径 × 3 种媒介（菌 / 菌源脲酶 / 大豆粗脲酶），量出"什么粒径用什么技术"。<i>给出两把尺子：0.425 mm 粒径门槛，以及有效 / 非有效碳酸钙的区分。</i></p>
+    <div class="tags">
+      <span class="k">0.425 mm 门槛</span><span class="k">有效碳酸钙</span><span>生物堵塞</span><span>迁移与吸附</span><span>剪切变形</span>
+    </div>
+    <a class="open" href="01-刘润明-粒径效应-2024/index.html">进入精读</a>
+  </div>
+</article>
+
+<article class="paper b2">
+  <div class="num-block"><b>02</b><span>2025</span></div>
+  <div>
+    <div class="no">02 · 2025</div>
+    <h3><a href="02-裴嘉龙-铅锌尾矿-2025/index.html">基于黄豆脲酶诱导矿化的铅锌尾矿处理效果及机理探讨</a></h3>
+    <div class="who"><b>裴嘉龙</b>　导师：赖汉江 教授　地质工程　76 页 · 27 图</div>
+    <p class="say">豆酶液处理铅锌污染液与尾矿：液体机理 → 砂柱强度 → 干湿与酸雨稳定性。<i>三种工况全部卡在生物堵塞上，靠降低豆酶液浊度把强度从 339.80 提到 736.73 kPa。</i></p>
+    <div class="tags">
+      <span class="i">降浊改善</span><span class="i">生物堵塞</span><span>SEICP</span><span>重金属浸出</span><span>干湿循环 / 酸雨</span>
+    </div>
+    <a class="open" href="02-裴嘉龙-铅锌尾矿-2025/index.html">进入精读</a>
+  </div>
+</article>
+
+<article class="paper b3">
+  <div class="num-block"><b>03</b><span>答辩版</span></div>
+  <div>
+    <div class="no">03 · 答辩版</div>
+    <h3><a href="03-丁兴之-残积土抗崩解-2026/index.html">基于生物矿化技术的花岗岩残积土改性效果与机制研究</a></h3>
+    <div class="who"><b>丁兴之</b>　导师：赖汉江 教授　岩土工程　4 章 + 结论 · 55 图 / 33 表</div>
+    <p class="say">细粒低渗土注不进浆，于是把工序倒过来：先把菌拌进土里，再从表面喷料。<i>崩解率算出负值，他没有当异常丢掉，而是读成了“表面封住但内部还空着”的诊断指标。</i></p>
+    <div class="tags">
+      <span class="k">负崩解</span><span>预拌和-喷淋联合法</span><span>32% 阈值</span><span>细粒低渗土</span><span>专利布局</span>
+    </div>
+    <a class="open" href="03-丁兴之-残积土抗崩解-2026/index.html">进入精读</a>
+  </div>
+</article>
+
+<article class="paper b4">
+  <div class="num-block"><b>04</b><span>2025</span></div>
+  <div>
+    <div class="no">04 · 2025</div>
+    <h3><a href="04-陈奕伟-低pH注浆-2025/index.html">菌源脲酶提取及脲酶基生物矿化工艺优化与效果研究</a></h3>
+    <div class="who"><b>陈奕伟</b>　导师：赖汉江 教授　岩土工程　87 页</div>
+    <p class="say">低 pH 注浆能把碳酸钙送得更匀，但脲酶在酸里会死。他把“调酸”从脲酶瓶挪到胶结液瓶——酸只在混合瞬间起作用。<i>顺带把“阈值”讲透了：不只是开关，还是可叠加的连续抑制。</i></p>
+    <div class="tags">
+      <span class="k">pH 4.5 阈值</span><span class="k">阈值可叠加</span><span>铵根缓冲</span><span>送料时序</span><span>BEICP</span>
+    </div>
+    <a class="open" href="04-陈奕伟-低pH注浆-2025/index.html">进入精读</a>
+  </div>
+</article>
+
+<h2>两个专题</h2>
+
+<div class="mods">
+<article class="mod m1">
+  <div class="kicker">LINEAGE · 脉络</div>
+  <h3><a href="脉络经验.html">脉络经验</a></h3>
+  <p>四篇合看多出来的六条结论，加上十七个课题的来路——谁接了谁的问题，哪几组在共用同一套设备与指标。</p>
+  <div class="tags"><span class="k">六条交叉结论</span><span class="k">证据强度分级</span><span>已毕业 9 篇</span><span>在读 8 人</span></div>
+  <a class="open" href="脉络经验.html">进入脉络经验</a>
+</article>
+
+<article class="mod m2">
+  <div class="kicker">FRAMEWORK · 框架</div>
+  <h3><a href="选题框架.html">选题方向与框架建议</a></h3>
+  <p>九年家底、阈值表、缺口清单，最后收到尾矿固化这条主线上：一个主推方向，两条退路，四个时间节点。</p>
+  <div class="tags"><span class="i">实验资源</span><span class="i">阈值与基线</span><span>缺口清单</span><span>主推方向</span></div>
+  <a class="open" href="选题框架.html">进入框架建议</a>
+</article>
+
+<article class="mod m3">
+  <div class="lab"><b>149</b><span>条勾选</span></div>
+  <div>
+    <div class="kicker">LAB · 实验</div>
+    <h3><a href="实验专题/index.html">实验专题 · 尾矿充填生物矿化</a></h3>
+    <p>三份文件：七天试水方案（组会用最小可跑版本）、实验步骤清单（五阶段、149 条可勾选、两个硬门禁）、复现方案与依据（标准、配比、氨氮预算、风险预案）。</p>
+    <div class="tags"><span class="k">七天排期</span><span class="k">149 条勾选</span><span>3 张工艺图</span><span>6 组对照</span></div>
+    <a class="open" href="实验专题/index.html">进入实验专题</a>
+  </div>
+</article>
+</div>
+
+<footer>
+  整理：白玖　·　雪豹<br>
+  <span style="font-size:12px;color:#9aa5b1">原文版权归各作者与福州大学所有；本库仅作组内阅读使用，解读部分不代表原文观点。</span>
+</footer>
+
+</div>
+</body>
+</html>

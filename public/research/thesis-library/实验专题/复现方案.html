@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>复现方案与依据 · 实验专题</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#fff; --ink:#1a2129; --ink2:#48535f; --ink3:#7b8794; --line:#e3e8ee;
+  --teal:#0f766e; --indigo:#4338ca;
+  --orig-bg:#e7eef7; --mine-bg:#fff7e2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size:14.8px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.layout{max-width:1240px;margin:0 auto;padding:28px 22px 80px;display:grid;
+  grid-template-columns:206px minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr);padding:20px 14px 60px}}
+nav.toc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04)}
+nav.toc .back{display:block;font-size:12px;color:var(--ink3);margin:0 4px 10px}
+nav.toc .back:hover{color:var(--indigo)}
+nav.toc h4{font-size:10.5px;letter-spacing:.16em;color:var(--ink3);margin:0 4px 8px;font-weight:700}
+nav.toc a{display:block;padding:4px 8px;border-radius:7px;font-size:12.5px;color:var(--ink2);line-height:1.5}
+nav.toc a.t3{padding-left:18px;font-size:12px;color:var(--ink3)}
+nav.toc a:hover{background:#f1f4f7;color:var(--ink)}
+nav.toc a.on{background:#e6f4f1;color:#0b5f57;font-weight:600}
+@media(max-width:1000px){nav.toc{display:none}}
+
+header.hero{background:linear-gradient(135deg,#131f2b 0%,#24384a 55%,#2f4a5e 100%);
+  color:#fff;border-radius:18px;padding:30px 34px;margin-bottom:16px;
+  box-shadow:0 10px 30px rgba(19,31,43,.18);position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:250px;height:250px;
+  border-radius:50%;background:rgba(255,255,255,.05)}
+header.hero .kicker{font-size:11.5px;letter-spacing:.18em;opacity:.7;margin-bottom:10px}
+header.hero h1{font-size:24px;margin:0 0 8px;font-weight:700;line-height:1.4}
+header.hero p{margin:0;font-size:13.4px;opacity:.82;color:#fff}
+header.hero .stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;font-size:12px;opacity:.85}
+header.hero .stats div{white-space:nowrap}
+header.hero .stats b{display:block;font-size:18px;font-weight:700}
+
+.prog{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;
+  background:rgba(244,246,248,.94);backdrop-filter:blur(6px);
+  border:1px solid var(--line);border-radius:12px;padding:9px 14px;margin-bottom:16px;font-size:12.5px;color:var(--ink2)}
+.prog .bar{flex:1;height:6px;border-radius:4px;background:#e3e8ee;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0f766e,#2dd4bf);transition:width .2s}
+.prog b{font-weight:700;color:var(--ink)}
+.prog button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;
+  font-size:12px;color:var(--ink3);cursor:pointer;font-family:inherit}
+.prog button:hover{color:var(--indigo);border-color:#c7d2fe}
+
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:24px 28px 28px;margin-bottom:18px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.035)}
+@media(max-width:640px){section{padding:18px 15px 22px;border-radius:13px}}
+section>h2:first-child{margin-top:0}
+h2{font-size:19px;margin:26px 0 14px;padding-left:11px;border-left:3px solid #334155;
+  font-weight:700;line-height:1.5;scroll-margin-top:64px}
+h3{font-size:15.4px;margin:22px 0 10px;font-weight:700;color:#243040;scroll-margin-top:64px}
+h3.dayh{background:#eef4f8;border-left:3px solid var(--teal);border-radius:0 8px 8px 0;
+  padding:7px 12px;font-size:15.6px}
+p{margin:9px 0}
+ul,ol{margin:9px 0;padding-left:22px}
+li{margin:5px 0}
+li.task{list-style:none;margin:7px 0 7px -18px;display:flex;gap:9px;align-items:flex-start;line-height:1.75}
+li.task input{margin-top:6px;width:15px;height:15px;accent-color:#0f766e;flex:0 0 auto;cursor:pointer}
+li.task input:checked+span, li.task.done{opacity:.55}
+.mk{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:20px;font-weight:700;
+  margin-right:6px;vertical-align:1px;letter-spacing:.04em}
+.mk1{background:#e6f4f1;color:#0b5f57}
+.mk2{background:#eae8fb;color:#3a30a8}
+.who{display:inline-block;font-size:11px;padding:0 7px;border-radius:20px;background:#f0f3f7;
+  color:#6b7a89;margin-left:4px;vertical-align:1px}
+p.label{display:inline-block;font-size:11.5px;letter-spacing:.06em;color:#0b5f57;background:#e6f4f1;
+  border-radius:20px;padding:2px 11px;margin:14px 0 6px;font-weight:700}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:12.9px;background:#fff}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);
+  padding:8px 10px;text-align:left;vertical-align:top;line-height:1.65;word-break:break-word}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+th{background:#f3f5f8;font-size:12.3px;font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#fafcfd}
+blockquote{margin:12px 0;padding:9px 15px;border-left:3px solid #ecd9a8;background:#fffbf0;
+  border-radius:0 8px 8px 0;color:#6b5316;font-size:13.6px}
+hr{display:none}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.92em;font-family:Consolas,monospace}
+
+.fig{margin:20px 0 24px}
+.figwrap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+  border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px}
+.figinner{display:flex;justify-content:center}
+.figinner svg{display:block;max-width:100%;height:auto}
+.fig.tall .figinner svg{max-width:520px}
+.fig figcaption{font-size:12.6px;color:var(--ink3);text-align:center;margin-top:9px;line-height:1.7}
+.fig figcaption b{color:var(--ink2)}
+.fig-hint{display:none;font-size:11.4px;color:var(--ink3);text-align:center;margin-top:3px}
+@media(max-width:820px){.fig.wide .figinner{min-width:860px;justify-content:flex-start}.fig-hint{display:block}}
+
+li.task p{margin:0}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0 6px}
+@media(max-width:980px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.day{background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:11px 10px 12px;
+  display:flex;flex-direction:column;gap:3px;min-height:132px}
+.day.key{background:#eef7f5;border-color:#bfe0da}
+.day.end{background:#fffbf0;border-color:#ecd9a8}
+.day b{font-size:16px;font-weight:700;color:var(--ink)}
+.day span{font-size:11px;color:var(--ink3);letter-spacing:.02em}
+.day i{font-style:normal;font-size:12.8px;font-weight:700;color:#1b3b4a;line-height:1.45;margin-top:2px}
+.day em{font-style:normal;font-size:11.6px;color:var(--ink2);line-height:1.55}
+
+footer{text-align:center;color:var(--ink3);font-size:12.4px;padding:24px 0 0;line-height:2}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../../research/blog-theme-bridge.css" />
+<script>
+(() => {
+  try {
+    const s = localStorage.getItem('baijiu-theme');
+    const d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', s === 'dark' || s === 'light' ? s : (d ? 'dark' : 'light'));
+  } catch {}
+})();
+</script>
+
+</head>
+<body>
+
+<!-- injected by sync-research.py -->
+<div class="bj-research-bar" data-pagefind-ignore>
+  <div class="bj-research-bar-left">
+    <a href="../../../research/">← 返回科研板块</a>
+    <span class="bj-research-crumb">/</span><a href="../index.html">师兄论文精读库</a>
+    <span class="bj-research-crumb">/ 复现方案</span>
+  </div>
+  <div class="bj-research-actions">
+    <button type="button" class="bj-bar-btn" onclick="(() => { const c=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; const n=c==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme', n); try{localStorage.setItem('baijiu-theme', n)}catch{} })()">昼/宵</button>
+    <button type="button" class="bj-bar-btn" onclick="window.print()">打印</button>
+  </div>
+</div>
+
+<div class="layout">
+<nav class="toc" id="toc">
+  <a class="back" href="index.html">← 实验专题</a>
+  <h4>骨架</h4>
+  <a class="t2" href="#s1">0 一页速览</a>
+      <a class="t2" href="#s2">1 复现对象与必须偏离的地方</a>
+      <a class="t3" href="#s2-1">1.1 裴嘉龙的四段证据链</a>
+      <a class="t3" href="#s2-2">1.2 可以直接照搬的动作</a>
+      <a class="t3" href="#s2-3">1.3 三处必须偏离</a>
+      <a class="t2" href="#s3">2 研究背景与标准依据</a>
+      <a class="t3" href="#s3-1">2.1 尾矿处置的三条出路与充填的位置</a>
+      <a class="t3" href="#s3-2">2.2 强度要求</a>
+      <a class="t3" href="#s3-3">2.3 有害物质限值与对应标准</a>
+      <a class="t3" href="#s3-4">2.4 氨氮这条容易被忽略的线</a>
+      <a class="t3" href="#s3-5">2.5 工艺路线</a>
+      <a class="t2" href="#s4">3 不同尾矿的适用性</a>
+      <a class="t3" href="#s4-1">3.1 决定适用性的六个材料参数</a>
+      <a class="t3" href="#s4-2">3.2 尾矿类型矩阵</a>
+      <a class="t3" href="#s4-3">3.3 判据与预处理</a>
+      <a class="t2" href="#s5">4 第一阶段：胶凝体系确定</a>
+      <a class="t3" href="#s5-1">4.1 材料与配比变量</a>
+      <a class="t3" href="#s5-2">4.2 为什么矿渣为主、磷石膏为辅</a>
+      <a class="t3" href="#s5-3">4.3 激发方式与 pH 账</a>
+      <a class="t3" href="#s5-4">4.4 配比试验矩阵</a>
+      <a class="t3" href="#s5-5">4.5 重复性验证</a>
+      <a class="t2" href="#s6">5 第二阶段：酶与生物处理的引入</a>
+      <a class="t3" href="#s6-1">5.1 酶源、提取与质检</a>
+      <a class="t3" href="#s6-2">5.2 三条抑制线的耐受试验</a>
+      <a class="t3" href="#s6-3">5.3 两条引入路径与判据</a>
+      <a class="t3" href="#s6-4">5.4 尿素用量与氨氮预算表</a>
+      <a class="t2" href="#s7">6 评价体系与测试项目</a>
+      <a class="t3" href="#s7-1">6.1 三项指标的定义</a>
+      <a class="t3" href="#s7-2">6.2 流变测试协议（学弟 A 主责）</a>
+      <a class="t3" href="#s7-3">6.3 凝结测试协议（学弟 B 主责）</a>
+      <a class="t3" href="#s7-4">6.4 强度与变形</a>
+      <a class="t3" href="#s7-5">6.5 其他必测项目</a>
+      <a class="t3" href="#s7-6">6.6 指标汇总与责任人</a>
+      <a class="t2" href="#s8">7 时间窗口设计</a>
+      <a class="t3" href="#s8-1">7.1 为什么反应时间必须当变量</a>
+      <a class="t3" href="#s8-2">7.2 时刻表</a>
+      <a class="t3" href="#s8-3">7.3 一盘料浆双线并行的取样协议</a>
+      <a class="t3" href="#s8-4">7.4 剪切历史与环境控制</a>
+      <a class="t2" href="#s9">8 对照组与试验分组</a>
+      <a class="t3" href="#s9-1">8.1 六组基本对照</a>
+      <a class="t3" href="#s9-2">8.2 氨氮专项</a>
+      <a class="t2" href="#s10">9 分阶段实施与人员分工</a>
+      <a class="t3" href="#s10-1">9.1 五个阶段与门禁</a>
+      <a class="t3" href="#s10-2">9.2 两个学弟的任务包</a>
+      <a class="t3" href="#s10-3">9.3 主要仪器与耗材</a>
+      <a class="t2" href="#s11">10 他人工作的梳理</a>
+      <a class="t3" href="#s11-1">10.1 酶的作用机理</a>
+      <a class="t3" href="#s11-2">10.2 活性的表征与阈值</a>
+      <a class="t3" href="#s11-3">10.3 实际产效的来源</a>
+      <a class="t3" href="#s11-4">10.4 与充填场景的差距</a>
+      <a class="t2" href="#s12">11 风险与预案</a>
+      <a class="t2" href="#s13">12 记录与数据规范</a>
+      <a class="t2" href="#s14">参考文献</a>
+      <a class="t2" href="#s15">需要核实与补做的清单</a>
+</nav>
+<main data-pagefind-body>
+<header class="hero">
+  <div class="kicker">LAB · 为什么这么做</div>
+  <h1>复现方案与依据</h1>
+  <p>复现裴嘉龙的豆酶矿化，把产出从加固与钝化改成能不能当充填料。标准依据、配比理由、风险预案都在这份里。</p>
+  <div class="stats">
+    <div><b>3</b>条路线</div>
+    <div><b>6</b>组对照</div>
+    <div><b>32</b>张表</div>
+    <div><b>3</b>张图</div>
+  </div>
+</header>
+
+<div class="prog">
+  <span>勾选进度</span>
+  <span class="bar"><i id="pbar"></i></span>
+  <b id="pnum">0 / 0</b>
+  <button id="prst" type="button">清空</button>
+</div>
+
+<section id="sec-intro">
+<p>版本 v1.0　编制：白玖　日期：2026-10-28</p>
+<p>本文的任务是复现裴嘉龙（2025）基于黄豆脲酶的铅锌尾矿矿化工作，但把产出从&quot;加固与钝化&quot;改成&quot;能不能当充填料&quot;，评价口径按充填场的语言重写，聚焦流变、凝结、输送三项指标。同时把胶凝体系从单一酶促体系改为矿渣基复合胶凝先行、酶与生物处理后叠的串行路线，最后查离子析出与二次污染。</p>
+<p>本文回答&quot;为什么这么做&quot;。要看&quot;具体怎么做&quot;，看同目录的《实验步骤清单-v1.0.md》，那里按周排好了每一步，动手项与动脑项分开标，每个阶段开头有仪器清单。一周内要出结果交组会，看《短期试水方案-组会用.md》，那是最小可跑版本。</p>
+<p>读者是两个学弟：一人负责流变，一人负责凝结。两人的数据要能互相咬合，所以第 7 节的取样协议是全篇最不能改的部分。</p>
+<hr>
+</section>
+<section id="sec-s1">
+<h2 id="s1">0 一页速览</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>一句话回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>复现什么</td>
+<td>豆酶提取、胶结液配比、砂柱/试件制作、无侧限强度、碳酸钙酸洗、干湿与酸雨循环这几套动作，参数直接照搬</td>
+</tr>
+<tr>
+<td>改什么</td>
+<td>注浆改成拌和浇注；评价从 UCS 单指标改成充填料浆性能加充填体强度；单一酶体系改成矿渣-磷石膏复合胶凝</td>
+</tr>
+<tr>
+<td>谁做什么</td>
+<td>学弟 A 主流变（屈服应力、塑性粘度、触变、时间演化），学弟 B 主凝结（初终凝、可泵送窗口、水化温升）；两人共用同一盘料浆</td>
+</tr>
+<tr>
+<td>先做什么</td>
+<td>先证化学体系能不能重复、能不能流、能不能凝；这三件不过关，酶不用上场</td>
+</tr>
+<tr>
+<td>后做什么</td>
+<td>化学体系定型后才引酶，先过三条抑制线（重金属、碱性 pH、磷石膏的磷与氟），再选同拌或后浸渗</td>
+</tr>
+<tr>
+<td>最后做什么</td>
+<td>离子析出全谱加氨氮专项，对国标判超标，给二次污染风险结论</td>
+</tr>
+<tr>
+<td>硬判据</td>
+<td>重复性 CV：强度 ≤15%、屈服应力 ≤10%、初凝 ≤10%；28 d 单轴抗压 ≥1.0 MPa；浸出重金属低于 GB 5085.3 限值；氨氮必须单独交代，按现有尿素用量必然超标</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>三句话概括这版方案与前人工作的差别：裴嘉龙证明了豆酶能把铅锌尾矿的重金属浸出压下去；我们把问题换成&quot;这批料能不能泵、能不能在采场里凝、凝完漏不漏氨&quot;；所以测量对象从固结体扩展到料浆本身，而料浆是有寿命的，反应时间必须当成变量排进设计里。</p>
+<hr>
+</section>
+<section id="sec-s2">
+<h2 id="s2">1 复现对象与必须偏离的地方</h2>
+<h3 id="s2-1">1.1 裴嘉龙的四段证据链</h3>
+<p>原文的证据链很整齐，每一段解决一个层级的可行性问题[1]，其期刊版把三、四两章的结果压缩成一篇[31]：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>段</th>
+<th>内容</th>
+<th>关键参数</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第二章</td>
+<td>豆酶对 Pb、Zn 的耐受性与污染液矿化</td>
+<td>Pb 0–7 mmol/L、Zn 0–2.1 mmol/L；底物三档 A/B/C</td>
+<td>Pb 抑制有时效（3 h 后趋稳），Zn 抑制即时；含尿素加钙源时去除率 &gt;99%</td>
+</tr>
+<tr>
+<td>第三章</td>
+<td>尾矿砂柱矿化</td>
+<td>内径 50 mm、高 130 mm 亚克力管，试样 φ50×100 mm；酶胶比 75:25、75:25、50:50；胶结液 2、4、2 mol/L；矿化 1–5 次</td>
+<td>原工况最高 339.80 kPa，浸出降约 70%；降浊后 736.73 kPa，浸出降 &gt;90%</td>
+</tr>
+<tr>
+<td>第三章 3.5</td>
+<td>堵塞归因与降浊验证</td>
+<td>原豆酶液浊度 200–300 NTU；十八水合硫酸铝提取后 60–80 NTU；酶胶比 1:1、胶结液 0.5 mol/L</td>
+<td>降浊后顶部/中部/底部碳酸钙 5.87%、5.72%、5.67%，分布均匀化</td>
+</tr>
+<tr>
+<td>第四章</td>
+<td>稳定性</td>
+<td>干湿循环 20 次（45℃ 烘干、浸泡 12 h、50℃/60% RH 干燥 12 h）；酸雨 pH 3.5、4.5、5.6，硫酸:硝酸 = 3:1，喷淋 7 次共 700 mL</td>
+<td>强度降 8.60% 与 8.90%；Pb、Zn 浸出仍在 GB 5085.3 限值内</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="s2-2">1.2 可以直接照搬的动作</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>照搬内容</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>豆酶提取</td>
+<td>CaSO₄·2H₂O 2.5 g/L 溶液，豆粉 100 g/L（固液比 1:10），500 r/min 搅拌 30 min，4℃ 静置 12 h，4℃、10000 r/min 离心 15 min</td>
+<td>这是课题组九篇论文的共用基线</td>
+</tr>
+<tr>
+<td>降浊提取</td>
+<td>改用 Al₂(SO₄)₃·18H₂O 2.5 g/L 作提取剂，浊度降到 60–80 NTU</td>
+<td>必须复核 pH，硫酸铝体系要求处理后 pH 高于 4.25，否则进失活区</td>
+</tr>
+<tr>
+<td>脲酶活性</td>
+<td>电导率法：1 mL 待测液加 9 mL 1.11 mol/L 尿素，25±1℃，UA = 11.1·k·X/t，单位 mmol/(L·min)</td>
+<td>与文献的 U/mL 同量纲，1 U/mL 即 1 mmol/(L·min)，可以直接对标</td>
+</tr>
+<tr>
+<td>胶结液</td>
+<td>尿素与氯化钙等摩尔配制，浓度 0.5–2.0 mol/L</td>
+<td>超过 1.75–2.0 mol/L 进失活区</td>
+</tr>
+<tr>
+<td>碳酸钙含量</td>
+<td>2.0 mol/L 盐酸酸洗至无气泡，反复水洗烘干称重，酸洗前后质量差</td>
+<td>分上中下三层取样，同时给总量与分布</td>
+</tr>
+<tr>
+<td>单轴抗压</td>
+<td>加载速率 1.0 mm/min，取峰值</td>
+<td>充填标准要求加载至破坏不少于 2 min，两者要统一，见 6.4</td>
+</tr>
+<tr>
+<td>耐久性</td>
+<td>干湿循环 20 次、酸雨 pH 梯度 3.5/4.5/5.6 喷淋 7 次</td>
+<td>参数按福建气候设定，可直接沿用</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="s2-3">1.3 三处必须偏离</h3>
+<p>第一处，注浆改拌和。裴嘉龙的试样是 φ50×100 mm 砂柱，靠重力注浆逐次渗透。充填体是大体积一次成型的拌合物，工艺从&quot;渗&quot;变成&quot;拌&quot;，均匀性的表现形式也从沿高度分层变成拌和是否均匀、静置是否泌水分层。所以取样判据要改：不是上中下三层，而是沿试模高度与径向双向，加泌水率与沉缩比。</p>
+<p>这条偏离不留余地。尾矿 d10 只有 0.172 mm，远低于 PEICP 适用的 0.425 mm 门槛，纯注浆在充填场景里本来就走不通[1][33]。均匀性这条线课题组已经做到第四代，从细菌分布做到注浆模式，结论都是&quot;送不匀就白做&quot;[34]。</p>
+<p>第二处，评价口径换掉。九篇论文全部按加固与修复口径评价：无侧限强度、渗透系数、碳酸钙含量与分布、浸出浓度、崩解率。充填场的语言是坍落度或扩展度、泌水率、凝结时间、沉缩比、屈服应力与粘度、龄期强度。同一批材料换一套指标，结论可以横向对标而方法不必重做。</p>
+<p>第三处，胶凝体系复合化。单一 EICP 体系的碳酸钙产量受酶活上限约束，五次矿化才做到 5.90% 碳酸钙、736.73 kPa[1]，而充填体一次成型没有五次循环的机会。所以先上矿渣基胶凝把骨架撑起来，酶只做界面改性与重金属钝化。这个顺序还有个附带好处：氨氮的来源被稀释，因为尿素用量可以压下来。</p>
+<hr>
+</section>
+<section id="sec-s3">
+<h2 id="s3">2 研究背景与标准依据</h2>
+<h3 id="s3-1">2.1 尾矿处置的三条出路与充填的位置</h3>
+<p>尾矿出选厂之后一般有三条去向：进尾矿库堆存、分级后作建筑砂石骨料、全尾砂胶结充填采空区。堆存占用土地且长期带浸出风险，骨料路线受粒形与级配限制，充填是唯一能同时消纳大宗固废并置换矿柱的路线。全国尾矿综合利用率长期偏低，充填是主渠道，这也是这个题目在工程上站得住的根本原因。</p>
+<p>从研究角度看，充填路线把三个原本分开的问题捆在一起：料浆的流变决定能不能泵到采场，凝结时间决定充填循环能不能排开，固结体的强度与浸出决定采场安全与长期环境风险。三者互相牵制——加水让料浆好泵，强度就掉；多加胶材提强度，屈服应力上去泵不动；多加尿素提矿化率，氨氮就超标。</p>
+<h3 id="s3-2">2.2 强度要求</h3>
+<p>充填体强度没有全国统一的单一数值，工程上按采矿方法、暴露面条件与服役时间取值，方法与试模在 GB/T 51450-2022 中有明确规定[2]：单轴抗压强度用 φ75 mm×150 mm 圆柱体试模，每组不少于 3 个试件，养护 20±2℃、相对湿度大于 90%，龄期取 3 d、7 d、28 d（重要工程加 60 d、90 d）；结果取三个试件的算术平均值，最大值或最小值与中间值相差超过 15% 时取中间值，两端都超过则整组作废。</p>
+<p>工程经验值的量级可以这样把握：一般金属矿山充填体 28 d 单轴抗压强度 1–3 MPa，矿柱周边与承重假底 3–5 MPa；一步采与二步采的分级取值有文献给出 2.50 MPa 与 1.0 MPa、固化时间 28 d 的算例[15]。</p>
+<p>本课题的指标按最低档设，理由是先证可行性再谈提高：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>目标值</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 d 单轴抗压</td>
+<td>≥0.4 MPa</td>
+<td>GB/T 51450 龄期体系[2]</td>
+</tr>
+<tr>
+<td>28 d 单轴抗压</td>
+<td>≥1.0 MPa</td>
+<td>二步采充填量级[15]，与选题框架目标一致</td>
+</tr>
+<tr>
+<td>28 d 强度相对纯矿渣组</td>
+<td>不低于（允许持平）</td>
+<td>引酶不能以牺牲强度为代价</td>
+</tr>
+<tr>
+<td>干湿 10 次后强度保留率</td>
+<td>≥85%</td>
+<td>裴嘉龙 20 次降 8.60%[1]，10 次应更宽裕</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>注意这里的口径转换。裴嘉龙的 736.73 kPa 是 φ50×100 mm 砂柱、五次注浆、无胶凝材料的结果；我们的 1.0 MPa 是 φ75×150 mm、含矿渣胶凝、一次成型、28 d 龄期的结果。两者不可直接比大小，只能在&quot;同土类同工艺&quot;内比。写论文时必须交代这个差别，否则评审一句话就能问倒。</p>
+<h3 id="s3-3">2.3 有害物质限值与对应标准</h3>
+<p>这一块最容易写错，所以按&quot;测什么、怎么浸、跟谁比&quot;三列对齐。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>检测项</th>
+<th>制样或测定方法</th>
+<th>判定标准与限值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>浸出毒性（Pb、Zn、Cd、As、Cr、Cr⁶⁺、Cu、Ni、Hg）</td>
+<td>HJ 557-2010 水平振荡法，固液比 1:10，振荡 8 h[10]；或 HJ/T 299-2007 硫酸硝酸法（pH 3.20±0.05）[11]</td>
+<td>GB 5085.3-2007：Pb 5、Zn 100、Cd 1、As 5、总 Cr 15、Cr⁶⁺ 5、Cu 100、Ni 5、Hg 0.1，单位 mg/L[3]</td>
+</tr>
+<tr>
+<td>固废属性归类</td>
+<td>同上，取浸出液</td>
+<td>GB 18599-2020：浸出液任一项超过 GB 5085.3 限值即属Ⅱ类，须进Ⅱ类场[4]</td>
+</tr>
+<tr>
+<td>地下水影响</td>
+<td>浸出液或现场孔隙水</td>
+<td>GB/T 14848-2017 Ⅲ类：Pb 0.01、Zn 1.0、Cd 0.005、As 0.01、氨氮（以 N 计）0.50，mg/L[5]</td>
+</tr>
+<tr>
+<td>地表水影响</td>
+<td>浸出液或上清液</td>
+<td>GB 3838-2002 Ⅲ类：Pb 0.05、Zn 1.0、Cd 0.005、As 0.05；氨氮 1.0，mg/L[6]</td>
+</tr>
+<tr>
+<td>外排口</td>
+<td>上清液</td>
+<td>GB 8978-1996 一级：总 Pb 1.0、总 Zn 2.0、总 Cd 0.1、氨氮 15，mg/L[7]</td>
+</tr>
+<tr>
+<td>氨氮测定</td>
+<td>纳氏试剂分光光度法</td>
+<td>HJ 535-2009[12]</td>
+</tr>
+<tr>
+<td>场地土壤（备查）</td>
+<td>现场取样</td>
+<td>GB 36600-2018 建设用地筛选值、GB 15618-2018 农用地筛选值</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>判定顺序要固定下来，不要一会儿比地下水一会儿比危废：先按 GB 5085.3 判是不是危废，再按 GB 18599 判进哪类场，最后按 GB/T 14848 与 GB 3838 判对周边水体的影响，外排口另按 GB 8978。四级口径不能混用，这也是答辩最容易被追问的地方。</p>
+<h3 id="s3-4">2.4 氨氮这条容易被忽略的线</h3>
+<p>陈奕伟在展望里点名了尿素水解产铵的环境风险，至今没有人系统做过[16]。这件事在充填场景里比在砂柱里严重得多，因为充填体的液体全部留在采场里，不像砂柱会排出去。</p>
+<p>先把账算清楚。设料浆浓度 72%，即每 1 kg 干料配水 0.389 kg。若拌和水全部换成尿素 0.5 mol/L 的处理液，尿素完全水解生成等量的铵根，以氮计为 0.5 mol/L × 14 g/mol = 7.0 g/L。按 HJ 557 固液比 1:10 浸出（100 g 试样加 1 L 水），理论浸出液氨氮浓度约 272 mg/L，是 GB/T 14848 Ⅲ类限值 0.50 mg/L 的 544 倍。</p>
+<p>即使只按 30% 处理液替代、水解率 20% 计，仍有约 16 mg/L，超 32 倍。所以结论要先摆明：按裴嘉龙那套尿素用量直接搬到充填体里，氨氮必然严重超标，这不是&quot;可能&quot;，是算出来的必然。</p>
+<p>由此得到三条设计约束，后面第 5 节会用到：</p>
+<p>其一，尿素浓度必须压到 0.1 mol/L 量级以下，且处理液替代拌和水的比例不超过 20%，除非有后处理。</p>
+<p>其二，必须做后处理路线的可行性试验：成型后淋洗（每 kg 试样 2 L 水淋洗三次）、或碱性条件下吹脱、或加镁盐生成磷酸铵镁沉淀，三者选一测去除率。</p>
+<p>其三，氨氮要作为独立指标出现在每一组对照里，不能只测矿化组。矿渣+水组也要测，因为矿渣本身含微量氨与硫化物，基线必须有。</p>
+<p>上面的估算是上界，实际会因水解不完全、氨挥发、黏土吸附、钙矾石层间固定而降低。但正因为不确定，才必须实测。方案里把它写成&quot;先算后测&quot;，不是&quot;先测再说&quot;。</p>
+<h3 id="s3-5">2.5 工艺路线</h3>
+<p>三条路线都要在方案里留位置，主线走第一条。</p>
+<p><figure class="fig wide"><div class="figwrap"><div class="figinner"><svg id="mm1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" viewBox="0 0 1029.3046875 438" role="graphics-document document" aria-roledescription="flowchart-v2" width="1029" height="438"><style>#mm1{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:15px;fill:#1a2129;}#mm1 .error-icon{fill:#fffbf0;}#mm1 .error-text{fill:#00040f;stroke:#00040f;}#mm1 .edge-thickness-normal{stroke-width:1px;}#mm1 .edge-thickness-thick{stroke-width:3.5px;}#mm1 .edge-pattern-solid{stroke-dasharray:0;}#mm1 .edge-thickness-invisible{stroke-width:0;fill:none;}#mm1 .edge-pattern-dashed{stroke-dasharray:3;}#mm1 .edge-pattern-dotted{stroke-dasharray:2;}#mm1 .marker{fill:#8fa3b5;stroke:#8fa3b5;}#mm1 .marker.cross{stroke:#8fa3b5;}#mm1 svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:15px;}#mm1 p{margin:0;}#mm1 .label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;color:#1a2129;}#mm1 .cluster-label text{fill:#00040f;}#mm1 .cluster-label span{color:#00040f;}#mm1 .cluster-label span p{background-color:transparent;}#mm1 .label text,#mm1 span{fill:#1a2129;color:#1a2129;}#mm1 .node rect,#mm1 .node circle,#mm1 .node ellipse,#mm1 .node polygon,#mm1 .node path{fill:#eef2f5;stroke:#b9c6d3;stroke-width:1px;}#mm1 .rough-node .label text,#mm1 .node .label text,#mm1 .image-shape .label,#mm1 .icon-shape .label{text-anchor:middle;}#mm1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mm1 .rough-node .label,#mm1 .node .label,#mm1 .image-shape .label,#mm1 .icon-shape .label{text-align:center;}#mm1 .node.clickable{cursor:pointer;}#mm1 .root .anchor path{fill:#8fa3b5!important;stroke-width:0;stroke:#8fa3b5;}#mm1 .arrowheadPath{fill:#0b0b0b;}#mm1 .edgePath .path{stroke:#8fa3b5;stroke-width:2.0px;}#mm1 .flowchart-link{stroke:#8fa3b5;fill:none;}#mm1 .edgeLabel{background-color:#ffffff;text-align:center;}#mm1 .edgeLabel p{background-color:#ffffff;}#mm1 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mm1 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mm1 .cluster rect{fill:#fbfcfd;stroke:#e3e8ee;stroke-width:1px;}#mm1 .cluster text{fill:#00040f;}#mm1 .cluster span{color:#00040f;}#mm1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:12px;background:#fffbf0;border:1px solid #ecd9a8;border-radius:2px;pointer-events:none;z-index:100;}#mm1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#1a2129;}#mm1 rect.text{fill:none;stroke-width:0;}#mm1 .icon-shape,#mm1 .image-shape{background-color:#ffffff;text-align:center;}#mm1 .icon-shape p,#mm1 .image-shape p{background-color:#ffffff;padding:2px;}#mm1 .icon-shape rect,#mm1 .image-shape rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mm1 :root{--mermaid-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;}</style><g><marker id="mm1_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mm1_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mm1_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mm1_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mm1_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mm1_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"><g class="cluster " id="CUI" data-look="classic"><rect style="" x="8" y="8" width="494.8203125" height="422"></rect><g class="cluster-label " transform="translate(180.41015625, 8)"><foreignObject width="150" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>崔明娟组（副研究员）</p></span></div></foreignObject></g></g><g class="cluster " id="LAI" data-look="classic"><rect style="" x="522.8203125" y="151" width="498.484375" height="279"></rect><g class="cluster-label " transform="translate(712.0625, 151)"><foreignObject width="120" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>赖汉江组（教授）</p></span></div></foreignObject></g></g></g><g class="edgePaths"><path d="M139.242,99L139.242,103.333C139.242,107.667,139.242,116.333,139.242,125C139.242,133.667,139.242,142.333,139.242,152.208C139.242,162.083,139.242,173.167,139.242,178.708L139.242,184.25" id="L_C24_C25a_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#mm1_flowchart-v2-pointEnd)"></path><path d="M134.728,253.25L133.606,261.333C132.483,269.417,130.238,285.583,129.115,299.208C127.992,312.833,127.992,323.917,127.992,329.458L127.992,335" id="L_C25a_C26a_1" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#mm1_flowchart-v2-pointEnd)"></path><path d="M184.525,253.25L195.788,261.333C207.051,269.417,229.576,285.583,250.395,299.526C271.213,313.47,290.324,325.189,299.88,331.049L309.436,336.909" id="L_C25a_C26b_2" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#mm1_flowchart-v2-pointEnd)"></path><path d="M376.211,253.25L376.211,261.333C376.211,269.417,376.211,285.583,375.386,299.216C374.561,312.848,372.912,323.946,372.087,329.495L371.262,335.043" id="L_C25b_C26b_3" class=" edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#mm1_flowchart-v2-pointEnd)"></path><path d="M905.063,253.25L905.063,261.333C905.063,269.417,905.063,285.583,905.063,299.208C905.063,312.833,905.063,323.917,905.063,329.458L905.063,335" id="L_L24_L26_4" class=" edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#mm1_flowchart-v2-pointEnd)"></path><path d="M665.82,264.5L665.82,270.708C665.82,276.917,665.82,289.333,591.134,305.228C516.447,321.122,367.074,340.494,292.388,350.18L217.701,359.866" id="L_L25b_C26a_5" class=" edge-thickness-normal edge-pattern-dotted edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#mm1_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(905.0625, 301.75)"><g class="label" transform="translate(-45, -11.25)"><foreignObject width="90" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>粒径门槛思路</p></span></div></foreignObject></g></g><g class="edgeLabel" transform="translate(665.8203125, 301.75)"><g class="label" transform="translate(-52.5, -11.25)"><foreignObject width="105" height="22.5"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "><p>提取与注浆工艺</p></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default  " id="flowchart-L24-0" transform="translate(905.0625, 220.75)"><rect class="basic label-container" style="" x="-93.2421875" y="-32.5" width="186.484375" height="65"></rect><g class="label" style="" transform="translate(-73.2421875, -22.5)"><rect></rect><foreignObject width="146.484375" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>刘润明 · 2024<br>粒径效应 · 三媒介对比</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-L25a-1" transform="translate(671.64453125, 371.5)"><rect class="basic label-container" style="" x="-74.359375" y="-32.5" width="148.71875" height="65"></rect><g class="label" style="" transform="translate(-54.359375, -22.5)"><rect></rect><foreignObject width="108.71875" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>裴嘉龙 · 2025<br>SEICP · 铅锌尾矿</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-L25b-2" transform="translate(665.8203125, 220.75)"><rect class="basic label-container" style="" x="-120" y="-43.75" width="240" height="87.5"></rect><g class="label" style="" transform="translate(-100, -33.75)"><rect></rect><foreignObject width="200" height="67.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel "><p>陈奕伟 · 2025<br>脲酶提取 · 菌液浓缩 · 低 pH 注浆</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-L26-3" transform="translate(905.0625, 371.5)"><rect class="basic label-container" style="" x="-81.59375" y="-32.5" width="163.1875" height="65"></rect><g class="label" style="" transform="translate(-61.59375, -22.5)"><rect></rect><foreignObject width="123.1875" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>丁兴之 · 2026<br>残积土 PSB 法改性</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-C24-4" transform="translate(139.2421875, 66.5)"><rect class="basic label-container" style="" x="-84.2265625" y="-32.5" width="168.453125" height="65"></rect><g class="label" style="" transform="translate(-64.2265625, -22.5)"><rect></rect><foreignObject width="128.453125" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>胡箫 · 2024<br>海水 BEICP · 钙质砂</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-C25a-5" transform="translate(139.2421875, 220.75)"><rect class="basic label-container" style="" x="-108.2421875" y="-32.5" width="216.484375" height="65"></rect><g class="label" style="" transform="translate(-88.2421875, -22.5)"><rect></rect><foreignObject width="176.484375" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>周佳妮 · 2025<br>海水大豆脲酶 · 岸坡抗侵蚀</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-C25b-6" transform="translate(376.2109375, 220.75)"><rect class="basic label-container" style="" x="-93.2421875" y="-32.5" width="186.484375" height="65"></rect><g class="label" style="" transform="translate(-73.2421875, -22.5)"><rect></rect><foreignObject width="146.484375" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>徐竹芳 · 2025<br>矿化均匀性 · 灌浆参数</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-C26a-7" transform="translate(127.9921875, 371.5)"><rect class="basic label-container" style="" x="-85.7421875" y="-32.5" width="171.484375" height="65"></rect><g class="label" style="" transform="translate(-65.7421875, -22.5)"><rect></rect><foreignObject width="131.484375" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>杨刚 · 2026<br>植物酶筛选 · 刀豆酶</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-C26b-8" transform="translate(365.84375, 371.5)"><rect class="basic label-container" style="" x="-113.9765625" y="-32.5" width="227.953125" height="65"></rect><g class="label" style="" transform="translate(-93.9765625, -22.5)"><rect></rect><foreignObject width="187.953125" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>沈佳杰 · 2026<br>海水豆酶 · 酸调节 · 三维扩散</p></span></div></foreignObject></g></g></g></g></g></svg></div></div><figcaption><b>图 1　三条工艺路线</b>　主线走路线一：全尾砂不分级，直接拌成膏体泵送。路线二与路线三只在粒径或强度不达标时启用。</figcaption><div class="fig-hint">图较宽，手机上可左右滑动查看</div></figure></p>
+<p>路线一是主线：全尾砂不分级，直接加胶凝材料拌成膏体，浓度 68%–76%，靠泵送。理由是尾矿细，分级产率低，且膏体不用在采场脱水。</p>
+<p>路线二是对照：分级后粗砂做水力充填，标准要求渗透系数宜大于 8 cm/h[2]。我们要实测本尾矿分级后的渗透系数，达不达标才有结论。</p>
+<p>路线三是退路：化学胶凝先把骨架做起来，7 d 后把充填体泡进或喷淋处理液做二次矿化。这条路把&quot;碱性抑制脲酶&quot;的问题绕开了，代价是多一道工序。</p>
+<hr>
+</section>
+<section id="sec-s4">
+<h2 id="s4">3 不同尾矿的适用性</h2>
+<h3 id="s4-1">3.1 决定适用性的六个材料参数</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>为什么关键</th>
+<th>本方案怎么测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>d10 与 −74 μm 含量</td>
+<td>决定可拌和性与需水量；细粒多则比表面积大、屈服应力高</td>
+<td>筛分加激光粒度，按 GB/T 51450 第 3.4.3 条[2]</td>
+</tr>
+<tr>
+<td>泥化与黏土矿物</td>
+<td>蒙脱石吸水膨胀，泌水低但强度低，且吸附铵根</td>
+<td>亚甲蓝值或 X 射线衍射定量</td>
+</tr>
+<tr>
+<td>硫化物含量</td>
+<td>黄铁矿氧化产酸，长期抵消胶凝体的碱性，是耐久性杀手</td>
+<td>硫形态分析，测净产酸势（酸碱计数法）</td>
+</tr>
+<tr>
+<td>碳酸盐含量</td>
+<td>方解石型尾矿自带缓冲，酸中和能力强</td>
+<td>盐酸溶解法测碳酸钙当量</td>
+</tr>
+<tr>
+<td>重金属本底与可交换态比例</td>
+<td>直接决定脲酶受抑程度；Zn 即时抑制、Pb 三小时趋稳、Cu 可使脲酶完全失活[1][20]</td>
+<td>全量消解加五步形态提取，ICP 测定</td>
+</tr>
+<tr>
+<td>可溶盐（Cl⁻、SO₄²⁻、F⁻、可溶磷）</td>
+<td>影响酶活、凝结与离子析出；磷石膏的磷与氟是本方案最大未知</td>
+<td>水浸提后离子色谱或分光光度法</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="s4-2">3.2 尾矿类型矩阵</h3>
+<p>下表是判断框架，不是实测结论。所有&quot;适用&quot;都要用手上的样重测一遍才能写进论文。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>尾矿类型</th>
+<th>主要特征</th>
+<th>对拌和充填的倾向</th>
+<th>对酶矿化的倾向</th>
+<th>主要风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>铅锌尾矿</td>
+<td>细粒、常伴方解石、Pb 与 Zn 双高</td>
+<td>适合膏体，需减水</td>
+<td>中等，Zn 即时抑制明显</td>
+<td>氨氮、Zn 抑制</td>
+</tr>
+<tr>
+<td>铜尾矿</td>
+<td>含黄铁矿、酸性潜力高</td>
+<td>适合，但需碱性与抗酸设计</td>
+<td>差，Cu 可使脲酶基本失活[20]</td>
+<td>酸性矿山排水</td>
+</tr>
+<tr>
+<td>金尾矿</td>
+<td>磨矿细度高、常含氰化物残留</td>
+<td>需絮凝与高浓度</td>
+<td>差，残留药剂抑制</td>
+<td>氰化物与氨氮叠加</td>
+</tr>
+<tr>
+<td>铁尾矿</td>
+<td>粗粒、石英为主、惰性</td>
+<td>适合，但胶结弱、需更多胶材</td>
+<td>较好，抑制轻</td>
+<td>易离析泌水</td>
+</tr>
+<tr>
+<td>磷尾矿</td>
+<td>极细、含磷与氟</td>
+<td>需高浓度、易泌水</td>
+<td>差，磷氟抑制未知但风险高</td>
+<td>氟析出、磷抑制</td>
+</tr>
+<tr>
+<td>钨锡尾矿</td>
+<td>密度大、粒形不规则</td>
+<td>适合，但沉降快、易离析</td>
+<td>中等</td>
+<td>管道磨损、离析</td>
+</tr>
+<tr>
+<td>石墨或萤石尾矿</td>
+<td>片状或含氟，可浮性残药</td>
+<td>需专门设计</td>
+<td>差</td>
+<td>氟与残药</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>选择顺序上，本课题以铅锌尾矿为主料（有裴嘉龙的完整基线可比），另配一到两种作对照。选铜尾矿还是铁尾矿要看手上有哪些样——铜尾矿能顺带验证&quot;脲酶被铜完全抑制&quot;这个已知结论，学理价值高；铁尾矿能验证&quot;惰性粗粒尾矿的胶结强度上限&quot;，工程价值高。两者只能选一个先做，不要同时铺开。</p>
+<h3 id="s4-3">3.3 判据与预处理</h3>
+<p>进场先做一次&quot;准入判定&quot;，三项都过才进配比试验：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>判定项</th>
+<th>通过条件</th>
+<th>不通过怎么办</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>粒径</td>
+<td>d10 ≥ 0.075 mm 或 −20 μm 含量 ≤ 30%</td>
+<td>分级，粗粒充填、细粒另行固化</td>
+</tr>
+<tr>
+<td>硫化物</td>
+<td>净产酸势为负（不产酸）或碳酸盐中和潜力大于 2 倍产酸潜力</td>
+<td>提高胶材碱性、掺石灰，或改做表层封盖</td>
+</tr>
+<tr>
+<td>可溶盐</td>
+<td>Cl⁻ ≤ 5000 mg/L、F⁻ ≤ 50 mg/L、可溶磷 ≤ 100 mg/L（水浸提液）</td>
+<td>水洗预处理后再测，或换矿种</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>三条阈值里前两条有工程共识，第三条是我按脲酶耐受性留的保守边界，须在阶段 2 用耐受试验校核，不能当成定论。</p>
+<hr>
+</section>
+<section id="sec-s5">
+<h2 id="s5">4 第一阶段：胶凝体系确定</h2>
+<h3 id="s5-1">4.1 材料与配比变量</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>材料</th>
+<th>规格</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>尾矿</td>
+<td>现场取样，气干、过 2 mm 筛、混匀分装</td>
+<td>集料</td>
+</tr>
+<tr>
+<td>矿渣粉</td>
+<td>S95 级粒化高炉矿渣粉</td>
+<td>主胶凝组分，潜在水硬性</td>
+</tr>
+<tr>
+<td>磷石膏</td>
+<td>原状或改性，测可溶磷与氟</td>
+<td>硫酸盐激发，生成钙矾石，消纳固废</td>
+</tr>
+<tr>
+<td>石灰或水泥</td>
+<td>生石灰或 P·O 42.5</td>
+<td>碱性激发</td>
+</tr>
+<tr>
+<td>水</td>
+<td>自来水</td>
+<td>拌和</td>
+</tr>
+<tr>
+<td>减水剂</td>
+<td>聚羧酸系，掺量按胶材 0.5%–1.5% 试配</td>
+<td>降屈服应力，保泵送</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>基准配比以质量份计（干基）：尾矿 100、矿渣 12、磷石膏 4、石灰 2，浓度 72%。折算胶材总量约 15%、胶砂比约 1:6.25，落在常规充填配比范围。</p>
+<h3 id="s5-2">4.2 为什么矿渣为主、磷石膏为辅</h3>
+<p>矿渣提供的是 C–A–S–H 类水化产物，强度来源稳定，缺点是早期慢；磷石膏提供 SO₄²⁻，与铝相生成钙矾石，能补早期强度并消耗石膏类固废。两者复配在充填里是成熟路线。</p>
+<p>但是，毋庸讳言，磷石膏有两个坑。一是可溶磷与氟对脲酶有抑制作用，属未知区；二是磷石膏中的可溶磷会延缓水泥类胶凝材料凝结。前者影响第二阶段，后者影响第一阶段的凝结时间测试，所以凝结试验必须把&quot;掺与不掺磷石膏&quot;作为一对固定对照，不能只在掺磷石膏的体系里测。</p>
+<h3 id="s5-3">4.3 激发方式与 pH 账</h3>
+<p>碱性激发有四种选择，pH 与成本差别很大，必须先算账再选：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>激发方式</th>
+<th>体系 pH 量级</th>
+<th>对脲酶的影响</th>
+<th>取舍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>石灰 2%–4%</td>
+<td>12.0–12.5</td>
+<td>强抑制</td>
+<td>便宜，但第二阶段基本没法同拌引酶</td>
+</tr>
+<tr>
+<td>水泥 5%</td>
+<td>12.5–13.0</td>
+<td>强抑制</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>石灰加石膏</td>
+<td>11.5–12.0</td>
+<td>中等抑制</td>
+<td>折中</td>
+</tr>
+<tr>
+<td>NaOH 0.5%–1%</td>
+<td>13 以上</td>
+<td>极强抑制</td>
+<td>只在前浸渗路线里考虑</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>这里有个绕不开的矛盾：矿渣要被激发就得高 pH，脲酶在高 pH 下就失活。大豆脲酶最适 pH 在 7 附近，矿化反应自身会把 pH 抬到 9 左右，超过 10 就开始掉活性。所以&quot;化学胶凝与酶同盘拌和&quot;这条路，先天就是逆着走的。</p>
+<p>这不是劝退，而是把选择摆明：要么压低激发剂用量、接受早期强度慢（pH 控制在 10.5 以内），要么走成型后浸渗。方案第 5.3 节给出判据，让数据来决定，而不是提前拍。</p>
+<h3 id="s5-4">4.4 配比试验矩阵</h3>
+<p>按单变量原则分三轮，每轮只动一个变量，每轮做完停一次看结果。</p>
+<p>第一轮定矿渣与磷石膏比例，固定胶材总量 15%、浓度 72%、石灰 2%：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>矿渣:磷石膏</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>4:1</td>
+<td>主推</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>3:1</td>
+<td>主推</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>2:1</td>
+<td>看磷石膏增益上限</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>1:0（纯矿渣）</td>
+<td>基准，也是第 8 节的 G1 组</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>第二轮定胶材总量，取第一轮最优比例，扫 12%、15%、18%。</p>
+<p>第三轮定浓度，扫 68%、72%、76%，同时测屈服应力与泌水率——这两项对浓度最敏感，是流变与输送的关键。</p>
+<p>每轮每组做 3 个试件测 7 d 与 28 d 强度，另做 1 组测流变与凝结。不要一开始就上正交表，四个因素一次动，出了问题归因不了。</p>
+<h3 id="s5-5">4.5 重复性验证</h3>
+<p>用户要求优先验证重复性，这一条放在配比试验之前做，是整条链的门禁。</p>
+<p>做法：取基准配比，独立拌和 5 盘（不是一盘分 5 份，必须是 5 次独立称料、独立搅拌），每盘 3 个试件，测 7 d 单轴抗压；同时每盘测一次屈服应力与初凝时间。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>判据</th>
+<th>超标先查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 d 单轴抗压盘间变异系数</td>
+<td>≤15%</td>
+<td>尾砂含水率是否每盘实测、称量偏差是否在 ±0.2%、搅拌是否满 180 s</td>
+</tr>
+<tr>
+<td>屈服应力盘间变异系数</td>
+<td>≤10%</td>
+<td>装样手法、料浆温度、静置时长</td>
+</tr>
+<tr>
+<td>初凝时间盘间变异系数</td>
+<td>≤10%</td>
+<td>室温波动、贯入间隔、试模是否漏浆</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>15% 这个数不是随手定的，GB/T 51450 允许同组三个试件与中间值相差 15%，说明工程上把 15% 当作单组试验的可接受离散度[2]。盘间变异超过它，说明工艺控制有问题，后面所有对比都失去意义。</p>
+<p>重复性不过关就不做变量扫描，这条要写死。九篇论文里没有一篇做过盘间重复性，这是我们要补的功课，也是最容易被评审问&quot;你怎么保证数据不是碰巧&quot;的地方。</p>
+<hr>
+</section>
+<section id="sec-s6">
+<h2 id="s6">5 第二阶段：酶与生物处理的引入</h2>
+<h3 id="s6-1">5.1 酶源、提取与质检</h3>
+<p>提取按 1.2 节照搬，但必须做三件事的质检，缺一件后面的数据都不可信：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>质检项</th>
+<th>方法</th>
+<th>合格线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>脲酶活性</td>
+<td>电导率法，25±1℃</td>
+<td>记录实测值，建议 ≥5 U/mL（胡箫给出的有效区间下沿[17]）</td>
+</tr>
+<tr>
+<td>浊度</td>
+<td>浊度仪</td>
+<td>≤100 NTU；原液 200–300 NTU 必须降浊后再用</td>
+</tr>
+<tr>
+<td>pH</td>
+<td>pH 计</td>
+<td>6.0–7.5；低于 4.5 已进失活区</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>每批豆酶液留 50 mL 冻存备份，标注提取日期、豆粉批号、活性。不同批次活性差异会直接体现在强度上，这一点在写结果时必须交代批次。</p>
+<h3 id="s6-2">5.2 三条抑制线的耐受试验</h3>
+<p>这是第二阶段的核心，也是本方案与裴嘉龙最大的差别：他要处理的是重金属一条线，我们要处理三条，而且三条会叠加。</p>
+<p>第一条，重金属。照搬他的梯度（Pb 0–7 mmol/L、Zn 0–2.1 mmol/L），但补两种：Cu 0–2 mmol/L（预期强抑制甚至完全失活[20]）、Cd 0–1 mmol/L。取样时刻按他的设计取 0、0.5、1、3、6、24 h，因为 Pb 的抑制有时效性，3 h 是关键拐点，采样密度必须够。</p>
+<p>第二条，碱性 pH。这是新问题。设 pH 7、8、9、10、11、12 六个梯度，25℃ 保温 2 h 后测残余活性，算活性保留率。判据：pH ≤10 时保留率 ≥60% 才谈得上同盘拌和；pH ≥11 基本可以判死这条路。</p>
+<p>第三条，磷石膏的磷与氟。设可溶磷（以 P₂O₅ 计）0、10、50、100、200、500 mg/L，F⁻ 0、10、50、100、200、500 mg/L，各做单因素，然后做磷氟复合。这条完全在未知区，只能实测定边界。</p>
+<p>三条线做完，画一张&quot;活性保留率—浓度&quot;族图，找出可用的浓度上限。这张图是后面选工艺路线的唯一依据。</p>
+<h3 id="s6-3">5.3 两条引入路径与判据</h3>
+<p><figure class="fig wide"><div class="figwrap"><div class="figinner"><svg id="mm2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" viewBox="0 0 994 103.5" role="graphics-document document" aria-roledescription="flowchart-v2" width="994" height="104"><style>#mm2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:15px;fill:#1a2129;}#mm2 .error-icon{fill:#fffbf0;}#mm2 .error-text{fill:#00040f;stroke:#00040f;}#mm2 .edge-thickness-normal{stroke-width:1px;}#mm2 .edge-thickness-thick{stroke-width:3.5px;}#mm2 .edge-pattern-solid{stroke-dasharray:0;}#mm2 .edge-thickness-invisible{stroke-width:0;fill:none;}#mm2 .edge-pattern-dashed{stroke-dasharray:3;}#mm2 .edge-pattern-dotted{stroke-dasharray:2;}#mm2 .marker{fill:#8fa3b5;stroke:#8fa3b5;}#mm2 .marker.cross{stroke:#8fa3b5;}#mm2 svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:15px;}#mm2 p{margin:0;}#mm2 .label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;color:#1a2129;}#mm2 .cluster-label text{fill:#00040f;}#mm2 .cluster-label span{color:#00040f;}#mm2 .cluster-label span p{background-color:transparent;}#mm2 .label text,#mm2 span{fill:#1a2129;color:#1a2129;}#mm2 .node rect,#mm2 .node circle,#mm2 .node ellipse,#mm2 .node polygon,#mm2 .node path{fill:#eef2f5;stroke:#b9c6d3;stroke-width:1px;}#mm2 .rough-node .label text,#mm2 .node .label text,#mm2 .image-shape .label,#mm2 .icon-shape .label{text-anchor:middle;}#mm2 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mm2 .rough-node .label,#mm2 .node .label,#mm2 .image-shape .label,#mm2 .icon-shape .label{text-align:center;}#mm2 .node.clickable{cursor:pointer;}#mm2 .root .anchor path{fill:#8fa3b5!important;stroke-width:0;stroke:#8fa3b5;}#mm2 .arrowheadPath{fill:#0b0b0b;}#mm2 .edgePath .path{stroke:#8fa3b5;stroke-width:2.0px;}#mm2 .flowchart-link{stroke:#8fa3b5;fill:none;}#mm2 .edgeLabel{background-color:#ffffff;text-align:center;}#mm2 .edgeLabel p{background-color:#ffffff;}#mm2 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mm2 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mm2 .cluster rect{fill:#fbfcfd;stroke:#e3e8ee;stroke-width:1px;}#mm2 .cluster text{fill:#00040f;}#mm2 .cluster span{color:#00040f;}#mm2 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:12px;background:#fffbf0;border:1px solid #ecd9a8;border-radius:2px;pointer-events:none;z-index:100;}#mm2 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#1a2129;}#mm2 rect.text{fill:none;stroke-width:0;}#mm2 .icon-shape,#mm2 .image-shape{background-color:#ffffff;text-align:center;}#mm2 .icon-shape p,#mm2 .image-shape p{background-color:#ffffff;padding:2px;}#mm2 .icon-shape rect,#mm2 .image-shape rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mm2 :root{--mermaid-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;}</style><g><marker id="mm2_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mm2_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mm2_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mm2_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mm2_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mm2_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M168,51.75L172.333,51.75C176.667,51.75,185.333,51.75,193.333,51.75C201.333,51.75,208.667,51.75,212.333,51.75L216,51.75" id="L_P1_P2_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#mm2_flowchart-v2-pointEnd)"></path><path d="M350,51.75L354.333,51.75C358.667,51.75,367.333,51.75,375.333,51.75C383.333,51.75,390.667,51.75,394.333,51.75L398,51.75" id="L_P2_P3_1" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#mm2_flowchart-v2-pointEnd)"></path><path d="M577,51.75L581.333,51.75C585.667,51.75,594.333,51.75,602.333,51.75C610.333,51.75,617.667,51.75,621.333,51.75L625,51.75" id="L_P3_P4_2" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#mm2_flowchart-v2-pointEnd)"></path><path d="M789,51.75L793.333,51.75C797.667,51.75,806.333,51.75,814.333,51.75C822.333,51.75,829.667,51.75,833.333,51.75L837,51.75" id="L_P4_P5_3" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#mm2_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default  " id="flowchart-P1-0" transform="translate(88, 51.75)"><rect class="basic label-container" style="" x="-80" y="-43.75" width="160" height="87.5"></rect><g class="label" style="" transform="translate(-60, -33.75)"><rect></rect><foreignObject width="120" height="67.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>刘润明 2024<br>粒径决定迁移吸附<br>过细则堵塞</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-P2-1" transform="translate(285, 51.75)"><rect class="basic label-container" style="" x="-65" y="-43.75" width="130" height="87.5"></rect><g class="label" style="" transform="translate(-45, -33.75)"><rect></rect><foreignObject width="90" height="67.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>徐竹芳 2025<br>细菌分布决定<br>胶结均匀性</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-P3-3" transform="translate(489.5, 51.75)"><rect class="basic label-container" style="" x="-87.5" y="-43.75" width="175" height="87.5"></rect><g class="label" style="" transform="translate(-67.5, -33.75)"><rect></rect><foreignObject width="135" height="67.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>裴嘉龙 2025<br>尾矿堵塞致顶底富集<br>降浊改善强度与分布</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-P4-5" transform="translate(709, 51.75)"><rect class="basic label-container" style="" x="-80" y="-43.75" width="160" height="87.5"></rect><g class="label" style="" transform="translate(-60, -33.75)"><rect></rect><foreignObject width="120" height="67.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>丁兴之 2026<br>喷淋参数与负崩解<br>二步骤填筑均化</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-P5-7" transform="translate(913.5, 51.75)"><rect class="basic label-container" style="" x="-72.5" y="-43.75" width="145" height="87.5"></rect><g class="label" style="" transform="translate(-52.5, -33.75)"><rect></rect><foreignObject width="105" height="67.5"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>沈佳杰 2026<br>注浆模式与速率<br>三维扩散规律</p></span></div></foreignObject></g></g></g></g></g></svg></div></div><figcaption><b>图 2　两条引酶路径的分岔</b>　判据只有一条：pH 10 时酶活保留率是否到 60%。到了就同盘拌和，没到就走成型后浸渗。</figcaption><div class="fig-hint">图较宽，手机上可左右滑动查看</div></figure></p>
+<p>路径甲，同盘拌和：处理液（豆酶液与胶结液按 1:1 体积混合）替代部分拌和水，替代比例 10%、20%、30% 三档。优点是工序简单、酶分布均匀；缺点是高 pH 抑制与氨氮全留在体内。</p>
+<p>路径乙，成型后浸渗：先浇注成型，标准养护 7 d 让化学胶凝走完，再脱模浸入处理液或用喷淋方式做二次矿化，做 2 次。优点是避开碱性抑制窗口；缺点是深度受限，且可能堵塞表层。</p>
+<p>判据写在图上：pH 10 时活性保留率 60% 是分水岭，28 d 强度提升 15% 是及格线。这两个数是我按工艺可行性定的内部判据，不是标准值，写论文时要说明来源是本研究自定。</p>
+<h3 id="s6-4">5.4 尿素用量与氨氮预算表</h3>
+<figure class="fig"><div class="figwrap"><div class="figinner"><svg id="lb3" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 700 500" role="graphics-document document" aria-roledescription="xychart" width="700" height="500"><style>#lb3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:15px;fill:#1a2129;}#lb3 .error-icon{fill:#fffbf0;}#lb3 .error-text{fill:#00040f;stroke:#00040f;}#lb3 .edge-thickness-normal{stroke-width:1px;}#lb3 .edge-thickness-thick{stroke-width:3.5px;}#lb3 .edge-pattern-solid{stroke-dasharray:0;}#lb3 .edge-thickness-invisible{stroke-width:0;fill:none;}#lb3 .edge-pattern-dashed{stroke-dasharray:3;}#lb3 .edge-pattern-dotted{stroke-dasharray:2;}#lb3 .marker{fill:#8fa3b5;stroke:#8fa3b5;}#lb3 .marker.cross{stroke:#8fa3b5;}#lb3 svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:15px;}#lb3 p{margin:0;}#lb3 :root{--mermaid-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;}</style><g></g><g class="main"><rect width="700" height="500" class="background" fill="#f4f4f4"></rect><g class="chart-title"><text x="0" y="0" fill="#1a2129" font-size="20" dominant-baseline="middle" text-anchor="middle" transform="translate(350, 15.5) rotate(0)">理论浸出氨氮（限值 0.50 mg/L）</text></g><g class="plot"><g class="bar-plot-0"><rect x="47.02897148132325" y="457.91999725341793" width="106.39999999999999" height="17.080000839233435" fill="#FFF4DD" stroke="#FFF4DD" stroke-width="0"></rect><rect x="228.28598098754884" y="444.83999736785887" width="106.39999999999999" height="30.160000724792496" fill="#FFF4DD" stroke="#FFF4DD" stroke-width="0"></rect><rect x="409.5429904937744" y="418.1955531565348" width="106.39999999999999" height="56.80444493611657" fill="#FFF4DD" stroke="#FFF4DD" stroke-width="0"></rect><rect x="590.8" y="75.69333393096926" width="106.39999999999999" height="399.3066641616821" fill="#FFF4DD" stroke="#FFF4DD" stroke-width="0"></rect></g></g><g class="bottom-axis"><g class="axis-line"><path d="M 44.22897148132324,475.99999809265137 L 700,475.99999809265137" fill="none" stroke="#1a2129" stroke-width="2"></path></g><g class="label"><text x="0" y="0" fill="#1a2129" font-size="14" dominant-baseline="text-before-edge" text-anchor="middle" transform="translate(100.22897148132324, 486.99999809265137) rotate(0)">甲-3</text><text x="0" y="0" fill="#1a2129" font-size="14" dominant-baseline="text-before-edge" text-anchor="middle" transform="translate(281.4859809875488, 486.99999809265137) rotate(0)">甲-1</text><text x="0" y="0" fill="#1a2129" font-size="14" dominant-baseline="text-before-edge" text-anchor="middle" transform="translate(462.7429904937744, 486.99999809265137) rotate(0)">甲-2</text><text x="0" y="0" fill="#1a2129" font-size="14" dominant-baseline="text-before-edge" text-anchor="middle" transform="translate(644, 486.99999809265137) rotate(0)">甲-4</text></g><g class="ticks"><path d="M 100.22897148132324,476.99999809265137 L 100.22897148132324,481.99999809265137" fill="none" stroke="#1a2129" stroke-width="2"></path><path d="M 281.4859809875488,476.99999809265137 L 281.4859809875488,481.99999809265137" fill="none" stroke="#1a2129" stroke-width="2"></path><path d="M 462.7429904937744,476.99999809265137 L 462.7429904937744,481.99999809265137" fill="none" stroke="#1a2129" stroke-width="2"></path><path d="M 644,476.99999809265137 L 644,481.99999809265137" fill="none" stroke="#1a2129" stroke-width="2"></path></g></g><g class="left-axis"><g class="axisl-line"><path d="M 43.22897148132324,31 L 43.22897148132324,474.99999809265137 " fill="none" stroke="#1a2129" stroke-width="2"></path></g><g class="label"><text x="0" y="0" fill="#1a2129" font-size="14" dominant-baseline="middle" text-anchor="end" transform="translate(32.22897148132324, 35.000000953674316) rotate(0)">90</text><text x="0" y="0" fill="#1a2129" font-size="14" dominant-baseline="middle" text-anchor="end" transform="translate(32.22897148132324, 83.44444497426353) rotate(0)">80</text><text x="0" y="0" fill="#1a2129" font-size="14" dominant-baseline="middle" text-anchor="end" transform="translate(32.22897148132324, 131.8888889948527) rotate(0)">70</text><text x="0" y="0" fill="#1a2129" font-size="14" dominant-baseline="middle" text-anchor="end" transform="translate(32.22897148132324, 180.33333301544192) rotate(0)">60</text><text x="0" y="0" fill="#1a2129" font-size="14" dominant-baseline="middle" text-anchor="end" transform="translate(32.22897148132324, 228.7777770360311) rotate(0)">50</text><text x="0" y="0" fill="#1a2129" font-size="14" dominant-baseline="middle" text-anchor="end" transform="translate(32.22897148132324, 277.2222210566203) rotate(0)">40</text><text x="0" y="0" fill="#1a2129" font-size="14" dominant-baseline="middle" text-anchor="end" transform="translate(32.22897148132324, 325.66666507720953) rotate(0)">30</text><text x="0" y="0" fill="#1a2129" font-size="14" dominant-baseline="middle" text-anchor="end" transform="translate(32.22897148132324, 374.11110909779865) rotate(0)">20</text><text x="0" y="0" fill="#1a2129" font-size="14" dominant-baseline="middle" text-anchor="end" transform="translate(32.22897148132324, 422.5555531183879) rotate(0)">10</text><text x="0" y="0" fill="#1a2129" font-size="14" dominant-baseline="middle" text-anchor="end" transform="translate(32.22897148132324, 470.99999713897705) rotate(0)">0</text></g><g class="ticks"><path d="M 42.22897148132324,35.000000953674316 L 37.22897148132324,35.000000953674316" fill="none" stroke="#1a2129" stroke-width="2"></path><path d="M 42.22897148132324,83.44444497426353 L 37.22897148132324,83.44444497426353" fill="none" stroke="#1a2129" stroke-width="2"></path><path d="M 42.22897148132324,131.8888889948527 L 37.22897148132324,131.8888889948527" fill="none" stroke="#1a2129" stroke-width="2"></path><path d="M 42.22897148132324,180.33333301544192 L 37.22897148132324,180.33333301544192" fill="none" stroke="#1a2129" stroke-width="2"></path><path d="M 42.22897148132324,228.7777770360311 L 37.22897148132324,228.7777770360311" fill="none" stroke="#1a2129" stroke-width="2"></path><path d="M 42.22897148132324,277.2222210566203 L 37.22897148132324,277.2222210566203" fill="none" stroke="#1a2129" stroke-width="2"></path><path d="M 42.22897148132324,325.66666507720953 L 37.22897148132324,325.66666507720953" fill="none" stroke="#1a2129" stroke-width="2"></path><path d="M 42.22897148132324,374.11110909779865 L 37.22897148132324,374.11110909779865" fill="none" stroke="#1a2129" stroke-width="2"></path><path d="M 42.22897148132324,422.5555531183879 L 37.22897148132324,422.5555531183879" fill="none" stroke="#1a2129" stroke-width="2"></path><path d="M 42.22897148132324,470.99999713897705 L 37.22897148132324,470.99999713897705" fill="none" stroke="#1a2129" stroke-width="2"></path></g><g class="title"><text x="0" y="0" fill="#1a2129" font-size="16" dominant-baseline="text-before-edge" text-anchor="middle" transform="translate(5, 252.99999904632568) rotate(270)">mg/L</text></g></g></g><g class="mermaid-tmp-group"></g></svg></div></div><figcaption><b>图 3　四种组合的理论浸出氨氮</b>　横轴是方案里的四个组合，柱高是理论浸出氨氮浓度。即使尿素压到 0.05 mol/L、替代率只 10%（甲-3），仍是最严限值 0.50 mg/L 的五倍。</figcaption></figure>
+<p>按 2.4 节的算法，把不同组合的氨氮预测值列出来，实测后对照。这张表是&quot;先算后测&quot;的具体化：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>组合</th>
+<th>尿素浓度（mol/L）</th>
+<th>处理液替代率</th>
+<th>理论浸出氨氮（mg/L）</th>
+<th>是否超标（对比 0.50）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲-1</td>
+<td>0.10</td>
+<td>10%</td>
+<td>约 5.4</td>
+<td>超标 11 倍</td>
+</tr>
+<tr>
+<td>甲-2</td>
+<td>0.10</td>
+<td>20%</td>
+<td>约 10.9</td>
+<td>超标 22 倍</td>
+</tr>
+<tr>
+<td>甲-3</td>
+<td>0.05</td>
+<td>10%</td>
+<td>约 2.7</td>
+<td>超标 5 倍</td>
+</tr>
+<tr>
+<td>甲-4</td>
+<td>0.50</td>
+<td>30%</td>
+<td>约 81.6</td>
+<td>超标 163 倍</td>
+</tr>
+<tr>
+<td>乙-1（后浸渗）</td>
+<td>0.50</td>
+<td>只作用于表层</td>
+<td>需实测，预计显著低于甲</td>
+<td>待测</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>这张表说明一件事：即使把尿素压到 0.05 mol/L、替代率只 10%，理论值仍超标 5 倍。所以氨氮的出路不在&quot;少加一点&quot;，而在后处理。方案必须配一组后处理试验：淋洗（每 kg 试样 2 L 水、淋三次）、吹脱（pH 11 以上曝气 2 h）、磷酸铵镁沉淀（加 MgCl₂ 与磷酸盐，摩尔比 Mg:N:P = 1.2:1:1）。三者测去除率，选一个写进工艺。</p>
+<p>这个结论可能不好看，但必须提前说清楚。把它做成一个独立的、有数据支撑的结论，反而是论文里最有分量的一节。</p>
+<hr>
+</section>
+<section id="sec-s7">
+<h2 id="s7">6 评价体系与测试项目</h2>
+<h3 id="s7-1">6.1 三项指标的定义</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>物理含义</th>
+<th>主要量</th>
+<th>判定方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>流变</td>
+<td>料浆抵抗剪切的能力，决定泵送阻力</td>
+<td>屈服应力 τ₀、塑性粘度 μ、触变环面积</td>
+<td>旋转流变仪，Bingham 或 Herschel-Bulkley 拟合</td>
+</tr>
+<tr>
+<td>凝结</td>
+<td>料浆从可塑到失去流动性的时间</td>
+<td>初凝、终凝、可泵送终止时刻、水化温升</td>
+<td>GB/T 50080 贯入阻力法</td>
+</tr>
+<tr>
+<td>输送</td>
+<td>料浆在实际管路中的可输送性</td>
+<td>扩展度或坍落度、泌水率、沉缩比、沿程阻力</td>
+<td>扩展度按 GB/T 51450 附录 B；泌水按 GB/T 50080；沉缩比按附录 C</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>标准依据集中在 GB/T 51450-2022 第 3.7 条[2]：料浆性能试验应包括浓度、泌水、凝结时间、坍落度、扩展度、沉缩比、流变参数、管道输送阻力；泌水与凝结时间按 GB/T 50080[8]；细集料料浆用扩展度评价流动性；屈服应力与黏度系数用旋转流变仪或毛细管粘度计测定。</p>
+<p>这一条正好覆盖用户要求的三项指标，说明这套评价体系不是自创，是标准里现成的，只是九篇师兄论文都没用。这是选题最硬的一块底气。</p>
+<h3 id="s7-2">6.2 流变测试协议（学弟 A 主责）</h3>
+<p>仪器：旋转流变仪（桨式转子或同轴圆柱），控温 25±1℃。若只有粘度计，改用毛细管法并注明换算。</p>
+<p>装样：料浆装满至刻度线，装样后静置 60 s 再测，消除装样扰动。</p>
+<p>剪切程序：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>设定</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预剪切</td>
+<td>50 s⁻¹ 持续 30 s</td>
+<td>统一初始结构状态</td>
+</tr>
+<tr>
+<td>升速段</td>
+<td>0.1→100 s⁻¹，阶梯 10 级，每级 10 s，取末 5 s 平均</td>
+<td>得上行曲线</td>
+</tr>
+<tr>
+<td>降速段</td>
+<td>100→0.1 s⁻¹，反向阶梯</td>
+<td>得下行曲线，两者围成的面积即触变环</td>
+</tr>
+<tr>
+<td>拟合</td>
+<td>Bingham：τ = τ₀ + μ·γ̇；或 H-B：τ = τ₀ + K·γ̇ⁿ</td>
+<td>取 R² &gt; 0.98 者</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>关键设计是分杯策略。同一杯料浆反复测，剪切历史会破坏结构，测出来的是&quot;被剪过的料浆&quot;，不是真实演化。做法是：一次拌和出母料 2 L，立刻分装到 8 个 250 mL 密封聚乙烯杯，25℃ 恒温水浴静置；到时刻开一杯，只测一次，测完丢弃。</p>
+<p>取样时刻：拌和完成后 5、20、40、60、90、120、180、240 min，共 8 个点。前密后疏，因为早期反应最快。</p>
+<p>记录量：τ₀、μ、触变环面积、20 s⁻¹ 处的表观粘度、料浆温度。</p>
+<p>判据（内部经验值，非标准值，须在论文中标注）：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>量</th>
+<th>可泵区间</th>
+<th>超出后的处置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>屈服应力 τ₀</td>
+<td>50–300 Pa</td>
+<td>高于 300 Pa 加减水剂或提浓度前先算阻力</td>
+</tr>
+<tr>
+<td>塑性粘度 μ</td>
+<td>0.1–2.0 Pa·s</td>
+<td>高于 2.0 Pa·s 检查细粒含量与絮凝</td>
+</tr>
+<tr>
+<td>触变环面积</td>
+<td>记录即可，暂不设限</td>
+<td>面积过大说明结构恢复快，停泵再启风险高</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>这三个区间是按膏体充填的一般经验给的，必须在第一阶段末用实测数据反过来校准，不能直接当结论。</p>
+<h3 id="s7-3">6.3 凝结测试协议（学弟 B 主责）</h3>
+<p>方法：GB/T 50080 贯入阻力法[8]。料浆过 5 mm 筛取砂浆，装入试模，每 30 min 测一次贯入阻力，初凝取 3.5 MPa、终凝取 28 MPa 对应的时刻。</p>
+<p>若只想看胶凝材料本身的凝结行为，另按 GB/T 1346 用维卡仪测净浆的初终凝[9]。两者口径不同：维卡仪测的是净浆，贯入阻力测的是含砂料浆，同配比下净浆凝结通常更早，不能混用同一个判据。</p>
+<p>两个补充量必须测，这是充填场景特有的：</p>
+<p>一是可泵送终止时刻：以扩展度降到 140 mm 以下作为料浆失去泵送能力的判据，每 30 min 测一次扩展度，插值得到时刻。这个量比初凝更有工程意义，因为它直接决定管路要不要冲洗。</p>
+<p>二是水化温升：在试模中心埋热电偶，每分钟记录一次温度，测 24 h。温度峰值出现的时刻往往与初凝接近，可以作为辅助判据，也能反映酶促反应的放热是否异常。</p>
+<p>判据：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>量</th>
+<th>要求</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初凝时间</td>
+<td>≥45 min</td>
+<td>保证从拌和站到采场的输送窗口</td>
+</tr>
+<tr>
+<td>终凝时间</td>
+<td>≤12 h</td>
+<td>保证充填循环周转</td>
+</tr>
+<tr>
+<td>可泵送终止时刻</td>
+<td>记录并与初凝对比</td>
+<td>若早于初凝 30 min 以上，说明料浆触变性强，停泵风险高</td>
+</tr>
+<tr>
+<td>24 h 温升</td>
+<td>记录，不超过 15℃</td>
+<td>大体积充填体内部温升过高会引起温度裂缝</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>含酶体系的凝结是未知项。尿素水解是吸热反应，理论上会延缓凝结；但同时生成碳酸钙提供晶核，可能反而促凝。两个方向都存在，所以凝结试验必须包含 G3、G4、G5 三组（见第 8 节），不能只测化学基准组。</p>
+<h3 id="s7-4">6.4 强度与变形</h3>
+<p>试件：φ75 mm×150 mm 圆柱体，每组不少于 3 个，20±2℃、RH&gt;90% 带模养护 24 h 后脱模[2]。强度试验的操作与取值另按 GB/T 50081 执行[14]，两本标准在本条上是一致的。</p>
+<p>龄期：3 d、7 d、28 d，重要组加 60 d。</p>
+<p>加载：GB/T 51450 要求加载至破坏不少于 2 min[2]，裴嘉龙用的是 1.0 mm/min[1]。两者可以统一：φ75×150 试件在 1.0 mm/min 下破坏时间通常超过 2 min，实测记录破坏时间即可，若不足 2 min 则降速。</p>
+<p>取值规则：三个试件取算术平均；最大值或最小值与中间值相差超过 15% 时取中间值；两端都超过则整组作废，重做[2]。</p>
+<p>变形：加装位移计，记录应力—应变曲线，取峰值应变与破坏模式（竖向劈裂、斜面剪切、鼓胀）。这一项九篇论文都没做，是免费的增量信息。</p>
+<h3 id="s7-5">6.5 其他必测项目</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>方法</th>
+<th>时点</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>泌水率</td>
+<td>GB/T 50080 容器法，1000 mL 量筒静置，读 30、60、120 min 泌水量</td>
+<td>每次拌和</td>
+<td>判断静置分层与脱水压力</td>
+</tr>
+<tr>
+<td>流动度</td>
+<td>扩展度（附录 B）或坍落度（GB/T 50080）</td>
+<td>T0、30、60、120 min</td>
+<td>输送窗口</td>
+</tr>
+<tr>
+<td>pH</td>
+<td>pH 计，测料浆上清液与浸出液</td>
+<td>每次拌和、每龄期</td>
+<td>碱性演化、与酶活对应</td>
+</tr>
+<tr>
+<td>密度</td>
+<td>表观密度（GB/T 50080）、干密度（GB/T 50123）[13]</td>
+<td>成型时、每龄期</td>
+<td>换算孔隙率、算沉缩</td>
+</tr>
+<tr>
+<td>孔隙结构</td>
+<td>压汞法（MIP）或核磁共振，28 d 试件切块</td>
+<td>28 d</td>
+<td>孔径分布、与强度对应</td>
+</tr>
+<tr>
+<td>酶活性</td>
+<td>电导率法，测孔隙液</td>
+<td>T0、30、60、120、240 min、1 d、3 d</td>
+<td>反应进程</td>
+</tr>
+<tr>
+<td>尿素残余</td>
+<td>二乙酰一肟分光光度法（540 nm）测孔隙液</td>
+<td>同上</td>
+<td>算水解率</td>
+</tr>
+<tr>
+<td>碳酸钙含量</td>
+<td>盐酸酸洗法，分三层取样</td>
+<td>每龄期</td>
+<td>与裴嘉龙结果对标</td>
+</tr>
+<tr>
+<td>离子析出</td>
+<td>ICP 测重金属；离子色谱或分光光度法测 Cl⁻、SO₄²⁻、F⁻、可溶磷；纳氏试剂测氨氮</td>
+<td>每龄期浸出液</td>
+<td>二次污染评价</td>
+</tr>
+<tr>
+<td>水化产物</td>
+<td>XRD、SEM-EDS</td>
+<td>7 d、28 d</td>
+<td>钙矾石、方解石、C–A–S–H 辨认</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>孔隙液提取是这套方案的技术难点：28 d 的固结体取孔隙液，用挤压法（高压力下压出液体）或破碎后离心（10000 r/min、30 min）。前者需要专门装置，后者简单但会稀释。建议早期（料浆阶段）直接取上清液离心，后期用破碎离心并注明方法差异。</p>
+<h3 id="s7-6">6.6 指标汇总与责任人</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>方法出处</th>
+<th>频次</th>
+<th>责任人</th>
+<th>交付物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>屈服应力、粘度、触变</td>
+<td>旋转流变仪</td>
+<td>每盘 8 个时刻</td>
+<td>学弟 A</td>
+<td>τ₀–t、μ–t 曲线与拟合参数表</td>
+</tr>
+<tr>
+<td>扩展度、坍落度</td>
+<td>GB/T 51450 附录 B / GB/T 50080</td>
+<td>每盘 4 个时刻</td>
+<td>学弟 A</td>
+<td>扩展度–t 曲线</td>
+</tr>
+<tr>
+<td>初凝、终凝、可泵送终止</td>
+<td>GB/T 50080</td>
+<td>每盘全程</td>
+<td>学弟 B</td>
+<td>凝结曲线与三时刻表</td>
+</tr>
+<tr>
+<td>水化温升</td>
+<td>热电偶</td>
+<td>每盘 24 h</td>
+<td>学弟 B</td>
+<td>温度–时间曲线</td>
+</tr>
+<tr>
+<td>泌水率</td>
+<td>GB/T 50080</td>
+<td>每盘 3 个时刻</td>
+<td>学弟 B</td>
+<td>泌水率表</td>
+</tr>
+<tr>
+<td>沉缩比</td>
+<td>GB/T 51450 附录 C</td>
+<td>每盘 1 次</td>
+<td>学弟 B</td>
+<td>沉缩比</td>
+</tr>
+<tr>
+<td>单轴抗压</td>
+<td>GB/T 51450</td>
+<td>3/7/28 d</td>
+<td>共用</td>
+<td>强度表</td>
+</tr>
+<tr>
+<td>碳酸钙</td>
+<td>酸洗法</td>
+<td>7/28 d</td>
+<td>共用</td>
+<td>含量与分布</td>
+</tr>
+<tr>
+<td>浸出与离子</td>
+<td>HJ 557 / HJ 535 / ICP</td>
+<td>7/28 d</td>
+<td>共用</td>
+<td>浸出全谱表</td>
+</tr>
+<tr>
+<td>酶活与尿素残余</td>
+<td>电导率法 / 分光光度法</td>
+<td>7 个时刻</td>
+<td>学弟 A</td>
+<td>水解率–t 曲线</td>
+</tr>
+<tr>
+<td>微观</td>
+<td>XRD / SEM-EDS / MIP</td>
+<td>7/28 d</td>
+<td>共用</td>
+<td>图谱与孔径分布</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>两个学弟的分工不是各做一半，而是同一盘料浆的两条读数线。第 7 节规定谁先取、取多少、什么时候取。</p>
+<hr>
+</section>
+<section id="sec-s8">
+<h2 id="s8">7 时间窗口设计</h2>
+<h3 id="s8-1">7.1 为什么反应时间必须当变量</h3>
+<p>九篇论文的测试都在&quot;处理完成后&quot;进行：矿化 5 次后测强度，养护 28 d 后测浸出。时间是被消掉的，不是被研究的。</p>
+<p>充填料浆不一样。从拌和站到采场，料浆要在管路里待 30 min 到 2 h；这段时间里尿素在水解、碳酸钙在成核、矿渣在起反应，屈服应力与粘度是持续上涨的。泵送窗口关得早，料浆就堵管；关得晚，充填体早期强度上不来。</p>
+<p>所以时间不是背景，是自变量。本方案把反应时间做成与配比并列的设计维度，在三个层面落地：流变的时间演化、凝结的时间节点、酶活与尿素残余的时间进程。三条曲线画在一张图上，交叉点就是工艺窗口的边界。</p>
+<p><figure class="fig wide"><div class="figwrap"><div class="figinner"><svg id="mm3" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" viewBox="0 0 902.984375 81" role="graphics-document document" aria-roledescription="flowchart-v2" width="903" height="81"><style>#mm3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:15px;fill:#1a2129;}#mm3 .error-icon{fill:#fffbf0;}#mm3 .error-text{fill:#00040f;stroke:#00040f;}#mm3 .edge-thickness-normal{stroke-width:1px;}#mm3 .edge-thickness-thick{stroke-width:3.5px;}#mm3 .edge-pattern-solid{stroke-dasharray:0;}#mm3 .edge-thickness-invisible{stroke-width:0;fill:none;}#mm3 .edge-pattern-dashed{stroke-dasharray:3;}#mm3 .edge-pattern-dotted{stroke-dasharray:2;}#mm3 .marker{fill:#8fa3b5;stroke:#8fa3b5;}#mm3 .marker.cross{stroke:#8fa3b5;}#mm3 svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:15px;}#mm3 p{margin:0;}#mm3 .label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;color:#1a2129;}#mm3 .cluster-label text{fill:#00040f;}#mm3 .cluster-label span{color:#00040f;}#mm3 .cluster-label span p{background-color:transparent;}#mm3 .label text,#mm3 span{fill:#1a2129;color:#1a2129;}#mm3 .node rect,#mm3 .node circle,#mm3 .node ellipse,#mm3 .node polygon,#mm3 .node path{fill:#eef2f5;stroke:#b9c6d3;stroke-width:1px;}#mm3 .rough-node .label text,#mm3 .node .label text,#mm3 .image-shape .label,#mm3 .icon-shape .label{text-anchor:middle;}#mm3 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mm3 .rough-node .label,#mm3 .node .label,#mm3 .image-shape .label,#mm3 .icon-shape .label{text-align:center;}#mm3 .node.clickable{cursor:pointer;}#mm3 .root .anchor path{fill:#8fa3b5!important;stroke-width:0;stroke:#8fa3b5;}#mm3 .arrowheadPath{fill:#0b0b0b;}#mm3 .edgePath .path{stroke:#8fa3b5;stroke-width:2.0px;}#mm3 .flowchart-link{stroke:#8fa3b5;fill:none;}#mm3 .edgeLabel{background-color:#ffffff;text-align:center;}#mm3 .edgeLabel p{background-color:#ffffff;}#mm3 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mm3 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#mm3 .cluster rect{fill:#fbfcfd;stroke:#e3e8ee;stroke-width:1px;}#mm3 .cluster text{fill:#00040f;}#mm3 .cluster span{color:#00040f;}#mm3 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:12px;background:#fffbf0;border:1px solid #ecd9a8;border-radius:2px;pointer-events:none;z-index:100;}#mm3 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#1a2129;}#mm3 rect.text{fill:none;stroke-width:0;}#mm3 .icon-shape,#mm3 .image-shape{background-color:#ffffff;text-align:center;}#mm3 .icon-shape p,#mm3 .image-shape p{background-color:#ffffff;padding:2px;}#mm3 .icon-shape rect,#mm3 .image-shape rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#mm3 :root{--mermaid-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;}</style><g><marker id="mm3_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mm3_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mm3_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mm3_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mm3_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mm3_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M138,40.5L142.333,40.5C146.667,40.5,155.333,40.5,163.333,40.5C171.333,40.5,178.667,40.5,182.333,40.5L186,40.5" id="L_A_B_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#mm3_flowchart-v2-pointEnd)"></path><path d="M305,40.5L309.333,40.5C313.667,40.5,322.333,40.5,330.333,40.5C338.333,40.5,345.667,40.5,349.333,40.5L353,40.5" id="L_B_C_1" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#mm3_flowchart-v2-pointEnd)"></path><path d="M487,40.5L491.333,40.5C495.667,40.5,504.333,40.5,512.333,40.5C520.333,40.5,527.667,40.5,531.333,40.5L535,40.5" id="L_C_D_2" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#mm3_flowchart-v2-pointEnd)"></path><path d="M670.656,40.5L674.99,40.5C679.323,40.5,687.99,40.5,695.99,40.5C703.99,40.5,711.323,40.5,714.99,40.5L718.656,40.5" id="L_D_E_3" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#mm3_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default  " id="flowchart-A-0" transform="translate(73, 40.5)"><rect class="basic label-container" style="" x="-65" y="-32.5" width="130" height="65"></rect><g class="label" style="" transform="translate(-45, -22.5)"><rect></rect><foreignObject width="90" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>溶液试验<br>定阈值与机理</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-B-1" transform="translate(247.5, 40.5)"><rect class="basic label-container" style="" x="-57.5" y="-32.5" width="115" height="65"></rect><g class="label" style="" transform="translate(-37.5, -22.5)"><rect></rect><foreignObject width="75" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>砂柱试验<br>定工艺参数</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-C-3" transform="translate(422, 40.5)"><rect class="basic label-container" style="" x="-65" y="-32.5" width="130" height="65"></rect><g class="label" style="" transform="translate(-45, -22.5)"><rect></rect><foreignObject width="90" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>长柱与模型箱<br>验尺度效应</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-D-5" transform="translate(604.828125, 40.5)"><rect class="basic label-container" style="" x="-65.828125" y="-32.5" width="131.65625" height="65"></rect><g class="label" style="" transform="translate(-45.828125, -22.5)"><rect></rect><foreignObject width="91.65625" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>微观表征<br>SEM EDS XRD</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-E-7" transform="translate(808.8203125, 40.5)"><rect class="basic label-container" style="" x="-86.1640625" y="-32.5" width="172.328125" height="65"></rect><g class="label" style="" transform="translate(-66.1640625, -22.5)"><rect></rect><foreignObject width="132.328125" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>耐久性试验<br>干湿 盐雾 酸雨 波浪</p></span></div></foreignObject></g></g></g></g></g></svg></div></div><figcaption><b>图 4　一盘料浆的双线取样</b>　流变与凝结共用同一盘料，从 T0 到 28 d 的时间轴。两条线在脱模后汇合到同一批试件上。</figcaption><div class="fig-hint">图较宽，手机上可左右滑动查看</div></figure></p>
+<h3 id="s8-2">7.2 时刻表</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>时段</th>
+<th>动作</th>
+<th>谁做</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T0</td>
+<td>搅拌结束，记为时间零点</td>
+<td>共用</td>
+<td>搅拌不少于 180 s[2]</td>
+</tr>
+<tr>
+<td>T0 + 0–2 min</td>
+<td>测扩展度一次；分装 8 杯密封；浇 9 个强度试件；装 3 个凝结试模</td>
+<td>学弟 B 主取，A 协助</td>
+<td>这一段最挤，必须两人配合，见 7.3</td>
+</tr>
+<tr>
+<td>T0 + 5 min</td>
+<td>第 1 杯流变；取上清液测酶活与尿素</td>
+<td>学弟 A</td>
+<td></td>
+</tr>
+<tr>
+<td>T0 + 20、40、60 min</td>
+<td>第 2–4 杯流变；同步扩展度</td>
+<td>学弟 A</td>
+<td>40 min 前后是泵送窗口的关键段</td>
+</tr>
+<tr>
+<td>T0 + 30 min 起</td>
+<td>贯入阻力，每 30 min 一次至终凝</td>
+<td>学弟 B</td>
+<td>与流变并行，互不干扰</td>
+</tr>
+<tr>
+<td>T0 + 90、120、180、240 min</td>
+<td>第 5–8 杯流变</td>
+<td>学弟 A</td>
+<td>后段看结构恢复能力</td>
+</tr>
+<tr>
+<td>T0 + 24 h</td>
+<td>脱模、测密度、称重</td>
+<td>共用</td>
+<td>记录拆模完整性</td>
+</tr>
+<tr>
+<td>3 d / 7 d / 28 d</td>
+<td>单轴抗压、碳酸钙、浸出、微观</td>
+<td>共用</td>
+<td>每龄期 3 个试件</td>
+</tr>
+<tr>
+<td>28 d 后</td>
+<td>干湿 10 次、酸雨 pH 3.5 喷淋 7 次</td>
+<td>共用</td>
+<td>参数照搬裴嘉龙[1]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="s8-3">7.3 一盘料浆双线并行的取样协议</h3>
+<p>这是全篇最容易出错的地方。流变仪一次装样加测量约 8 min，凝结贯入一次约 3 min 但要连续 12 h，两人如果各自拌和自己那份料，批次差异会吃掉所有对比。</p>
+<p>所以规定：一次拌和出母料 6 L，四个人小时内用完，取用顺序写死。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>用量</th>
+<th>时刻</th>
+<th>交接要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 测扩展度、坍落度</td>
+<td>约 0.5 L</td>
+<td>T0 + 0–1 min</td>
+<td>学弟 B 先做，做完立刻报数</td>
+</tr>
+<tr>
+<td>② 装凝结试模 3 个</td>
+<td>约 1.0 L</td>
+<td>T0 + 1–2 min</td>
+<td>学弟 B 封模，记装模时刻</td>
+</tr>
+<tr>
+<td>③ 浇强度试件 9 个</td>
+<td>约 2.7 L</td>
+<td>T0 + 2–6 min</td>
+<td>共用，分三层插捣</td>
+</tr>
+<tr>
+<td>④ 分装流变杯 8 个</td>
+<td>约 2.0 L</td>
+<td>T0 + 6–8 min</td>
+<td>学弟 A 封杯入水浴</td>
+</tr>
+<tr>
+<td>⑤ 留样测初始酶活与尿素</td>
+<td>约 0.1 L</td>
+<td>T0 + 8 min</td>
+<td>离心取上清</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>顺序的理由：扩展度必须在结构未被扰动时测，所以排第一；凝结试模要在料浆还均匀时装，排第二；强度试件量最大、对初始结构最不敏感，排第三；流变杯最后分装，因为流变本身要预剪切，晚两分钟不影响。</p>
+<p>若一次拌和量不够 6 L，宁可缩小试件数量，也不要分两次拌和。分两次拌和就等于放弃了可比性。</p>
+<h3 id="s8-4">7.4 剪切历史与环境控制</h3>
+<p>三条纪律：</p>
+<p>其一，每杯只测一次。测过的杯不倒回母料，不复用。</p>
+<p>其二，水浴恒温 25±1℃。温度每差 5℃，屈服应力可差 10% 以上，这个差异会被误读成配比效应。</p>
+<p>其三，杯口密封防蒸发。暴露 30 min 的料浆表层会失水结皮，测出来偏高。</p>
+<p>若必须研究&quot;重拌&quot;的影响（比如现场停泵后再启动），单独设一个附加组：同一杯在 60 min 时重拌 30 s 再测，与未重拌的对照。这一组只做一次，不进入主表。</p>
+<hr>
+</section>
+<section id="sec-s9">
+<h2 id="s9">8 对照组与试验分组</h2>
+<h3 id="s9-1">8.1 六组基本对照</h3>
+<p>用户点名要两组：矿渣+水固定组、对照组加酶与尿素组。按归因需要补到六组，每组都要能回答一个&quot;到底是谁在起作用&quot;的问题。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>组号</th>
+<th>组成</th>
+<th>回答什么问题</th>
+<th>必测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G0</td>
+<td>尾矿 + 水</td>
+<td>素尾矿基线，强度与浸出本底</td>
+<td>强度、浸出、泌水</td>
+</tr>
+<tr>
+<td>G1</td>
+<td>尾矿 + 矿渣 + 水</td>
+<td>纯化学胶凝能到多少（用户指定的固定组）</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>尾矿 + 矿渣 + 磷石膏 + 水</td>
+<td>磷石膏的贡献与代价</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>G2 + 豆酶 + 尿素（无钙源）</td>
+<td>用户指定的对照组；无钙时酶是否仍起作用，氨氮多少</td>
+<td>全部，氨氮重点</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>G2 + 豆酶 + 尿素 + CaCl₂</td>
+<td>完整 EICP 的作用</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>G2 + 尿素（无酶）</td>
+<td>排除尿素自身碱性水解的干扰</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>G6（选做）</td>
+<td>G2 + 豆酶（无尿素）</td>
+<td>排除酶蛋白本身的吸附与絮凝作用</td>
+<td>强度、流变</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>G5 与 G6 看着多余，其实是审稿必问的两问：不加固化酶，尿素在碱性体系里自己也会水解一部分；不加尿素，豆酶液里的蛋白质本身就能吸附重金属、改变流变。不做这两组，结论就站不住。</p>
+<p>每组 3 个强度试件 × 3 个龄期，加 1 盘用于流变与凝结。六组主力加一组选做，一轮下来 63 个试件、7 盘料浆，两个人两周内可以完成。</p>
+<h3 id="s9-2">8.2 氨氮专项</h3>
+<p>氨氮不是附带指标，单独列一组试验：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>处理</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N1</td>
+<td>G1 浸出液</td>
+<td>矿渣本底氨氮，必须测，否则不知道增量从哪来</td>
+</tr>
+<tr>
+<td>N2</td>
+<td>G3 浸出液</td>
+<td>无钙源体系氨氮</td>
+</tr>
+<tr>
+<td>N3</td>
+<td>G4 浸出液</td>
+<td>完整体系氨氮</td>
+</tr>
+<tr>
+<td>N4</td>
+<td>G4 + 淋洗三次</td>
+<td>淋洗去除率</td>
+</tr>
+<tr>
+<td>N5</td>
+<td>G4 + 吹脱（pH&gt;11，曝气 2 h）</td>
+<td>吹脱去除率</td>
+</tr>
+<tr>
+<td>N6</td>
+<td>G4 + 磷酸铵镁沉淀（Mg:N:P = 1.2:1:1）</td>
+<td>沉淀去除率</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>判据：处理后浸出液氨氮低于 GB/T 14848 Ⅲ类 0.50 mg/L 视为达标；介于 0.50 与 15 mg/L 之间按 GB 8978 一级外排口径讨论；高于 15 mg/L 判为需强制后处理。</p>
+<p>说实话，0.50 mg/L 这条线很严，任何含尿素体系都很难达到。所以方案里要预留一句话的余地：若后处理仍不能达标，则结论改为&quot;该工艺在充填场景下须限制尿素用量并配套渗滤液收集处理&quot;，而不是硬说达标。这种诚实的结论比勉强凑数更有价值，也是陈奕伟点出这个缺口却没做之後，我们真正补上的一块。</p>
+<hr>
+</section>
+<section id="sec-s10">
+<h2 id="s10">9 分阶段实施与人员分工</h2>
+<h3 id="s10-1">9.1 五个阶段与门禁</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>内容</th>
+<th>周期</th>
+<th>通过判据</th>
+<th>不通过怎么办</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 材料本底</td>
+<td>尾矿粒度、密度、重金属全量与形态、硫化物、碳酸盐、含水率；矿渣与磷石膏 XRF、可溶磷氟</td>
+<td>2 周</td>
+<td>三项准入判定全过（3.3 节）</td>
+<td>换矿种或加预处理</td>
+</tr>
+<tr>
+<td>1 化学体系</td>
+<td>三轮配比、重复性验证、流变与凝结基线</td>
+<td>6 周</td>
+<td>CV 达标且 28 d ≥1.0 MPa</td>
+<td>调激发剂或换胶材比例，不进阶段 2</td>
+</tr>
+<tr>
+<td>2 酶耐受与引入</td>
+<td>三条抑制线、两条路径比选、氨氮预算校核</td>
+<td>6 周</td>
+<td>pH 10 保留率 ≥60% 或后浸渗有效</td>
+<td>放弃同拌，只做后浸渗；再不行只做化学胶凝</td>
+</tr>
+<tr>
+<td>3 完整评价</td>
+<td>六组对照 × 三龄期 × 全部指标</td>
+<td>8 周</td>
+<td>强度与浸出双达标</td>
+<td>回到阶段 1 调配比</td>
+</tr>
+<tr>
+<td>4 耐久与机理</td>
+<td>干湿 10 次、酸雨 pH 3.5、XRD/SEM/MIP</td>
+<td>6 周</td>
+<td>强度保留 ≥85%，浸出仍达标</td>
+<td>补抗酸设计或改表层封盖</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>阶段 1 的门禁最硬。化学体系不稳，后面全是沙上建塔。</p>
+<h3 id="s10-2">9.2 两个学弟的任务包</h3>
+<p>学弟 A（流变）</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>周次</th>
+<th>任务</th>
+<th>交付</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td>熟悉流变仪，用甘油标准液校准，做 3 组重复性练习</td>
+<td>校准记录、重复性报告</td>
+</tr>
+<tr>
+<td>3–4</td>
+<td>建立分杯协议与剪切程序，跑通一组空白料浆</td>
+<td>标准操作卡（一页）</td>
+</tr>
+<tr>
+<td>5–10</td>
+<td>阶段 1 全部配比的流变测试</td>
+<td>τ₀、μ、触变环数据集</td>
+</tr>
+<tr>
+<td>11–16</td>
+<td>阶段 2 酶体系的流变时间演化，同步酶活与尿素残余</td>
+<td>三条曲线叠图、水解率表</td>
+</tr>
+<tr>
+<td>17–24</td>
+<td>阶段 3 六组对照流变，参与阶段 4</td>
+<td>章节初稿</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>学弟 A 的独立产出建议聚焦一个问题：屈服应力随反应时间的增长曲线能不能用一个简单模型描述，以及这个模型的参数与配比、酶量之间是什么关系。这个问题足够撑一章，且前人没做过。</p>
+<p>学弟 B（凝结）</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>周次</th>
+<th>任务</th>
+<th>交付</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td>贯入阻力仪标定，用纯水泥浆验证初终凝判据</td>
+<td>标定记录</td>
+</tr>
+<tr>
+<td>3–4</td>
+<td>建立可泵送终止时刻的判定方法（扩展度 140 mm）</td>
+<td>方法说明与预试验</td>
+</tr>
+<tr>
+<td>5–10</td>
+<td>阶段 1 全部配比的凝结测试，含磷石膏掺与不掺对照</td>
+<td>凝结时间表、温升曲线</td>
+</tr>
+<tr>
+<td>11–16</td>
+<td>阶段 2 含酶体系的凝结，重点看尿素水解的影响</td>
+<td>凝结—氨氮—pH 三联图</td>
+</tr>
+<tr>
+<td>17–24</td>
+<td>阶段 3 六组对照，参与阶段 4</td>
+<td>章节初稿</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>学弟 B 的独立产出建议聚焦：凝结时间与屈服应力增长的时间轴是否同步，如果不同步，哪一个先关闭工艺窗口。这个问题的答案直接决定现场要不要加缓凝剂。</p>
+<h3 id="s10-3">9.3 主要仪器与耗材</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>清单</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拌和</td>
+<td>水泥净浆搅拌机或砂浆搅拌机、台秤（精度 0.1 g）、量筒</td>
+<td>搅拌不少于 180 s</td>
+</tr>
+<tr>
+<td>流变</td>
+<td>旋转流变仪（桨式转子）、恒温水浴</td>
+<td>无流变仪则用毛细管粘度计</td>
+</tr>
+<tr>
+<td>凝结</td>
+<td>贯入阻力仪（贯入针 100 mm²）、试模、温湿度记录仪</td>
+<td></td>
+</tr>
+<tr>
+<td>强度</td>
+<td>压力试验机（量程覆盖 0.1–10 MPa）、φ75×150 试模、游标卡尺</td>
+<td>试模内壁涂脱模剂</td>
+</tr>
+<tr>
+<td>养护</td>
+<td>标准养护箱（20±2℃、RH&gt;90%）</td>
+<td></td>
+</tr>
+<tr>
+<td>化学</td>
+<td>pH 计、电导率仪、浊度仪、分光光度计、离心机、ICP（送测）</td>
+<td></td>
+</tr>
+<tr>
+<td>微观</td>
+<td>XRD、SEM-EDS、压汞仪（送测）</td>
+<td></td>
+</tr>
+<tr>
+<td>其他</td>
+<td>密封取样杯 250 mL×20、热电偶、干燥箱、分析天平</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr>
+</section>
+<section id="sec-s11">
+<h2 id="s11">10 他人工作的梳理</h2>
+<p>这一节回答&quot;酶为什么能起作用、活性怎么表征、实际产效从哪来&quot;，也是开题报告文献部分可以直接用的骨架。</p>
+<h3 id="s11-1">10.1 酶的作用机理</h3>
+<p>脲酶（尿素酰胺水解酶，EC 3.5.1.5）催化尿素水解，活性中心含双镍离子。反应分两步：尿素先水解为氨基甲酸与氨，氨基甲酸再自发水解为碳酸与氨，总反应为</p>
+<p>CO(NH₂)₂ + 2H₂O → 2NH₄⁺ + CO₃²⁻</p>
+<p>体系 pH 因此抬升，碳酸根与钙离子结合生成碳酸钙。裴嘉龙给出的反应式链条与此一致，并补充了重金属参与的三条路径：重金属碳酸盐直接沉淀、氢氧化物沉淀、以及与碳酸钙共沉淀生成 CaZn(CO₃)₂ 这类复盐[1]。另有磷酸盐路线，用植酸酶水解有机磷生成磷酸根，与铅生成磷酸铅，产物稳定性高于碳酸盐，铅锌尾矿上的强度可做到 2.45 与 2.7 MPa[22][23]。</p>
+<p>在重金属存在时，去除不只靠碳酸钙。他的溶液试验显示，底物中既无尿素也无钙源时，仅靠豆酶液里的蛋白质与氨基酸就能去除 92.3% 的 Pb 与 48.2% 的 Zn，机理是有机分子的吸附与螯合[1]。这条路径对充填体同样重要，因为它不依赖尿素，也就不产生氨氮——第五节的 G6 组正是为了把这条路径的作用单独量出来。</p>
+<h3 id="s11-2">10.2 活性的表征与阈值</h3>
+<p>电导率法是通用做法：尿素是非电解质，水解产生的铵根与碳酸根使电导率上升，单位时间电导率变化即反映水解速率，UA = 11.1·k·X/t，单位 mmol/(L·min)，与文献的 U/mL 同量纲，可以直接对标[1]。</p>
+<p>阈值方面，课题组的九篇论文已经攒出一张家底表，可以直接查而不必重测：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>阈值</th>
+<th>数值</th>
+<th>体系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>热失活</td>
+<td>50℃</td>
+<td>菌源脲酶超声提取[16]</td>
+</tr>
+<tr>
+<td>失活 pH</td>
+<td>低于 4.5 基本失活</td>
+<td>菌源脲酶[16]</td>
+</tr>
+<tr>
+<td>失活 pH</td>
+<td>约 4.0</td>
+<td>海水基大豆脲酶[18]</td>
+</tr>
+<tr>
+<td>反应启动 pH</td>
+<td>2.5，低于则失活</td>
+<td>刀豆脲酶低 pH 注浆[19]</td>
+</tr>
+<tr>
+<td>钙浓度上限</td>
+<td>1.75–2.0 mol/L</td>
+<td>菌源脲酶[16]</td>
+</tr>
+<tr>
+<td>钙浓度上限</td>
+<td>2.0 mol/L</td>
+<td>海水基大豆脲酶[18]</td>
+</tr>
+<tr>
+<td>有效活性区间</td>
+<td>5–25 U/mL</td>
+<td>海水 BEICP[17]</td>
+</tr>
+<tr>
+<td>提纯剂失活线</td>
+<td>明矾高于 3.0 g/L 进入失活区</td>
+<td>豆酶提纯[32]</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>注意阈值随体系漂移，不能跨体系照抄。pH 4.5、4.0、2.5 三个数分别属于三种酶源，混用会直接踩线。</p>
+<p>重金属抑制有选择性，这一点对选矿种最关键：Zn 一经混合即抑制，Pb 的抑制有三小时时效，而 Cu 可使脲酶基本完全失活[1][20]。Zn、Ni、Cr(VI) 三者共存时的去除率差异也有系统数据，Zn 最高、Cr(VI) 最低[25]；大豆脲酶对单一 Zn 污染土的修复则另有专门验证[26]。所以铜尾矿走 EICP 路线先天不利，这解释了为什么 3.2 节把铜尾矿的&quot;对酶矿化倾向&quot;判为差。</p>
+<p>还有一条容易被忽略：没有钙源时，重金属的去除率会明显偏低。同样浓度下，加钙与不加钙的差距可以到十几个百分点，机理是碳酸钙提供了成核位点与共沉淀载体[27]。这直接支持本方案把 CaCl₂ 作为完整体系（G4）而与无钙体系（G3）分开设置。</p>
+<h3 id="s11-3">10.3 实际产效的来源</h3>
+<p>产效不是由&quot;酶活高&quot;单因素决定的，这一点课题组内部已经有过反例：陈奕伟把菌液浓缩到酶活 5.5 倍，砂柱强度反而低于原始菌液，原因是碳酸钙结晶度低[16]。</p>
+<p>实际产效由四件事决定：</p>
+<p>其一，酶源。杨刚筛了 28 种植物种子，刀豆同时具备高活性与低浊度，各豆粉浓度下均优于黄豆[19]。黄豆不是最优，只是最常用。这条路线的起点更早，刀豆提取物用于矿山废渣固废钝化在 2016 年就有报道[24]。</p>
+<p>其二，提取剂。乙醇水溶液（7:3）是零代工艺；明矾 3.0 g/L 把浊度从 2000 降到约 100 NTU，降 95%；硫酸钙 2.5 g/L 降到约 200 NTU，降 86.2% 且中性不伤酶活；硫酸铝 2.5 g/L 配低 pH 胶结液走延缓沉淀路线[32]。裴嘉龙用十八水合硫酸铝把浊度做到 60–80 NTU，强度从 339.80 提到 736.73 kPa[1]。</p>
+<p>其三，浊度。这是最容易被忽略的隐藏变量。降浊同时改善强度与分布，机理是杂质堵塞孔隙、酶在注浆端聚集。任何工艺改进都值得先测浊度。</p>
+<p>其四，沉积位置与晶型。同等碳酸钙含量下，沉积在颗粒接触处的&quot;有效碳酸钙&quot;才提供强度，包裹在颗粒表面的外壳基本无效；晶体形态从球形变菱形，强度随之上升[1][17]。所以只报碳酸钙含量会误判。</p>
+<p>横向看，剑豆粗酶四次矿化能把铅镉浸出压到 0.022 与 0.117 mg/L、强度做到 727 kPa[21]，与裴嘉龙降浊后的 736.73 kPa 落在同一量级。这说明七百千帕上下的强度对酶矿化尾矿是常见值而非个例，同时也说明单靠酶促碳酸钙，强度上不到充填体要求的兆帕级——这正是本方案要先用矿渣把骨架撑起来的原因。</p>
+<p>把四件事合起来看，裴嘉龙的 736.73 kPa 不是&quot;豆酶厉害&quot;，是降浊之后注浆液能渗进去、碳酸钙能沉在接触点上。这个认识对充填场景的迁移很直接：拌和工艺下不存在&quot;渗不进去&quot;的问题，但存在&quot;沉在哪&quot;的问题——浆体静置时粗颗粒下沉、碳酸钙在哪个位置成核，逻辑与注浆不同，需要重新验证。</p>
+<h3 id="s11-4">10.4 与充填场景的差距</h3>
+<p>前人做尾矿还有几条可比线：MICP 改善尾矿砂性质并提升整体性[28]，铅锌尾矿的 MICP 固化与修复[30]，以及养护时间对生物胶结尾矿强度增长的影响[29]。最后这一条与本方案的 3 d、7 d、28 d 龄期设计直接相关——胶结强度在 28 d 内仍在增长，龄期取少一个点就可能得出错误结论。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>前人工作</th>
+<th>充填场景</th>
+<th>差距性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>成型方式</td>
+<td>注浆渗透，逐次矿化 5 次</td>
+<td>一次拌和浇注</td>
+<td>工艺不通用，需重做</td>
+</tr>
+<tr>
+<td>评价指标</td>
+<td>UCS、渗透、碳酸钙、浸出</td>
+<td>流变、凝结、泌水、沉缩、龄期强度</td>
+<td>指标缺失，需新建</td>
+</tr>
+<tr>
+<td>胶凝材料</td>
+<td>无，全靠碳酸钙</td>
+<td>矿渣基复合胶凝为主</td>
+<td>体系不同，酶的角色变为改性</td>
+</tr>
+<tr>
+<td>时间维度</td>
+<td>处理后测试</td>
+<td>料浆有寿命，需时间演化</td>
+<td>设计维度缺失</td>
+</tr>
+<tr>
+<td>环境负债</td>
+<td>未系统研究</td>
+<td>氨氮与氟、磷必须交代</td>
+<td>空白，可做出增量</td>
+</tr>
+<tr>
+<td>尾矿种类</td>
+<td>铅锌一种</td>
+<td>多矿种适用性</td>
+<td>需横向对比</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>这张表就是本课题的立论：不是重复做一遍，是同一批材料换一套问题。</p>
+<hr>
+</section>
+<section id="sec-s12">
+<h2 id="s12">11 风险与预案</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>触发信号</th>
+<th>预案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重复性不过关</td>
+<td>盘间强度 CV &gt;15%</td>
+<td>停做变量扫描，先查含水率、称量、搅拌、养护四项</td>
+</tr>
+<tr>
+<td>料浆太稠泵不动</td>
+<td>τ₀ &gt;300 Pa 或扩展度 &lt;140 mm</td>
+<td>加减水剂、降浓度 2–4 个百分点，重测</td>
+</tr>
+<tr>
+<td>泌水严重</td>
+<td>2 h 泌水率 &gt;8%</td>
+<td>提高胶材细度、加保水剂、降浓度，或按 5.5 节转磷石膏吸水路线</td>
+</tr>
+<tr>
+<td>高 pH 压死脲酶</td>
+<td>pH 10 时活性保留率 &lt;60%</td>
+<td>转后浸渗路线；或降激发剂用量、接受早期强度下降</td>
+</tr>
+<tr>
+<td>磷石膏抑制脲酶</td>
+<td>可溶磷 50 mg/L 时活性掉一半以上</td>
+<td>磷石膏减量或改性（水洗、中和）后再用</td>
+</tr>
+<tr>
+<td>氨氮降不下来</td>
+<td>后处理仍 &gt;15 mg/L</td>
+<td>尿素降到 0.05 mol/L 以下、替代率 ≤10%，并以&quot;需配套渗滤液收集&quot;作为结论</td>
+</tr>
+<tr>
+<td>铜尾矿完全抑制</td>
+<td>Cu 1 mmol/L 时活性趋零</td>
+<td>该矿种只做化学胶凝，不做酶路线，作为对照写进论文</td>
+</tr>
+<tr>
+<td>强度不达标</td>
+<td>28 d &lt;1.0 MPa</td>
+<td>提胶材总量、换激发剂、掺少量水泥，单变量逐个试</td>
+</tr>
+<tr>
+<td>流变与凝结数据打架</td>
+<td>可泵送终止早于初凝 30 min 以上</td>
+<td>以可泵送终止为准，初凝作为辅助；查找触变性与絮凝原因</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>预案的共同原则：一次只改一个变量，改完先做重复性再谈对比。</p>
+<hr>
+</section>
+<section id="sec-s13">
+<h2 id="s13">12 记录与数据规范</h2>
+<p>四条规矩，避免三个月后对不上账。</p>
+<p>其一，每盘料浆有唯一编号，格式为日期-配比号-盘次，例如 261105-M2-03。所有试件、试杯、浸出瓶都贴这个号。</p>
+<p>其二，原始记录当天录入，纸质与电子双份。必录项：称量实际值、尾砂含水率、搅拌起止时刻、室温与料浆温度、每个测试的实际时刻（不是计划时刻）。</p>
+<p>其三，酶液单独建台账：提取日期、豆粉批号、提取剂、活性、浊度、pH、剩余量。不同批次的酶液不混用。</p>
+<p>其四，异常数据不删，标注后保留。试样崩角、拆模破损、测试中断都要写明，这些恰恰是后来解释离散性的线索。</p>
+<hr>
+</section>
+<section id="sec-s14">
+<h2 id="s14">参考文献</h2>
+<p>[1] 裴嘉龙. 基于黄豆脲酶诱导矿化的铅锌尾矿处理效果及机理探讨[D]. 福州: 福州大学, 2025.
+[2] GB/T 51450-2022 金属非金属矿山充填工程技术标准[S]. 北京: 中国计划出版社, 2022.
+[3] GB 5085.3-2007 危险废物鉴别标准 浸出毒性鉴别[S].
+[4] GB 18599-2020 一般工业固体废物贮存和填埋污染控制标准[S].
+[5] GB/T 14848-2017 地下水质量标准[S].
+[6] GB 3838-2002 地表水环境质量标准[S].
+[7] GB 8978-1996 污水综合排放标准[S].
+[8] GB/T 50080-2016 普通混凝土拌合物性能试验方法标准[S].
+[9] GB/T 1346-2011 水泥标准稠度用水量、凝结时间、安定性检验方法[S].
+[10] HJ 557-2010 固体废物 浸出毒性浸出方法 水平振荡法[S].
+[11] HJ/T 299-2007 固体废物 浸出毒性浸出方法 硫酸硝酸法[S].
+[12] HJ 535-2009 水质 氨氮的测定 纳氏试剂分光光度法[S].
+[13] GB/T 50123-2019 土工试验方法标准[S].
+[14] GB/T 50081-2019 混凝土物理力学性能试验方法标准[S].
+[15] 杨志强, 王立杰, 王社光, 等. 基于能量匹配的充填体强度设计及料浆配比优化[J]. 金属矿山, 2023, 52(2): 38-42.
+[16] 陈奕伟. 菌源脲酶提取及脲酶基生物矿化工艺优化与效果研究[D]. 福州: 福州大学, 2025.
+[17] 胡箫. 海水环境下BEICP加固钙质砂力学特性及耐久性试验研究[D]. 福州: 福州大学, 2024.
+[18] 周佳妮. 海水环境大豆酶提取优化及其矿化钙质砂宏微观特性研究[D]. 福州: 福州大学, 2025.
+[19] 杨刚. 高性能植物源脲酶提取及砂土生物矿化效果研究[D]. 福州: 福州大学, 2026.
+[20] 吕鑫江, 郑文杰, 王琳, 等. 酶促碳酸盐与磷酸盐技术矿化铜(Cu)污染黄土的试验及内在影响机理研究[J]. 土木工程学报, 2024（网络首发）.
+[21] 江钇垚, 陈延博, 卞怡, 等. 脲酶诱导矿化对铅、镉复合污染砂土固化修复的试验研究[J]. 浙江大学学报(工学版), 2025, 59(2): 332-341.
+[22] 王梦淇, 雷学文, 韩丽君, 等. 植酸酶诱导磷酸铵镁修复铅锌尾矿砂的试验研究[J]. 中南大学学报(自然科学版), 2023, 54(8): 3250-3259.
+[23] HAN L J, LI J S, XUE Q, et al. Enzymatically induced phosphate precipitation for stabilization/solidification treatment of heavy metal tailings[J]. Construction and Building Materials, 2022, 314: 125577.
+[24] NAM I, ROH S, PARK M, et al. Immobilization of heavy metal contaminated mine wastes using Canavalia ensiformis extract[J]. Catena, 2016, 136: 53-58.
+[25] BIAN Y, CHEN Y, ZHAN L, et al. An enzyme-induced carbonate precipitation method for Zn²⁺, Ni²⁺, and Cr(VI) remediation[J]. Applied Sciences, 2024, 14(15): 6559.
+[26] 边汉亮, 张旭钢, 韩一, 等. 大豆脲酶对Zn²⁺污染土的修复试验研究[J]. 工业建筑, 2022, 52(11): 67-70.
+[27] LI X X, WANG Y, TANG J J, et al. Removal behavior of heavy metals from aqueous solutions via microbially induced carbonate precipitation[J]. Applied Sciences, 2022, 12(19): 9958.
+[28] 陈溪海, 郭红仙, 程晓辉. 微生物矿化改善尾矿砂性质的试验研究[J]. 工业建筑, 2016, 46(6): 94-98.
+[29] BAO S H, DI J Z, DONG Y R, et al. Experimental study on the effect of cementation curing time on MICP bio-cemented tailings[J]. Construction and Building Materials, 2024, 411: 134263.
+[30] DENG Y R, GAO Z Q, DI J Z, et al. Experimental study on solidification and remediation of lead-zinc tailings based on MICP[J]. Construction and Building Materials, 2023, 369: 130611.
+[31] 赖汉江, 裴嘉龙, 崔明娟, 等. 豆酶基生物矿化技术防治铅锌尾矿重金属污染的效果[J]. 土木与环境工程学报, 2026, 48(3): 58-66.
+[32] 赖汉江, 罗开伟, 崔明娟, 等. 明矾含量对豆酶液及其生物固化效果的影响[J]. 土木与环境工程学报, 2026, 48(2): 1-7.
+[33] 丁兴之. 基于生物矿化技术的花岗岩残积土改性效果与机制研究[D]. 福州: 福州大学, 2026.
+[34] 徐竹芳. 生物矿化胶结砂土的均匀性提升与灌浆参数优化研究[D]. 福州: 福州大学, 2025.</p>
+<hr>
+</section>
+<section id="sec-s15">
+<h2 id="s15">需要核实与补做的清单</h2>
+<p>这份方案里有几处是我按工程经验给的判断，写论文前必须逐一落实，不能直接引用：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>现状</th>
+<th>怎么落实</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>屈服应力与粘度的可泵区间（50–300 Pa、0.1–2.0 Pa·s）</td>
+<td>经验值</td>
+<td>阶段 1 实测后校准，并在文中标注为经验判据</td>
+</tr>
+<tr>
+<td>初凝 ≥45 min、终凝 ≤12 h</td>
+<td>内部设定</td>
+<td>按实际充填循环与管路长度反算，或查矿山设计资料</td>
+</tr>
+<tr>
+<td>可溶磷、氟的抑制阈值（50、100 mg/L 等）</td>
+<td>未验证</td>
+<td>阶段 2 耐受试验实测</td>
+</tr>
+<tr>
+<td>尾矿准入的第三条（可溶盐阈值）</td>
+<td>保守假设</td>
+<td>实测本批尾矿后修正</td>
+</tr>
+<tr>
+<td>氨氮理论估算</td>
+<td>上界估算</td>
+<td>实测校核，尤其氨挥发与钙矾石固定的量</td>
+</tr>
+<tr>
+<td>尿素残余测定方法的分光光度法</td>
+<td>通用方法，未核对具体标准号</td>
+<td>查实验室可及的标准方法并注明</td>
+</tr>
+<tr>
+<td>尾矿、矿渣、磷石膏的具体来源与批号</td>
+<td>待定</td>
+<td>取样时记录，矿渣按 GB/T 18046 核对等级</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer>
+  编制：白玖　·　版本 v1.0　·　2026-10-28<br>
+  <span style="font-size:12px;color:#9aa5b1">勾选状态只保存在本机浏览器，换设备不跟随；清空按钮只影响本页。</span>
+</footer>
+</main>
+</div>
+
+<script>
+var KEY = 'lab-plan-';
+var boxes = [].slice.call(document.querySelectorAll('.ck'));
+var bar = document.getElementById('pbar');
+var num = document.getElementById('pnum');
+
+function paint(){
+  var n = boxes.filter(function(b){ return b.checked; }).length;
+  num.textContent = n + ' / ' + boxes.length;
+  bar.style.width = boxes.length ? (n / boxes.length * 100) + '%' : '0%';
+}
+boxes.forEach(function(b){
+  if (localStorage.getItem(KEY + b.dataset.k) === '1') b.checked = true;
+  b.addEventListener('change', function(){
+    if (b.checked) localStorage.setItem(KEY + b.dataset.k, '1');
+    else localStorage.removeItem(KEY + b.dataset.k);
+    paint();
+  });
+});
+document.getElementById('prst').addEventListener('click', function(){
+  boxes.forEach(function(b){ b.checked = false; localStorage.removeItem(KEY + b.dataset.k); });
+  paint();
+});
+paint();
+
+var links = [].slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+var secs = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+function spy(){
+  var idx = 0;
+  for (var i = 0; i < secs.length; i++){
+    var el = secs[i];
+    if (el && el.getBoundingClientRect().top < 150) idx = i;
+  }
+  links.forEach(function(a, i){ a.classList.toggle('on', i === idx); });
+}
+document.addEventListener('scroll', function(){ requestAnimationFrame(spy); }, {passive:true});
+spy();
+</script>
+</body>
+</html>

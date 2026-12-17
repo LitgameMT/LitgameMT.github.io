@@ -1,0 +1,182 @@
+---
+import { getCollection } from 'astro:content';
+import standaloneList from '../data/research-standalone.json';
+import { RESEARCH_CATEGORIES, withBase } from '../data/site';
+
+interface Props {
+  currentSlug?: string;
+  currentCategorySlug?: string;
+}
+
+const { currentSlug = '', currentCategorySlug = '' } = Astro.props;
+
+const mdItems = await getCollection('research');
+const standalone = standaloneList as Array<any>;
+
+interface NavResearchItem {
+  id: string;
+  title: string;
+  version: string;
+  order: number;
+  href: string;
+  format: string;
+}
+
+const grouped = RESEARCH_CATEGORIES.map((cat) => {
+  const items: NavResearchItem[] = [];
+
+  for (const s of standalone) {
+    if (s.categorySlug === cat.slug) {
+      items.push({
+        id: s.urlPath,
+        title: s.title,
+        version: s.version || '',
+        order: s.order ?? 99,
+        href: withBase(s.urlPath),
+        format: s.format || '网页',
+      });
+    }
+  }
+
+  for (const m of mdItems) {
+    if (m.data.categorySlug === cat.slug) {
+      items.push({
+        id: m.id,
+        title: m.data.title,
+        version: m.data.version || m.data.dateLabel || '',
+        order: m.data.order ?? 99,
+        href: withBase(`research/${m.id}/`),
+        format: 'MD',
+      });
+    }
+  }
+
+  items.sort((a, b) => a.order - b.order);
+  return { ...cat, items };
+}).filter((g) => g.items.length > 0);
+---
+
+<aside class="course-aside sticky-panel" data-pagefind-ignore>
+  <div class="panel-title">科研档案导航</div>
+  <div class="course-tree">
+    {grouped.map((group) => {
+      const openByDefault = !currentCategorySlug || currentCategorySlug === group.slug;
+      return (
+        <details class="course-group" open={openByDefault}>
+          <summary class="course-summary">
+            <span class="course-dot" style={`background:${group.accent}`}></span>
+            <span class="course-name">{group.name}</span>
+            <span class="course-count">{group.items.length}</span>
+          </summary>
+          <ul class="course-list">
+            {group.items.map((item) => {
+              const isActive = currentSlug === item.id;
+              return (
+                <li>
+                  <a
+                    href={item.href}
+                    class={`course-item ${isActive ? 'active' : ''}`}
+                    title={item.title}
+                  >
+                    <span class="item-main">
+                      {item.version && <span class="item-lesson">{item.version}</span>}
+                      <span class="item-title">{item.title}</span>
+                    </span>
+                    <span class="item-fmt">{item.format}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      );
+    })}
+  </div>
+</aside>
+
+<style>
+  .course-tree { display: flex; flex-direction: column; gap: 10px; }
+  .course-group {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .course-group:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .course-summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 6px 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink);
+    user-select: none;
+  }
+  .course-summary::-webkit-details-marker { display: none; }
+  .course-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .course-name { flex: 1; }
+  .course-count {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+  }
+  .course-list {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .course-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
+  }
+  .course-item:hover {
+    background: var(--surface-soft);
+    color: var(--ink);
+  }
+  .course-item.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .item-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .item-lesson {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+  }
+  .item-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .item-fmt {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-faint);
+    flex-shrink: 0;
+  }
+</style>

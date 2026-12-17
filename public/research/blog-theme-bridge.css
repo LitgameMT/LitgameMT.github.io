@@ -1,0 +1,169 @@
+/* 博客统一视觉适配层（博丽和纸 · 昼 / 红魔夜宴 · 宵） */
+:root {
+  --bg: #f7f4ec !important;
+  --card: #fdfbf6 !important;
+  --surface: #fdfbf6 !important;
+  --ink: #18191d !important;
+  --ink2: #4a4d57 !important;
+  --ink3: #737680 !important;
+  --muted: #555861 !important;
+  --faint: #737680 !important;
+  --line: rgba(24, 25, 29, 0.11) !important;
+  --line2: rgba(24, 25, 29, 0.2) !important;
+  --brand: #c9372c !important;
+  --brand2: #5e468f !important;
+  --teal: #c9372c !important;
+  --indigo: #5e468f !important;
+  --bj-bg: #f7f4ec;
+  --bj-surface: #fdfbf6;
+  --bj-soft: #efeae0;
+  --bj-ink: #18191d;
+  --bj-muted: #555861;
+  --bj-accent: #c9372c;
+  --bj-border: rgba(24, 25, 29, 0.12);
+}
+
+html[data-theme='dark'] {
+  --bg: #0d0f14 !important;
+  --card: #141720 !important;
+  --surface: #141720 !important;
+  --ink: #eae6dc !important;
+  --ink2: #b4b8c4 !important;
+  --ink3: #838896 !important;
+  --muted: #a6aab6 !important;
+  --faint: #7e8391 !important;
+  --line: rgba(234, 230, 220, 0.11) !important;
+  --line2: rgba(234, 230, 220, 0.22) !important;
+  --brand: #e84a3c !important;
+  --brand2: #9d84d6 !important;
+  --teal: #e84a3c !important;
+  --indigo: #9d84d6 !important;
+  --bj-bg: #0d0f14;
+  --bj-surface: #141720;
+  --bj-soft: #1b1f2b;
+  --bj-ink: #eae6dc;
+  --bj-muted: #a6aab6;
+  --bj-accent: #e84a3c;
+  --bj-border: rgba(234, 230, 220, 0.12);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+  background: var(--bj-bg) !important;
+  color: var(--bj-ink) !important;
+}
+
+h1, h2 {
+  font-family: 'Noto Serif SC', 'Songti SC', Georgia, serif !important;
+}
+
+html[data-theme='dark'] .top,
+html[data-theme='dark'] .topbar,
+html[data-theme='dark'] nav.toc {
+  background: rgba(13, 15, 20, 0.88) !important;
+  border-color: var(--bj-border) !important;
+}
+
+html[data-theme='dark'] .card,
+html[data-theme='dark'] .kpi,
+html[data-theme='dark'] .pit,
+html[data-theme='dark'] .ask,
+html[data-theme='dark'] .qlist div,
+html[data-theme='dark'] .note,
+html[data-theme='dark'] .paper,
+html[data-theme='dark'] .mod,
+html[data-theme='dark'] .spec,
+html[data-theme='dark'] .quote,
+html[data-theme='dark'] .figbox,
+html[data-theme='dark'] .meta span,
+html[data-theme='dark'] th {
+  background: var(--bj-surface) !important;
+  border-color: var(--bj-border) !important;
+  color: var(--bj-ink) !important;
+}
+
+html[data-theme='dark'] svg {
+  background: #181c27 !important;
+}
+
+html[data-theme='dark'] tbody tr:hover {
+  background: var(--bj-soft) !important;
+}
+
+header.hero {
+  background: linear-gradient(135deg, #251a1c 0%, #3a1f23 55%, #1e1d28 100%) !important;
+}
+
+.bj-research-bar {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  padding: 9px 20px;
+  padding-top: calc(9px + env(safe-area-inset-top, 0px));
+  background: var(--bj-surface);
+  border-bottom: 1px solid var(--bj-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  font-size: 13.5px;
+}
+
+.bj-research-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bj-research-bar a {
+  color: var(--bj-ink) !important;
+  text-decoration: none !important;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bj-research-bar a:hover {
+  color: var(--bj-accent) !important;
+}
+
+.bj-research-crumb {
+  color: var(--bj-muted);
+  font-size: 12.5px;
+}
+
+.bj-research-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bj-bar-btn {
+  border: 1px solid var(--bj-border);
+  background: var(--bj-soft);
+  color: var(--bj-ink);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bj-bar-btn:hover {
+  border-color: var(--bj-accent);
+  color: var(--bj-accent);
+}
+
+/* 避免与原网页自身 sticky topbar 重叠 */
+.top {
+  top: 46px !important;
+}
+
+@media print {
+  .bj-research-bar {
+    display: none !important;
+  }
+}

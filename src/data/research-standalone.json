@@ -1,0 +1,72 @@
+[
+  {
+    "category": "选题调研",
+    "categorySlug": "topics",
+    "title": "尾矿固化方向 · 选题建议交互报告（v3）",
+    "version": "v3",
+    "order": 1,
+    "summary": "基于课题组既有工作与文献缺口，对比分析尾矿生物矿化固化多条候选选题的技术路线、创新点与可行性风险。",
+    "urlPath": "research/topic-advice/index.html",
+    "format": "交互网页"
+  },
+  {
+    "category": "师兄论文精读",
+    "categorySlug": "thesis-library",
+    "title": "师兄论文精读库 · 总览入口（4 篇学位论文 + 184 张原图）",
+    "version": "网页库主页",
+    "order": 1,
+    "summary": "赖汉江课题组 4 篇硕士学位论文精读总索引：原文与解读分栏标注，包含原图解析、脉络经验、选题框架与实验专题。",
+    "urlPath": "research/thesis-library/index.html",
+    "format": "专题网页库"
+  },
+  {
+    "category": "师兄论文精读",
+    "categorySlug": "thesis-library",
+    "title": "01 · 刘润明（2024）粒径效应精读",
+    "version": "2024 硕士论文",
+    "order": 2,
+    "summary": "研究粒径级配对生物矿化固化效果与孔隙分布的影响机理及关键试验数据图解。",
+    "urlPath": "research/thesis-library/01-刘润明-粒径效应-2024/index.html",
+    "format": "精读网页"
+  },
+  {
+    "category": "师兄论文精读",
+    "categorySlug": "thesis-library",
+    "title": "02 · 裴嘉龙（2025）铅锌尾矿固化精读",
+    "version": "2025 硕士论文",
+    "order": 3,
+    "summary": "铅锌尾矿生物矿化固化力学特性、重金属固定机理与微观表征系统精读。",
+    "urlPath": "research/thesis-library/02-裴嘉龙-铅锌尾矿-2025/index.html",
+    "format": "精读网页"
+  },
+  {
+    "category": "师兄论文精读",
+    "categorySlug": "thesis-library",
+    "title": "03 · 丁兴之（2026）残积土抗崩解精读",
+    "version": "2026 硕士论文",
+    "order": 4,
+    "summary": "生物矿化改良花岗岩残积土抗崩解性能与水稳定机制精读解析。",
+    "urlPath": "research/thesis-library/03-丁兴之-残积土抗崩解-2026/index.html",
+    "format": "精读网页"
+  },
+  {
+    "category": "师兄论文精读",
+    "categorySlug": "thesis-library",
+    "title": "04 · 陈奕伟（2025）低 pH 注浆精读",
+    "version": "2025 硕士论文",
+    "order": 5,
+    "summary": "低 pH 一步法注浆改善生物矿化均匀性与渗透扩散深度的试验精读。",
+    "urlPath": "research/thesis-library/04-陈奕伟-低pH注浆-2025/index.html",
+    "format": "精读网页"
+  },
+  {
+    "category": "师兄论文精读",
+    "categorySlug": "thesis-library",
+    "title": "课题组脉络经验 & 实验复现专题",
+    "version": "综合专题",
+    "order": 6,
+    "summary": "串联四届师兄的试验门槛、配方演进、踩坑经验与复现步骤清单。",
+    "urlPath": "research/thesis-library/脉络经验.html",
+    "format": "专题网页"
+  }
+]

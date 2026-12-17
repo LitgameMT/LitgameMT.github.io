@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>丁兴之《基于生物矿化技术的花岗岩残积土改性效果与机制研究》· 精读版</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#fff; --ink:#1a2129; --ink2:#48535f; --ink3:#7b8794; --line:#e3e8ee;
+  --accent:#15803d; --accent-soft:#e6f4ea;
+  --orig-bg:#f8fafc; --orig-bar:#8fa3b5; --orig-tag:#5b7286;
+  --mine-bg:#fffbf0; --mine-bar:#e8a33d; --mine-tag:#b8730e;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size:15.5px;line-height:1.85}
+a{color:var(--accent);text-decoration:none}
+.wrap{display:flex;gap:32px;max-width:1240px;margin:0 auto;padding:0 24px 120px}
+nav.toc{position:sticky;top:24px;align-self:flex-start;width:216px;flex:0 0 216px;
+  max-height:calc(100vh - 48px);overflow-y:auto;padding:18px 0;font-size:13px}
+nav.toc h4{margin:14px 0 6px;font-size:11px;letter-spacing:.12em;color:var(--ink3);font-weight:600}
+nav.toc a{display:block;padding:3px 10px;color:var(--ink2);border-left:2px solid transparent;border-radius:0 6px 6px 0}
+nav.toc a:hover{background:#eef2f5;color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--accent-soft);color:#125c2d;font-weight:600}
+.backlink{display:block;margin:0 0 10px 10px;font-size:12px;color:#7b8794}
+.backlink:hover{color:var(--accent)}
+main{flex:1;min-width:0;padding-top:24px}
+@media(max-width:1000px){nav.toc{display:none}.wrap{padding:0 14px 80px}}
+header.hero{background:linear-gradient(135deg,#123b22 0%,#15803d 55%,#1a9550 100%);
+  color:#fff;border-radius:20px;padding:38px 40px 34px;margin-bottom:22px;
+  box-shadow:0 10px 30px rgba(18,59,34,.18);position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.06)}
+header.hero .kicker{font-size:12px;letter-spacing:.18em;opacity:.75;margin-bottom:12px}
+header.hero h1{font-size:25px;line-height:1.45;margin:0 0 16px;font-weight:700}
+header.hero .meta{font-size:13.5px;opacity:.88;display:flex;flex-wrap:wrap;gap:6px 22px}
+header.hero .meta b{font-weight:600;opacity:.7;margin-right:4px}
+section{background:var(--card);border-radius:var(--radius);padding:30px 34px;margin-bottom:22px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.035)}
+@media(max-width:640px){section{padding:22px 18px}}
+h2{font-size:20px;margin:0 0 6px;font-weight:700}
+h2 .num{font-size:12px;color:var(--accent);background:var(--accent-soft);padding:2px 9px;border-radius:20px;margin-right:10px;vertical-align:3px;font-weight:600;letter-spacing:.06em}
+h3{font-size:16px;margin:30px 0 10px;padding-left:11px;border-left:3px solid var(--accent);font-weight:700}
+h4{font-size:14.5px;margin:20px 0 8px;font-weight:600}
+p{margin:9px 0;color:var(--ink2)}
+.lead{color:var(--ink2);font-size:14.5px}
+ul,ol{margin:8px 0 12px;padding-left:22px;color:var(--ink2)}
+li{margin:4px 0}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:92%;font-family:Consolas,monospace}
+.orig,.mine{border-radius:0 10px 10px 0;padding:13px 18px 14px;margin:14px 0;font-size:14.5px;position:relative}
+.orig{background:var(--orig-bg);border-left:4px solid var(--orig-bar)}
+.mine{background:var(--mine-bg);border-left:4px dashed var(--mine-bar)}
+.orig p,.mine p{margin:5px 0}
+.orig p{color:#3f4c58}
+.mine p{color:#5c4415}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;
+  padding:2px 8px;border-radius:5px;margin-bottom:7px;vertical-align:2px}
+.orig .tag{background:#e5ebf0;color:var(--orig-tag)}
+.mine .tag{background:#fbe9c6;color:var(--mine-tag)}
+.orig .tag::before{content:"原文 "}
+.mine .tag::before{content:"我的解读 · 非原文 "}
+.cite{font-size:12px;color:var(--ink3);margin-left:6px;font-weight:400;letter-spacing:0}
+figcaption{font-size:12.8px;color:var(--ink3);text-align:center;margin-top:9px;line-height:1.7}
+figcaption b{color:var(--ink2);font-weight:600}
+figure{margin:22px 0 26px;padding:0}
+figure img{width:auto;max-width:100%;height:auto;display:block;margin:0 auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+figure a.zoom{display:block;line-height:0;cursor:zoom-in}
+.duo figure img{width:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;background:#eef4f0;border:1px dashed #c3d8cb;border-radius:12px;padding:13px 18px;margin:0 0 22px;font-size:13px;color:var(--ink2)}
+.legend .k{display:flex;align-items:center;gap:7px}
+.legend .sw{width:22px;height:13px;border-radius:3px;flex:0 0 auto}
+.legend .sw.o{background:var(--orig-bg);border-left:3px solid var(--orig-bar)}
+.legend .sw.m{background:var(--mine-bg);border-left:3px dashed var(--mine-bar)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:linear-gradient(180deg,#fbfdfb,#f1f7f3);border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+.kpi .v{font-size:22px;font-weight:700;color:#125c2d;line-height:1.25}
+.kpi .v small{font-size:12.5px;font-weight:600;color:var(--ink2);margin-left:2px}
+.kpi .l{font-size:12px;color:var(--ink3);margin-top:4px;line-height:1.5}
+.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f1f6f2;font-weight:600;color:#37454f;font-size:12.8px;white-space:nowrap}
+td{color:var(--ink2)}
+tbody tr:nth-child(even) td{background:#fbfcfd}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bad{color:#b4441f;font-weight:600}
+.good{color:#0f766e;font-weight:600}
+.mid{color:#a16207;font-weight:600}
+.chart{margin:18px 0 8px}
+.chart .row{display:grid;grid-template-columns:112px 1fr 66px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.chart .name{color:var(--ink2);text-align:right;line-height:1.4}
+.chart .track{background:#eef2f5;border-radius:6px;height:20px;overflow:hidden;position:relative}
+.chart .midline{position:absolute;top:0;bottom:0;left:0;width:1px;background:#b0bcc6}
+.chart .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#34a05c,#15803d);
+  display:flex;align-items:center;justify-content:flex-end;padding-right:7px;color:#fff;font-size:11px;font-weight:600;min-width:2px}
+.chart .fill.neg{background:linear-gradient(90deg,#7fb2d6,#4a86b0);justify-content:flex-start;padding-left:7px}
+.chart .fill.warm{background:linear-gradient(90deg,#e8a33d,#c9822a)}
+.chart .fill.red{background:linear-gradient(90deg,#d4744f,#b4441f)}
+.chart .fill.gray{background:linear-gradient(90deg,#a9b6c1,#8b9aa7)}
+.chart .val{color:var(--ink2);font-variant-numeric:tabular-nums;font-size:12.5px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:16px 0}
+.flow .node{flex:1 1 140px;background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:13px;color:var(--ink2);line-height:1.6}
+.flow .node b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:3px}
+.flow .ar{align-self:center;color:#b3c0ca;font-size:16px;flex:0 0 auto}
+.flow .node.hot{background:var(--mine-bg);border-color:#eed4a4}
+.flow .node.ok{background:#eefaf6;border-color:#bfe3d8}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:16px 0}
+.cmp .side{background:#f7faf8;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.cmp .side.after{background:#eefaf6;border-color:#bfe3d8}
+.cmp .side .t{font-size:11.5px;letter-spacing:.1em;color:var(--ink3);margin-bottom:6px}
+.cmp .side .big{font-size:19px;font-weight:700;color:#125c2d}
+.cmp .side .d{font-size:12.5px;color:var(--ink2);margin-top:4px;line-height:1.6}
+.cmp .arrow{color:#b3c0ca;font-size:20px}
+@media(max-width:640px){.cmp{grid-template-columns:1fr;gap:8px}.cmp .arrow{transform:rotate(90deg);text-align:center}}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:16px 0}
+@media(max-width:760px){.vs{grid-template-columns:1fr}}
+.vs .col{background:#fbfcfd;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px}
+.vs .col.b{border-color:#cfe4d6;background:#fbfdfc}
+.vs .col .h{font-size:12px;letter-spacing:.08em;color:var(--ink3);margin-bottom:8px;font-weight:600}
+.vs .col b{color:var(--ink)}
+.note{border-left:3px solid #cbd5df;background:#f7f9fb;padding:11px 16px;border-radius:0 8px 8px 0;font-size:13.5px;color:var(--ink2);margin:14px 0}
+.note.warn{border-left-color:#d99a6c;background:#fdf7f3}
+.note .h{font-weight:700;color:var(--ink);font-size:13px;display:block;margin-bottom:3px}
+.ruler{background:linear-gradient(135deg,#f7fbf8,#f0f7f2);border:1px solid #cfe4d6;border-radius:14px;padding:18px 20px;margin:16px 0}
+.ruler .rt{font-size:11.5px;letter-spacing:.12em;color:#2f7a4d;font-weight:700;margin-bottom:8px}
+.ruler .big{font-size:17px;font-weight:700;color:#125c2d;margin-bottom:6px}
+.ruler p{font-size:13.5px;margin:5px 0}
+/* 负崩解专用解释框 */
+.neg-box{background:linear-gradient(135deg,#f4f9fd,#eaf3fa);border:1px solid #c5dcee;border-radius:14px;padding:18px 22px;margin:16px 0}
+.neg-box .h{font-size:11.5px;letter-spacing:.12em;color:#2d6b96;font-weight:700;margin-bottom:10px}
+.neg-box .eq{font-family:Consolas,monospace;font-size:14px;background:#fff;border:1px solid #d8e6f0;border-radius:8px;padding:10px 14px;margin:8px 0;color:#1d4f70}
+.neg-box .case{display:grid;grid-template-columns:26px 1fr;gap:8px;font-size:13.5px;margin:7px 0;color:#2b5470}
+.neg-box .case span:first-child{font-weight:700}
+footer{text-align:center;color:var(--ink3);font-size:12.5px;padding:30px 0 10px;line-height:2}
+.splitbtn{position:fixed;right:20px;bottom:24px;z-index:60;display:inline-flex;align-items:center;gap:7px;
+  background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;padding:11px 17px;border-radius:26px;
+  font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 8px 22px rgba(15,118,110,.34);
+  transition:transform .15s,box-shadow .15s}
+.splitbtn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,118,110,.42);color:#fff}
+.splitbtn small{font-size:11px;opacity:.78;font-weight:400}
+@media(max-width:700px){.splitbtn{right:12px;bottom:14px;padding:10px 14px;font-size:12px}}
+.embed-hide .splitbtn{display:none!important}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../../research/blog-theme-bridge.css" />
+<script>
+(() => {
+  try {
+    const s = localStorage.getItem('baijiu-theme');
+    const d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', s === 'dark' || s === 'light' ? s : (d ? 'dark' : 'light'));
+  } catch {}
+})();
+</script>
+
+</head>
+<body>
+
+<!-- injected by sync-research.py -->
+<div class="bj-research-bar" data-pagefind-ignore>
+  <div class="bj-research-bar-left">
+    <a href="../../../research/">← 返回科研板块</a>
+    <span class="bj-research-crumb">/</span><a href="../index.html">师兄论文精读库</a>
+    <span class="bj-research-crumb">/ 03-丁兴之-残积土抗崩解-2026</span>
+  </div>
+  <div class="bj-research-actions">
+    <button type="button" class="bj-bar-btn" onclick="(() => { const c=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; const n=c==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme', n); try{localStorage.setItem('baijiu-theme', n)}catch{} })()">昼/宵</button>
+    <button type="button" class="bj-bar-btn" onclick="window.print()">打印</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<nav class="toc" id="toc">
+  <a class="backlink" href="../index.html">← 论文库</a>
+  <h4>骨架</h4>
+  <a href="#s0">一页速览</a>
+  <a href="#s1">摘要 → 结论 → 建议</a>
+  <a href="#s2">问题意识：这类土难在哪</a>
+  <h4>正文精读</h4>
+  <a href="#s3">第二章 · 三种工艺对比</a>
+  <a href="#s3-1">工艺怎么配</a>
+  <a href="#s3-2">负崩解</a>
+  <a href="#s3-3">三条机制</a>
+  <a href="#s4">第三章 · 参数优化</a>
+  <a href="#s5">第四章 · 耐久与填筑</a>
+  <h4>两件延伸</h4>
+  <a href="#s6">专利与论文的包装</a>
+  <a href="#s7">药方怎么迁到尾矿</a>
+  <a href="#s8">可追问</a>
+  <a href="#s9">图表索引</a>
+</nav>
+
+<main data-pagefind-body>
+
+<header class="hero">
+  <div class="kicker">硕士论文精读 · 第三篇 · 福州大学紫金地质与矿业学院</div>
+  <h1>基于生物矿化技术的花岗岩残积土<br>改性效果与机制研究</h1>
+  <div class="meta">
+    <span><b>作者</b>丁兴之</span>
+    <span><b>导师</b>赖汉江 教授</span>
+    <span><b>专业</b>岩土工程 / 环境岩土工程</span>
+    <span><b>版本</b>答辩版 · 2026 年 6 月</span>
+    <span><b>篇幅</b>4 章 + 结论，55 图 / 33 表</span>
+  </div>
+</header>
+
+<div class="legend">
+  <div class="k"><span class="sw o"></span>灰色块 = <b>论文原文</b>（师兄写的，含原文图注）</div>
+  <div class="k"><span class="sw m"></span>琥珀块 = <b>我的解读</b>（雪豹加的讲解，不在原文里）</div>
+  <div class="k">图片为 <b>原文原图</b>，按图号从 docx 内嵌媒体提取</div>
+</div>
+
+<!-- ===== 0 ===== -->
+<section id="s0">
+  <h2><span class="num">00</span>一页速览</h2>
+  <p class="lead">一句话：花岗岩残积土细、黏、遇水就散，注浆注不进去。于是他把工艺反过来——<b>先把菌拌进土里，再从表面喷料</b>，让碳酸钙在土内部原地长出来。</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">3<small>种工艺</small></div><div class="l">预拌和 / 表面喷淋 / 预拌和-喷淋联合（PSB）</div></div>
+    <div class="kpi"><div class="v">32<small>%</small></div><div class="l">最优拌和处理液添加量（按含水率计）</div></div>
+    <div class="kpi"><div class="v">6<small>ml × 3 次</small></div><div class="l">最优喷淋参数（单次量 × 次数）</div></div>
+    <div class="kpi"><div class="v">3<small>min</small></div><div class="l">素土试样在水中的完全崩解时间</div></div>
+    <div class="kpi"><div class="v">10<small>cm</small></div><div class="l">二步骤填筑法的有效处理深度</div></div>
+    <div class="kpi"><div class="v">4 + 3</div><div class="l">SCI 论文 4 篇、发明专利 3 项</div></div>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这篇跟前两篇的差别在<b>起点不同</b>。刘润明和裴嘉龙都是"往土里注浆"，再研究注得好不好；丁兴之是发现"这类土根本注不进去"，于是把工序倒过来——<b>不注了，先拌后喷</b>。所以他的贡献不是某个参数，而是一套工艺路线的改道。</p>
+    <p>全文最有价值的东西藏在第二章的一个细节里：崩解率算出了负数。他没有把异常值丢掉，而是回到公式定义，发现负值对应"吸水增重"，于是"负崩解"成了一个能判断"表面封住了但内部还空着"的诊断指标。<b>这条从异常到判据的推理，比任何一个强度数值都值得抄。</b></p>
+  </div>
+</section>
+
+<!-- ===== 1 ===== -->
+<section id="s1">
+  <h2><span class="num">01</span>骨架：摘要 → 结论 → 建议</h2>
+
+  <h3>摘要的三条结论（原文）</h3>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">中文摘要</span>
+    <p>（1）以预拌和法和表面喷淋法为对照组……预拌和法仅能进行 1 次生物矿化处理，所诱导沉积的碳酸钙量有限，改良效果欠佳；表面喷淋法可基于碳酸钙晶体的封堵作用，减缓水的"瞬态入渗"现象，具有提升抗崩解性能的潜力，但处理周期长、效率低；"预拌和-喷淋"联合处理可有效发挥碳酸钙晶体的封堵、包裹及填充作用……其中"生物浆液拌和-豆酶基生物处理液喷淋"联合处理工艺的改良效果最好。</p>
+    <p>（2）提高拌和处理液添加量可有效解决土体内部碳酸钙生成量不足的问题，进而消除由吸水增重引发的"负崩解"现象，但添加量超过 32% 后的提升效果并不明显……最优处理参数为：拌和处理液添加量 32%、配制喷淋处理液的胶结液初始浓度为 2 M，单次喷淋量 6 ml/次，喷淋次数为 3 次。</p>
+    <p>（3）当生物胶结水平过低时，干湿循环作用会显著降低抗崩解性能，该现象是干燥脱湿过程中土颗粒收缩使得碳酸钙晶体胶结劣化所致；较高胶结水平下，内部构建的碳酸钙胶结网络可较好维持土体结构稳定性。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>三条结论正好对应三个层次：<b>工艺选型 → 参数寻优 → 耐久验证</b>。跟裴嘉龙那种"机理—工程—环境"的纵向递进不同，这里是<b>同一条工艺线上由粗到细的三次收敛</b>：先证明"联合法最好"（定性），再把参数调到最优（定量），最后验证最优参数扛不扛得住干湿循环（可靠性）。</p>
+    <p>这个结构对做工艺类课题的人特别实用：如果你的工作是"提出一套新工艺"，就照这个三段式写，审稿人一看就知道每一章在解决什么。</p>
+  </div>
+
+  <h3>研究内容与实际章节</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>章</th><th>要解决的问题</th><th>关键动作</th><th>落点</th></tr></thead>
+    <tbody>
+      <tr><td><b>二</b></td><td>现成工艺为什么不行</td><td>10 组对比（T1–T10）：4 种拌和物料 × 3 种喷淋液 × 联合法</td><td>PSB 法成型，生物浆液 + 豆酶液是最优组合</td></tr>
+      <tr><td><b>三</b></td><td>参数怎么调</td><td>三组控制变量：拌和液添加量 / 喷淋量与次数 / 初始胶结液浓度</td><td>32% + 2 M + 6 ml × 3 次</td></tr>
+      <tr><td><b>四</b></td><td>能不能用在工程上</td><td>大尺寸土柱 + 一步骤/二步骤填筑 + 10 次干湿循环</td><td>二步骤填筑，有效深度 10 cm</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>建议留的三个口子（原文）</h3>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">5.2 进一步研究建议</span>
+    <p>（1）还需要使用更加精密的微观测试（例如压汞测试和 CT 扫描测试）对生物改性花岗岩残积土的微观结构特征进行系统分析，明确其与碳酸钙含量之间的量化关系。</p>
+    <p>（2）由于直剪试验的局限性，还需要进行三轴试验来测试不同胶结水平下的三轴剪切变形特性，同时建立适用于生物改性花岗岩残积土的本构模型。</p>
+    <p>（3）还需要通过现场试验测试其次固结沉降等长期力学性能，进一步验证其工程应用前景。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>第二条最实在：他全文用的是直剪，而直剪测不出应力路径和体变，这恰恰是固化土最要紧的两个特性（刘润明那篇就是用三轴补的这块）。所以"直剪→三轴→本构"是一条现成的接续路线。</p>
+    <p>第一条暴露了一个更根本的问题：<b>他没能直接看到碳酸钙晶体。</b>原文 2.4.3 说得很坦白——5000× 的 SEM 下"并没有观察到明显且完整的碳酸钙晶体沉淀"，只能靠 EDS 和 XRD 间接证明。原因是花岗岩残积土孔隙太小，生成的晶体尺寸也小。这跟裴嘉龙在砂土里一眼就能看到球形晶体完全不同。所以"用压汞和 CT"不是客套，是真的被仪器卡住了。</p>
+  </div>
+</section>
+
+<!-- ===== 2 ===== -->
+<section id="s2">
+  <h2><span class="num">02</span>问题意识：这类土为什么不能用现成工艺</h2>
+  <p class="lead">先搞清楚对手是谁。花岗岩残积土在福建沿海遍地都是，工程上出了名的难缠。</p>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">1.1 节</span>
+    <p>花岗岩残积土是花岗岩经风化作用残留在原地的碎屑物，富含亲水性黏土矿物，水敏性强，遇水易软化崩解。</p>
+    <p>水的"瞬态入渗"导致土体内部的孔隙压力急剧增加，以及土壤颗粒之间的团聚体胶结物的遇水溶解，这两者都会导致土体结构的破坏和崩解。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>把这段翻译成大白话：这种土颗粒细、含黏土矿物、孔隙小，水一进去孔压瞬间升高，团聚体一泡就散。素土试样泡水 <b>3 分钟就完全分解</b>——这是原文给的一个很直观的锚点。</p>
+    <p>关键推论在于：<b>孔隙小 = 渗透性差 = 注浆液进不去</b>。这就把前面两篇的困境原封不动搬过来了。刘润明在砂土上量出"粒径小于 0.425 mm 就别用 PEICP"，丁兴之面对的是比 0.075 mm 还细的土——按那把尺子，根本不在可处理范围内。</p>
+    <p>所以他没有去挑战尺子，而是<b>换了给药途径</b>：不进土，改拌土。这一招在后面迁到尾矿时会有大用。</p>
+  </div>
+
+  <h3>三种工艺，三种给药方式</h3>
+  <div class="flow">
+    <div class="node"><b>预拌和法</b>菌液+胶结液与干土拌和 → 压实成型<br><span style="color:#7b8794">药在土里，但只能拌一次</span></div>
+    <div class="ar">vs</div>
+    <div class="node"><b>表面喷淋法</b>向成型试样表面喷洒处理液<br><span style="color:#7b8794">可以喷很多次，但药进不去</span></div>
+    <div class="ar">→</div>
+    <div class="node ok"><b>PSB 联合法</b>先拌和把菌种埋进去，再喷料喂它<br><span style="color:#7b8794">菌在内部当"工厂"，料从外面送</span></div>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这个设计的巧处在于<b>把"运输"和"反应"拆开了</b>。注浆之所以会堵（刘润明讲的"反应在浆液还没走完路的时候就开始了"），是因为菌和料一起走；PSB 法让菌先在土里待着，料后到，料只需要渗进去就行，不用带着菌一起挤孔喉。</p>
+    <p>换句话说，它绕过了"生物堵塞"这个死结——不是解决堵塞，是<b>让堵塞无从发生</b>。这跟裴嘉龙"降浊减少杂质"的思路完全不同：裴是在同一路线上做优化，丁是换了一条路。</p>
+  </div>
+</section>
+<!-- ===== 3 ===== -->
+<section id="s3">
+  <h2><span class="num">03</span>第二章 · 三种工艺对比：先把路走通</h2>
+  <p class="lead">10 组试验（T1–T10），一台自制崩解仪，一个容易被忽略的指标。结论是"联合法最好"，但论证过程比结论有意思。</p>
+
+  <h3 id="s3-1">10 组试验怎么配</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>组别</th><th>拌和物料</th><th>喷淋液</th><th>喷淋次数</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td>T1</td><td colspan="3">去离子水（素土）</td><td>空白对照：证明素土有多脆</td></tr>
+      <tr><td>T2–T5</td><td>菌 / 菌源脲酶 / 大豆脲酶 / 生物浆液</td><td>—</td><td>—</td><td>预拌和法：比四种物料谁强</td></tr>
+      <tr><td>T6–T8</td><td>去离子水</td><td>菌 / 菌源脲酶 / 大豆脲酶</td><td>1、3、5、7</td><td>表面喷淋法：比三种喷淋液谁强</td></tr>
+      <tr><td>T9</td><td>产脲酶菌</td><td>大豆脲酶（PEICP）</td><td>1、3、5、7</td><td rowspan="2">联合法：两种拌和物料对比</td></tr>
+      <tr><td>T10</td><td class="good">生物浆液</td><td>大豆脲酶（PEICP）</td><td>1、3、5、7</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div style="font-size:12.5px;color:#7b8794">据原文表 2-2 整理。所有媒介的脲酶活性统一稀释到 6.66 mM urea/min，以排除活性差异干扰。</div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这个 10 组的设计很有讲究：<b>它把"工艺"和"材料"两个维度交叉着比</b>。T2–T5 只比材料（工艺固定为拌和），T6–T8 只比材料（工艺固定为喷淋），T9/T10 才把最优材料组合进最优工艺。所以最后得出"生物浆液 + 豆酶液 + 联合法"这个结论时，每一步都有对照组撑着，不是一次撞对的。</p>
+    <p>有一个细节值得记住：<b>所有媒介的活性被统一稀释到同一水平</b>（6.66 mM urea/min）。这是为了排除"活性高低"这个混杂变量——因为生物浆液里的菌浓度天然比菌液高，不统一活性的话，"生物浆液更好"可能只是因为它的酶更多，而不是因为菌细胞更适合留在土里。这个控制做得很干净。</p>
+    <p>另外「生物浆液」这个词容易混：它不是"生物处理液"，而是<b>把菌液和胶结液按 4:1 混合、静置后取底部沉淀</b>得到的高浓度菌浆（最终 Ca²⁺ 0.4 M）。本质上是一次"菌的浓缩"，跟丁兴之那项已授权专利（浓缩产脲酶菌的方法）是同一件事。</p>
+  </div>
+
+  <h4>碳酸钙长在哪：分布比总量更要紧</h4>
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig2-9a.png" target="_blank" title="点击查看原图"><img src="img/fig2-9a.png" alt="图2-9(a) 预拌和法整体平均碳酸钙含量"></a>
+      <figcaption><b>原文图 2-9(a)</b>　预拌和法：整体平均碳酸钙含量</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig2-10b.png" target="_blank" title="点击查看原图"><img src="img/fig2-10b.png" alt="图2-10(b) 表面喷淋法碳酸钙分布"></a>
+      <figcaption><b>原文图 2-10(b)</b>　表面喷淋法：表面与内部含量对比</figcaption>
+    </figure>
+  </div>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">2.4.1 节</span>
+    <p>采用生物浆液-预拌和法（即 T5）处理的试样的平均碳酸钙含量约为 4.04%，约为采用其他 3 种材料预拌和处理试样的两倍。需要说明的是，在试样制备过程中通过生物浆液引入花岗岩残积土的碳酸钙含量仅为 0.56%。……产脲酶菌的细菌细胞比游离的脲酶具有更好的持久性和耐受性，而生物浆液比相同体积的细菌菌液含有更多的细菌细胞。</p>
+    <p>采用表面喷淋法处理的试样，其上下表面的碳酸钙含量均大于内部……且随着喷淋处理次数增加，试样表面与内部的碳酸钙含量差异就越大。这可能是由于花岗岩残积土的低渗透性导致喷淋在试样表面的生物矿化处理液难以渗入试样内部。</p>
+    <p>对于试验组 T9 和 T10 采用"预拌和-喷淋"联合处理法的试样而言，试样内部的碳酸钙含量随着喷淋处理次数的增加而逐渐增加，该结果与表面喷淋处理试样存在明显差异。这说明喷淋处理过程中试样内部可以持续生成碳酸钙晶体主要取决于土体内部存在的细菌细胞。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这一段是全文逻辑的关键证据，可以用一句话概括：<b>料能渗进去，菌渗不进去。</b></p>
+    <p>表面喷淋法失败不是因为处理液到不了表面，而是因为<b>菌（0.5~3 μm）过不了表层那层小孔</b>，所以只在表面结了一层壳，内部是空的。而 PSB 法把菌提前拌进去之后，喷淋液里的尿素和钙（分子级，几埃）轻松渗进去，遇到内部现成的菌就反应——所以内部碳酸钙能随喷淋次数持续增长。</p>
+    <p>这也解释了为什么是"豆酶液喷淋"而不是"菌液喷淋"：喷淋液只需要提供<b>尿素酶 + 钙 + 尿素</b>，其中脲酶分子只有 12 nm，比菌细胞小两个数量级，渗透性完全不是问题。用菌液喷淋反而是浪费——反正进不去。</p>
+    <p>再往深一层：<b>这套工艺的物理本质是"把反应位点预先埋在土里，把原料从外面送进去"</b>，跟化工厂的固定床反应器一个思路。想通这一层，就能自己想出变体：菌换成固定化酶、喷淋改成浸泡、拌和改成注浆——只要满足"位点在内部、原料能扩散"，都可能成立。</p>
+  </div>
+
+  <h3 id="s3-2">负崩解：一个负值怎么变成一把尺子</h3>
+  <p class="lead">这是全篇最值得学的地方，也是你特别点出来的那件事。它不是"发现了一个新现象"，而是"把一个看不懂的数读懂了"。</p>
+
+  <figure>
+    <a class="zoom" href="img/fig2-8.png" target="_blank" title="点击查看原图"><img src="img/fig2-8.png" alt="图2-8 崩解试验装置示意图"></a>
+    <figcaption><b>原文图 2-8　崩解试验装置示意图</b>：试样置于铁丝网上浸水，拉力计实时监测读数</figcaption>
+  </figure>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">2.3.2 节 —— 这段是全文的题眼</span>
+    <p>将待测试样放置在网孔孔径为 1 cm² 的铁丝网上浸泡在水中，通过拉力计对金属网上试样质量的变化情况进行实时监测……式中：R<sub>0</sub> 为试验开始时拉力计的瞬时稳定读数；R<sub>t</sub> 为 t 时刻拉力计的显示读数。</p>
+    <p>由式（2-2）的定义可知，在崩解试验过程中，若金属网上的试样出现"崩解脱落"的现象，使得拉力计在 t 时刻的读数 R<sub>t</sub> 小于初始读数 R<sub>0</sub>，此时试样在 t 时刻的崩解率 A<sub>t</sub> 为正值。而当金属网上的试样浸泡在水中而未发生崩解时，水会逐渐渗透进试样内部并填充内部孔隙，使得拉力计在 t 时刻的读数 R<sub>t</sub> 大于初始读数 R<sub>0</sub>，此时试样在 t 时刻的崩解率 A<sub>t</sub> 为负值，即出现"负崩解"现象。</p>
+  </div>
+
+  <div class="neg-box">
+    <div class="h">两种读数，两种物理含义</div>
+    <div class="eq">崩解率 A<sub>t</sub> 由拉力计读数 R<sub>0</sub>（初始）与 R<sub>t</sub>（t 时刻）定义</div>
+    <div class="case"><span>＋</span><span><b>R<sub>t</sub> &lt; R<sub>0</sub></b>　试样掉渣了，网上的东西变轻 → A<sub>t</sub> &gt; 0　（正常崩解）</span></div>
+    <div class="case"><span>－</span><span><b>R<sub>t</sub> &gt; R<sub>0</sub></b>　试样没掉渣，但吸水变重了 → A<sub>t</sub> &lt; 0　（负崩解）</span></div>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p><b>这个推理只走了三步，但每一步都关键。</b></p>
+    <p><b>第一步：承认负值有物理意义，而不是当成误差。</b>换个人看到崩解率算出 −15%，第一反应大概率是"传感器飘了""试样没挂稳"，或者干脆在图上把负值截掉、只画正值区。他反过来问：拉力计读数变大，在物理上可能是什么？只有一个答案——<b>试样的重量增加了</b>。泡在水里的试样能增重，只能是吸水。</p>
+    <p><b>第二步：给这个负值一个有诊断力的名字。</b>叫"异常值"没有信息量，叫"负崩解"就自带解释：不是不崩，是<b>崩解掉的重量 &lt; 吸进去的水重</b>。这立刻引出一个关键问题——水是从哪儿进去的？答案只能是孔隙。于是"负崩解"等价于"<b>水进去了，但土没散</b>"，即<b>表面封住了、内部还空着</b>。</p>
+    <p><b>第三步：让它变成可操作的目标。</b>既然负崩解 = 内部孔隙没填满，那消除它的办法就是提高内部碳酸钙生成量——正好对应"提高拌和处理液添加量"这个可控参数。第三章于是有了明确靶子：<b>把负崩解消掉</b>，而不是笼统地"提高抗崩解性"。</p>
+    <p>最后它又升级成验收标准：3 次喷淋后所有工况的负崩解消失，说明内部形成了完整的碳酸钙防渗体系。一个最初的"怪数"，走完了 <b>异常 → 归因 → 诊断指标 → 优化目标 → 验收标准</b> 五步。</p>
+  </div>
+
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig2-13a.png" target="_blank" title="点击查看原图"><img src="img/fig2-13a.png" alt="图2-13(a) T9联合法崩解率"></a>
+      <figcaption><b>原文图 2-13(a)</b>　T9（产脲酶菌拌和）：N=1 时崩解率为正，N≥3 转为负值</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig2-13b.png" target="_blank" title="点击查看原图"><img src="img/fig2-13b.png" alt="图2-13(b) T10联合法崩解率"></a>
+      <figcaption><b>原文图 2-13(b)</b>　T10（生物浆液拌和）：四种次数全部为负值</figcaption>
+    </figure>
+  </div>
+
+  <div class="orig">
+    <span class="tag"></span>
+    <p>除使用"产脲酶菌-预拌和喷淋"处理 1 次的试样外，其余"预拌和-喷淋"联合处理法制备的试样的崩解率 A<sub>t</sub> 均小于 0，即试样出现了"负崩解"的现象。……"负崩解"现象反映出生物改性花岗岩残积土试样不会因为遇水而出现软化解体的情况，但水可以通过表面的微孔隙缓慢地进入试样内部。也就是说，在崩解试验过程中，若渗透进试样内部的水的质量大于已崩解土壤的质量，则 A<sub>t</sub> 为负值。然而，无论崩解率 A<sub>t</sub> 是正值还是负值，A<sub>t</sub> 随时间就增加表明试样出现崩解现象。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>两句原文之外的话，是我看曲线时发现的，原文没有讨论：</p>
+    <p><b>①负值的大小不是"越小越好"。</b>看 T9 那张图：喷淋 3 次 −8%、5 次 <b>−20%</b>、7 次回升到 −14%。如果负得越多越差，那 5 次比 7 次还差，说不通。更合理的解释是：负崩解的绝对值反映的是<b>"表面封堵"与"内部填充"两条进程的赛跑</b>。5 次时表面已经封得比较严、内部却还没填满，水进去了出不来，吸水最多；到 7 次内部也填上一部分，吸水回落。<b>这个解释是我的推测，原文没给。</b></p>
+    <p><b>②真正该看的是"转正"和"归零"这两件事。</b>一个工况如果从头到尾是负值且曲线走平（T10 的 3/5/7 次），说明表面封住、内部吸满就停住了，是"能用"；如果负值一路往下（T9 的部分工况），说明水还在持续往里灌，内部有大空隙，是"半成品"。所以判读时看<b>曲线的斜率</b>比看终点值更有意义。</p>
+    <p>这一点对写自己的论文有直接用处：如果你的指标也出现"反常符号"，先别急着删数据，先问"这个符号在物理上只能是哪种情况"。能答上来，异常就是发现；答不上来，才叫噪声。</p>
+  </div>
+
+  <figure>
+    <a class="zoom" href="img/fig2-14.png" target="_blank" title="点击查看原图"><img src="img/fig2-14.png" alt="图2-14 联合法试样崩解后外貌"></a>
+    <figcaption><b>原文图 2-14　"预拌和-喷淋"联合处理试样在崩解试验结束后（浸泡 24 h）的外貌形态</b></figcaption>
+  </figure>
+  <div class="orig">
+    <span class="tag"></span>
+    <p>"生物浆液-预拌和喷淋法"处理的试样（T10，N=3）经过 3 次喷淋处理后，试样在水中浸泡 24 h 也无明显崩解或开裂的现象，相比之下，经过 7 次喷淋处理的"产脲酶菌-预拌和喷淋法"处理的试样（T9，N=7）仍然有明显裂缝。</p>
+  </div>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这组对比照片很有说服力：<b>少做 4 次喷淋，效果反而更好</b>——因为 T10 的拌和物料（生物浆液）在土里埋了更多菌。它把结论从"多喷几次"改写成"拌和这一步才是决定性的"。</p>
+    <p>这也是第三章"影响程度排序"（拌和液添加量 &gt; 喷淋参数 &gt; 初始浓度）的来源：第二章已经用照片预告了这个排序。</p>
+  </div>
+
+  <h3 id="s3-3">三条机制：封堵、包裹、胶结</h3>
+  <figure>
+    <a class="zoom" href="img/fig2-18.png" target="_blank" title="点击查看原图"><img src="img/fig2-18.png" alt="图2-18 抗崩解性能提升机制"></a>
+    <figcaption><b>原文图 2-18　生物改性花岗岩残积土抗崩解性能提升机制</b></figcaption>
+  </figure>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">2.4.4 节</span>
+    <p>1）CaCO₃ 封堵作用：碳酸钙晶体填充孔隙所起到的封堵作用可以减缓水的"瞬态入渗"现象……减少了孔喉尺寸和孔隙体积，降低了水的入渗速率。</p>
+    <p>2）CaCO₃ 包裹作用：在土颗粒表面沉积的碳酸钙晶体可以包裹土颗粒以及黏土矿物，组成了一个稳定的团聚体胶结物，并且形成一层不溶于水的碳酸钙保护层，避免内部亲水型黏土矿物与水的直接接触。</p>
+    <p>3）CaCO₃ 胶结作用：在相邻土颗粒之间沉积的碳酸钙晶体不仅可以填充孔隙，还可以胶结相邻的土颗粒，提高土颗粒之间的胶结强度。</p>
+  </div>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>机制</th><th>作用位置</th><th>拦的是哪一步</th><th>对应现象</th></tr></thead>
+    <tbody>
+      <tr><td><b>封堵</b></td><td>孔隙、孔喉</td><td>水进入的<b>通道</b>（降低入渗速率）</td><td>负崩解消失、吸水率降到 5% 以内</td></tr>
+      <tr><td><b>包裹</b></td><td>颗粒表面、团聚体</td><td>水与黏土矿物的<b>接触面</b></td><td>表面不散、不泥化</td></tr>
+      <tr><td><b>胶结</b></td><td>颗粒接触点</td><td>水引起的<b>孔压冲击</b>（提高结构强度）</td><td>饱和状态下仍有强度</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>三条机制分别对应"通道—界面—骨架"三个层次，这个拆分方式可以直接借用到任何"水稳性"课题上。而且它给了三个可测的代理指标：孔隙率/渗透系数（封堵）、接触角或吸水率（包裹）、饱和强度（胶结）。</p>
+    <p>要注意一个方法论上的落差：<b>这三条机制在本文里都没有直接的微观证据。</b>原文自己承认 5000× SEM 看不到完整晶体，只有 EDS 和 XRD 能证明"有碳酸钙"。所以三条机制严格说是<b>从宏观现象反推的合理模型</b>，不是观察到的。这不影响结论的可信度（宏观数据很扎实），但写论文时如果照抄这个机制框架，最好补上自己的微观证据。</p>
+  </div>
+</section>
+
+<!-- ===== 4 ===== -->
+<section id="s4">
+  <h2><span class="num">04</span>第三章 · 参数优化：三个旋钮的排序</h2>
+  <p class="lead">三组控制变量，回答"哪个参数最要紧"。结论是拌和液添加量压倒性重要，初始胶结液浓度几乎无关。</p>
+
+  <h3>三个旋钮，三组试验</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>组</th><th>变量</th><th>取值</th><th>固定的</th><th>结论</th></tr></thead>
+    <tbody>
+      <tr><td><b>A</b></td><td>拌和处理液添加量（按含水率）</td><td class="n">20 / 24 / 28 / 32 / 36 %</td><td>只用拌和，不喷淋</td><td class="good">32% 是最优，36% 不再提升</td></tr>
+      <tr><td><b>B</b></td><td>单次喷淋量 × 喷淋次数</td><td class="n">3 / 6 / 9 / 12 ml × 1,3,5,7 次</td><td>拌和液 32%、初始 2 M</td><td class="good">6 ml/次 × 3 次</td></tr>
+      <tr><td><b>C</b></td><td>喷淋液初始胶结液浓度</td><td class="n">2 / 3 / 4 M（最终 Ca²⁺ 均 1 M）</td><td>拌和液 32%、6 ml × 3 次</td><td class="mid">无显著差异</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>C 组的做法值得单独说一句：它把三种不同浓度的胶结液按 <b>1:1 / 1:2 / 1:3</b> 的比例与脲酶液混合，使<b>最终的 Ca²⁺ 浓度都等于 1 M</b>。这样"最终浓度"被控制住了，只留"配制路径"一个变量。这是个漂亮的控制——要验证"初始浓度不影响效果"，就必须让终点相同、路径不同，否则浓度和路径两个变量会绑在一起。</p>
+    <p>结果也确实如设计所料：三组没差异。所以后来的最优参数里，"初始浓度 2 M"其实是个<b>成本选择而非性能选择</b>——2 M 就够了，不必买 4 M 的。原文用词也很准确："综合试验结果和处理成本确定最优处理参数"。</p>
+  </div>
+
+  <h4>拌和液添加量：为什么卡在 32%</h4>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">3.4.1 节</span>
+    <p>试样的 ACCC 实际值随着拌和处理液添加量的增加而增加……但拌和处理液的添加量存在阈值，当处理液添加量达到 36% 时，试样的 ACCC 实际值并不会继续增加，这可能是由于此时土体内部的孔隙已经被处理液所充满，部分处理液在制样压实过程中已经从土体内部排出，无法参与生物矿化反应。</p>
+    <p>使用预拌和法处理的试样的 Ca²⁺ 转化效率 E<sub>Cal</sub> 均在 90% 左右。该结果表明，在预拌和处理过程中生物矿化反应可以充分进行，其 E<sub>Cal</sub> 并不会受处理液添加量变化的影响。</p>
+  </div>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>32% 这个阈值的物理含义很干脆：<b>土里的孔隙装不下更多液体了</b>。再多的处理液会在压实的时候被挤出去，白白流掉。所以这不是"效果饱和"，是"容器满了"——一个几何上限，不是化学上限。</p>
+    <p>顺带一个可以互相印证的数字：本文试样孔隙比 e = 0.93、含水率 28%、干密度 1.4 g/cm³。按饱和含水率估算（w<sub>sat</sub> ≈ e·γ<sub>w</sub>/G<sub>s</sub>），大致在 33% 上下——和 32% 这个最优点几乎重合。<b>这说明"最优添加量"本质就是"接近饱和但不析出"</b>，可以直接用土的物理指标预估，不用一个个试。这是我的推算，原文没做这个对照。</p>
+  </div>
+
+  <h4>喷淋参数：为什么不是"越多越好"</h4>
+  <figure>
+    <a class="zoom" href="img/fig3-7a.png" target="_blank" title="点击查看原图"><img src="img/fig3-7a.png" alt="图3-7(a) 3ml单次喷淋量碳酸钙分布变异系数"></a>
+    <figcaption><b>原文图 3-7(a)　单次喷淋量 3 ml：碳酸钙空间变异系数</b>（全程 &lt;10%）</figcaption>
+  </figure>
+  <figure>
+    <a class="zoom" href="img/fig3-7c.png" target="_blank" title="点击查看原图"><img src="img/fig3-7c.png" alt="图3-7(c) 9ml单次喷淋量碳酸钙分布变异系数"></a>
+    <figcaption><b>原文图 3-7(c)　单次喷淋量 9 ml：变异系数</b>（全程 &gt;10%，表面堆积）</figcaption>
+  </figure>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">3.4.1、3.4.2 节</span>
+    <p>试样的 CV 值随着喷淋次数（N）的增加呈现出先减小后增大的现象……在初始喷淋阶段，试样表面的胶结水平较低，喷淋处理液可以渗透至试样内部；随着喷淋次数的增加，试样表面的胶结水平逐渐提高，渗透性逐渐降低，导致后续喷淋的处理液难以有效渗入试样内部，碳酸钙晶体主要沉积于试样表面，试样的 CV 值上升。</p>
+    <p>当喷淋量为 9 ml/次和 12 ml/次时，不同喷淋次数下试样的 CV 值均大于 10 %，而喷淋量为 3 ml/次的试样均小于 10%。</p>
+    <p>当喷淋次数 N 超过 3 次时，E<sub>Cal</sub> 也同样会出现明显的下降趋势……随着喷淋次数的增加，试样表面的胶结水平逐渐提高，进一步降低了试样的渗透性，使得实际参与生物矿化反应的有效处理液减少。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这里藏着一个所有"表面处理"类工艺都会遇到的自锁：<b>你每修一次，就多关一扇门</b>。喷淋让表面变致密，而变致密又让下一次喷淋渗不进去。所以喷淋次数存在最优值，不是成本问题，是物理上限。</p>
+    <p>这也解释了为什么"6 ml × 3 次"是甜点：3 ml 太少（料不够，CV 小是因为哪都没多少，不是均匀）、9 ml 以上太多（表面先封住，内部收不到货，CV 涨）。6 ml 是"能渗进去的最大量"。</p>
+    <p>把这条和裴嘉龙的"降浊"对照着看很有意思：裴嘉龙要解决的是"浆液里的杂质把小孔堵了"，丁兴之要解决的是"产物把表面封了"。<b>一个堵在进口，一个堵在半路，但都是"渗透性随处理进程下降"这一件事。</b>所以凡是多轮次处理，都要提前算好"通道是在什么时候被自己关掉的"。</p>
+  </div>
+
+  <h4>32% 怎么把负崩解消掉的</h4>
+  <figure>
+    <a class="zoom" href="img/fig3-10.png" target="_blank" title="点击查看原图"><img src="img/fig3-10.png" alt="图3-10 不同拌和处理液添加量下试样抗崩解性能提升率"></a>
+    <figcaption><b>原文图 3-10　不同拌和处理液添加量下试样抗崩解性能提升率</b></figcaption>
+  </figure>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">3.4.2 节</span>
+    <p>在采用最优拌和处理液添加量（32%）对试样进行预拌和处理的情况下，"预拌和-喷淋"联合处理法能够在短期内显著提升抗崩解性能。仅喷淋处理 1 次的试样都有出现吸水增重的现象……该结果表明，无论单次喷淋量多少，对试样进行 1 次喷淋处理所生成的碳酸钙含量并不能为试样提供有效的封堵作用。随着喷淋次数（N）的增加，试样的"负崩解"现象也随之消失……而当喷淋次数超过 3 次时，所有处理工况试样均未出现"负崩解"现象。</p>
+  </div>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>"3 次"这个数字由此有了双重含义：既是<b>效果阈值</b>（负崩解消失、CV 还没涨上去），又是<b>成本阈值</b>（再多喷，料都堆在表面浪费）。两个约束刚好在这一点上交汇，所以是最优。</p>
+    <p>这也说明第三章的"最优参数"不是调出来的经验值，而是<b>两个相反趋势的交点</b>：拌和液越多越好直到孔隙装满（32% 封顶），喷淋越多越好直到表面封死（3 次封顶）。两条曲线各自有一个天花板，最优点就在两个天花板之间。</p>
+  </div>
+</section>
+
+<!-- ===== 5 ===== -->
+<section id="s5">
+  <h2><span class="num">05</span>第四章 · 耐久性与填筑工艺</h2>
+  <p class="lead">这一章把试样从环刀（61.8 mm × 20 mm）放大到土柱，回答两个工程问题：能处理多深？扛不扛得住干湿循环？</p>
+
+  <h3>一步骤 vs 二步骤填筑</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>填筑方式</th><th>做法</th><th>碳酸钙分布</th><th>有效处理深度</th><th>干湿循环表现</th></tr></thead>
+    <tbody>
+      <tr><td>一步骤</td><td>整层填筑完再一次喷淋</td><td class="bad">上高下低，差异明显</td><td>受渗透深度限制</td><td>深部试样出现劣化</td></tr>
+      <tr><td class="good">二步骤</td><td>分次填筑、分次喷淋</td><td class="good">各区域 &gt;8%，胶结水平相当</td><td class="n good">10 cm</td><td class="good">8 条崩解曲线几乎重合</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">4.4.2 节</span>
+    <p>二步骤填筑法通过分次填筑分次喷淋的方式减小了喷淋处理液的渗透距离，使得下部区域内的土体也得到了充分的生物矿化处理。</p>
+    <p>试样的最终崩解率 A<sub>tf</sub> 随着深度的增加而逐渐增加，在距离喷淋区域较近的试样的抗崩解性能都并未受到干湿循环作用的影响，而深部区域试样的抗崩解性能有出现劣化的现象。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>"二步骤"的做法很朴素：<b>既然料渗不了那么深，那就少填一层、多喷一次</b>。这跟混凝土分层浇筑是同一个道理——把"渗透距离"这个不可控变量，改造成"分层厚度"这个可控参数。</p>
+    <p>10 cm 这个数字要正确理解：它是<b>这套参数下的有效深度</b>，不是这套工艺的极限。层厚减小、喷淋次数增加，深度还能往上走，代价是工序变多、工期变长。原文把它写成"初步验证可行性"，措辞是保守的。</p>
+  </div>
+
+  <h4>干湿循环：低胶结水平是死穴</h4>
+  <figure>
+    <a class="zoom" href="img/fig4-6a.png" target="_blank" title="点击查看原图"><img src="img/fig4-6a.png" alt="图4-6(a) 一步骤填筑法干湿循环前后崩解曲线"></a>
+    <figcaption><b>原文图 4-6(a)</b>　一步骤填筑法：干湿循环前后崩解曲线（深部试样出现负崩解）</figcaption>
+  </figure>
+  <div class="orig">
+    <span class="tag"></span>
+    <p>在 15~20 cm 的下部区域范围内试样 A7~A8 有出现轻微的"负崩解"现象，说明下部区域试样的胶结水平较低，无法有效阻止水从试样表面渗入内部。</p>
+    <p>在干湿循环过程中，弱胶结区域内的碳酸钙晶体容易因土颗粒收缩而出现断裂脱落以及胶结作用失效的情况，高胶结试样凭借其内部稳定的碳酸钙胶结网络有效抑制了土颗粒收缩现象，缓解干湿循环作用对于土体结构稳定性的不利影响。</p>
+  </div>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>注意这里"负崩解"又派了一次用场：它不是只用来判断"有没有处理到位"，还能判断<b>"处理到位的部分有没有被干湿循环搞坏"</b>。深部试样在 10 次循环后重新出现负崩解，等于说那里的胶结网络被反复胀缩撕开了口子。</p>
+    <p>这提示了一个判读习惯：<b>把"负崩解"当成一个随状态变化的活指标，而不是一次性的合格证。</b>同一批试样，处理完是合格的，循环 10 次后又负了——说明合格是暂时的。这也回应了裴嘉龙那篇的做法（20 次干湿循环后强度降 8.6%），两篇的耐久性试验其实是同一套逻辑，只是一个看强度、一个看负崩解。</p>
+  </div>
+</section>
+<!-- ===== 6 ===== -->
+<section id="s6">
+  <h2><span class="num">06</span>4 篇 SCI + 3 项专利：一个硕士产出怎么排</h2>
+  <p class="lead">这部分不在论文正文里，在最后一页的简历。但它是整本论文最值得研究的一页——同一批工作，被拆成了论文、专利、获奖三种形态，各司其职。</p>
+
+  <h3>原始清单（原文简历页）</h3>
+  <div class="orig">
+    <span class="tag"></span><span class="cite">个人简历 · 在学期间研究成果</span>
+    <p><b>学术论文（均为导师一作、本人二作）</b><br>
+    [1] Lai H-J, <b>Ding X-Z</b>, Cui M-J, et al. A new bacterial concentration method for large-scale applications of biomineralization. <i>Journal of Rock Mechanics and Geotechnical Engineering</i>, 2024, 16(12): 5109-5120.<br>
+    [2] Lai H-J, <b>Ding X-Z</b>, Cui M-J, et al. Premix-spray biomineralization method for anti-disintegration improvement of granite residual soil. <i>Acta Geotechnica</i>, 2025, 20(3): 1251-1265.<br>
+    [3] Lai H-J, <b>Ding X-Z</b>, Cui M-J, et al. Mechanisms and influencing factors of biomineralization based heavy metal remediation: A review. <i>Biogeotechnics</i>, 2023, 1(3): 100039.<br>
+    [4] Lai H-J, <b>Ding X-Z</b>, Cui M-J, et al. Factors affecting the effectiveness of biocementation of soil. <i>Biogeotechnics</i>, 2024, 2(3): 100087.</p>
+    <p><b>发明专利</b><br>
+    1、赖汉江，丁兴之，崔明娟，陈志波. 一种简便快速浓缩产脲酶菌的方法及其应用. ZL 2023 1 0427674.9（已授权，申请日 2023/04/20，授权日 2024/08/02）<br>
+    2、赖汉江，丁兴之，崔明娟，陈志波，翁雅洁. 一种基于菌源脲酶的尾矿砂生物胶结充填方法及其系统（实质审查中，申请日 2022/10/28）<br>
+    3、赖汉江，丁兴之，崔明娟，陈志波，陈嘉乐. 一种利用生物泥浆修缮土遗址的方法（实质审查中，申请日 2024/10/24）</p>
+    <p><b>获奖</b>：2024 年硕士研究生国家奖学金；2024 年福州大学研究生中期优秀学业奖学金一等奖；2022 年福州大学研究生新生奖学金特等奖。</p>
+  </div>
+
+  <h3>把时间轴摊开看</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>时间</th><th>产出</th><th>类型</th><th>对应学位论文的哪一章</th></tr></thead>
+    <tbody>
+      <tr><td class="n">2022.10</td><td>专利 2：尾矿砂生物胶结充填方法与系统</td><td>专利（实审）</td><td class="mid">不直接对应，是另一个应用场景</td></tr>
+      <tr><td class="n">2023.04</td><td>专利 1：简便快速浓缩产脲酶菌的方法</td><td>专利（2024.08 授权）</td><td class="good">第二章「生物浆液」的制备</td></tr>
+      <tr><td class="n">2023</td><td>论文 [3]：重金属修复机制综述（Biogeotechnics）</td><td>综述</td><td>第一章文献综述</td></tr>
+      <tr><td class="n">2024</td><td>论文 [1]：细菌浓缩方法（JRMGE）</td><td>研究论文</td><td class="good">第二章「生物浆液」</td></tr>
+      <tr><td class="n">2024</td><td>论文 [4]：生物固化影响因素综述（Biogeotechnics）</td><td>综述</td><td>第一章文献综述</td></tr>
+      <tr><td class="n">2024.10</td><td>专利 3：生物泥浆修缮土遗址</td><td>专利（实审）</td><td class="mid">不直接对应，是延伸场景</td></tr>
+      <tr><td class="n">2025</td><td>论文 [2]：预拌和-喷淋法（Acta Geotechnica）</td><td>研究论文</td><td class="good">第三、四章的核心成果</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>把这张表横着看一遍，能看出四个动作，都不复杂，但都需要提前规划：</p>
+
+    <p><b>①专利永远比论文早，而且是提前很久。</b>专利 2（尾矿砂充填）2022 年 10 月申请，同一套思路的论文 [2] 到 2025 年才发表，中间隔了两年半。原因很实在：<b>论文一公开，专利的新颖性就没了</b>。所以顺序必须是"先交专利，再投稿"，而且投稿到见刊通常还要一年，这个时间差足够专利进入实审。</p>
+
+    <p><b>②两篇综述是"低成本占位"。</b>4 篇里 [3] 和 [4] 都是综述，不需要新实验，靠文献梳理就能成文，而且都发在 Biogeotechnics（生物岩土这个细分领域的新刊）。综述的作用不是证明你实验做得好，而是<b>让审稿人和同行记住"这个组在做生物矿化"</b>。对还在积累数据的一二年级来说，这是最划算的产出方式。</p>
+
+    <p><b>③一作全是导师，学生二作。</b>4 篇无一例外。这是国内课题组的常规做法，不必解读成"贡献小"——专利里丁兴之都是<b>第二发明人</b>（紧跟导师），硕士学位论文是他的，答辩委员会认可的是他的工作量。真正要留意的是：<b>学生一作的文章对申请博士、评奖更有用</b>，如果目标是读博，这个署名顺序需要提前跟导师沟通。</p>
+
+    <p><b>④一篇论文撑起两个专利，一个专利撑起一章。</b>专利 1（浓缩菌）对应第二章的生物浆液，是"方法专利"；专利 2、3 是"应用专利"，分别指向尾矿和土遗址。这套组合说明课题组的布局逻辑是<b>"一个方法 + 多个场景"</b>：方法占住技术源头，场景铺开覆盖面。</p>
+  </div>
+
+  <div class="note">
+    <span class="h">一个可以直接抄的做法</span>
+    如果你的研究里出现了"某个处理步骤特别关键"（比如这里的"把菌浓缩"），<b>先别急着写论文，先把这一步单独申请一个方法专利</b>。方法专利的保护范围最宽，而且不依赖最终效果数据，只要方案清楚就能提交。等论文出来时，专利已经在审了。
+  </div>
+</section>
+
+<!-- ===== 7 ===== -->
+<section id="s7">
+  <h2><span class="num">07</span>这套药方怎么迁到尾矿</h2>
+  <p class="lead">你提到的那个判断——尾矿同属细粒低渗土——是这两篇论文之间最短的一条线。把它接上，前两篇的困境就有了第二个出口。</p>
+
+  <h3>先对齐一下"病"是不是同一个</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>环节</th><th>花岗岩残积土（本篇）</th><th>铅锌尾矿（第二篇）</th><th>是否同构</th></tr></thead>
+    <tbody>
+      <tr><td>颗粒</td><td>风化残积，黏土矿物多，d &lt; 0.075 mm 为主</td><td>d₁₀ = 0.172 mm、d₅₀ ≈ 0.45 mm，细砂为主</td><td class="mid">同类但残积土更细</td></tr>
+      <tr><td>渗透性</td><td class="bad">极低，处理液难以渗入内部</td><td class="bad">低，按 PEICP 判据已在门槛以下</td><td class="good">同构</td></tr>
+      <tr><td>核心障碍</td><td>注浆注不进去</td><td>注进去后堵在顶部</td><td class="good">同构（都是"料到不了深处"）</td></tr>
+      <tr><td>对症方案</td><td class="good">不注，改拌和 + 喷淋</td><td class="mid">降浊 + 多轮注浆（仍在注）</td><td class="bad">路线不同</td></tr>
+      <tr><td>最终强度</td><td>以抗崩解性为主，未强调强度</td><td>736.73 kPa（降浊后）</td><td class="mid">目标不同</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>病是同一种病，但两篇开的药不一样，因为<b>给药的场景不同</b>：</p>
+    <p>裴嘉龙面对的是<b>已经堆好的尾矿砂柱/尾矿体</b>，只能在原地往里注，所以他的优化空间全在"怎么注得进去"（降浊、降速、多轮次）。丁兴之面对的是<b>可以重新拌和的土料</b>（路堤填筑），所以他可以直接把菌拌进土里，绕开注浆这个问题。</p>
+    <p>这个差别决定了一件事：<b>PSB 法能不能迁到尾矿，取决于你能不能让尾矿"重新拌和"一次。</b>能拌，就整条搬；不能拌，只能搬一半（喷淋部分）。</p>
+  </div>
+
+  <h3>三条可迁移路径</h3>
+  <div class="flow">
+    <div class="node ok"><b>①新建充填料</b>尾矿砂 + 生物浆液拌和 → 管道输送 → 分层压实<br><span style="color:#7b8794">整条搬 PSB。专利 2 就是干这个的</span></div>
+    <div class="ar">／</div>
+    <div class="node"><b>②尾矿库边坡</b>表面喷淋，原位加固<br><span style="color:#7b8794">只搬喷淋段，参考 2.5 节</span></div>
+    <div class="ar">／</div>
+    <div class="node"><b>③库面防尘防渗</b>表层层结壳<br><span style="color:#7b8794">用负崩解/吸水率作验收</span></div>
+  </div>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">2.5 节 —— 原文自己对三种工艺的适用场景给了判断</span>
+    <p>预拌和法在实际工程应用上需联合其他传统固化剂（如水泥）或后期物理防治措施（如土工格栅等）进行加固处理。</p>
+    <p>表面喷淋方法适用于花岗岩残积土边坡的原位加固处理工程。</p>
+    <p>"预拌和-喷淋"联合处理法在软土地基的处理及路堤填筑工程等领域具备一定的应用价值……建议采用"分层压实填筑-多次喷淋"的施工方法。</p>
+  </div>
+
+  <div class="ruler">
+    <div class="rt">如果现在就要动手，第一步做这个</div>
+    <div class="big">拿一批尾矿砂，按 PSB 法做一组"拌和 + 喷淋"的对比，看负崩解能不能消掉</div>
+    <p>理由有三个：<b>①</b> 尾矿砂比残积土粗，按本篇的规律只会更容易渗，PSB 法在这里的下限应该比残积土更高；<b>②</b> 拌和段避开了裴嘉龙遇到的堵塞问题，等于绕过了他那道卡；<b>③</b> 负崩解这个指标几乎不花钱——一台拉力计 + 铁丝网就能测，比无侧限强度试验快得多。</p>
+    <p>参数不用重新摸索：拌和液添加量先按 32% 起、喷淋 6 ml × 3 次、胶结液 2 M，直接照搬。尾矿砂的饱和含水率如果跟残积土差得多，"32%" 这个数要按孔隙比重新折算（我在 §04 里推过：最优添加量约等于接近饱和的那一点）。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>再往下想一层，这两篇其实指向同一个结论，但方式不同：<b>刘润明的"粒径门槛"说的是"注浆这条路在什么条件下走不通"，丁兴之的"先拌后喷"说的是"走不通就换路"。</b>前者给判据，后者给退路。</p>
+    <p>所以做尾矿固化的时候，第一件事不是选配方，是<b>先判断这批尾矿有没有"再拌一次"的机会</b>：新建充填体有，既有的尾矿库没有。这个判断一旦做错，后面所有配方优化都是在错误的路上加速。</p>
+    <p>顺带一句：专利 2 的标题是"基于菌源脲酶的尾矿砂生物胶结充填方法及其系统"，2022 年 10 月就申请了。说明课题组<b>早在丁兴之做这篇论文之前，就已经把尾矿当成 PSB 法的目标场景之一</b>。你现在做的事，其实是这条线上被安排好的下一棒。</p>
+  </div>
+</section>
+
+<!-- ===== 8 ===== -->
+<section id="s8">
+  <h2><span class="num">08</span>可追问的六点</h2>
+  <p class="lead">全部是我的判断，不是论文观点。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:30px">#</th><th style="min-width:300px">问题</th><th style="width:150px">依据</th><th style="width:130px">严重程度</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="n">1</td>
+        <td><b>"A<sub>t</sub> 随时间增加表明试样出现崩解"这句有歧义</b><br>负崩解阶段 A<sub>t</sub> 的绝对值随时间增大，物理上是"持续吸水"，不是"持续崩解"。原文这句话本意应该是"|A<sub>t</sub>| 增大说明状态仍在恶化"，但字面读起来会让人以为负值也是崩解。同一节里"负崩解现象会随试验时间增加而逐渐消失"（指曲线走平）与这句话也有点打架。</td>
+        <td>2.4.2 节</td>
+        <td class="mid">中<br><span style="font-weight:400;color:#7b8794;font-size:12px">表述问题，但影响指标解释</span></td>
+      </tr>
+      <tr>
+        <td class="n">2</td>
+        <td><b>三条机制缺少直接微观证据</b><br>原文自述 5000× SEM 下"没有观察到明显且完整的碳酸钙晶体"，只能靠 EDS mapping 和 XRD 间接证明存在碳酸钙。"封堵/包裹/胶结"三条是从宏观现象反推的模型。</td>
+        <td>2.4.3 节</td>
+        <td class="mid">中<br><span style="font-weight:400;color:#7b8794;font-size:12px">作者已在建议里提出用压汞/CT 补</span></td>
+      </tr>
+      <tr>
+        <td class="n">3</td>
+        <td><b>32% 最优与饱和含水率的关系没有对照</b><br>试样 e = 0.93、ρ<sub>d</sub> = 1.4 g/cm³，按此估算饱和含水率约在 33% 上下，与最优点几乎重合。若成立，则"最优添加量"可由物理指标直接预估，不必逐点试。原文只解释为"孔隙已被充满"，未做这个量化对照。</td>
+        <td>3.4.1 节 + 2.3.1 节试样参数</td>
+        <td class="good">低<br><span style="font-weight:400;color:#7b8794;font-size:12px">属可补充的推论，不影响结论</span></td>
+      </tr>
+      <tr>
+        <td class="n">4</td>
+        <td><b>剪切用直剪，测不到体变与应力路径</b><br>生物固化土是强结构性土，脆性与剪胀是关键特性，直剪无法反映。作者在建议里也承认需要补三轴与本构模型。</td>
+        <td>3.3.2 节；5.2 建议第 2 条</td>
+        <td class="mid">中<br><span style="font-weight:400;color:#7b8794;font-size:12px">作者已主动交代</span></td>
+      </tr>
+      <tr>
+        <td class="n">5</td>
+        <td><b>试样尺寸偏小，边界效应未讨论</b><br>环刀试样 Φ61.8 × 20 mm，喷淋在上下两个圆面进行。这种"薄饼"几何下，水与料的迁移路径极短，与现场（半无限体）差别较大。第四章放大到土柱后结论方向一致，算是间接支持，但未讨论尺寸效应。</td>
+        <td>2.3.1 节；第四章土柱试验</td>
+        <td class="good">低<br><span style="font-weight:400;color:#7b8794;font-size:12px">有土柱试验兜底</span></td>
+      </tr>
+      <tr>
+        <td class="n">6</td>
+        <td><b>只验证了一种土，普适性未检验</b><br>全文用花岗岩残积土。虽然方法是针对"细粒低渗土"提出的，但没有在第二种细粒土（如尾矿、粉土、软黏土）上重复验证，因此"可迁移"目前是推论而非实证。</td>
+        <td>全文试样来源</td>
+        <td class="mid">中<br><span style="font-weight:400;color:#7b8794;font-size:12px">这正是可以接着做的地方</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note warn">
+    <span class="h">档案上的一处不一致，读的时候留意</span>
+    这份答辩版里，封面页的研究生姓名残留为「陈嘉乐」、封面标题是「酶诱导矿化增强边坡坡面抗蚀阻渗效果与机理研究」，而摘要标题是「基于生物矿化技术的花岗岩残积土改性效果与机制研究」，致谢落款为「丁兴之 2025 年 5 月于科技园」，简历中教育经历为 2022.09–2025.07。<b>作者与正文内容以摘要、致谢、简历为准，应为丁兴之</b>；封面是从别的模板上套过来没改干净。年份上文件名标注为 2026，正文落款与简历指向 2025，引用时建议核对正式归档版本。
+  </div>
+</section>
+
+<!-- ===== 9 ===== -->
+<section id="s9">
+  <h2><span class="num">09</span>图表索引</h2>
+  <p class="lead">全文 55 幅图、33 张表。本文引用 18 幅，均按图号从 docx 内嵌媒体提取（原图为位图/矢量混排，已统一转 PNG）。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>图号</th><th>图名（原文）</th><th>文件</th><th>本文位置</th></tr></thead>
+    <tbody>
+      <tr><td>1-4</td><td>技术路线</td><td><code>fig1-4.png</code></td><td>未引，备查</td></tr>
+      <tr><td>2-5</td><td>大豆脲酶提取流程图</td><td><code>fig2-5.png</code></td><td>未引，备查</td></tr>
+      <tr><td>2-6</td><td>生物改性花岗岩残积土制样工艺流程示意图（a/b）</td><td><code>fig2-6a/b.png</code></td><td>未引，备查</td></tr>
+      <tr><td>2-7</td><td>碳酸钙含量分布情况取样示意图</td><td><code>fig2-7.png</code></td><td>未引，备查</td></tr>
+      <tr><td>2-8</td><td>崩解试验装置示意图</td><td><code>fig2-8.png</code></td><td>§03（负崩解）</td></tr>
+      <tr><td>2-9</td><td>不同处理工艺下试样整体平均碳酸钙含量（a~d）</td><td><code>fig2-9a~d.png</code></td><td>§03（引 a）</td></tr>
+      <tr><td>2-10</td><td>不同处理工艺下试样碳酸钙含量分布情况（a~f）</td><td><code>fig2-10a~f.png</code></td><td>§03（引 b）</td></tr>
+      <tr><td>2-11</td><td>预拌和法试样与表面喷淋法试样崩解率随时间变化（a~d）</td><td><code>fig2-11a~d.png</code></td><td>未引，备查</td></tr>
+      <tr><td>2-12</td><td>预拌和法及表面喷淋法试样外貌形态</td><td><code>fig2-12.png</code></td><td>未引，备查</td></tr>
+      <tr><td>2-13</td><td>"预拌和-喷淋"联合处理法试样崩解率随时间变化（a/b）</td><td><code>fig2-13a/b.png</code></td><td>§03 关键图</td></tr>
+      <tr><td>2-14</td><td>联合处理试样崩解试验结束后外貌形态</td><td><code>fig2-14.png</code></td><td>§03</td></tr>
+      <tr><td>2-18</td><td>生物改性花岗岩残积土抗崩解性能提升机制</td><td><code>fig2-18.png</code></td><td>§03</td></tr>
+      <tr><td>3-3</td><td>碳酸钙生成量及转化效率随拌和处理液添加量变化</td><td><code>fig3-3.png</code></td><td>未引，备查</td></tr>
+      <tr><td>3-6</td><td>试样碳酸钙分布均匀性随处理工艺参数变化（a~f）</td><td><code>fig3-6a/c/e.png</code></td><td>未引，备查</td></tr>
+      <tr><td>3-7</td><td>碳酸钙含量分布空间变异系数（a~d）</td><td><code>fig3-7a/c.png</code></td><td>§04</td></tr>
+      <tr><td>3-10</td><td>不同拌和处理液添加量下试样抗崩解性能提升率</td><td><code>fig3-10.png</code></td><td>§04</td></tr>
+      <tr><td>3-11</td><td>不同喷淋处理工况下试样的崩解曲线（a~d）</td><td><code>fig3-11a/b.png</code></td><td>未引，备查</td></tr>
+      <tr><td>3-21</td><td>饱和状态下素土及生物改性土抗剪强度及其参数</td><td><code>fig3-21a.png</code></td><td>未引，备查</td></tr>
+      <tr><td>3-23</td><td>碳酸钙晶体的孔隙填充效应</td><td><code>fig3-23.png</code></td><td>未引，备查</td></tr>
+      <tr><td>3-24</td><td>碳酸钙胶结网络的结构强化作用</td><td><code>fig3-24.png</code></td><td>未引，备查</td></tr>
+      <tr><td>3-26</td><td>不同填筑方式碳酸钙含量随深度变化规律（a/b）</td><td><code>fig3-26a/b.png</code></td><td>未引，备查</td></tr>
+      <tr><td>4-5</td><td>不同区域范围内平均碳酸钙含量空间分布特征（a）</td><td><code>fig4-5a.png</code></td><td>未引，备查</td></tr>
+      <tr><td>4-6</td><td>干湿循环前后崩解率随时间变化（a~d）</td><td><code>fig4-6a/c.png</code></td><td>§05</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note">
+    <span class="h">处理说明</span>
+    docx 内嵌图片按文档流顺序解析（含表格单元格内的图），依 rels 关系映射到 <code>word/media/</code> 原始文件，统一转为 PNG。tiff 与带透明通道的原图已转 RGB。
+  </div>
+</section>
+
+<footer>
+  <div>精读整理：白玖　·　底稿：丁兴之《基于生物矿化技术的花岗岩残积土改性效果与机制研究》（福州大学硕士学位论文，答辩版）</div>
+  <div style="font-size:12px;color:#9aa5b1">灰色块为论文原文摘录；琥珀块为阅读者（雪豹）所加的解读，不属于原文观点。引用原文数据请以正式归档版为准。</div>
+  <div style="font-size:12px;color:#9aa5b1">配套对照：<a href="../02-裴嘉龙-铅锌尾矿-2025/index.html">02 · 裴嘉龙（2025）</a>　<a href="../01-刘润明-粒径效应-2024/index.html">01 · 刘润明（2024）</a></div>
+</footer>
+
+</main>
+</div>
+
+<script>
+const links=[...document.querySelectorAll('nav.toc a[href^="#"]')].filter(a=>a.hash);
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function spy(){
+  let idx=0;
+  secs.forEach((s,i)=>{ if(s.getBoundingClientRect().top<160) idx=i; });
+  links.forEach(a=>a.classList.remove('on'));
+  if(links[idx]) links[idx].classList.add('on');
+}
+document.addEventListener('scroll',spy,{passive:true}); spy();
+</script>
+<a class="splitbtn" href="../reader.html?doc=03&mode=split" target="_blank" rel="noopener">⊟ 分屏看原文 <small>左精读 · 右原文</small></a>
+<script>if(window.self!==window.top){document.documentElement.classList.add("embed-hide")}</script>
+</body>
+</html>
