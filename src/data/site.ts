@@ -68,6 +68,52 @@ export const COURSES: CourseMeta[] = [
   },
 ];
 
+export interface ResearchCategoryMeta {
+  slug: string;
+  name: string;
+  shortDesc: string;
+  accent: string;
+  order: number;
+}
+
+export const RESEARCH_CATEGORIES: ResearchCategoryMeta[] = [
+  {
+    slug: 'topics',
+    name: '选题调研',
+    shortDesc: '尾矿固化方向选题建议、技术路线评估与课题组研究脉络定位',
+    accent: '#c9372c',
+    order: 1,
+  },
+  {
+    slug: 'thesis-library',
+    name: '师兄论文精读',
+    shortDesc: '课题组 4 篇硕士学位论文精读网页库、原图解析、脉络经验与实验复现专题',
+    accent: '#0f766e',
+    order: 2,
+  },
+  {
+    slug: 'reviews',
+    name: '文献综述',
+    shortDesc: '生物矿化（MICP / EICP）强化尾矿基充填材料系统综述与机理梳理',
+    accent: '#5e468f',
+    order: 3,
+  },
+  {
+    slug: 'experiments',
+    name: '实验方案与框架',
+    shortDesc: '金尾矿砷氟固化小论文框架、钙投加量豆酶固化试验方案与原料实测数据',
+    accent: '#b45309',
+    order: 4,
+  },
+  {
+    slug: 'insights',
+    name: '科研心得',
+    shortDesc: '文献精读方法、实验设计踩坑记录与阶段性研究思考沉淀',
+    accent: '#2563eb',
+    order: 5,
+  },
+];
+
 export function withBase(path: string): string {
   const base = import.meta.env.BASE_URL || '/';
   const cleanBase = base.endsWith('/') ? base : base + '/';

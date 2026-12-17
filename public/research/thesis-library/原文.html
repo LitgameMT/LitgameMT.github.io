@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>师兄原文 · 论文库</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#fff; --ink:#1a2129; --ink2:#48535f; --ink3:#7b8794; --line:#e3e8ee;
+  --teal:#0f766e; --indigo:#4338ca;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size:15.5px;line-height:1.8;}
+a{text-decoration:none;color:inherit}
+.backlink{display:block;margin:0 0 10px 10px;font-size:12px;color:#7b8794}
+.backlink:hover{color:#4338ca}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 24px 90px}
+header.hero{background:linear-gradient(135deg,#1b2430 0%,#2c3a4a 55%,#37475c 100%);
+  color:#fff;border-radius:20px;padding:36px 42px;margin-bottom:26px;
+  box-shadow:0 10px 30px rgba(27,36,48,.18);position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.05)}
+header.hero .kicker{font-size:12px;letter-spacing:.18em;opacity:.7;margin-bottom:12px}
+header.hero h1{font-size:26px;margin:0 0 10px;font-weight:700;line-height:1.4}
+header.hero p{margin:0;font-size:14px;opacity:.82;color:#fff}
+h2{font-size:16px;margin:30px 0 14px;padding-left:11px;border-left:3px solid #334155;font-weight:700}
+.file{display:grid;grid-template-columns:96px 1fr;gap:20px;background:var(--card);
+  border-radius:16px;padding:20px 22px;margin-bottom:14px;border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.035);
+  transition:transform .18s,box-shadow .18s}
+.file:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(16,24,40,.10)}
+@media(max-width:700px){.file{grid-template-columns:1fr;gap:12px}}
+.badge{border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:96px;color:#fff;gap:2px}
+.badge b{font-size:19px;font-weight:700;letter-spacing:.03em}
+.badge span{font-size:10.5px;opacity:.75;letter-spacing:.12em}
+.badge.b1{background:linear-gradient(150deg,#0f766e,#115e59)}
+.badge.b2{background:linear-gradient(150deg,#4338ca,#3730a3)}
+.badge.b3{background:linear-gradient(150deg,#15803d,#115e2f)}
+.badge.b4{background:linear-gradient(150deg,#c2410c,#9a3412)}
+.file h3{margin:2px 0 6px;font-size:16.5px;font-weight:700;line-height:1.5}
+.file .meta{font-size:12.8px;color:var(--ink3);margin-bottom:8px}
+.file p{margin:0 0 10px;font-size:13.6px;color:var(--ink2)}
+.acts{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px;align-items:center}
+.acts a{display:inline-block;font-size:13px;font-weight:600;padding:8px 17px;border-radius:9px}
+.acts .rd{background:#0f766e;color:#fff}
+.acts .rd:hover{background:#115e59}
+.acts .sp2{border:1px solid var(--line);color:var(--ink2);background:#f8fafc;font-weight:500;font-size:12.5px;padding:8px 14px}
+.acts .sp2:hover{color:var(--indigo);border-color:#c7d2fe}
+.note{background:linear-gradient(135deg,#fffbef,#fdf6e6);border:1px solid #ecd9a8;
+  border-radius:14px;padding:16px 20px;margin:20px 0 6px;font-size:13.2px;color:#5c4415}
+.note b{color:#7a4d05}
+footer{text-align:center;color:var(--ink3);font-size:12.5px;padding:34px 0 0;line-height:2}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../research/blog-theme-bridge.css" />
+<script>
+(() => {
+  try {
+    const s = localStorage.getItem('baijiu-theme');
+    const d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', s === 'dark' || s === 'light' ? s : (d ? 'dark' : 'light'));
+  } catch {}
+})();
+</script>
+
+</head>
+<body>
+
+<!-- injected by sync-research.py -->
+<div class="bj-research-bar" data-pagefind-ignore>
+  <div class="bj-research-bar-left">
+    <a href="../../research/">← 返回科研板块</a>
+    <span class="bj-research-crumb">/</span><a href="./index.html">师兄论文精读库</a>
+    <span class="bj-research-crumb">/ 原文</span>
+  </div>
+  <div class="bj-research-actions">
+    <button type="button" class="bj-bar-btn" onclick="(() => { const c=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; const n=c==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme', n); try{localStorage.setItem('baijiu-theme', n)}catch{} })()">昼/宵</button>
+    <button type="button" class="bj-bar-btn" onclick="window.print()">打印</button>
+  </div>
+</div>
+
+<div class="wrap" data-pagefind-body>
+<a class="backlink" href="index.html">← 论文库</a>
+
+<header class="hero">
+  <div class="kicker">ORIGINAL FILES · 原文在线阅读</div>
+  <h1>师兄原文</h1>
+  <p>四篇学位论文在网页里直接读，不用下载。点「在线阅读」进入内嵌阅读器，原文可<b>翻页</b>也可<b>连续滚动</b>，还能跳章节、切适宽/适高；点「分屏对照」则左边精读、右边原文并排看。</p>
+</header>
+
+<h2>文件列表</h2>
+
+<div class="file">
+  <div class="badge b1"><b>01</b><span>2024 · 90 页</span></div>
+  <div>
+    <h3>粒径效应对生物固化效果的影响及其机制研究</h3>
+    <div class="meta">刘润明 · 导师：赖汉江 教授 · 资源与环境 / 地质工程</div>
+    <p>对应精读：<a href="01-刘润明-粒径效应-2024/index.html" style="color:var(--teal)">01 · 刘润明（60 图）</a></p>
+    <div class="acts">
+      <a class="rd" href="reader.html?doc=01&mode=pdf">在线阅读</a>
+      <a class="sp2" href="reader.html?doc=01&mode=split">分屏对照</a>
+      <a class="sp2" href="#local-pdf-archive-2024-刘润明-毕业论文.pdf" target="_blank" rel="noopener">原文件</a>
+    </div>
+  </div>
+</div>
+
+<div class="file">
+  <div class="badge b2"><b>02</b><span>2025 · 76 页</span></div>
+  <div>
+    <h3>基于黄豆脲酶诱导矿化的铅锌尾矿处理效果及机理探讨</h3>
+    <div class="meta">裴嘉龙 · 导师：赖汉江 教授 · 地质工程</div>
+    <p>对应精读：<a href="02-裴嘉龙-铅锌尾矿-2025/index.html" style="color:var(--teal)">02 · 裴嘉龙（64 图）</a></p>
+    <div class="acts">
+      <a class="rd" href="reader.html?doc=02&mode=pdf">在线阅读</a>
+      <a class="sp2" href="reader.html?doc=02&mode=split">分屏对照</a>
+      <a class="sp2" href="#local-pdf-archive-2025-裴嘉龙-毕业论文.pdf" target="_blank" rel="noopener">原文件</a>
+    </div>
+  </div>
+</div>
+
+<div class="file">
+  <div class="badge b3"><b>03</b><span>答辩版 · 98 页</span></div>
+  <div>
+    <h3>基于生物矿化技术的花岗岩残积土改性效果与机制研究</h3>
+    <div class="meta">丁兴之 · 导师：赖汉江 教授 · 岩土工程 · 原件为 docx，已转 PDF 供网页阅读</div>
+    <p>对应精读：<a href="03-丁兴之-残积土抗崩解-2026/index.html" style="color:var(--teal)">03 · 丁兴之（42 图）</a>。<b>注意：答辩版封面存在套模板残留，引用前以正式归档版为准。</b></p>
+    <div class="acts">
+      <a class="rd" href="reader.html?doc=03&mode=pdf">在线阅读</a>
+      <a class="sp2" href="reader.html?doc=03&mode=split">分屏对照</a>
+      <a class="sp2" href="#local-pdf-archive-2026-丁兴之-毕业论文-答辩版.pdf" target="_blank" rel="noopener">PDF 原件</a>
+    </div>
+  </div>
+</div>
+
+<div class="file">
+  <div class="badge b4"><b>04</b><span>2025 · 87 页</span></div>
+  <div>
+    <h3>菌源脲酶提取及脲酶基生物矿化工艺优化与效果研究</h3>
+    <div class="meta">陈奕伟 · 导师：赖汉江 教授 · 岩土工程</div>
+    <p>对应精读：<a href="04-陈奕伟-低pH注浆-2025/index.html" style="color:var(--teal)">04 · 陈奕伟（18 图，第四章精读）</a></p>
+    <div class="acts">
+      <a class="rd" href="reader.html?doc=04&mode=pdf">在线阅读</a>
+      <a class="sp2" href="reader.html?doc=04&mode=split">分屏对照</a>
+      <a class="sp2" href="#local-pdf-archive-2025-陈奕伟-毕业论文.pdf" target="_blank" rel="noopener">原文件</a>
+    </div>
+  </div>
+</div>
+
+<div class="note">
+  <b>阅读说明。</b>原文由网页内嵌的 PDF 组件渲染，首次打开需几秒载入整份文件，之后翻页无需等待。手机端自动切换为上下分屏。<br>
+  <b>仅限组内学习使用。</b>原文版权归原作者所有，请勿转发至组外或公开渠道；引用请以学校归档版本为准。
+</div>
+
+<footer>
+  <a href="index.html" style="color:var(--indigo)">← 返回论文库首页</a><br>
+  师兄论文精读库 · 赖汉江课题组
+</footer>
+</div>
+</body>
+</html>

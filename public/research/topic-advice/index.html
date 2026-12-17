@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>选题建议 · 尾矿固化方向 · v3</title>
+<style>
+:root{
+  --ink:#0f172a; --ink2:#334155; --muted:#64748b; --faint:#94a3b8;
+  --line:#e2e8f0; --line2:#cbd5e1;
+  --bg:#f6f8fb; --card:#ffffff;
+  --brand:#4f46e5; --brand2:#0891b2;
+  --ok:#059669; --okbg:#ecfdf5;
+  --warn:#d97706; --warnbg:#fffbeb;
+  --bad:#e11d48; --badbg:#fff1f2;
+  --blue:#2563eb; --bluebg:#eff6ff;
+  --r:18px; --r2:12px;
+  --sh:0 1px 2px rgba(15,23,42,.04),0 8px 24px -8px rgba(15,23,42,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 100px}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.topin b{font-size:15px;font-weight:600;margin-right:12px;letter-spacing:.2px}
+.topin a{color:var(--muted);text-decoration:none;font-size:13.5px;padding:5px 11px;border-radius:999px;transition:.18s}
+.topin a:hover{background:#eef2ff;color:var(--brand)}
+.hero{padding:56px 0 8px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--brand);
+  background:#eef2ff;border:1px solid #c7d2fe;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+h1{font-size:40px;line-height:1.2;margin:0 0 14px;font-weight:700;letter-spacing:-.5px}
+.grad{background:linear-gradient(100deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:18px;color:var(--ink2);max-width:790px;margin:0 0 22px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:34px}
+.meta span{background:#fff;border:1px solid var(--line);padding:5px 12px;border-radius:8px}
+section{margin:64px 0 0;scroll-margin-top:76px}
+h2{font-size:27px;font-weight:700;margin:0 0 8px;letter-spacing:-.3px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h2 .no{font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto}
+.sub{color:var(--muted);font-size:15.5px;margin:0 0 26px;max-width:850px}
+h3.sub2{font-size:20px;font-weight:700;margin:40px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;box-shadow:var(--sh)}
+.grid{display:grid;gap:18px}
+.grid>*{min-width:0}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.quote{background:linear-gradient(180deg,#f8fafc,#f1f5f9);border-left:4px solid var(--brand);
+  border-radius:0 var(--r2) var(--r2) 0;padding:20px 24px;margin:16px 0;color:var(--ink2);font-size:15.5px}
+.quote b{color:var(--brand);background:#eef2ff;padding:1px 6px;border-radius:5px;font-weight:600}
+.quote .who{display:block;margin-top:10px;font-size:13px;color:var(--faint)}
+.kpi{background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid var(--line);border-radius:var(--r2);padding:18px 20px}
+.kpi .l{font-size:13px;color:var(--muted);margin-bottom:6px}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.5px;line-height:1.15}
+.kpi .n{font-size:12.5px;color:var(--faint);margin-top:5px}
+.b{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:7px;white-space:nowrap}
+.b-ok{color:var(--ok);background:var(--okbg)} .b-warn{color:var(--warn);background:var(--warnbg)}
+.b-bad{color:var(--bad);background:var(--badbg)} .b-blue{color:var(--blue);background:var(--bluebg)}
+.b-gray{color:var(--muted);background:#f1f5f9} .b-new{color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.fig{margin:22px 0}
+.figcap{font-size:13.5px;color:var(--muted);text-align:center;margin-top:12px}
+.figcap b{color:var(--ink2);font-weight:600}
+svg{display:block;width:100%;height:auto;border-radius:var(--r2);background:#fff}
+svg.bord{border:1px solid var(--line)}
+.figbox{background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:20px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+th{text-align:left;padding:12px 14px;background:#f8fafc;color:var(--ink2);font-weight:600;font-size:13.5px;
+  border-bottom:1.5px solid var(--line);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid #eef2f6;vertical-align:top;color:var(--ink2)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fcfdff}
+td b,td strong{color:var(--ink);font-weight:600}
+ul.li{padding-left:20px;margin:10px 0}
+ul.li li{margin:7px 0;color:var(--ink2)}
+.pit{background:#fff;border:1px solid #fecdd3;border-left:4px solid var(--bad);border-radius:0 var(--r2) var(--r2) 0;padding:16px 20px}
+.pit h4{margin:0 0 4px;font-size:15.5px;font-weight:650;color:#9f1239}
+.pit p{margin:0;font-size:14px;color:var(--ink2)}
+.pit .who{font-size:12.5px;color:var(--faint);margin-top:6px;display:block}
+.ask{background:linear-gradient(135deg,#fffbeb,#fff);border:1px solid #fde68a;border-radius:var(--r);padding:22px 26px;margin-top:18px}
+.ask h3{margin:0 0 14px;font-size:18px;color:#92400e}
+.qlist{display:grid;gap:12px;counter-reset:q}
+.qlist div{counter-increment:q;display:flex;gap:12px;font-size:15px;color:var(--ink2);background:#fff;
+  padding:14px 16px;border-radius:var(--r2);border:1px solid #fde68a}
+.qlist div:before{content:"Q" counter(q);font-weight:700;color:var(--warn);flex:0 0 auto}
+.note{background:#f8fafc;border:1px dashed var(--line2);border-radius:var(--r2);padding:16px 20px;font-size:14px;color:var(--muted);margin-top:16px}
+.note b{color:var(--ink2);font-weight:600}
+.note.warn{background:var(--warnbg);border-color:#fcd34d}
+.note.warn b{color:#92400e}
+.note.bad{background:var(--badbg);border-color:#fecdd3}
+.note.bad b{color:#9f1239}
+.note.ok{background:var(--okbg);border-color:#a7f3d0}
+.note.ok b{color:#065f46}
+footer{margin-top:70px;padding-top:28px;border-top:1px solid var(--line);color:var(--faint);font-size:13.5px}
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.scrollx table{min-width:560px}
+.scrollx::-webkit-scrollbar{height:8px}
+.scrollx::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:4px}
+.scrollx::-webkit-scrollbar-track{background:#f1f5f9}
+@media (max-width:900px){
+  h1{font-size:31px} h2{font-size:23px} .lede{font-size:16.5px}
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))} .topin b{width:100%;margin-bottom:4px}
+}
+@media (max-width:620px){
+  .wrap{padding:0 16px 70px} .g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}
+  .card{padding:20px 18px} .hero{padding:34px 0 4px} h1{font-size:27px} table{font-size:13.5px}
+}
+@media print{.top{display:none} body{background:#fff} .card{box-shadow:none} section{page-break-inside:avoid}}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../research/blog-theme-bridge.css" />
+<script>
+(() => {
+  try {
+    const s = localStorage.getItem('baijiu-theme');
+    const d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', s === 'dark' || s === 'light' ? s : (d ? 'dark' : 'light'));
+  } catch {}
+})();
+</script>
+
+</head>
+<body>
+
+<!-- injected by sync-research.py -->
+<div class="bj-research-bar" data-pagefind-ignore>
+  <div class="bj-research-bar-left">
+    <a href="../../research/">← 返回科研板块</a>
+    
+    <span class="bj-research-crumb">/ 选题调研 · 尾矿固化方向 v3</span>
+  </div>
+  <div class="bj-research-actions">
+    <button type="button" class="bj-bar-btn" onclick="(() => { const c=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; const n=c==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme', n); try{localStorage.setItem('baijiu-theme', n)}catch{} })()">昼/宵</button>
+    <button type="button" class="bj-bar-btn" onclick="window.print()">打印</button>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+</svg>
+
+<div class="top"><div class="topin">
+<b>尾矿固化 · 选题建议 v3</b>
+<a href="#where">方向归属</a>
+<a href="#quote">老师原话</a>
+<a href="#mine">宏益实测</a>
+<a href="#eicp">EICP 原理</a>
+<a href="#alk">碱激发原理</a>
+<a href="#cmp">两线对比</a>
+<a href="#asset">九年家底</a>
+<a href="#fix">关键修正</a>
+<a href="#topic">课题排序</a>
+<a href="#pit">六个坑</a>
+<a href="#plan">行动计划</a>
+</div></div>
+
+<div class="wrap" data-pagefind-body>
+
+<div class="hero">
+<span class="tag">v3 · 2026-10 修订 · 新增宏益矿业实测数据与九年家底</span>
+<h1>尾矿处理（固化）方向<br><span class="grad">硕士选题建议</span></h1>
+<p class="lede">本版并入三份此前未纳入的材料：<b>9 篇学位论文的完整家底</b>、<b>2026-09 宏益矿业充填材料试验报告</b>、<b>裴嘉龙学位论文原文核验</b>。核验结果推翻了两个此前的判断，课题排序已重排。</p>
+<div class="meta">
+<span>9 篇学位论文</span>
+<span>宏益矿业 148 页实测报告</span>
+<span>老师 2026-10-04 原话</span>
+<span>3 处关键修正</span>
+</div>
+</div>
+
+<section id="where">
+<h2><span class="no">1</span>你属于哪个分支：判据在措辞差异里</h2>
+<p class="sub">老师把「尾矿处理」和「生物矿化」并列为两大块，但「尾矿处理」内部还分两支。区分它们的关键词藏在原话里。</p>
+<div class="card">
+<div class="fig">
+<svg class="bord" viewBox="0 0 900 330" role="img" aria-label="课题组方向归属图">
+<rect x="16" y="18" width="530" height="200" rx="20" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+<text x="36" y="46" font-size="15" font-weight="700" fill="#065f46">尾矿处理</text>
+<text x="36" y="66" font-size="12" fill="#047857">「尾矿泥处理 —— 用碱激发或者其他的方法去固化它」</text>
+
+<rect x="36" y="80" width="230" height="118" rx="14" fill="#ffffff" stroke="#10b981" stroke-width="1"/>
+<text x="56" y="106" font-size="13" font-weight="700" fill="#065f46">尾矿泥固化</text>
+<text x="56" y="126" font-size="12" fill="#047857">尾砂 + 胶凝材料 → 充填/固化</text>
+<rect x="56" y="140" width="190" height="24" rx="8" fill="#d1fae5"/>
+<text x="66" y="157" font-size="12" fill="#065f46">白玖 · 白玖</text>
+<rect x="56" y="168" width="190" height="24" rx="8" fill="#d1fae5"/>
+<text x="66" y="185" font-size="12" fill="#065f46">吴柏毅</text>
+
+<rect x="286" y="80" width="240" height="118" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="306" y="106" font-size="13" font-weight="700" fill="#334155">磷石膏资源化</text>
+<text x="306" y="126" font-size="12" fill="#64748b">固废协同胶凝 → 充填固害</text>
+<rect x="306" y="140" width="190" height="24" rx="8" fill="#f1f5f9"/>
+<text x="316" y="157" font-size="12" fill="#334155">赵聪</text>
+<rect x="306" y="168" width="190" height="24" rx="8" fill="#f1f5f9"/>
+<text x="316" y="185" font-size="12" fill="#334155">罗岩</text>
+
+<rect x="580" y="18" width="304" height="200" rx="20" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+<text x="600" y="46" font-size="15" font-weight="700" fill="#1e40af">边坡防护</text>
+<text x="600" y="66" font-size="12" fill="#1d4ed8">「那生物矿化呢，我们现在主要是做边坡防护的东西」</text>
+<rect x="600" y="80" width="264" height="52" rx="12" fill="#ffffff" stroke="#60a5fa" stroke-width="1"/>
+<text x="618" y="102" font-size="12.5" font-weight="700" fill="#1e40af">生物矿化（护坡为主战场）</text>
+<text x="618" y="120" font-size="11.5" fill="#3b82f6">潘俊希 · 刘伟 · 孙艺闻</text>
+<rect x="600" y="140" width="264" height="62" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="618" y="162" font-size="12.5" font-weight="700" fill="#1e40af">← 你的操作空间</text>
+<text x="618" y="180" font-size="11.5" fill="#3b82f6">「用碱激发或者其他的方法去固化它」</text>
+<text x="618" y="196" font-size="11.5" fill="#3b82f6">「或者其他的方法」＝ 尾矿泥固化手段开放</text>
+
+<path d="M300 232 L300 254" fill="none" stroke="#059669" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="16" y="258" width="868" height="56" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="1"/>
+<text x="36" y="282" font-size="12.5" font-weight="700" fill="#92400e">判据</text>
+<text x="36" y="302" font-size="12" fill="#92400e">老师给你的方向叫「尾矿处理（<tspan font-weight="700">固化</tspan>）」——「固化」二字对应尾矿泥支；生物矿化在老师口中主要归属边坡防护，但尾矿泥固化的手段是开放的</text>
+</svg>
+<div class="figcap"><b>图 1</b> · 课题组方向归属：白玖与吴柏毅同在「尾矿泥处理」支，赵聪与罗岩在「磷石膏」支</div>
+</div>
+
+<div class="quote">
+「这个我们以前都是在岩土里面，岩土里面只要是跟土打交道都可以啊，<b>但我不知道采矿这边我还真不太清楚，但是尾矿的一定是可以的，对采矿的这边肯定是还要跟矿结合</b>。」
+<span class="who">— 赖老师总结发言，2026-10-04</span>
+</div>
+<div class="grid g3">
+<div class="kpi"><div class="l">「尾矿的一定是可以的」</div><div class="v" style="font-size:17px">没有学科障碍</div><div class="n">做尾矿不必担心跨专业</div></div>
+<div class="kpi"><div class="l">「要跟矿结合」</div><div class="v" style="font-size:17px">额外要求</div><div class="n">课题不能只搬岩土那套</div></div>
+<div class="kpi"><div class="l">「找有基础的老师帮忙指导」</div><div class="v" style="font-size:17px">可能联合指导</div><div class="n">对做尾矿反而是加分</div></div>
+</div>
+</div>
+</section>
+
+<section id="quote">
+<h2><span class="no">2</span>老师原话里最关键的那几个字</h2>
+<p class="sub">下面三句直接决定你「能做什么、不能做什么」。</p>
+<div class="grid">
+<div class="card">
+<div class="quote" style="margin-top:0">
+「一个是<b>尾矿泥的处理</b>，就是我们昨天做的，用这个<b>碱激发或者其他的方法去固化它</b>……是我们国家的一个<b>重大战略方向</b>。」
+<span class="who">— 赖老师，2026-10-04 总结</span>
+</div>
+<p style="margin:0 0 8px;color:var(--ink2)"><b>操作空间</b>：「或者其他的方法」这六个字，就是留给你的。紧接着老师才说「那生物矿化呢，我们现在主要是做边坡防护的东西」——说明生物矿化的主战场在边坡，但尾矿泥固化的手段是开放给多技术的。</p>
+</div>
+<div class="card">
+<div class="quote" style="margin-top:0">
+「<b>钢渣、电石渣等体系团队内已有类似工作，需区分思路</b>。」
+<span class="who">— 赖老师对吴柏毅说，2026-10-04</span>
+</div>
+<p style="margin:0;color:var(--ink2)">罗岩（磷石膏+电石渣+矿渣）、汤丽婷（残积土+电石渣激发矿渣）、吴建斌都在用电石渣/矿渣体系。你若也做「钢渣+电石渣+尾矿」，方向讨论当场会卡住。</p>
+</div>
+<div class="card">
+<div class="quote" style="margin-top:0">
+「就是<b>课题一定要给你们定，但具体怎么做……这个主要以你们自己为主</b>。」
+<span class="who">— 赖老师，2026-10-04</span>
+</div>
+<p style="margin:0;color:var(--ink2)"><b>自由度</b>：框是尾矿泥固化，法是你自己选。这句话也直接对应了本组师兄的实际分工——吴柏毅在宏益矿业做的正是「水泥基充填」这一支。</p>
+</div>
+</div>
+</section>
+
+<section id="mine">
+<h2><span class="no">3</span>新证据：宏益矿业充填材料试验报告（2026-09）</h2>
+<p class="sub">这是老师 2026 年 9 月 14 日签发的真实矿山委托报告，<b>参加人：赖汉江、刘青灵、吴柏毅、钟磊</b>，148 页，密级「秘密」。它把「实验室有什么条件」从推测变成了实测清单。</p>
+
+<div class="card">
+<h3 class="sub2" style="margin-top:0">关键事实一：这是「广西凤山宏益矿业」的尾砂，样品已在福州大学</h3>
+<div class="grid g4" style="margin:14px 0">
+<div class="kpi"><div class="l">取样量（干基）</div><div class="v">300 kg</div><div class="n">现场实际约 500 kg</div></div>
+<div class="kpi"><div class="l">取样规范</div><div class="v" style="font-size:19px">HJ/T 20—1998</div><div class="n">尾矿库新鲜排放点多点均匀取样</div></div>
+<div class="kpi"><div class="l">胶凝材料</div><div class="v" style="font-size:19px">P·O 42.5</div><div class="n">普通硅酸盐水泥</div></div>
+<div class="kpi"><div class="l">全报告提及生物矿化</div><div class="v" style="color:var(--bad)">0 次</div><div class="n">逐关键词正则扫描 10 万字</div></div>
+</div>
+<div class="note ok">
+<b>这份报告对你的意义</b>：它是「尾矿处理」这条主线在工程侧的<b>最新落点</b>，而它是纯水泥基路线。<b>把 EICP 引进来做对照组或功能层，就是在这个报告已经搭好的台子上加一条腿</b>——不需要重新建体系，也不需要另找矿。
+</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h3 class="sub2" style="margin-top:0">关键事实二：这批尾砂比铅锌尾矿细得多，是「粒径门槛」的真问题</h3>
+<div class="fig">
+<svg class="bord" viewBox="0 0 900 340" role="img" aria-label="两种尾砂的粒径对比">
+<text x="20" y="26" font-size="13.5" font-weight="700" fill="#0f172a">同一把尺子量两种尾砂：宏益尾砂 vs 铅锌尾矿</text>
+<text x="20" y="46" font-size="12" fill="#64748b">横轴为粒径（对数），虚线为 09 给出的 PEICP 适用门槛 0.425 mm</text>
+
+<rect x="20" y="60" width="860" height="112" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+<text x="38" y="84" font-size="12.5" font-weight="700" fill="#9a3412">宏益尾砂（凤山，激光衍射 Mastersizer 2000）</text>
+<text x="38" y="104" font-size="12" fill="#c2410c">黏粒 &lt;0.005 mm 26.7%　粉粒 0.005–0.075 mm 41.8%　砂粒 0.075–2 mm 31.5%</text>
+<text x="38" y="124" font-size="12" fill="#c2410c">D10 = 0.2487 μm　D30 = 6.115 μm　D50 = 25.88 μm　D60 = 49.64 μm　Cu = 203.44</text>
+<rect x="38" y="134" width="700" height="22" rx="6" fill="#ffedd5"/>
+<rect x="38" y="134" width="150" height="22" rx="6" fill="#fb923c"/>
+<text x="46" y="150" font-size="11" fill="#7c2d12">黏粒 26.7%</text>
+<text x="200" y="150" font-size="11" fill="#7c2d12">粉粒 41.8%（合计 68.5% 细于 0.075 mm）</text>
+<text x="500" y="150" font-size="11" fill="#7c2d12">砂粒 31.5%</text>
+
+<rect x="20" y="182" width="860" height="86" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+<text x="38" y="206" font-size="12.5" font-weight="700" fill="#1e40af">铅锌尾矿（裴嘉龙，标准筛）</text>
+<text x="38" y="226" font-size="12" fill="#2563eb">d10 = 0.172 mm　d30 = 0.367 mm　d60 = 0.674 mm　Cu = 3.85　Cc = 1.14</text>
+<rect x="38" y="236" width="700" height="22" rx="6" fill="#dbeafe"/>
+
+<line x1="738" y1="60" x2="738" y2="268" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="748" y="88" font-size="12" font-weight="700" fill="#dc2626">0.425 mm</text>
+<text x="748" y="104" font-size="11" fill="#dc2626">PEICP 门槛</text>
+<text x="748" y="126" font-size="11" fill="#dc2626">（09 论文）</text>
+
+<rect x="20" y="278" width="860" height="48" rx="12" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+<text x="38" y="299" font-size="12.5" font-weight="700" fill="#991b1b">结论</text>
+<text x="38" y="317" font-size="12" fill="#991b1b">宏益尾砂 D50 仅 25.88 μm，比铅锌尾矿细一个量级，且级配不良（Cu=203）——它是 09 门槛问题最极端的样本</text>
+</svg>
+<div class="figcap"><b>图 2</b> · 两种尾砂的粒径对比。宏益尾砂的 D50 比铅锌尾矿细约一个数量级</div>
+</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h3 class="sub2" style="margin-top:0">关键事实三：报告已把「充填」这套评价体系建好了，生物矿化可以直接对接</h3>
+<p style="margin:0 0 4px;color:var(--ink2)">九篇学位论文全部按「加固/修复」口径评价（UCS、渗透系数、碳酸钙含量、重金属浸出、崩解率）。<b>没有任何一篇按充填的工程指标评价</b>。而宏益报告把充填指标全套做完了——这就是框架文档说的「评价体系前移」的现成接口。</p>
+<div class="scrollx">
+<table>
+<thead><tr><th>充填评价维度</th><th>宏益报告的实测数据</th><th>生物矿化能否进入</th></tr></thead>
+<tbody>
+<tr><td><b>料浆密度</b></td><td>1.467–1.627 g/cm³，浓度主导</td><td><span class="b b-ok">可加卡</span> EICP 胶结液本身贡献密度</td></tr>
+<tr><td><b>凝结时间</b>（维卡仪）</td><td>1:4/66% 19.13→21.13 h；1:10/66% 23.77→26.17 h</td><td><span class="b b-warn">难</span> 生物矿化成核慢，凝结特性会变</td></tr>
+<tr><td><b>泌水率 / 沉缩率</b></td><td>泌水 2.37–8.72%；沉缩 3.35–14.73%</td><td><span class="b b-ok">可加卡</span> CaCO₃ 成核位点改善保水</td></tr>
+<tr><td><b>扩展度</b></td><td>17.40–23.95 cm，回归 D = 104.805 − 1.228C，R² = 0.984</td><td><span class="b b-bad">冲突</span> EICP 需浆体可泵送，与「不制浆」矛盾</td></tr>
+<tr><td><b>流变</b>（Bingham）</td><td>τ₀ 28.16–148.62 Pa；μp 0.114–0.412 Pa·s</td><td><span class="b b-warn">需重测</span> 酶液黏度会拖垮流变</td></tr>
+<tr><td><b>管输阻力</b></td><td>4200–4900 Pa/m（45 mm 管）</td><td><span class="b b-warn">需重测</span></td></tr>
+<tr><td><b>单轴抗压 3d/7d/28d</b></td><td>1:4/70%：1.17 / 1.69 / <b>2.85 MPa</b>（最高）；1:10/66%：0.22 / 0.27 / 0.36（最低）</td><td><span class="b b-ok">可对标</span> 108 件试样的现成曲线</td></tr>
+<tr><td><b>变形特性</b></td><td>E = 64.84 MPa，μ = 0.26（1:4/68%/28d）</td><td><span class="b b-ok">可加卡</span></td></tr>
+<tr><td><b>环境浸出</b>（HJ 557—2010 水平振荡法）</td><td>尾砂 As 0.2097 / Sb 0.1240 / F 1.552 mg/L</td><td><span class="b b-new">核心</span> 见下节</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h3 class="sub2" style="margin-top:0">关键事实四：浸出数据指向一个反直觉的结论——水泥胶结让部分元素变差</h3>
+<div class="fig">
+<svg class="bord" viewBox="0 0 900 300" role="img" aria-label="水泥充填后各元素浸出变化">
+<text x="20" y="26" font-size="13.5" font-weight="700" fill="#0f172a">同一批宏益尾砂：原样 vs 水泥充填体（28d），浸出浓度的变化方向</text>
+<text x="20" y="46" font-size="12" fill="#64748b">数据来源：宏益报告表 7-1（尾砂）与表 7-2（充填体 1:4/70%），单位 mg/L</text>
+
+<line x1="120" y1="250" x2="860" y2="250" stroke="#cbd5e1" stroke-width="1"/>
+<text x="120" y="268" font-size="11" fill="#94a3b8" text-anchor="middle">As</text>
+<text x="260" y="268" font-size="11" fill="#94a3b8" text-anchor="middle">Sb</text>
+<text x="400" y="268" font-size="11" fill="#94a3b8" text-anchor="middle">Hg</text>
+<text x="540" y="268" font-size="11" fill="#94a3b8" text-anchor="middle">Se</text>
+<text x="680" y="268" font-size="11" fill="#94a3b8" text-anchor="middle">Zn</text>
+<text x="820" y="268" font-size="11" fill="#94a3b8" text-anchor="middle">F</text>
+
+<rect x="146" y="196" width="40" height="54" rx="4" fill="#94a3b8"/>
+<text x="166" y="190" font-size="10.5" fill="#64748b" text-anchor="middle">0.2097</text>
+<rect x="146" y="246" width="40" height="4" rx="2" fill="#059669"/>
+<text x="166" y="240" font-size="10.5" fill="#059669" text-anchor="middle">0.0252</text>
+
+<rect x="286" y="218" width="40" height="32" rx="4" fill="#94a3b8"/>
+<text x="306" y="212" font-size="10.5" fill="#64748b" text-anchor="middle">0.1240</text>
+<rect x="286" y="248" width="40" height="2" rx="1" fill="#059669"/>
+<text x="306" y="242" font-size="10.5" fill="#059669" text-anchor="middle">0</text>
+
+<rect x="426" y="249" width="40" height="1" rx="0.5" fill="#94a3b8"/>
+<text x="446" y="243" font-size="10.5" fill="#64748b" text-anchor="middle">0.0009</text>
+<rect x="426" y="240" width="40" height="10" rx="4" fill="#dc2626"/>
+<text x="446" y="234" font-size="10.5" fill="#dc2626" text-anchor="middle">0.0145</text>
+
+<rect x="566" y="247" width="40" height="3" rx="1" fill="#94a3b8"/>
+<text x="586" y="241" font-size="10.5" fill="#64748b" text-anchor="middle">0.0110</text>
+<rect x="566" y="226" width="40" height="24" rx="4" fill="#dc2626"/>
+<text x="586" y="220" font-size="10.5" fill="#dc2626" text-anchor="middle">0.0922</text>
+
+<rect x="706" y="246" width="40" height="4" rx="2" fill="#94a3b8"/>
+<text x="726" y="240" font-size="10.5" fill="#64748b" text-anchor="middle">0.1500</text>
+<rect x="706" y="248" width="40" height="2" rx="1" fill="#059669"/>
+<text x="726" y="242" font-size="10.5" fill="#059669" text-anchor="middle">0.0272</text>
+
+<rect x="846" y="210" width="40" height="40" rx="4" fill="#94a3b8"/>
+<text x="866" y="204" font-size="10.5" fill="#64748b" text-anchor="middle">1.552</text>
+<text x="866" y="272" font-size="10.5" fill="#94a3b8" text-anchor="middle">未测</text>
+
+<rect x="120" y="76" width="18" height="12" rx="3" fill="#94a3b8"/>
+<text x="144" y="87" font-size="11.5" fill="#475569">原样尾砂</text>
+<rect x="230" y="76" width="18" height="12" rx="3" fill="#059669"/>
+<text x="254" y="87" font-size="11.5" fill="#475569">水泥充填体（下降）</text>
+<rect x="390" y="76" width="18" height="12" rx="3" fill="#dc2626"/>
+<text x="414" y="87" font-size="11.5" fill="#475569">水泥充填体（升高）</text>
+
+<rect x="20" y="286" width="860" height="1" fill="none"/>
+<text x="120" y="292" font-size="11.5" font-weight="700" fill="#991b1b">Hg 升高 16 倍、Se 升高 8 倍、As 降 88%</text>
+<text x="400" y="292" font-size="11.5" fill="#64748b">→ 报告建议第 6 条：重点监测 Hg、Se、As 长期浸出迁移</text>
+</svg>
+<div class="figcap"><b>图 3</b> · 水泥胶结对不同元素的影响方向相反。这正是 EICP 可切入的位置：生物矿化在中性偏碱条件沉淀 CaCO₃，不引入水泥的高 pH</div>
+</div>
+<div class="note warn">
+<b>这是本节最值钱的一条判断。</b>报告建议第 6 条原文：「As 由 0.2097 → 0.0252 / 0.0127 mg/L（下降），但 Hg 由 0.0009 → 约 0.0145~0.0146 mg/L、Se 由 0.0110 → 约 0.0876~0.0922 mg/L（升高），说明<b>水泥胶结对不同元素影响方向相反</b>。」
+<p style="margin:8px 0 0">你的立论可以是：<b>水泥充填体对 As 有效、对 Hg/Se 反而恶化，而 EICP 走的是中性—弱碱路线，不靠高 pH 抬升，是否能在不加剧 Hg/Se 迁移的前提下同步钝化 As？</b>这比单纯说「EICP 能降浸出」有分量得多——因为后者已被裴嘉龙做过。</p>
+</div>
+</div>
+</section>
+
+<section id="eicp">
+<h2><span class="no">4</span>路线一 · EICP 生物矿化原理</h2>
+<p class="sub">如果要用「其他的方法」里最成熟的那条，先看懂它到底在做什么。这是课题组 06 论文（豆酶基生物矿化防治铅锌尾矿污染）的完整作用链。</p>
+<div class="card">
+<div class="fig">
+<svg class="bord" viewBox="0 0 900 380" role="img" aria-label="豆酶EICP作用链">
+<text x="20" y="26" font-size="13.5" font-weight="700" fill="#0f172a">豆酶 EICP 作用链：制备 → 酶促反应 → 共沉淀包裹</text>
+
+<rect x="20" y="44" width="270" height="66" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1"/>
+<text x="36" y="66" font-size="12.5" font-weight="700" fill="#3730a3">① 制备</text>
+<text x="36" y="84" font-size="11.5" fill="#4338ca">豆粉 100 g/L，4 ℃ 静置 12 h</text>
+<text x="36" y="100" font-size="11.5" fill="#4338ca">4 ℃ / 10000 r/min 离心 15 min</text>
+
+<rect x="315" y="44" width="270" height="66" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1"/>
+<text x="331" y="66" font-size="12.5" font-weight="700" fill="#065f46">② 酶促反应</text>
+<text x="331" y="84" font-size="11.5" fill="#047857">脲酶水解尿素 → NH₃ + CO₂</text>
+<text x="331" y="100" font-size="11.5" fill="#047857">碱度升高 → Ca²⁺ + CO₃²⁻ → CaCO₃↓</text>
+
+<rect x="610" y="44" width="270" height="66" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1"/>
+<text x="626" y="66" font-size="12.5" font-weight="700" fill="#92400e">③ 共沉淀与包裹</text>
+<text x="626" y="84" font-size="11.5" fill="#b45309">CaCO₃ 晶体在颗粒表面形成致密外壳</text>
+<text x="626" y="100" font-size="11.5" fill="#b45309">Pb / Zn 被稀释包裹（C-Pb 仅 1.71 at.%）</text>
+
+<path d="M292 77 L313 77" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M587 77 L608 77" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="20" y="134" width="560" height="96" rx="12" fill="#fff1f2" stroke="#fb7185" stroke-width="1"/>
+<text x="36" y="156" font-size="12.5" font-weight="700" fill="#9f1239">反直觉但关键的机理：底物配比必须含钙源</text>
+<text x="36" y="176" font-size="11.5" fill="#be123c">只加尿素（无钙源）：Pb 去除率仅 59.3%、Zn 42.0%</text>
+<text x="36" y="194" font-size="11.5" fill="#be123c">比什么都不加（92.3% / 48.2%）还低</text>
+<text x="36" y="214" font-size="11.5" fill="#be123c">原因：尿素水解生成可溶的 [Pb(NH₃)₆]²⁺、[Zn(NH₃)₄]²⁺ 络合物</text>
+
+<rect x="610" y="134" width="270" height="96" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1"/>
+<text x="626" y="156" font-size="12.5" font-weight="700" fill="#1e40af">06 的实测</text>
+<text x="626" y="176" font-size="11.5" fill="#2563eb">一次矿化浸出降 72.55% / 81.73%</text>
+<text x="626" y="194" font-size="11.5" fill="#2563eb">溶液去除率 &gt; 99%（含尿素+钙源时）</text>
+<text x="626" y="212" font-size="11.5" fill="#2563eb">三条路径：吸附螯合 / 碳酸盐沉淀 / 共沉淀</text>
+
+<rect x="20" y="254" width="860" height="106" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="36" y="276" font-size="12.5" font-weight="700" fill="#334155">它在你这条线上的位置</text>
+<text x="36" y="298" font-size="11.5" fill="#475569">06 已证明：在铅锌尾矿上，EICP 能把浸出降 70%–99%，并且强度随 CaCO₃ 含量指数增长</text>
+<text x="36" y="316" font-size="11.5" fill="#475569">09 给出了它失效的原因：孔喉过小 → 酶堆在注浆口 → CaCO₃ 顶部富集，且随轮次加剧</text>
+<text x="36" y="334" font-size="11.5" fill="#475569">宏益尾砂 D50 = 25.88 μm，正是 09 门槛问题最严重的样本 —— 这就是你的课题入口</text>
+</svg>
+<div class="figcap"><b>图 4</b> · 豆酶 EICP 完整作用链与 06 的实测值</div>
+</div>
+</div>
+</section>
+
+<section id="alk">
+<h2><span class="no">5</span>路线二 · 碱激发固化原理</h2>
+<p class="sub">这是老师原话里点名的手段。它的核心矛盾是：尾矿活性低，激发剂便宜有效，但怎么把两者配成能成型的浆体。</p>
+<div class="card">
+<div class="fig">
+<svg class="bord" viewBox="0 0 900 340" role="img" aria-label="碱激发机理">
+<text x="20" y="26" font-size="13.5" font-weight="700" fill="#0f172a">碱激发机理：碱性溶解结晶相 → 缩聚成凝胶 → 凝胶填充孔隙产生强度</text>
+
+<rect x="20" y="44" width="196" height="72" rx="12" fill="#fef2f2" stroke="#f87171" stroke-width="1"/>
+<text x="36" y="66" font-size="12.5" font-weight="700" fill="#991b1b">起点：尾矿为什么不反应</text>
+<text x="36" y="86" font-size="11.5" fill="#b91c1c">石英是结晶相</text>
+<text x="36" y="102" font-size="11.5" fill="#b91c1c">Si-O-Si 键稳固，常温难水化</text>
+
+<rect x="238" y="44" width="196" height="72" rx="12" fill="#fffbeb" stroke="#fbbf24" stroke-width="1"/>
+<text x="254" y="66" font-size="12.5" font-weight="700" fill="#92400e">① 溶解</text>
+<text x="254" y="86" font-size="11.5" fill="#b45309">OH⁻ 打断 Si-O-Si / Si-O-Al</text>
+<text x="254" y="102" font-size="11.5" fill="#b45309">体系 pH 拉到 12–14</text>
+
+<rect x="456" y="44" width="196" height="72" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1"/>
+<text x="472" y="66" font-size="12.5" font-weight="700" fill="#1e40af">② 重组脱铝</text>
+<text x="472" y="86" font-size="11.5" fill="#2563eb">Si/Al 比决定凝胶类型</text>
+<text x="472" y="102" font-size="11.5" fill="#2563eb">有无钙参与是关键分岔</text>
+
+<rect x="674" y="44" width="206" height="72" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="1"/>
+<text x="690" y="66" font-size="12.5" font-weight="700" fill="#065f46">③ 缩聚成核 → ④ 生长</text>
+<text x="690" y="86" font-size="11.5" fill="#047857">凝胶成核、生长</text>
+<text x="690" y="102" font-size="11.5" fill="#047857">填充毛细孔隙 → 产生强度</text>
+
+<path d="M218 80 L236 80" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M436 80 L454 80" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M654 80 L672 80" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#ar2)"/>
+
+<rect x="20" y="140" width="425" height="86" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+<text x="36" y="162" font-size="12.5" font-weight="700" fill="#166534">N-A-S-H（无钙，石英砂类尾矿）</text>
+<text x="36" y="182" font-size="11.5" fill="#15803d">低碳、无 Ca(OH)₂、更耐硫酸盐</text>
+<text x="36" y="202" font-size="11.5" fill="#15803d">宏益尾砂 SiO₂ 60.7%、Al₂O₃ 18.2% —— 正是典型 N-A-S-H 原料</text>
+
+<rect x="455" y="140" width="425" height="86" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+<text x="471" y="162" font-size="12.5" font-weight="700" fill="#9a3412">C-A-S-H（含钙，矿渣/钢渣/电石渣）</text>
+<text x="471" y="182" font-size="11.5" fill="#c2410c">早期强度高，但游离 CaO/MgO 水化会膨胀</text>
+<text x="471" y="202" font-size="11.5" fill="#c2410c">⚠️ 钢渣/电石渣体系组内已有三人在做</text>
+
+<rect x="20" y="250" width="860" height="74" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="36" y="272" font-size="12.5" font-weight="700" fill="#334155">对宏益尾砂的特殊提示</text>
+<text x="36" y="292" font-size="11.5" fill="#475569">XRD：石英 78.1% + 白云石族 21.9%（含铁白云石 15.1%），结晶度 62.3%，非晶体 37.7%</text>
+<text x="36" y="310" font-size="11.5" fill="#475569">CaO 含量仅 8.14% —— 碱激发若走 C-A-S-H 路线，钙源必须外加；若走 N-A-S-H，则需 NaOH 激发为主</text>
+</svg>
+<div class="figcap"><b>图 5</b> · 碱激发机理两步与凝胶类型分岔，数据锚点来自宏益报告的 XRF / XRD 实测</div>
+</div>
+</div>
+</section>
+
+<section id="cmp">
+<h2><span class="no">6</span>两条路线怎么比</h2>
+<p class="sub">老师原话里两个词都点了：碱激发是主语，「其他的方法」是口子。两条路线在尾矿上各有硬约束。</p>
+<div class="card">
+<div class="fig">
+<svg class="bord" viewBox="0 0 900 350" role="img" aria-label="两路线硬约束对比">
+<text x="20" y="26" font-size="13.5" font-weight="700" fill="#0f172a">两条路线的硬约束对比</text>
+
+<rect x="20" y="44" width="425" height="286" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="1"/>
+<text x="40" y="70" font-size="14" font-weight="700" fill="#9a3412">碱激发 / 水泥基</text>
+<text x="40" y="92" font-size="12" fill="#c2410c">强度强 · 工程指标齐 · 但撞车</text>
+<rect x="40" y="106" width="385" height="1" fill="#fed7aa"/>
+<text x="40" y="130" font-size="12" fill="#7c2d12">✓ 单轴抗压可达 2.85 MPa（宏益 1:4/70%/28d）</text>
+<text x="40" y="154" font-size="12" fill="#7c2d12">✓ 108 件试样的完整强度—龄期曲线</text>
+<text x="40" y="178" font-size="12" fill="#7c2d12">✓ 流变、凝结、管输、泌水全套已有</text>
+<text x="40" y="202" font-size="12" fill="#7c2d12">✓ 尾砂属第Ⅰ类一般工业固废，可回填</text>
+<text x="40" y="238" font-size="12" fill="#991b1b">✕ 钢渣/电石渣体系组内已有三人</text>
+<text x="40" y="262" font-size="12" fill="#991b1b">✕ 水泥胶结使 Hg/Se 浸出升高（Hg ×16）</text>
+<text x="40" y="286" font-size="12" fill="#991b1b">✕ 非固废原料违背「以固废治固废」</text>
+<text x="40" y="316" font-size="11.5" fill="#c2410c">老师已明示：需区分思路</text>
+
+<rect x="455" y="44" width="425" height="286" rx="14" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+<text x="475" y="70" font-size="14" font-weight="700" fill="#065f46">EICP 生物矿化</text>
+<text x="475" y="92" font-size="12" fill="#047857">环境功能强 · 组内空白多 · 但强度弱</text>
+<rect x="475" y="106" width="385" height="1" fill="#a7f3d0"/>
+<text x="475" y="130" font-size="12" fill="#065f46">✓ 铅锌尾矿浸出降 70%–99%（06）</text>
+<text x="475" y="154" font-size="12" fill="#065f46">✓ 干湿 20 次衰减仅 8.60%、酸雨 pH3.5 衰减 8.90%</text>
+<text x="475" y="178" font-size="12" fill="#065f46">✓ 中性—弱碱路线，不引入水泥高 pH</text>
+<text x="475" y="202" font-size="12" fill="#065f46">✓ 降浊后强度 736.73 kPa、分层 5.87/5.72/5.67%</text>
+<text x="475" y="238" font-size="12" fill="#991b1b">✕ 06 只做到 173.33 kPa（期刊版 A 工况）</text>
+<text x="475" y="262" font-size="12" fill="#991b1b">✕ 无充填四件套指标（坍落/泌水/凝结/管输）</text>
+<text x="475" y="286" font-size="12" fill="#991b1b">✕ 细粒尾矿必堵，09 门槛 0.425 mm</text>
+<text x="475" y="316" font-size="11.5" fill="#047857">这是「其他的方法」能站住的位置</text>
+</svg>
+<div class="figcap"><b>图 6</b> · 两条路线的硬约束对比。EICP 的空缺正好是「充填四件套 + 细粒解法」，两处都无人占</div>
+</div>
+</div>
+</section>
+
+<section id="asset">
+<h2><span class="no">7</span>课题组的家底：九年学位论文 + 一份矿山报告</h2>
+<p class="sub">这是本次最大的更新。框架文档把 9 篇学位论文通读一遍做了家底盘点，比期刊论文卡片更全。</p>
+<div class="card">
+<h3 class="sub2" style="margin-top:0">按毕业年级的九年成果</h3>
+<div class="scrollx">
+<table>
+<thead><tr><th>年份</th><th>姓名</th><th>导师</th><th>论文题目</th><th>一句话定位</th></tr></thead>
+<tbody>
+<tr><td>2024</td><td>刘润明</td><td>赖汉江</td><td>粒径效应对生物固化效果的影响及其机制研究</td><td>13 种粒径扫描，给出三条技术路线的适用门槛</td></tr>
+<tr><td>2024</td><td>胡箫</td><td>黄明 / 崔明娟</td><td>海水环境下 BEICP 加固钙质砂力学特性及耐久性试验研究</td><td>海水固化可行性与最优注浆参数，耐久性三件套</td></tr>
+<tr><td>2025</td><td>裴嘉龙</td><td>赖汉江</td><td>基于黄豆脲酶诱导矿化的铅锌尾矿处理效果及机理探讨</td><td>尾矿重金属钝化，堵塞问题的发现与降浊改善</td></tr>
+<tr><td>2025</td><td>陈奕伟</td><td>赖汉江</td><td>菌源脲酶提取及脲酶基生物矿化工艺优化与效果研究</td><td>超声提取参数、菌液浓缩、低 pH 一相注浆</td></tr>
+<tr><td>2025</td><td>周佳妮</td><td>崔明娟</td><td>海水环境大豆酶提取优化及其矿化钙质砂宏微观特性研究</td><td>海水代替淡水提取降浊，岸坡抗波浪侵蚀模型试验</td></tr>
+<tr><td>2025</td><td>徐竹芳</td><td>崔明娟</td><td>生物矿化胶结砂土的均匀性提升与灌浆参数优化研究</td><td>细菌分布决定均匀性，多尺度注浆参数优化</td></tr>
+<tr><td>2026</td><td>丁兴之</td><td>赖汉江</td><td>基于生物矿化技术的花岗岩残积土改性效果与机制研究</td><td>预拌和-喷淋法工艺定型，有效处理深度与耐久性</td></tr>
+<tr><td>2026</td><td>沈佳杰</td><td>崔明娟</td><td>海水环境下豆酶基生物矿化硅砂效果及机理研究</td><td>酸性调节剂筛选，柠檬酸-柠檬酸钠缓冲体系</td></tr>
+<tr><td>2026</td><td>杨刚</td><td>崔明娟</td><td>高性能植物源脲酶提取及砂土生物矿化效果研究</td><td>28 种植物种子筛出刀豆脲酶</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note">
+<b>在读师兄弟（同门）方向</b>——研二：潘俊希（生物-植物根系联合加固砂土）、汤丽婷（固废固化残积土）、<b>吴柏毅（尾砂重金属固化）</b>、孙艺闻（微生物加固钙质砂）；研三：阮国坤（生物矿化-生物聚合物）、张月雯（生物矿化-格栅复合）、纪佳伟（三合土水稳性）、陈治宇（磷石膏基充填）。
+</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h3 class="sub2" style="margin-top:0">阈值与基准值家底：设计试验前先查这张表</h3>
+<div class="grid g2">
+<div>
+<div class="b b-blue" style="margin-bottom:8px">阈值（别踩失活区）</div>
+<div class="scrollx">
+<table>
+<tbody>
+<tr><td>脲酶热失活临界</td><td><b>50 ℃</b>（陈奕伟）</td></tr>
+<tr><td>菌源脲酶失活 pH</td><td><b>&lt; 4.5</b> 基本失活</td></tr>
+<tr><td>海水基大豆脲酶失活 pH</td><td><b>&lt; 4.0</b></td></tr>
+<tr><td>刀豆低 pH 注浆启动阈值</td><td><b>2.5</b>，低于失活</td></tr>
+<tr><td>胶结液浓度上限</td><td><b>1.75–2.0 M</b></td></tr>
+<tr><td>明矾失活线</td><td><b>&gt; 3.0 g/L</b> 进失活区，10 g/L 完全失活</td></tr>
+<tr><td>硫酸铝体系</td><td>须控制 <b>pH<sub>CS</sub> &gt; 4.25</b></td></tr>
+<tr><td>粒径适用门槛</td><td>MICP / BEICP <b>&gt; 0.25 mm</b>；PEICP <b>&gt; 0.425 mm</b></td></tr>
+<tr><td>拌和量拐点</td><td><b>32%</b>，超过后增益不足 1.1%</td></tr>
+<tr><td>处理次数边际</td><td><b>5 次</b>以后增量递减</td></tr>
+<tr><td>Pb 抑制特征</td><td>有时效性（约 3 h 后趋稳）</td></tr>
+<tr><td>Zn 抑制特征</td><td>即时抑制</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div>
+<div class="b b-ok" style="margin-bottom:8px">基准值（先对标再谈创新）</div>
+<div class="scrollx">
+<table>
+<tbody>
+<tr><td>提纯豆酶液 + 石英砂</td><td>深度 20 → <b>70 cm</b>；UCS 82.7 → <b>810.3 kPa</b></td></tr>
+<tr><td>铅锌尾矿原工艺</td><td>最大 <b>339.80 kPa</b>，浸出降约 70%</td></tr>
+<tr><td>铅锌尾矿降浊 + 5 次</td><td><b>736.73 kPa</b>，浸出降 &gt; 90%，CaCO₃ 5.90%</td></tr>
+<tr><td>同上 20 次干湿循环后</td><td><b>655.39 kPa</b>（−8.60%）</td></tr>
+<tr><td>海水 BEICP 钙质砂</td><td>UCS <b>4.25 MPa</b>，k = 5.0×10⁻⁴ cm/s</td></tr>
+<tr><td>海水 PEICP 柠檬酸钠 0.005 M</td><td>有效矿化长度 <b>570 mm</b></td></tr>
+<tr><td>残积土 PSB 二步骤</td><td>有效深度 <b>10 cm</b>；素土 5 min 崩解率 100%</td></tr>
+<tr><td>低 pH 残积土表面喷淋</td><td>深度 <b>17 → 40 mm</b></td></tr>
+<tr><td>宏益水泥充填 1:4/70%</td><td><b>2.85 MPa</b>（28d）；E 64.84 MPa，μ 0.26</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h3 class="sub2" style="margin-top:0">设备资源：这次有型号了</h3>
+<div class="scrollx">
+<table>
+<thead><tr><th>设备</th><th>型号 / 配置</th><th>来源</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>激光粒度分析仪</td><td><b>Mastersizer 2000</b></td><td>宏益报告</td><td>宏益尾砂 D50 就是它测的</td></tr>
+<tr><td>BET 比表面积</td><td>ASAP 2460</td><td>宏益报告</td><td>宏益尾砂 3.5653 m²/g</td></tr>
+<tr><td>XRF / XRD</td><td>ZSX Primus III+ / D8 ADVANCE</td><td>宏益报告</td><td></td></tr>
+<tr><td><b>ICP-OES</b></td><td><b>Agilent 5800 / 5110</b></td><td>宏益报告</td><td>⚠️ 上次说「疑似外协」——现在有型号了</td></tr>
+<tr><td>变水头渗透装置</td><td>55 型</td><td>宏益报告</td><td>细粒土渗透能力已具备</td></tr>
+<tr><td>流变仪</td><td>FT10</td><td>宏益报告</td><td>Bingham 模型拟合</td></tr>
+<tr><td>维卡仪 / L 形管道装置</td><td>ISO 标准 / 管径 45 mm</td><td>宏益报告</td><td>凝结时间、管输</td></tr>
+<tr><td>压力试验机</td><td>QKX-ZSZ-4000</td><td>宏益报告</td><td>0.5 mm/min</td></tr>
+<tr><td>无侧限压缩仪</td><td>KTL-LDF-50 等</td><td>五篇学位论文</td><td>统一 1.0 mm/min</td></tr>
+<tr><td>场发射 SEM</td><td>JSM-7001F / FEI Nova Nano / JEM-1230</td><td>九篇学位论文</td><td></td></tr>
+<tr><td>超声破碎仪</td><td>Sonics VCX750</td><td>陈奕伟、刘润明</td><td>菌源脲酶提取</td></tr>
+<tr><td>浊度仪 / 电导率仪</td><td>WGZ-2000B / DDS-307A</td><td>周佳妮、杨刚等</td><td>酶液质检</td></tr>
+<tr><td>GDS 三轴仪 / 四联直剪</td><td>— / TKA-DDS-4F</td><td>刘润明 / 丁兴之</td><td>九篇中各一篇</td></tr>
+<tr><td>崩解装置</td><td>自制（1 cm² 铁丝网 + 拉力计）</td><td>丁兴之</td><td></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="fix">
+<h2><span class="no">8</span>关键修正：核验裴嘉龙原文后，三处判断要改</h2>
+<p class="sub">这一节是本版最重要的更新。上一版基于 06 <b>期刊论文</b>，这次核到了<b>学位论文原文</b>（含期刊版没有的内容），三处结论被推翻。</p>
+
+<div class="card">
+<div class="note bad">
+<b>修正一 · 课题 A 的核心自变量已被占位。</b><br>
+上一版把「用 05 的 CaSO₄·2H₂O 提纯液改善尾矿矿化」列为首选，理由是「05/07 的成果从未回补到尾矿」。<b>但裴嘉龙学位论文 3.5.2 节原文：</b>「通过降低豆酶液浊度，能够有效改善矿化后的效果，矿化后的强度最高达到 <b>736.73 kPa</b>，同时降低了超过 90% 的重金属浸出」，而他用的提取剂正是 <b>Al₂(SO₄)₃·18H₂O 2.5 g/L</b>——<b>也就是 07 号论文的硫酸铝路线，已经在尾矿上做过并验证了</b>。<br><br>
+<b>所以课题 A 不能按原样报。</b>降浊这条解法，裴嘉龙已经做完了，且做得比预期好。
+</div>
+
+<div class="fig" style="margin-top:18px">
+<svg class="bord" viewBox="0 0 900 320" role="img" aria-label="课题A三组自变量的占位情况">
+<text x="20" y="26" font-size="13.5" font-weight="700" fill="#0f172a">原方案的三组酶液自变量，逐个核对是否已被占位</text>
+<text x="20" y="46" font-size="12" fill="#64748b">依据：裴嘉龙学位论文全文（2025）</text>
+
+<rect x="20" y="62" width="860" height="70" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+<text x="38" y="86" font-size="12.5" font-weight="700" fill="#991b1b">A0 粗酶液原液（对照）</text>
+<text x="38" y="106" font-size="11.5" fill="#b91c1c">= 裴嘉龙原工况 A / B / C（CaSO₄·2H₂O 2.5 g/L 提取，酶胶比 3:1 / 1:1，胶结液 2–4 M）</text>
+<text x="38" y="124" font-size="11.5" fill="#b91c1c">已占用，但只占注浆工艺；喷淋 / 拌和工艺下的粗酶液对照组仍可做</text>
+<text x="862" y="94" text-anchor="end" font-size="12.5" font-weight="700" fill="#991b1b">注浆已占</text>
+
+<rect x="20" y="142" width="860" height="70" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+<text x="38" y="166" font-size="12.5" font-weight="700" fill="#991b1b">A1 硫酸铝降浊液（07 号路线）</text>
+<text x="38" y="186" font-size="11.5" fill="#b91c1c">= 裴嘉龙 3.5.2 节新工况：Al₂(SO₄)₃·18H₂O 2.5 g/L，酶胶比 1:1，胶结液 0.5 M，5 次矿化</text>
+<text x="38" y="204" font-size="11.5" fill="#b91c1c">结果：736.73 kPa、CaCO₃ 5.90%、分层 5.87 / 5.72 / 5.67%、浸出降 &gt; 90%、晶体由球形变菱形</text>
+<text x="862" y="174" text-anchor="end" font-size="12.5" font-weight="700" fill="#991b1b">已被占位</text>
+
+<rect x="20" y="222" width="860" height="78" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+<text x="38" y="246" font-size="12.5" font-weight="700" fill="#065f46">A2 低 pH 胶结液（07 号真正的核心机制）</text>
+<text x="38" y="266" font-size="11.5" fill="#047857">裴嘉龙用的是「硫酸铝提取剂 + 常规 pH 胶结液」；07 号论文的核心是「pH<sub>CS</sub> 降到 3.0 延缓沉淀」</text>
+<text x="38" y="284" font-size="11.5" fill="#047857">这一组合（低 pH 胶结液 × 细粒尾砂）无人做过 —— 且宏益尾砂 D50 25.88 μm 正是最需要它的场景</text>
+<text x="862" y="254" text-anchor="end" font-size="12.5" font-weight="700" fill="#065f46">仍然空白</text>
+</svg>
+<div class="figcap"><b>图 7</b> · 三组自变量的占位核对。降浊已被裴嘉龙做完，低 pH 胶结液这一层仍是空白</div>
+</div>
+
+<div class="note warn">
+<b>修正二 · 06 期刊版的强度基线是「最差工况」，不是代表值。</b><br>
+上一版引用「06 五次矿化 UCS 仅 173.33 kPa」并据此说「EICP 单独做尾矿力学加固没有胜算证据」。核验后：173.33 kPa 是<b>工况 A（胶结液 2 M、Ca²⁺ 0.5 M）的最高值</b>；工况 C（酶胶比 1:1、Ca²⁺ 1.0 M）为 <b>339.80 kPa</b>；降浊后新工况为 <b>736.73 kPa</b>。<br><br>
+<b>含义</b>：EICP 固化尾矿的强度不是「没有胜算」，而是<b>强烈的工况依赖</b>——胶结液浓度与酶胶比的选择比「用不用 EICP」本身更能决定成败。这个修正让论证更准确，也更有论文可写。
+</div>
+
+<div class="note ok">
+<b>修正三 · 06 的浸出方法确实是自定的，但学位论文第四章有标准判定。</b><br>
+第三章的「浸出」是<b>收集排出的注浆液</b>送 ICP（液固比、振荡时间均未给出），这部分判断不变。但<b>第四章酸雨试验引用了 GB 5085.3—2007</b>，限值 Pb ≤ 5 mg/L、Zn ≤ 100 mg/L，实测 Pb 0.445 mg/L、Zn 0.511 mg/L。<br><br>
+<b>含义</b>：说「06 完全没做达标判定」不准确——<b>学位论文做了，只是没做在第三章的主矿化工况上</b>。你若要补，必须做完整的 HJ 557 水平振荡法（如宏益报告那样），而不是沿用 06 的方法。这一点在约谈时要注意措辞，别让老师觉得你在说师兄论文的疏漏。
+</div>
+</div>
+</section>
+
+<section id="topic">
+<h2><span class="no">9</span>课题排序（已按修正重排）</h2>
+<p class="sub">上一版的排序把「降浊改善」当首选，现在它被裴嘉龙占了。<b>新的首选是「宏益尾砂 × 充填指标 × 低 pH 胶结液」</b>——它同时满足：现成样品、现成评价体系、无人占位。</p>
+
+<div class="card" style="border-left:4px solid var(--brand)">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+<span class="b b-new">首选</span>
+<h3 class="sub2" style="margin:0;font-size:22px">课题 A′ · 宏益细粒尾砂充填体的生物矿化改性：低 pH 胶结液对浸出与充填性能的影响</h3>
+</div>
+<p style="margin:0 0 8px;color:var(--ink2)"><b>推荐题目</b>：基于低 pH 脲酶基生物处理液的细粒尾砂充填料浆生物矿化改性研究<br><span style="color:var(--faint);font-size:14px">英文：Biomineralization Modification of Fine-Grained Tailings Backfill Slurry Using Urease-Based Low-pH Biotreatment Solution</span></p>
+<div class="grid g4" style="margin:16px 0">
+<div class="kpi"><div class="l">样品</div><div class="v" style="font-size:19px">现成 300 kg</div><div class="n">宏益尾砂，已在福州大学</div></div>
+<div class="kpi"><div class="l">对照</div><div class="v" style="font-size:19px">水泥基已有</div><div class="n">2.85 MPa / 108 件试样</div></div>
+<div class="kpi"><div class="l">空白</div><div class="v" style="font-size:19px">低 pH × 尾砂</div><div class="n">无人做</div></div>
+<div class="kpi"><div class="l">数据可拿</div><div class="v" style="font-size:19px">9×65 元素</div><div class="n">ICP-OES 原始矩阵</div></div>
+</div>
+<h4 style="margin:14px 0 6px;font-size:16px;color:var(--ink)">为什么它比上一版的课题 A 更好</h4>
+<ul class="li">
+<li><b>样品不再是问题。</b>宏益尾砂 300 kg 已密封运抵福州大学，激光粒度、BET、XRF、XRD 全部测过。上一版最大的风险（尾矿样品从哪来）直接消失。</li>
+<li><b>评价体系现成。</b>宏益报告把充填四件套（密度、凝结、泌水/沉缩、扩展度/流变/管输）全套做完了，还有 108 件单轴抗压曲线和 9×65 元素的浸出原始数据。你做的是「加一条生物矿化对照线」，不是「从零搭体系」。</li>
+<li><b>科学问题更硬。</b>宏益尾砂 D50 = 25.88 μm，比铅锌尾矿细一个量级，是 09 门槛问题最极端的样本；且水泥胶结让 Hg/Se 浸出升高（Hg ×16），而 EICP 走中性—弱碱路线——<b>「不靠高 pH 能否同步钝化 As 且不加剧 Hg/Se」是一个真问题</b>。</li>
+<li><b>自变量天然只有 1 个。</b>胶结液 pH（常规 vs 低 pH），其余沿用宏益配比，正好回应老师否掉的「逐参数优化」。</li>
+</ul>
+<div class="note">
+<b>与吴柏毅的分工</b>：他做宏益尾砂的<b>水泥基充填</b>（已成报告、已成稿），你做<b>生物矿化改性</b>。同一批矿、两条路线、同一套评价指标，结论可直接对打——这正是框架文档说的「互为对照而不撞题」。
+</div>
+</div>
+
+<div class="grid g2" style="margin-top:18px">
+<div class="card">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span class="b b-blue">备选一</span><h3 class="sub2" style="margin:0;font-size:19px">充填料浆的生物矿化流变与泵送适宜性</h3></div>
+<p style="margin:0 0 6px;color:var(--ink2)">如果做课题 A′ 遇到阻力，这一条可以顶上——而且它解决的是真问题：</p>
+<ul class="li">
+<li>宏益尾砂扩展度与浓度强线性相关（D = 104.805 − 1.228C，R² = 0.984），屈服应力在灰砂比 1:8 取极小值（τ₀ 28.16 Pa）</li>
+<li><b>但 EICP 酶液黏度会拖垮流变</b>——这正是「不制浆」路线与「充填必须可泵送」之间的冲突</li>
+<li>生物浆液（bioslurry）路线是丁兴之已验证的技术，可直接借用</li>
+</ul>
+<div class="note warn"><b>风险</b>：题目偏流变，需要流变仪机时；且易与吴柏毅的料浆工作重叠。<b>务必先与吴柏毅对齐</b>。</div>
+</div>
+<div class="card">
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span class="b b-warn">备选二</span><h3 class="sub2" style="margin:0;font-size:19px">多金属协同钝化：把 Pb/Zn 扩到 Cd/As/Hg/Se</h3></div>
+<p style="margin:0 0 6px;color:var(--ink2)">这是裴嘉龙自己在展望里点名的缺口，原文：</p>
+<div class="quote" style="margin:8px 0;font-size:14.5px">「只验证了 Pb、Zn，不确定对其它重金属是否同样高效」<span class="who">— 裴嘉龙学位论文，展望第 1 条</span></div>
+<ul class="li">
+<li>宏益尾砂的浸出基线是现成的：As 0.2097、Sb 0.1240、Hg 0.0009、Se 0.0110、F 1.552 mg/L，且已判过 GB 5085.3 / GB 18599 / 地下水Ⅲ类</li>
+<li>充填体侧的 Hg/Se/As 超地下水Ⅲ类限值（1:4/70% 分别超 2.52 / 14.50 / 9.22 倍）——<b>这是个待解决的问题，不只是待研究的问题</b></li>
+</ul>
+<div class="note ok"><b>优势</b>：裴嘉龙自己点名的缺口，老师不会觉得你在抢；且宏益数据把「多金属」从空谈变成了有基线的数据。</div>
+</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h3 class="sub2" style="margin-top:0">已不建议单独做的（避免与在读师兄弟撞车）</h3>
+<div class="scrollx">
+<table>
+<thead><tr><th>方向</th><th>谁在做</th><th>为什么不建议</th></tr></thead>
+<tbody>
+<tr><td>磷石膏 + 尾矿复合胶凝</td><td>陈治宇（研三）、赵聪、罗岩</td><td>磷石膏支已有三人，挤进去只会撞题</td></tr>
+<tr><td>钢渣 / 电石渣 + 尾矿</td><td>吴柏毅、汤丽婷、罗岩</td><td>老师已明示「需区分思路」</td></tr>
+<tr><td>三合土水稳性 / 格栅加筋</td><td>纪佳伟、张月雯</td><td>组内已有人</td></tr>
+<tr><td>海水 + 钙质砂</td><td>胡箫、周佳妮、沈佳杰</td><td>三人连续做，边际收益低</td></tr>
+<tr><td>纯 EICP 降浊改善尾矿</td><td>裴嘉龙</td><td>本版修正一，已被占位</td></tr>
+<tr><td>独立 LCA / 现场原位试验</td><td>—</td><td>超出个人 2–3 年可控范围</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="pit">
+<h2><span class="no">10</span>六个坑：老师当场否掉的做法</h2>
+<p class="sub">这六种做法都被否过，重蹈覆辙的话，方向讨论当场就会出问题。</p>
+<div class="grid g2">
+<div class="pit"><h4>1 · 参数优化式研究</h4><p>「注浆次数影响大是显然的，逐参数优化意义不大」——应优先把「方法本身有效」的论文写出来（对照有无处理）。</p><span class="who">刘伟（砂—土界面防渗正交试验）</span></div>
+<div class="pit"><h4>2 · 贴补式 / 自我否定式实验</h4><p>「为了撑起一章内容，像狗皮膏药一样贴补实验」——第二章基于含胶结液体系，第三章去掉胶结液等于否定前面。</p><span class="who">阮国坤（想「不加胶结液、只加生物浆」）</span></div>
+<div class="pit"><h4>3 · 脱离工程实际工况</h4><p>直接浸泡不对，「送审时审稿人也会想到这一点」——要做到与实际服役条件相符。</p><span class="who">纪佳伟（「完全浸泡」）</span></div>
+<div class="pit"><h4>4 · 跨批次数据不可比</h4><p>汤丽婷的 0.74 vs 1.2 MPa 是不同批次、不同试样，不能连成曲线。</p><span class="who">汤丽婷</span></div>
+<div class="pit"><h4>5 · 只追最高强度</h4><p>「1.2 MPa 即足够」「强度不是最关心的，水稳性（崩解性）才是重点」——别把指标全压在 UCS 上。</p><span class="who">赖老师总结</span></div>
+<div class="pit"><h4>6 · 框架散装跑偏</h4><p>「框架很散」——主线散了之后，每个人的工作都撑不起一篇。</p><span class="who">裴嘉龙</span></div>
+</div>
+<div class="note" style="margin-top:18px">
+<b>另外三条组会定下的技术硬规矩</b>，写进方案就不会错：<br>
+① 涉及强度的英文术语<b>必须写全称含 unconfined</b>（不能只写 UCS）；<br>
+② <b>不同试样不能连成曲线</b>；<br>
+③ <b>渗透系数图必须用对数坐标</b>。
+</div>
+</section>
+
+<section id="plan">
+<h2><span class="no">11</span>行动计划</h2>
+<p class="sub">老师原话：「研一结束暑假应能真正地开展科研，能做出一些数据来，能够写论文。」（时间节点按学号推断，需向老师核实）</p>
+<div class="card">
+<div class="fig">
+<svg class="bord" viewBox="0 0 900 300" role="img" aria-label="行动计划甘特图">
+<text x="20" y="26" font-size="13.5" font-weight="700" fill="#0f172a">九个月窗口（2026-10 → 2027-06），红字为待确认节点</text>
+
+<line x1="230" y1="52" x2="230" y2="256" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="330" y1="52" x2="330" y2="256" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="430" y1="52" x2="430" y2="256" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="530" y1="52" x2="530" y2="256" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="630" y1="52" x2="630" y2="256" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="730" y1="52" x2="730" y2="256" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="830" y1="52" x2="830" y2="256" stroke="#e2e8f0" stroke-width="1"/>
+
+<text x="180" y="66" font-size="12" fill="#64748b" text-anchor="end">10–11 月</text>
+<text x="280" y="66" font-size="12" fill="#64748b" text-anchor="middle">12 月</text>
+<text x="380" y="66" font-size="12" fill="#64748b" text-anchor="middle">1–2 月</text>
+<text x="480" y="66" font-size="12" fill="#64748b" text-anchor="middle">3–4 月</text>
+<text x="580" y="66" font-size="12" fill="#64748b" text-anchor="middle">5 月</text>
+<text x="680" y="66" font-size="12" fill="#64748b" text-anchor="middle">6 月</text>
+<text x="780" y="66" font-size="12" fill="#64748b" text-anchor="middle">暑假</text>
+
+<text x="180" y="100" font-size="12" fill="#334155" text-anchor="end">阶段 0</text>
+<rect x="234" y="86" width="196" height="22" rx="6" fill="#4f46e5"/>
+<text x="332" y="101" font-size="11.5" fill="#fff" text-anchor="middle">约谈 + 样品/设备确认</text>
+
+<text x="180" y="136" font-size="12" fill="#334155" text-anchor="end">阶段 1</text>
+<rect x="334" y="122" width="196" height="22" rx="6" fill="#0891b2"/>
+<text x="432" y="137" font-size="11.5" fill="#fff" text-anchor="middle">基线复现 + 配比初筛</text>
+
+<text x="180" y="172" font-size="12" fill="#334155" text-anchor="end">阶段 2</text>
+<rect x="434" y="158" width="196" height="22" rx="6" fill="#059669"/>
+<text x="532" y="173" font-size="11.5" fill="#fff" text-anchor="middle">低 pH 对照主体试验</text>
+
+<text x="180" y="208" font-size="12" fill="#334155" text-anchor="end">阶段 3</text>
+<rect x="534" y="194" width="196" height="22" rx="6" fill="#0ea5e9"/>
+<text x="632" y="209" font-size="11.5" fill="#fff" text-anchor="middle">浸出/耐久/微观 + 机理</text>
+
+<text x="180" y="244" font-size="12" fill="#334155" text-anchor="end">收口</text>
+<rect x="634" y="230" width="196" height="22" rx="6" fill="#94a3b8"/>
+<text x="732" y="245" font-size="11.5" fill="#fff" text-anchor="middle">开题报告</text>
+
+<line x1="630" y1="52" x2="630" y2="262" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="636" y="278" font-size="11.5" fill="#dc2626">2027-06 数据链须闭合（按老师「暑假开始出数据」倒推）</text>
+</svg>
+<div class="figcap"><b>图 8</b> · 行动计划：第一优先级是「复现宏益基准线并核对浸出数据」，不是一开始就调参数</div>
+</div>
+
+<div class="ask">
+<h3>约谈时准备好这几个问题</h3>
+<div class="qlist">
+<div>宏益矿业这份报告我通读了。它把尾砂物性、絮凝、料浆流变、管输、充填体强度、环境浸出全套做完了，但<b>通篇没有出现生物矿化</b>。我想在这套体系里加一条生物矿化的对照线——这条路在您看来可行吗？</div>
+<div>06 的降浊改善（736.73 kPa）已经验证过了，<b>低 pH 胶结液在尾矿上还没有人做过</b>。07 号论文在残积土上证明了它能把深度从 17 mm 推到 40 mm，我想把它迁到尾砂上。这个思路您觉得站得住吗？</div>
+<div><b>宏益尾砂的 D50 只有 25.88 μm</b>，比 06 的铅锌尾矿细一个量级，按 09 的门槛属于极端细粒。细粒度下做充填，浆体可泵送性与矿化均匀性会互相牵制，您更看重哪一头？</div>
+<div>水泥充填体的 Hg/Se 浸出反而升高了（Hg ×16），而生物矿化走的是中性—弱碱路线。<b>这个方向上要不要作为「不加剧 Hg/Se 迁移」的约束条件来立题？</b></div>
+<div>我这份时间线是按学号推断的，您原话说「研一结束暑假应能真正开展科研」——<b>数据链需要我 2027 年 6 月前闭合，还是暑假开始就可以？</b>这决定我第一个月的排期。</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<p><b>本页数据来源</b>：①框架梳理文档「选题框架.html」（9 篇学位论文通读，2026-10 更新）；②「宏益矿业充填材料试验研究报告」（福州大学，2026-09-14，148 页，吴柏毅/钟磊编写，赖汉江/刘青灵审核）；③裴嘉龙硕士学位论文全文（2025）；④课题组期刊论文 04/05/06/07/09 号；⑤2026-10-04 组会纪要与老师总结原话。</p>
+<p>第五章为建议部分，其余为家底盘点；引用数据请以各篇学位论文与报告原文为准。<b>宏益报告密级为「秘密」，请勿外传。</b></p>
+<p style="margin-top:14px">整理：白玖 · 雪豹</p>
+</footer>
+
+</div>
+</body>
+</html>

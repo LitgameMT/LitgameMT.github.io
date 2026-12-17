@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>实验专题 · 尾矿充填生物矿化</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#fff; --ink:#1a2129; --ink2:#48535f; --ink3:#7b8794; --line:#e3e8ee;
+  --teal:#0f766e; --indigo:#4338ca;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:30px 22px 84px}
+@media(max-width:640px){.wrap{padding:18px 13px 60px}}
+.backlink{display:block;margin:0 0 10px 2px;font-size:12px;color:var(--ink3)}
+.backlink:hover{color:var(--indigo)}
+
+header.hero{background:linear-gradient(135deg,#131f2b 0%,#24384a 55%,#2f4a5e 100%);
+  color:#fff;border-radius:20px;padding:34px 38px;margin-bottom:20px;
+  box-shadow:0 10px 30px rgba(19,31,43,.18);position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:270px;height:270px;
+  border-radius:50%;background:rgba(255,255,255,.05)}
+header.hero .kicker{font-size:11.5px;letter-spacing:.18em;opacity:.7;margin-bottom:10px}
+header.hero h1{font-size:25px;margin:0 0 9px;font-weight:700;line-height:1.4}
+header.hero p{margin:0;font-size:13.6px;opacity:.82;color:#fff}
+
+h2{font-size:16px;margin:28px 0 14px;padding-left:11px;border-left:3px solid #334155;font-weight:700}
+
+.card{display:grid;grid-template-columns:96px 1fr;gap:20px;background:var(--card);
+  border-radius:16px;padding:20px 22px;margin-bottom:14px;border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.035);
+  transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(16,24,40,.10)}
+@media(max-width:700px){.card{grid-template-columns:1fr;gap:12px}}
+.badge{border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:96px;color:#fff;gap:2px}
+.badge b{font-size:19px;font-weight:700}
+.badge span{font-size:10.5px;opacity:.78;letter-spacing:.1em}
+.badge.b1{background:linear-gradient(150deg,#0f766e,#115e59)}
+.badge.b2{background:linear-gradient(150deg,#4338ca,#3730a3)}
+.badge.b3{background:linear-gradient(150deg,#c2410c,#9a3412)}
+.card h3{margin:2px 0 6px;font-size:16.5px;font-weight:700;line-height:1.5}
+.card h3 a:hover{color:var(--teal)}
+.card .meta{font-size:12.8px;color:var(--ink3);margin-bottom:8px}
+.card p{margin:0 0 10px;font-size:13.7px;color:var(--ink2)}
+.acts{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+.acts a{display:inline-block;font-size:13px;font-weight:600;padding:8px 17px;border-radius:9px;background:#0f766e;color:#fff}
+.acts a:hover{background:#115e59}
+.acts a.ghost{background:#f8fafc;border:1px solid var(--line);color:var(--ink2);font-weight:500;font-size:12.5px;padding:8px 14px}
+.acts a.ghost:hover{color:var(--indigo);border-color:#c7d2fe}
+
+.note{background:linear-gradient(135deg,#fffbef,#fdf6e6);border:1px solid #ecd9a8;
+  border-radius:14px;padding:16px 20px;margin:20px 0 6px;font-size:13.2px;color:#5c4415;line-height:1.9}
+.note b{color:#7a4d05}
+footer{text-align:center;color:var(--ink3);font-size:12.5px;padding:30px 0 0;line-height:2}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../../research/blog-theme-bridge.css" />
+<script>
+(() => {
+  try {
+    const s = localStorage.getItem('baijiu-theme');
+    const d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', s === 'dark' || s === 'light' ? s : (d ? 'dark' : 'light'));
+  } catch {}
+})();
+</script>
+
+</head>
+<body>
+
+<!-- injected by sync-research.py -->
+<div class="bj-research-bar" data-pagefind-ignore>
+  <div class="bj-research-bar-left">
+    <a href="../../../research/">← 返回科研板块</a>
+    <span class="bj-research-crumb">/</span><a href="../index.html">师兄论文精读库</a>
+    <span class="bj-research-crumb">/ 实验专题</span>
+  </div>
+  <div class="bj-research-actions">
+    <button type="button" class="bj-bar-btn" onclick="(() => { const c=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; const n=c==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme', n); try{localStorage.setItem('baijiu-theme', n)}catch{} })()">昼/宵</button>
+    <button type="button" class="bj-bar-btn" onclick="window.print()">打印</button>
+  </div>
+</div>
+
+<div class="wrap" data-pagefind-body>
+<a class="backlink" href="../index.html">← 论文库</a>
+
+<header class="hero">
+  <div class="kicker">LAB · 尾矿充填生物矿化复现</div>
+  <h1>实验专题</h1>
+  <p>三份文件回答三个问题：这一周怎么跑、正式流程分几步、每一步为什么这么做。带勾选的页面按周执行，进度存在本机。</p>
+</header>
+
+<h2>三份文件</h2>
+
+<div class="card">
+  <div class="badge b1"><b>7</b><span>天</span></div>
+  <div>
+    <h3><a href="试水方案.html">七天试水方案</a></h3>
+    <div class="meta">组会用最小可跑版本 · 3 组料 · 9 个试件 · 5 个产出</div>
+    <p>组会前七天的逐日排期：每天用什么仪器、做哪些动作、当天出什么结果，以及那五页 PPT 怎么讲。只做化学胶凝，酶留到第二周。</p>
+    <div class="acts"><a href="试水方案.html">进入方案</a></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="badge b2"><b>149</b><span>条勾选</span></div>
+  <div>
+    <h3><a href="步骤清单.html">实验步骤清单</a></h3>
+    <div class="meta">正式流程 · 5 个阶段 · 28 周 · 2 个硬门禁</div>
+    <p>从上往下做，每条可勾选，进度存在浏览器里。动手项与动脑项分开标，谁做写在后面，每个阶段开头先列仪器，阶段末尾有停下来看什么的检查点。</p>
+    <div class="acts"><a href="步骤清单.html">进入清单</a></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="badge b3"><b>3</b><span>张图</span></div>
+  <div>
+    <h3><a href="复现方案.html">复现方案与依据</a></h3>
+    <div class="meta">为什么这么做 · 3 条工艺路线 · 6 组对照 · 32 张表</div>
+    <p>复现裴嘉龙的豆酶矿化，把产出从加固与钝化改成能不能当充填料。标准依据、配比理由、氨氮预算、风险预案都在这一份里。</p>
+    <div class="acts"><a href="复现方案.html">进入方案</a></div>
+  </div>
+</div>
+
+<div class="note">
+  <b>三份怎么配合用。</b>这周就要交东西，先看《七天试水方案》，把化学骨架跑通，组会上讲"骨架站住了、酶下周上"。试水跑通之后按《实验步骤清单》正式推进，遇到"为什么要这么定"的地方回查《复现方案》。<br>
+  勾选状态只保存在本机浏览器，换设备或清缓存会重置；清单页右上角有清空按钮，只影响当前页。
+</div>
+
+<footer>
+  编制：白玖　·　版本 v1.0　·　2026-10-28<br>
+  <span style="font-size:12px;color:#9aa5b1">实验数据以实测为准；方案中的经验判据在页面里均已标注来源，写论文前需逐条核实。</span>
+</footer>
+</div>
+</body>
+</html>

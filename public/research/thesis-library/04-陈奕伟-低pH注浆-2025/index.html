@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陈奕伟《菌源脲酶提取及脲酶基生物矿化工艺优化与效果研究》· 精读版</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#fff; --ink:#1a2129; --ink2:#48535f; --ink3:#7b8794; --line:#e3e8ee;
+  --accent:#c2410c; --accent-soft:#fdece2;
+  --orig-bg:#f8fafc; --orig-bar:#8fa3b5; --orig-tag:#5b7286;
+  --mine-bg:#fffbf0; --mine-bar:#e8a33d; --mine-tag:#b8730e;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size:15.5px;line-height:1.85}
+a{color:var(--accent);text-decoration:none}
+.wrap{display:flex;gap:32px;max-width:1240px;margin:0 auto;padding:0 24px 120px}
+nav.toc{position:sticky;top:24px;align-self:flex-start;width:216px;flex:0 0 216px;
+  max-height:calc(100vh - 48px);overflow-y:auto;padding:18px 0;font-size:13px}
+nav.toc h4{margin:14px 0 6px;font-size:11px;letter-spacing:.12em;color:var(--ink3);font-weight:600}
+nav.toc a{display:block;padding:3px 10px;color:var(--ink2);border-left:2px solid transparent;border-radius:0 6px 6px 0}
+nav.toc a:hover{background:#eef2f5;color:var(--accent)}
+nav.toc a.on{border-left-color:var(--accent);background:var(--accent-soft);color:#94320a;font-weight:600}
+.backlink{display:block;margin:0 0 10px 10px;font-size:12px;color:#7b8794}
+.backlink:hover{color:var(--accent)}
+main{flex:1;min-width:0;padding-top:24px}
+@media(max-width:1000px){nav.toc{display:none}.wrap{padding:0 14px 80px}}
+header.hero{background:linear-gradient(135deg,#5a1f08 0%,#c2410c 55%,#d95516 100%);
+  color:#fff;border-radius:20px;padding:38px 40px 34px;margin-bottom:22px;
+  box-shadow:0 10px 30px rgba(90,31,8,.18);position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.06)}
+header.hero .kicker{font-size:12px;letter-spacing:.18em;opacity:.78;margin-bottom:12px}
+header.hero h1{font-size:25px;line-height:1.45;margin:0 0 16px;font-weight:700}
+header.hero .meta{font-size:13.5px;opacity:.9;display:flex;flex-wrap:wrap;gap:6px 22px}
+header.hero .meta b{font-weight:600;opacity:.7;margin-right:4px}
+section{background:var(--card);border-radius:var(--radius);padding:30px 34px;margin-bottom:22px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.035)}
+@media(max-width:640px){section{padding:22px 18px}}
+h2{font-size:20px;margin:0 0 6px;font-weight:700}
+h2 .num{font-size:12px;color:var(--accent);background:var(--accent-soft);padding:2px 9px;border-radius:20px;margin-right:10px;vertical-align:3px;font-weight:600;letter-spacing:.06em}
+h3{font-size:16px;margin:30px 0 10px;padding-left:11px;border-left:3px solid var(--accent);font-weight:700}
+h4{font-size:14.5px;margin:20px 0 8px;font-weight:600}
+p{margin:9px 0;color:var(--ink2)}
+.lead{color:var(--ink2);font-size:14.5px}
+ul,ol{margin:8px 0 12px;padding-left:22px;color:var(--ink2)}
+li{margin:4px 0}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:92%;font-family:Consolas,monospace}
+.orig,.mine{border-radius:0 10px 10px 0;padding:13px 18px 14px;margin:14px 0;font-size:14.5px;position:relative}
+.orig{background:var(--orig-bg);border-left:4px solid var(--orig-bar)}
+.mine{background:var(--mine-bg);border-left:4px dashed var(--mine-bar)}
+.orig p,.mine p{margin:5px 0}
+.orig p{color:#3f4c58}
+.mine p{color:#5c4415}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;
+  padding:2px 8px;border-radius:5px;margin-bottom:7px;vertical-align:2px}
+.orig .tag{background:#e5ebf0;color:var(--orig-tag)}
+.mine .tag{background:#fbe9c6;color:var(--mine-tag)}
+.orig .tag::before{content:"原文 "}
+.mine .tag::before{content:"我的解读 · 非原文 "}
+.cite{font-size:12px;color:var(--ink3);margin-left:6px;font-weight:400;letter-spacing:0}
+figcaption{font-size:12.8px;color:var(--ink3);text-align:center;margin-top:9px;line-height:1.7}
+figcaption b{color:var(--ink2);font-weight:600}
+figure{margin:22px 0 26px;padding:0}
+figure img{width:auto;max-width:100%;height:auto;display:block;margin:0 auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+figure a.zoom{display:block;line-height:0;cursor:zoom-in}
+.duo figure img{width:100%}
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+@media(max-width:760px){.quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.quad figure{margin:0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;background:#fdf1ea;border:1px dashed #e8c9b4;border-radius:12px;padding:13px 18px;margin:0 0 22px;font-size:13px;color:var(--ink2)}
+.legend .k{display:flex;align-items:center;gap:7px}
+.legend .sw{width:22px;height:13px;border-radius:3px;flex:0 0 auto}
+.legend .sw.o{background:var(--orig-bg);border-left:3px solid var(--orig-bar)}
+.legend .sw.m{background:var(--mine-bg);border-left:3px dashed var(--mine-bar)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:linear-gradient(180deg,#fdfbfa,#fbf2ed);border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+.kpi .v{font-size:22px;font-weight:700;color:#94320a;line-height:1.25}
+.kpi .v small{font-size:12.5px;font-weight:600;color:var(--ink2);margin-left:2px}
+.kpi .l{font-size:12px;color:var(--ink3);margin-top:4px;line-height:1.5}
+.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#fbf3ee;font-weight:600;color:#37454f;font-size:12.8px;white-space:nowrap}
+td{color:var(--ink2)}
+tbody tr:nth-child(even) td{background:#fbfcfd}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bad{color:#b4441f;font-weight:600}
+.good{color:#0f766e;font-weight:600}
+.mid{color:#a16207;font-weight:600}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:16px 0}
+.flow .node{flex:1 1 140px;background:#faf9f8;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:13px;color:var(--ink2);line-height:1.6}
+.flow .node b{display:block;color:var(--ink);font-size:12.5px;margin-bottom:3px}
+.flow .ar{align-self:center;color:#b3c0ca;font-size:16px;flex:0 0 auto}
+.flow .node.hot{background:var(--mine-bg);border-color:#eed4a4}
+.flow .node.ok{background:#eefaf6;border-color:#bfe3d8}
+.note{border-left:3px solid #cbd5df;background:#f7f9fb;padding:11px 16px;border-radius:0 8px 8px 0;font-size:13.5px;color:var(--ink2);margin:14px 0}
+.note.warn{border-left-color:#d99a6c;background:#fdf7f3}
+.note .h{font-weight:700;color:var(--ink);font-size:13px;display:block;margin-bottom:3px}
+/* 阈值层级图 */
+.thr{background:linear-gradient(135deg,#fdf6f2,#fbece3);border:1px solid #e8c9b4;border-radius:14px;padding:20px 22px;margin:16px 0}
+.thr .t{font-size:11.5px;letter-spacing:.12em;color:#a34d1c;font-weight:700;margin-bottom:12px}
+.thr .lv{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:10px 0;border-top:1px dashed #e2c9b9}
+.thr .lv:first-of-type{border-top:0}
+.thr .lv .k{font-size:11px;font-weight:700;color:#a34d1c;letter-spacing:.06em;padding-top:2px}
+.thr .lv .v{font-size:13.6px;color:#5c3b26;line-height:1.65}
+.thr .lv .v b{color:#94320a}
+footer{text-align:center;color:var(--ink3);font-size:12.5px;padding:30px 0 10px;line-height:2}
+.splitbtn{position:fixed;right:20px;bottom:24px;z-index:60;display:inline-flex;align-items:center;gap:7px;
+  background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;padding:11px 17px;border-radius:26px;
+  font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 8px 22px rgba(15,118,110,.34);
+  transition:transform .15s,box-shadow .15s}
+.splitbtn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,118,110,.42);color:#fff}
+.splitbtn small{font-size:11px;opacity:.78;font-weight:400}
+@media(max-width:700px){.splitbtn{right:12px;bottom:14px;padding:10px 14px;font-size:12px}}
+.embed-hide .splitbtn{display:none!important}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../../research/blog-theme-bridge.css" />
+<script>
+(() => {
+  try {
+    const s = localStorage.getItem('baijiu-theme');
+    const d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', s === 'dark' || s === 'light' ? s : (d ? 'dark' : 'light'));
+  } catch {}
+})();
+</script>
+
+</head>
+<body>
+
+<!-- injected by sync-research.py -->
+<div class="bj-research-bar" data-pagefind-ignore>
+  <div class="bj-research-bar-left">
+    <a href="../../../research/">← 返回科研板块</a>
+    <span class="bj-research-crumb">/</span><a href="../index.html">师兄论文精读库</a>
+    <span class="bj-research-crumb">/ 04-陈奕伟-低pH注浆-2025</span>
+  </div>
+  <div class="bj-research-actions">
+    <button type="button" class="bj-bar-btn" onclick="(() => { const c=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; const n=c==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme', n); try{localStorage.setItem('baijiu-theme', n)}catch{} })()">昼/宵</button>
+    <button type="button" class="bj-bar-btn" onclick="window.print()">打印</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<nav class="toc" id="toc">
+  <a class="backlink" href="../index.html">← 论文库</a>
+  <h4>骨架</h4>
+  <a href="#s0">一页速览</a>
+  <a href="#s1">摘要与结论</a>
+  <a href="#s2">注浆方法的演进路线</a>
+  <h4>精读 · 第四章</h4>
+  <a href="#s3">换一瓶来调</a>
+  <a href="#s3-1">缓冲：滞后期的来源</a>
+  <a href="#s3-2">三层阈值</a>
+  <a href="#s3-3">结果与代价</a>
+  <h4>延伸</h4>
+  <a href="#s4">阈值这件事的四种形态</a>
+  <a href="#s5">略读：提取与浓缩</a>
+  <a href="#s6">四篇连起来的方法论</a>
+  <a href="#s7">可追问</a>
+  <a href="#s8">图表索引</a>
+</nav>
+
+<main data-pagefind-body>
+
+<header class="hero">
+  <div class="kicker">硕士论文精读 · 第四篇 · 福州大学紫金地质与矿业学院</div>
+  <h1>菌源脲酶提取及脲酶基生物矿化<br>工艺优化与效果研究</h1>
+  <div class="meta">
+    <span><b>作者</b>陈奕伟</span>
+    <span><b>导师</b>赖汉江 教授</span>
+    <span><b>专业</b>岩土工程 / 环境岩土工程</span>
+    <span><b>答辩</b>2025 年 6 月</span>
+    <span><b>篇幅</b>87 页</span>
+  </div>
+</header>
+
+<div class="legend">
+  <div class="k"><span class="sw o"></span>灰色块 = <b>论文原文</b>（师兄写的，含原文图注）</div>
+  <div class="k"><span class="sw m"></span>琥珀块 = <b>我的解读</b>（雪豹加的讲解，不在原文里）</div>
+  <div class="k">本次精读范围：<b>第四章（低 pH 一相注浆）+ 阈值讨论</b>；第二、三章的超声提取与菌液浓缩只作略读</div>
+</div>
+
+<!-- ===== 0 ===== -->
+<section id="s0">
+  <h2><span class="num">00</span>一页速览</h2>
+  <p class="lead">一句话：低 pH 注浆能把碳酸钙送得更匀，但代价是脲酶在酸里会死。他把"调酸"这个动作从脲酶瓶挪到了胶结液瓶——于是酸只在混合那一瞬间起作用，酶活下来了，均匀性也拿到了。</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">4.5</div><div class="l">脲酶最低耐受 pH，低于此值立即失活</div></div>
+    <div class="kpi"><div class="v">2.0<small>M</small></div><div class="l">脲酶耐受钙浓度上限，超过则不沉淀</div></div>
+    <div class="kpi"><div class="v">≈2.0</div><div class="l">胶结液 pH 临界值，低于此处理液 pH 急坠</div></div>
+    <div class="kpi"><div class="v">1.25–3.5</div><div class="l">可用的胶结液 pH 窗口（1:1 配比）</div></div>
+    <div class="kpi"><div class="v">1.5<small>M</small></div><div class="l">溶液试验中碳酸钙产量最大的钙浓度</div></div>
+    <div class="kpi"><div class="v">5.5<small>倍</small></div><div class="l">菌液浓缩后脲酶活性提升（第三章）</div></div>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这篇跟前三篇的着力点不一样：刘润明、裴嘉龙、丁兴之都在"打什么料、怎么送进去"，陈奕伟在<b>"送进去的那几秒钟里发生了什么"</b>。他关心的是反应动力学的时序——酸在什么时候被中和、酶在什么时候能活、碳酸钙在什么时候开始长。</p>
+    <p>所以全篇的核心不是某个配方，而是一个<b>时间窗口</b>：混合后的头几分钟，pH 还在低位，反应被压着，浆液得以继续往前渗；等铵根缓冲耗尽、pH 抬起来，反应才启动。这个窗口越长，碳酸钙分布越匀。<b>所有的配方调整，本质都是在调这个窗口的长度。</b></p>
+  </div>
+</section>
+
+<!-- ===== 1 ===== -->
+<section id="s1">
+  <h2><span class="num">01</span>骨架：三章各修一个"低效环节"</h2>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>章</th><th>要解决的瓶颈</th><th>做法</th><th>关键结果（原文）</th></tr></thead>
+    <tbody>
+      <tr><td><b>二</b><br><span style="font-size:12px;color:#7b8794">略读</span></td><td>超声提取效率低</td><td>系统扫振幅、温度上限、冷却方式</td><td>温度上限是关键；50 ℃ 为热失活临界；最优 69 μm / 50 ℃ / 持续冷却</td></tr>
+      <tr><td><b>三</b><br><span style="font-size:12px;color:#7b8794">略读</span></td><td>提取效率仍不够</td><td>加低浓度 CaCl₂ 诱导菌体絮凝 → 浓缩菌液再破碎</td><td>Ca 0.03 M、pH 8.24 时最优，活性提升 <b>5.5 倍</b>；但强度反而低于原菌液（结晶度低）</td></tr>
+      <tr><td><b>四</b><br><span style="font-size:12px;color:#c2410c">精读</span></td><td>低 pH 注浆会杀死脲酶</td><td>把调酸对象从脲酶液换成胶结液</td><td>pH 4.5 以下酶死；pHCS 1.25–3.5 可获均匀沉积；同一 CCC 下强度与初始 pH 无关</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">中文摘要</span>
+    <p>（3）提出了一种基于低 pH 胶结液的一相注浆技术。针对低 pH 环境下脲酶易失活的问题，本文提出一种基于低 pH 胶结液的一相注浆技术。该方法通过预先调节胶结液至酸性水平，降低注浆初期酸性环境对脲酶活性的抑制作用，同时利用酸性条件引发的反应滞后效应，促进碳酸钙在垂直方向上的均匀沉积，从而提高矿化砂土的加固均匀性与力学性能。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>三章的关系是<b>同一条链上的三处"降本"</b>：第二章降提取的时间成本，第三章降提取的物料成本（少养菌、多浓缩），第四章降"均匀性"这个质量成本。没有一章是在换原理，全是在同一个 BEICP 框架里抠效率。</p>
+    <p>这种选题方式对硕士很友好——不需要提出新机理，只需要在已知流程里找到一个卡点，把它往前推一格。缺点是每一格都不大，所以三章必须都能独立成文（他也确实做成了三篇论文的量），否则整本就显得碎。</p>
+  </div>
+</section>
+
+<!-- ===== 2 ===== -->
+<section id="s2">
+  <h2><span class="num">02</span>先看清他站在哪：注浆方法的四代演进</h2>
+  <p class="lead">不了解前面的三代，就看不懂他为什么非要动"瓶子"这个细节。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>代</th><th>方法</th><th>做法</th><th>换来了什么</th><th>代价</th></tr></thead>
+    <tbody>
+      <tr><td>一</td><td>一相注浆</td><td>酶液 + 胶结液混合后立即注入</td><td>工序最简单</td><td class="bad">酶随浆液流失，注浆口附近先沉</td></tr>
+      <tr><td>二</td><td>两相注浆</td><td>先注酶液，静置，再注胶结液</td><td>减少了堵塞</td><td class="bad">后面的胶结液把酶冲走，转化率低</td></tr>
+      <tr><td>三</td><td>低 pH 脲酶液一相注浆<br><span style="font-size:12px;color:#7b8794">（Cui 等 2021）</span></td><td>把<b>脲酶液</b>调到酸性，再与胶结液混合注入</td><td>反应滞后，浆液渗透更远，分布更匀</td><td class="bad">酶长时间待在酸里会死</td></tr>
+      <tr><td class="good">四</td><td><b>低 pH 胶结液一相注浆</b><br><span style="font-size:12px;color:#7b8794">（本篇）</span></td><td>改调<b>胶结液</b>，脲酶液保持原样</td><td>同样滞后，且酶只在混合瞬间接触酸</td><td class="mid">酸会消耗一部分尿素</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">4.1 引言</span>
+    <p>注浆工艺作为 BEICP 技术的核心环节，已由早期的一相注浆法与两相注浆法逐步演化为当前广泛应用的一相低 pH 注浆法。该方法通过盐酸或醋酸将菌源脲酶溶液调节至适宜的酸性范围，随后与胶结液混合……然而，该方法在延缓矿化反应、改善处理液渗透性的同时，亦存在脲酶在低 pH 环境中逐渐失活的风险。因此，亟需开发兼顾反应延迟效应与保护脲酶活性的注浆方法。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这个"换瓶子"的动作看着很小，但它是典型的<b>"把副作用挪到最小暴露面"</b>思路：</p>
+    <p>调脲酶液 → 酶在整个储存期都泡在酸里，暴露时间以<b>天</b>计；<br>
+    调胶结液 → 酶只在混合后的几分之一小时内接触酸，暴露时间以<b>分钟</b>计。</p>
+    <p>同样是"降低初始 pH"，最终的滞后效果一样，但对酶的伤害差了两个数量级。这就是为什么第四章的立论只有一句话却站得住：<b>它没有改变原理，只是改变了"谁先接触酸"。</b></p>
+    <p>更值得记的是这种思考方式本身：当某个手段有副作用时，先别急着放弃这个手段，也别急着加保护剂，而是问一句——<b>这个副作用是"总量"带来的，还是"暴露时长"带来的？</b>如果是时长，那换个施加顺序就能解决大半。这在配方、工艺、施工组织里都通用。</p>
+  </div>
+</section>
+
+<!-- ===== 3 ===== -->
+<section id="s3">
+  <h2><span class="num">03</span>第四章精读：把酸加在另一瓶里</h2>
+  <p class="lead">这一章的结构很清晰：先证明"酶怕酸"（耐受性）→ 再解释"为什么换瓶子还能滞后"（缓冲机制）→ 最后看"滞后换来了什么"（砂柱效果）。</p>
+
+  <h3>第一步：酶到底有多怕酸</h3>
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig4-1a.png" target="_blank" title="点击查看原图"><img src="img/fig4-1a.png" alt="图4-1(a) 不同pH值下脲酶活性随时间变化"></a>
+      <figcaption><b>原文图 4-1(a)</b>　不同 pH 下脲酶活性随时间变化（168 h）</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig4-1b.png" target="_blank" title="点击查看原图"><img src="img/fig4-1b.png" alt="图4-1(b) 不同监测时间下脲酶活性与pH值的关系"></a>
+      <figcaption><b>原文图 4-1(b)</b>　不同监测时刻，活性与 pH 的关系</figcaption>
+    </figure>
+  </div>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">4.4.1 节</span>
+    <p>所有样品的脲酶活性均随时间逐渐衰减，这可归因于脲酶是一种含镍的金属酶（即蛋白质）会在储存过程中发生自然降解……在相同的监测时间内，pH 越低，脲酶活性越低。这表明酸性环境加速了其活性的衰减。</p>
+    <p>当 pH 值降至 5.0 以下时，脲酶活性随着 pH 值的降低呈现急剧下降的趋势，且当 pH 值低于 4.5 时，活性几乎完全丧失。此外，pH 值越低，活性降为零所需的时间越短。例如，在 pH 为 5.0 条件下，脲酶活性在调节溶液 pH 仅 12 小时内即从 7.5 mM/min 降至几乎为 0。</p>
+    <p>Mobley 和 Hausinger（1989）指出，该现象的主要原因是在于酸性条件下脲酶会释放镍离子，导致酶结构破坏，从而使其活性不可逆地丧失。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这段给的是"死亡曲线"，不是"抑制曲线"，这个区别很要紧：<b>失活是不可逆的</b>，因为镍离子一旦从活性中心脱落，酶就废了，pH 调回去也活不过来。所以调脲酶液的做法（第三代）本质上是在赌"酶能撑到注完"。</p>
+    <p>注意 pH 5.0 那一档：12 小时才降到零，而 pH 4.5 是"立即失活"。这说明 4.5 和 5.0 之间不是渐变，而是<b>跨过某个临界点后机制变了</b>——从"缓慢变性"变成"结构崩塌"。这类"临界点附近行为突变"的现象，在设梯度时特别容易漏掉：如果只在 5.0、6.0、7.0 取点，就会得出"酸性只是让酶慢一点"的错误结论。</p>
+  </div>
+
+  <h3 id="s3-1">第二步：为什么换成胶结液，滞后效应还在</h3>
+  <figure>
+    <a class="zoom" href="img/fig4-2a.png" target="_blank" title="点击查看原图"><img src="img/fig4-2a.png" alt="图4-2(a) T=0h 处理液pH"></a>
+    <figcaption><b>原文图 4-2(a)　T=0 h：处理液初始 pH 与胶结液 pH 的关系</b>（阴影区为脲酶失活区）</figcaption>
+  </figure>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">4.4.2 节 —— 全章最关键的机理段</span>
+    <p>当胶结液的 pH（pH<sub>CS</sub>）为 7.45–3.0 时，处理液在反应初始时刻的 pH（pH₀）保持相对恒定。然而，当胶结液的 pH 降至某一临界值（约 2.0）后，随着 pH<sub>CS</sub> 进一步降低，处理液的 pH 急剧下降。</p>
+    <p>这可能归因于脲酶溶液中存在氯化铵（见节 4.2.1），该成分常作为 pH 缓冲剂，能够在一定程度上稳定溶液的 pH。具体而言，处理液通过铵根储存一定量的氢氧根（NH₄⁺ + OH⁻ ↔ NH₃·H₂O），使得引入的氢离子先与溶液中的氢氧根反应，从而在一定时间内维持溶液 pH 的相对稳定。只有当溶液中储存的氢氧根被消耗后，pH 才会随着氢离子的持续加入而下降。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这一段解释了整套方法的物理基础，值得慢慢拆：</p>
+    <p><b>脲酶液里为什么有那么强的缓冲？</b>因为培养基里加了 <b>115 g/L 的 NH₄Cl</b>——这是一个浓度极高的铵盐。铵根是一个弱酸，它的共轭碱（NH₃）能"存"氢氧根，形成 NH₄⁺/NH₃ 缓冲对。所以你往处理液里加盐酸，H⁺ 并不是立刻把 pH 拉下去，而是先被这个"储库"吃掉。</p>
+    <p><b>吃什么、吃多久，就决定了滞后期有多长。</b>加进去的酸量固定（由胶结液 pH 决定），缓冲容量也固定（由残余 NH₄⁺ 决定），两者相减剩下的才是"真正降 pH 的部分"。所以：</p>
+    <ul>
+      <li>pH<sub>CS</sub> 在 3.0~7.45 之间 → 酸量没超过缓冲容量 → pH₀ 几乎不变（图 4-2a 的平坦段）；</li>
+      <li>pH<sub>CS</sub> ≈ 2.0 → 正好把缓冲耗尽 → 拐点；</li>
+      <li>pH<sub>CS</sub> &lt; 2.0 → 酸过量，pH₀ 随酸量线性下滑（图 4-2a 的陡降段）。</li>
+    </ul>
+    <p>换句话说，<b>"临界值约 2.0"不是脲酶的性质，而是这批培养基配方的性质。</b>换个培养基（比如降低 NH₄Cl 用量），这个拐点就会移动。这是我读完这段最想提醒的一点：读论文时看到某个"临界值"，先问它是<b>材料的本性</b>还是<b>配方的副产物</b>——后者换个批次就可能不成立。</p>
+  </div>
+
+  <div class="duo">
+    <figure>
+      <a class="zoom" href="img/fig4-2b.png" target="_blank" title="点击查看原图"><img src="img/fig4-2b.png" alt="图4-2(b) T=24h 处理液pH"></a>
+      <figcaption><b>原文图 4-2(b)</b>　T=24 h：反应 24 h 后的 pH</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig4-2c.png" target="_blank" title="点击查看原图"><img src="img/fig4-2c.png" alt="图4-2(c) 24小时内pH变化"></a>
+      <figcaption><b>原文图 4-2(c)</b>　24 h 内处理液 pH 的变化轨迹</figcaption>
+    </figure>
+  </div>
+
+  <div class="orig">
+    <p>当 pH<sub>CS</sub> &gt; 1.0 时，所有处理液的 pH 在初期迅速升高至弱碱性（约 pH 7.5），随后降至中性，并在接下来的 24 小时内保持在约 7.0。然而，在 pH<sub>CS</sub> = 1.0 的情况下，处理液的 pH 值未能升高到碱性水平，这表明在该条件下未发生 BEICP 矿化反应。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>图 4-2(c) 那条"先冲高到 7.5、再回落到 7.0"的轨迹，说明滞后窗口其实很短——<b>几分钟内 pH 就抬起来了</b>。所以"滞后"不是让反应推迟几小时，而是让反应在浆液还处于液态、还在渗流的那几分钟内不起爆。</p>
+    <p>这点很关键，因为它解释了后面一个反直觉的结果：既然窗口只有几分钟，那<b>不同 pH<sub>CS</sub> 下晶体长得几乎一样</b>就顺理成章了——因为一旦 pH 抬到 7.5，各组的结晶环境已经趋同，前面的差异被"抹平"了。</p>
+  </div>
+
+  <h3 id="s3-2">第三步：三层阈值，别混成一堆</h3>
+  <p class="lead">这篇里出现了至少四个"数"，很容易记混。按性质分成三类就清楚了。</p>
+
+  <div class="thr">
+    <div class="t">四个临界值的性质不一样</div>
+    <div class="lv"><div class="k">4.5</div><div class="v"><b>脲酶的硬阈值（生物学）</b>：pH &lt; 4.5 时活性立刻归零，且不可逆（镍离子流失）。pH 5.0 是"缓慢失活"与"立即失活"的分界。<br><span style="color:#8a6247">这是酶的本性，换配方也不会变。</span></div></div>
+    <div class="lv"><div class="k">1.75–2.0 M</div><div class="v"><b>钙浓度的硬阈值（化学）</b>：处理液中 Ca²⁺ 达 2.0 M 时碳酸钙产量为 0，1.5 M 时产量最大。原因是高钙直接抑制脲酶。</div></div>
+    <div class="lv"><div class="k">≈2.0</div><div class="v"><b>胶结液 pH 的拐点（体系性质）</b>：不是酶的阈值，而是<b>NH₄⁺ 缓冲被耗尽</b>的位置。低于 2.0，处理液初始 pH₀ 才开始随酸量下滑。<br><span style="color:#8a6247">这个值随培养基配方变，是"这批料"的性质。</span></div></div>
+    <div class="lv"><div class="k">1.25</div><div class="v"><b>可用窗口的下限（工程约束）</b>：再低，用于中和酸的尿素太多，留给矿化的尿素不够，碳酸钙含量明显下降。</div></div>
+  </div>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">4.4.2 节 —— 关于"阈值"最要紧的一段</span>
+    <p>对于 pH<sub>CS</sub>=1.0（处理液 pH₀＞4.5）和 C<sub>Cal</sub>=1.25 M 的情况，尽管 C<sub>Cal</sub> 和 pH 均未达到失活临界值，但是碳酸钙依然未能沉淀。一种可能的解释是，碳酸钙的沉淀可能受到了较高的 C<sub>Cal</sub> 和较低的 pH 对脲酶的联合抑制作用。可以合理地推测，<b>钙离子浓度和/或 pH 对脲酶的抑制作用不仅在临界值附近存在，而是普遍存在于整个钙离子浓度或 pH 范围内。这两种不同来源的抑制作用可以叠加</b>，并随着 C<sub>Cal</sub> 的上升或 pH 的降低，抑制作用会逐渐加强。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p><b>这段话是整篇论文在认识论上最有价值的一处，含金量高于任何一个具体数值。</b>它在说：阈值不是"开关"，而是"连续谱上的一个标记点"。</p>
+    <p>举个具体的例子：单独看，pH 1.0 没到 4.5 以下（按理酶应该活着），Ca 1.25 M 也没到 2.0 M（按理酶也该活着），但两者一起来，碳酸钙照样一点不长。这说明<b>"两个都没超阈值"不等于"安全"</b>——抑制是累加的。</p>
+    <p>这对做试验有直接的后果：如果你的变量有两个以上，<b>不能只在"每个变量的阈值附近"设点</b>，因为两个变量的组合效应会远早于各自阈值出现。正确的做法是在整个变量空间上撒点（他做了 80 组溶液试验，就是这个意思），然后用等高线或者响应面去看"死区"的形状。只看单因素曲线，会系统性地高估安全范围。</p>
+    <p>反过来，这条也解释了他后面为什么强调"对脲酶的抑制主要来自钙离子"——因为在他的砂柱试验里，钙浓度的作用远强于 pH，pH 只是"第二重叠加"。分清主次之后，配方设计的重点就落在控钙，而不是控 pH。</p>
+  </div>
+
+  <h3 id="s3-3">第四步：滞后买到了什么，又付了什么</h3>
+  <figure>
+    <a class="zoom" href="img/fig4-5b.png" target="_blank" title="点击查看原图"><img src="img/fig4-5b.png" alt="图4-5(b) 碳酸钙垂直分布"></a>
+    <figcaption><b>原文图 4-5(b)　不同胶结液 pH 下碳酸钙的垂直分布</b>：pH<sub>CS</sub> ≥ 4.5 时明显上高下低</figcaption>
+  </figure>
+
+  <div class="orig">
+    <span class="tag"></span><span class="cite">4.4.3 节</span>
+    <p>对于 pH<sub>CS</sub> 4.5–7.45 的情况，砂柱中平均碳酸钙含量较低。在这些情况下，溶液中氢离子浓度较低，使得处理液 pH₀ 较高。因此，处理液在该 pH<sub>CS</sub> 范围内的滞后期较短，未能持续覆盖整个灌浆过程，从而导致碳酸钙在样品高度方向上的分布不均。</p>
+    <p>当 pH<sub>CS</sub> 从 2.5 降低至 1.25 时，碳酸钙含量的下降主要归因于尿素供应不足。由于低 pH 的 BEICP 处理液呈酸性，其中部分尿素会先水解以提高溶液环境的 pH，而非直接首先参与碳酸钙沉淀……在本研究中，处理液中钙离子与尿素的摩尔比为 1:1，部分尿素的非矿化消耗使得体系中剩余可反应尿素不足，从而抑制了碳酸钙的有效沉淀。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这一段交代了这套方法的<b>隐藏成本</b>，我认为是全章最诚实的地方：想让 pH 低一点，就得多加盐酸；多加的酸要靠尿素水解出的氨去中和；中和掉的尿素回不来了。而处理液是按 Ca : 尿素 = 1 : 1 配的，本来就刚好够用，一旦有一部分尿素被"挪用"去中和，尿素就变成了限制因子。</p>
+    <p>所以这个方法的<b>可用窗口是两头挤出来的</b>：</p>
+    <ul>
+      <li>pH 太高（≥4.5）→ 滞后期不够 → 分布不均 → 强度上不去；</li>
+      <li>pH 太低（≤1.0）→ 酶失活 或 尿素被榨干 → 干脆不长钙。</li>
+    </ul>
+    <p>中间 1.25–3.5 这一段，是两头约束夹出来的可行域。这也解释了为什么原文的结论措辞是"采用 pH 1.25–3.5 范围内的胶结液……实现了较均匀的沉积"，而<b>没有</b>给出一个"最优 pH"——因为这个窗口内没有明显的最优点，只有一个共同满足"够滞后 + 够尿素 + 酶没死"的区间。</p>
+    <p>顺带一个可以自己推的改进方向：既然瓶颈是"尿素被酸中和掉了"，那<b>把处理液的尿素比例调高（Ca : 尿素 = 1 : 1.2 甚至 1 : 1.5）</b>，就可以为中和预留余量，让 pH 能压得更低而不牺牲矿化。原文没有试这个，我觉得这是最容易出结果的一个变量。</p>
+  </div>
+
+  <h4>强度与微观：滞后只影响分布，不影响晶体</h4>
+  <figure>
+    <a class="zoom" href="img/fig4-6.png" target="_blank" title="点击查看原图"><img src="img/fig4-6.png" alt="图4-6 无侧限抗压强度与碳酸钙含量关系"></a>
+    <figcaption><b>原文图 4-6　无侧限抗压强度与碳酸钙含量的关系</b>：pH<sub>CS</sub> ≤ 3.5 各点落在同一条趋势线上</figcaption>
+  </figure>
+
+  <div class="orig">
+    <p>对于 pH<sub>CS</sub>≤3.5 的情况，q<sub>uc</sub> 与碳酸钙含量之间的关系呈现出一致的趋势线，即在相同碳酸钙含量条件下，矿化砂土的 q<sub>uc</sub> 相近。然而，在 pH<sub>CS</sub>≥4.5 的情况下，q<sub>uc</sub> 相较于 pH<sub>CS</sub>≤3.5 时明显偏低……SEM 和 XRD 分析结果表明，不同 pH<sub>CS</sub> 条件下碳酸钙晶体的微观特征并无显著差异。因此，不同试验条件下 q<sub>uc</sub> 与碳酸钙含量关系的差异主要源于碳酸钙沉淀的分布特性。</p>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这是一个很干净的"排除法"结论：<b>既然晶体本身没差别，那强度差别只能来自分布。</b>而分布差别又只能来自滞后期。于是三件事连成一条因果链：<b>pH 低 → 滞后长 → 分布匀 → 同样含钙量下强度高</b>。</p>
+    <p>注意这里的表述是"<b>相同碳酸钙含量下强度更高</b>"，不是"碳酸钙更多"。这跟前三篇反复出现的那个主题完全一致——<b>CCC 从来不是强度的充分条件，分布和位置才是。</b>刘润明叫它"有效碳酸钙"，丁兴之叫它"胶结网络"，陈奕伟在这里叫"垂直分布均匀性"。三篇用了三个词，说的是同一件事。</p>
+  </div>
+
+  <h4>四张 SEM，看清"均匀"到底长什么样</h4>
+  <div class="quad">
+    <figure>
+      <a class="zoom" href="img/fig4-7a.png" target="_blank" title="点击查看原图"><img src="img/fig4-7a.png" alt="SEM pH=7.45"></a>
+      <figcaption><b>(a)</b> pH₀ 7.45<br>CCC 8.13%</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig4-7d.png" target="_blank" title="点击查看原图"><img src="img/fig4-7d.png" alt="SEM pH=3.5"></a>
+      <figcaption><b>(d)</b> pH₀ 3.5<br>CCC 8.43%</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig4-7g.png" target="_blank" title="点击查看原图"><img src="img/fig4-7g.png" alt="SEM pH=1.75"></a>
+      <figcaption><b>(g)</b> pH₀ 1.75<br>CCC 7.53%</figcaption>
+    </figure>
+    <figure>
+      <a class="zoom" href="img/fig4-7j.png" target="_blank" title="点击查看原图"><img src="img/fig4-7j.png" alt="SEM pH=1.0"></a>
+      <figcaption><b>(j)</b> pH₀ 1.0<br>CCC 0%</figcaption>
+    </figure>
+  </div>
+  <div class="orig">
+    <p>在 pH<sub>CS</sub>=1.0 的情况下，砂粒表面未观察到晶体沉淀，这进一步证实了在 pH<sub>CS</sub>=1.0 时并未发生 BEICP 矿化过程。对于其他 pH<sub>CS</sub>≥1.25 的情况，大量晶体沉积在砂粒表面及颗粒接触点处，并填充颗粒间的孔隙，从而使相邻砂粒紧密粘结。</p>
+  </div>
+  <div class="mine">
+    <span class="tag"></span>
+    <p>(j) 那张干净的砂面，是全文最直观的一张"失败图"——同样的砂、同样的酶、同样注 3 次，只因为胶结液 pH 压到 1.0，什么都没长出来。<b>留一张对照失败图的好处，是让读者相信你真的扫过这个区间，而不是只挑了好看的放上来。</b></p>
+    <p>(a) 和 (d) 的碳酸钙几乎一样多（8.13% vs 8.43%），肉眼看不出区别，但强度不同——因为这两张图是"砂柱某一处"的形貌，看不出整根柱子上下差多少。<b>这就是 SEM 的局限：它证明不了"均匀"，只能证明"有"。</b>要证明均匀，必须靠分层取样（图 4-5b 那种）。</p>
+  </div>
+</section>
+
+<!-- ===== 4 ===== -->
+<section id="s4">
+  <h2><span class="num">04</span>阈值这件事，四篇给出了四种形态</h2>
+  <p class="lead">把这四篇的"门槛"摆在一起看，会发现课题组反复在做同一类工作：找一个量，越过它效果就塌。但塌的方式各不相同。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>篇</th><th>那个"量"</th><th>临界值</th><th>越过之后</th><th>性质</th></tr></thead>
+    <tbody>
+      <tr><td><b>01</b> 刘润明</td><td>土体粒径</td><td class="n">0.425 mm（PEICP）<br>0.25 mm（MICP/BEICP）</td><td>注浆液进不去，强度直接为零</td><td>几何阈值<br><span style="font-size:12px;color:#7b8794">断崖式</span></td></tr>
+      <tr><td><b>02</b> 裴嘉龙</td><td>豆酶液浊度</td><td class="n">200~300 → 60~80</td><td>杂质堵孔，碳酸钙堆在顶部</td><td>工艺阈值<br><span style="font-size:12px;color:#7b8794">可优化</span></td></tr>
+      <tr><td><b>03</b> 丁兴之</td><td>拌和液添加量</td><td class="n">32%（含水率）</td><td>超出后处理液被挤出，不再增加钙量</td><td>容量阈值<br><span style="font-size:12px;color:#7b8794">几何上限</span></td></tr>
+      <tr><td class="good"><b>04</b> 陈奕伟</td><td>pH 与钙浓度</td><td class="n">pH 4.5（酶）<br>Ca 1.75–2.0 M<br>pH<sub>CS</sub> ≈ 2.0（缓冲）</td><td>酶失活 或 尿素耗尽，碳酸钙不生成</td><td>化学阈值<br><span style="font-size:12px;color:#7b8794">硬阈值 + 连续叠加</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>四种形态，处理方式完全不同：</p>
+    <p><b>几何阈值</b>（刘）→ 改不了，只能选材或换工艺。你没法把砂子变粗，只能换技术或先筛分。</p>
+    <p><b>工艺阈值</b>（裴）→ 可以改，改的是"料的干净程度"。降浊、过滤、换提取剂都算。</p>
+    <p><b>容量阈值</b>（丁）→ 物理上限，改不了，但可以<b>算出来</b>（约等于饱和含水率），不用试。</p>
+    <p><b>化学阈值</b>（陈）→ 最难缠，因为它是<b>两层</b>：硬的（4.5、2.0 M，过了就归零）+ 软的（全程连续抑制、可叠加）。硬阈值可以躲，软抑制躲不掉，只能减小暴露时间。</p>
+    <p>所以看到一个新体系时，第一件事就该问：<b>这个体系的瓶颈是哪一类阈值？</b>答案决定后面所有工作的方法论——几何的去筛分，工艺的去净化，容量的去算，化学的去调时序。判断错了，力气会全花在错的地方。</p>
+    <p>裴嘉龙那篇其实就差点走错：如果他把"强度低"归因为"尾矿粒径太细"（几何阈值），那就只能放弃；正因为用硅砂对照排除了几何因素，才回到"浊度"这个工艺阈值，才有得优化。<b>这个排除动作的价值，现在看得更清楚了。</b></p>
+  </div>
+</section>
+
+<!-- ===== 5 ===== -->
+<section id="s5">
+  <h2><span class="num">05</span>略读：超声提取与菌液浓缩（第二、三章）</h2>
+  <p class="lead">这两章是"降本"工作，跟你的方向关系较远。这里只留一屏提要，知道结论和代价即可。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th></th><th>第二章：超声提取参数</th><th>第三章：菌液浓缩</th></tr></thead>
+    <tbody>
+      <tr><td>要解决的问题</td><td>超声破碎效率低，处理 150 mL 要 2 小时</td><td>提取效率仍不够，想少养菌</td></tr>
+      <tr><td>变量</td><td>振幅、菌液温度上限、冷却方式</td><td>CaCl₂ 浓度、pH</td></tr>
+      <tr><td>最优条件</td><td class="n good">振幅 69 μm / 上限 50 ℃ / 持续冷却</td><td class="n good">Ca 0.03 M / pH 8.24（不调）</td></tr>
+      <tr><td>效果</td><td>温度上限是关键；50 ℃ 是热失活临界；不同振幅下加固效果差异小</td><td>脲酶活性提升 <b>5.5 倍</b></td></tr>
+      <tr><td>代价 / 反转</td><td class="mid">振幅越大碎得越快，但升温也越快</td><td class="bad">碳酸钙含量相近，强度反而更低——因为结晶度下降</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>第三章那个"反转"值得记一笔：<b>活性提高 5.5 倍，强度反而下降。</b>原因是浓缩菌液提取出的脲酶，诱导出的碳酸钙结晶度更低。这又是一个"指标不等于效果"的例子——酶活是过程指标，强度是结果指标，中间还隔着晶体质量这一层。</p>
+    <p>如果要做这条线，最直接的补法是把 XRD 的结晶度定量做细（原文只给了定性描述），再找一个"活性—结晶度—强度"的三段关系。但说实话，这条线的应用价值不如第四章——工程上更关心"同样多的酶能不能浇得更匀"，而不是"能不能提取更多酶"。</p>
+  </div>
+</section>
+
+<!-- ===== 6 ===== -->
+<section id="s6">
+  <h2><span class="num">06</span>四篇连起来：课题组在反复做同一件事</h2>
+  <p class="lead">读完四篇，有一个模式非常清楚，值得写下来——它比任何单篇的结论都更有用。</p>
+
+  <div class="flow">
+    <div class="node"><b>01 刘润明 2024</b>先定适用边界：什么粒径能用</div>
+    <div class="ar">→</div>
+    <div class="node"><b>04 陈奕伟 2025</b>把边界内的"送料时序"调好</div>
+    <div class="ar">→</div>
+    <div class="node"><b>02 裴嘉龙 2025</b>把料弄干净，减少堵塞</div>
+    <div class="ar">→</div>
+    <div class="node hot"><b>03 丁兴之 2026</b>边界外怎么办：换给药途径</div>
+  </div>
+
+  <div class="mine">
+    <span class="tag"></span>
+    <p>这四篇合起来其实是一条完整的技术路线图，只是被拆成了四本论文：</p>
+    <p><b>刘润明负责"画圈"</b>——用 13 种粒径量出一条线，线内可以做，线外别浪费钱。<br>
+    <b>陈奕伟负责"微调"</b>——在圈内，把注浆的时序和配方调到最优，让碳酸钙落得匀。<br>
+    <b>裴嘉龙负责"清障"</b>——在圈内，把豆酶液里的杂质去掉，让浆液走得动。<br>
+    <b>丁兴之负责"越界"</b>——圈外的细粒土怎么办？不注了，改拌和。</p>
+    <p>四个人的工作没有互相否定，而是<b>各自处理了同一个技术链条上的不同环节</b>。这种"课题组流水线"在国内工科组里很常见，但对刚进组的人有一个实际影响：<b>你的选题很可能是这条线上还没人占的那一格</b>，而不是一个全新的方向。认清自己在链条上的位置，比想一个"原创点子"更现实。</p>
+    <p>从这四篇看，还没人占的格子至少有这几个：①尾矿（细粒低渗 + 重金属）把 PSB 法跑一遍；②低 pH 注浆用在尾矿上（重金属会不会干扰缓冲体系？）；③有效碳酸钙的定量表征（刘润明提出了概念，但没做成可测指标）。第三个最硬，也最能出好文章。</p>
+  </div>
+</section>
+
+<!-- ===== 7 ===== -->
+<section id="s7">
+  <h2><span class="num">07</span>可追问的四点</h2>
+  <p class="lead">仅针对第四章。全部是我的判断，不是论文观点。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:30px">#</th><th style="min-width:300px">问题</th><th style="width:140px">依据</th><th style="width:130px">严重程度</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="n">1</td>
+        <td><b>尿素按 1:1 配比，可能是人为限制了窗口</b><br>原文把"pH 低于 2.5 后钙含量下降"归因于尿素被酸中和。但处理液的 Ca : 尿素固定为 1:1，等于没给中和预留余量。若把尿素比例提到 1:1.2~1:1.5，可用 pH 窗口应该能往下延伸。这是一个没试过的、成本极低的变量。</td>
+        <td>4.4.3 节；4.2 节配比</td>
+        <td class="mid">中<br><span style="font-weight:400;color:#7b8794;font-size:12px">属未被探索的自由度</span></td>
+      </tr>
+      <tr>
+        <td class="n">2</td>
+        <td><b>"临界 pH<sub>CS</sub>≈2.0"依赖培养基配方</b><br>该值来自残余 NH₄Cl（115 g/L）的缓冲容量。换培养基或换菌株，拐点位置会移动。原文把它写成体系常数，未讨论其来源依赖。</td>
+        <td>4.4.2 节；4.2 节培养基配方</td>
+        <td class="good">低<br><span style="font-weight:400;color:#7b8794;font-size:12px">推论已足够清楚，不影响结论</span></td>
+      </tr>
+      <tr>
+        <td class="n">3</td>
+        <td><b>滞后期只有"几分钟"，是否足以覆盖整个注浆过程？</b><br>图 4-2(c) 显示 pH 在初期几分钟内升至 7.5。而砂柱高 100 mm、分 3 次注浆，单次注浆时长未给出。若单次注浆超过滞后窗口，则"滞后改善分布"的机制需要更细的时间尺度证据。</td>
+        <td>4.4.2 节图 4-2(c)；4.3.1 节</td>
+        <td class="mid">中<br><span style="font-weight:400;color:#7b8794;font-size:12px">缺失注浆历时数据</span></td>
+      </tr>
+      <tr>
+        <td class="n">4</td>
+        <td><b>只用石英砂（0.425~0.6 mm），未验证细粒土</b><br>选的是最优粒径段的纯净石英砂，没有任何细颗粒与杂质。而这套方法的核心卖点是"改善渗透"，恰恰在细粒土里才最需要验证。</td>
+        <td>4.2 节试验材料</td>
+        <td class="mid">中<br><span style="font-weight:400;color:#7b8794;font-size:12px">与丁兴之那篇正好互补</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ===== 8 ===== -->
+<section id="s8">
+  <h2><span class="num">08</span>图表索引</h2>
+  <p class="lead">本次只引第四章图（图 4-1 至图 4-8），共 18 张子图，按图号从 PDF 提取。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th>图号</th><th>图名（原文）</th><th>文件</th><th>本文位置</th></tr></thead>
+    <tbody>
+      <tr><td>4-1</td><td>pH 对脲酶溶液活性影响（a/b）</td><td><code>fig4-1a/b.png</code></td><td>§03</td></tr>
+      <tr><td>4-2</td><td>BEICP 处理液的 pH 值（a/b/c）</td><td><code>fig4-2a/b/c.png</code></td><td>§03 关键图</td></tr>
+      <tr><td>4-3</td><td>pH<sub>CS</sub> 和 C<sub>Cal</sub> 对碳酸钙沉淀的影响（a/b）</td><td><code>fig4-3a/b.png</code></td><td>未引，备查</td></tr>
+      <tr><td>4-4</td><td>矿化砂土的碳酸钙含量和钙离子转化率（a/b）</td><td><code>fig4-4a/b.png</code></td><td>未引，备查</td></tr>
+      <tr><td>4-5</td><td>矿化砂土的碳酸钙沉淀情况（a 平均含量 / b 垂直分布）</td><td><code>fig4-5a/b.png</code></td><td>§03（引 b）</td></tr>
+      <tr><td>4-6</td><td>矿化砂土的无侧限抗压强度与碳酸钙含量关系</td><td><code>fig4-6.png</code></td><td>§03</td></tr>
+      <tr><td>4-7</td><td>不同 pH<sub>CS</sub> 条件下矿化砂土的 SEM 图像（a~j）</td><td><code>fig4-7a/d/g/j.png</code></td><td>§03</td></tr>
+      <tr><td>4-8</td><td>不同 pH<sub>CS</sub> 条件下矿化砂土的 XRD 结果（a~i）</td><td><code>fig4-8e/i.png</code></td><td>未引，备查</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note">
+    <span class="h">处理说明</span>
+    图片由 PyMuPDF 从原 PDF 逐页提取，子图顺序按版面坐标（x0, y0）确定。第二、三章的图未提取（属略读范围），如需查阅请直接看原 PDF 第 30–45 页。
+  </div>
+</section>
+
+<footer>
+  <div>精读整理：白玖　·　底稿：陈奕伟《菌源脲酶提取及脲酶基生物矿化工艺优化与效果研究》（福州大学硕士学位论文，2025）</div>
+  <div style="font-size:12px;color:#9aa5b1">灰色块为论文原文摘录；琥珀块为阅读者（雪豹）所加的解读，不属于原文观点。引用原文数据请以 PDF 为准。</div>
+  <div style="font-size:12px;color:#9aa5b1">配套对照：<a href="../01-刘润明-粒径效应-2024/index.html">01 · 刘润明（2024）</a>　<a href="../02-裴嘉龙-铅锌尾矿-2025/index.html">02 · 裴嘉龙（2025）</a>　<a href="../03-丁兴之-残积土抗崩解-2026/index.html">03 · 丁兴之（答辩版）</a></div>
+</footer>
+</main>
+</div>
+
+<script>
+const links=[...document.querySelectorAll('nav.toc a[href^="#"]')].filter(a=>a.hash);
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function spy(){
+  let idx=0;
+  secs.forEach((s,i)=>{ if(s.getBoundingClientRect().top<160) idx=i; });
+  links.forEach(a=>a.classList.remove('on'));
+  if(links[idx]) links[idx].classList.add('on');
+}
+document.addEventListener('scroll',spy,{passive:true}); spy();
+</script>
+<a class="splitbtn" href="../reader.html?doc=04&mode=split" target="_blank" rel="noopener">⊟ 分屏看原文 <small>左精读 · 右原文</small></a>
+<script>if(window.self!==window.top){document.documentElement.classList.add("embed-hide")}</script>
+</body>
+</html>

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分屏对照 · 师兄论文库</title>
+<style>
+:root{--bar:#131c28;--bar2:#1d2a3a;--ink:#e6ebf2;--ink3:#8b98a8;--line:#2b3a4d;--teal:#2dd4bf}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#eef1f4;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+body{display:flex;flex-direction:column}
+.bar{flex:0 0 auto;min-height:50px;background:var(--bar);color:var(--ink);display:flex;align-items:center;gap:8px;
+  padding:0 14px;font-size:13px;position:relative;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.bar .home{color:#9fb0c4;font-size:12.5px;white-space:nowrap}
+.bar .home:hover{color:var(--teal)}
+.bar select,.bar input{background:var(--bar2);color:var(--ink);border:1px solid var(--line);
+  border-radius:7px;padding:6px 9px;font-size:12.5px;font-family:inherit;outline:none}
+.bar select:focus,.bar input:focus{border-color:var(--teal)}
+.bar .doc{max-width:210px}
+.bar .chap{max-width:190px}
+.bar input.pg{width:50px;text-align:center}
+.bar .tot{color:var(--ink3);font-size:12px;white-space:nowrap}
+.btn{background:var(--bar2);border:1px solid var(--line);color:var(--ink);border-radius:7px;
+  padding:6px 10px;font-size:12.5px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn:hover{border-color:var(--teal);color:var(--teal)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:0 0 auto}
+.seg button{background:transparent;border:0;color:#9fb0c4;padding:6px 10px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.seg button.on{background:#0f766e;color:#fff}
+.seg button.off{opacity:.35;cursor:not-allowed}
+.sp{flex:1}
+.bar .hint{color:var(--ink3);font-size:11.5px;white-space:nowrap}
+.panes{flex:1 1 auto;min-height:0;display:flex;width:100%}
+.pane{position:relative;min-width:0;min-height:0;background:#fff}
+#lp{flex:0 0 52%}
+#rp{flex:1 1 auto;border-left:1px solid #cbd5e1;background:#5b6672;overflow:auto}
+#lp.hide,#rp.hide{display:none}
+.pane iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+#splitter{width:7px;flex:0 0 7px;cursor:col-resize;background:#d7dee6;position:relative;z-index:5}
+#splitter::after{content:"";position:absolute;left:2px;top:50%;transform:translateY(-50%);
+  width:3px;height:44px;border-radius:2px;background:#9aa8b8}
+#splitter:hover{background:#b8c5d2}
+#splitter.hide{display:none}
+.tag{position:absolute;top:8px;left:10px;z-index:5;font-size:11px;letter-spacing:.1em;
+  background:rgba(19,28,40,.82);color:#e6ebf2;padding:3px 9px;border-radius:20px;pointer-events:none}
+#cv{display:block;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.25);margin:10px 0}
+#panePage{min-height:100%;display:flex;justify-content:center;align-items:flex-start}
+#panePage[hidden]{display:none}
+#doc{padding:12px 0 26px}
+.pgbox{position:relative;margin:0 auto 10px;background:#f1f4f8;box-shadow:0 2px 10px rgba(0,0,0,.18);
+  display:flex;align-items:center;justify-content:center;border-radius:2px}
+.pgbox.loaded{background:#fff;display:block}
+.pgbox:not(.loaded)::before{content:"第 " attr(data-p) " 页";font-size:12px;color:#96a2b2;letter-spacing:.06em}
+.pgbox:not(.loaded)::after{content:"滚动到此自动载入";position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+  font-size:11px;color:#b3bcc9}
+.pgbox canvas{display:block;width:100%;height:auto}
+#msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#e6ebf2;font-size:13px;text-align:center;padding:30px;background:rgba(91,102,114,.94);z-index:4;line-height:1.7}
+#msg.err{background:#7f1d1d}
+@media(max-width:960px){
+  .bar .hint{display:none}
+  .bar .doc{max-width:150px}
+}
+@media(max-width:860px){
+  .panes{flex-direction:column}
+  #lp{flex:0 0 44%}
+  #rp{border-left:0;border-top:1px solid #cbd5e1}
+  #splitter{width:auto;height:7px;flex:0 0 7px;cursor:row-resize}
+  #splitter::after{left:50%;top:2px;transform:translateX(-50%);width:44px;height:3px}
+  .bar{flex-wrap:wrap;padding:8px 10px;gap:6px}
+  .bar .chap{max-width:150px}
+}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../research/blog-theme-bridge.css" />
+<script>
+(() => {
+  try {
+    const s = localStorage.getItem('baijiu-theme');
+    const d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', s === 'dark' || s === 'light' ? s : (d ? 'dark' : 'light'));
+  } catch {}
+})();
+</script>
+
+</head>
+<body>
+
+<!-- injected by sync-research.py -->
+<div class="bj-research-bar" data-pagefind-ignore>
+  <div class="bj-research-bar-left">
+    <a href="../../research/">← 返回科研板块</a>
+    <span class="bj-research-crumb">/</span><a href="./index.html">师兄论文精读库</a>
+    <span class="bj-research-crumb">/ reader</span>
+  </div>
+  <div class="bj-research-actions">
+    <button type="button" class="bj-bar-btn" onclick="(() => { const c=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; const n=c==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme', n); try{localStorage.setItem('baijiu-theme', n)}catch{} })()">昼/宵</button>
+    <button type="button" class="bj-bar-btn" onclick="window.print()">打印</button>
+  </div>
+</div>
+
+<div class="bar">
+  <a class="home" href="index.html">← 论文库</a>
+  <select class="doc" id="docSel" title="切换论文"></select>
+  <div class="seg" id="modeSeg" title="布局">
+    <button data-m="split" class="on">分屏</button>
+    <button data-m="read">仅精读</button>
+    <button data-m="pdf">仅原文</button>
+  </div>
+  <select class="chap" id="chapSel" title="按章节定位原文页码"></select>
+  <div class="seg" id="viewSeg" title="原文浏览方式">
+    <button data-v="page" class="on">翻页</button>
+    <button data-v="scroll">滚动</button>
+  </div>
+  <button class="btn" id="prev" title="上一页">‹</button>
+  <input class="pg" id="pgIn" type="number" min="1" value="1">
+  <span class="tot" id="tot">/ 0</span>
+  <button class="btn" id="next" title="下一页">›</button>
+  <div class="seg" id="zoomSeg" title="缩放">
+    <button data-z="w" class="on">适宽</button>
+    <button data-z="h">适高</button>
+  </div>
+  <span class="sp"></span>
+  <span class="hint" id="hint">← → 翻页 · 拖动分隔条调比例</span>
+  <a class="btn" id="rawLink" href="#" target="_blank">原文件</a>
+</div>
+
+<div class="panes">
+  <div class="pane" id="lp"><span class="tag">精读</span><iframe id="left" title="精读页"></iframe></div>
+  <div id="splitter"></div>
+  <div class="pane" id="rp">
+    <span class="tag">原文</span>
+    <div id="msg">正在载入原文…</div>
+    <div id="panePage"><canvas id="cv"></canvas></div>
+    <div id="doc" hidden></div>
+  </div>
+</div>
+
+<script type="module">
+let pdfjsLib = null;
+const bootMsg = document.getElementById('msg');
+try {
+  pdfjsLib = await import('./lib/pdf.min.js');
+  pdfjsLib.GlobalWorkerOptions.workerSrc = './lib/pdf.worker.min.js';
+} catch (e) {
+  bootMsg.className = 'err';
+  bootMsg.textContent = '阅读器组件加载失败：' + (e && e.message ? e.message : e);
+}
+
+const TOC = {"01":{"pages":90,"toc":[{"n":"1.1","t":"选题背景及研究意义","p":13},{"n":"1.2","t":"国内外研究现状","p":14},{"n":"1.2.1","t":"生物固化技术及其类型","p":14},{"n":"1.2.2","t":"生物固化效果及其评价指标","p":16},{"n":"1.2.3","t":"土体颗粒粒径对生物固化效果的影响","p":19},{"n":"1.3","t":"既有研究存在的问题和不足","p":20},{"n":"1.4","t":"本课题主要研究内容及技术路线","p":20},{"n":"1.4.1","t":"研究内容","p":20},{"n":"1.4.2","t":"技术路线","p":21},{"n":"2.1","t":"引  言","p":22},{"n":"2.2","t":"试验材料","p":23},{"n":"2.3","t":"试验方案及测试方法","p":26},{"n":"2.3.1","t":"试验方案及试样制备","p":26},{"n":"2.3.2","t":"试验测试方法","p":27},{"n":"2.4","t":"试验结果与分析","p":28},{"n":"2.4.1","t":"细菌（脲酶）吸附量与分布规律","p":28},{"n":"2.4.2","t":"碳酸钙含量及分布","p":31},{"n":"2.4.3","t":"无侧限抗压强度","p":36},{"n":"2.4.4","t":"微观结构特征","p":41},{"n":"2.5","t":"土体粒径对细菌及脲酶迁移与吸附的影响机理探讨","p":43},{"n":"2.6","t":"本章小结","p":45},{"n":"3.1","t":"引  言","p":47},{"n":"3.2","t":"试验材料","p":48},{"n":"1","t":"次处理碳酸钙","p":48},{"n":"3.3","t":"试验方案及方法","p":48},{"n":"3.3.1","t":"试验方案及试样制备","p":48},{"n":"3.3.2","t":"试验测试方法","p":49},{"n":"3.4","t":"试验结果与分析","p":49},{"n":"3.4.1","t":"固化试样孔隙率变化","p":49},{"n":"3.4.2","t":"碳酸钙含量及其分布均匀性","p":50},{"n":"3.4.3","t":"固化试样强度增长特性","p":55},{"n":"3.4.4","t":"固化试样微观结构特征","p":58},{"n":"3.5","t":"土体粒径对菌源脲酶固化砂土强度增长影响机理探讨","p":63},{"n":"3.6","t":"本章小结","p":66},{"n":"4.1","t":"引  言","p":68},{"n":"4.2","t":"试验材料","p":68},{"n":"4.3","t":"试验方案及方法","p":69},{"n":"4.3.1","t":"试验方案及试样制备","p":69},{"n":"4.3.2","t":"试验测试方法","p":69},{"n":"4.4","t":"试验结果与分析","p":70},{"n":"4.4.1","t":"破坏模式","p":70},{"n":"4.4.2","t":"偏应力/孔隙水压力-应变曲线","p":71},{"n":"4.4.3","t":"碳酸钙含量与强度特征","p":75},{"n":"4.4.4","t":"有效应力路径","p":76},{"n":"4.5","t":"本章小结","p":78},{"n":"5.1","t":"本文主要结论","p":79},{"n":"5.2","t":"进一步研究建议","p":80}]},"02":{"pages":76,"toc":[{"n":"1.1","t":"研究背景及意义","p":11},{"n":"1.2","t":"国内外研究现状","p":12},{"n":"1.2.1","t":"生物矿化技术种类矿化重金属研究","p":12},{"n":"1.2.2","t":"生物矿化技术矿化重金属效果和机理研究","p":14},{"n":"1.2.3","t":"生物矿化技术矿化重金属效率影响因素研究","p":15},{"n":"1.3","t":"存在问题和不足","p":17},{"n":"1.4","t":"本课题主要研究内容及技术路线","p":17},{"n":"1.4.1","t":"研究内容","p":17},{"n":"1.4.2","t":"技术路线","p":18},{"n":"2.1","t":"引言","p":19},{"n":"2.2","t":"试验材料","p":19},{"n":"2.3","t":"试验方案及测试方法","p":20},{"n":"2.3.1","t":"试验方案","p":20},{"n":"2.3.2","t":"测试方法","p":21},{"n":"2.4","t":"试验结果及分析","p":22},{"n":"2.4.1","t":"黄豆脲酶耐受性","p":22},{"n":"2.5","t":"豆酶矿化铅锌污染液机理探讨","p":30},{"n":"2.6","t":"本章小结","p":31},{"n":"3.1","t":"引言","p":33},{"n":"3.2","t":"试验材料","p":33},{"n":"3.3","t":"试验方案及测试方法","p":34},{"n":"3.3.1","t":"试验方案","p":34},{"n":"3.3.2","t":"测试方法","p":35},{"n":"3.4","t":"试验结果及分析","p":36},{"n":"3.4.1","t":"无侧限抗压强度","p":36},{"n":"3.4.2","t":"碳酸钙含量及分布","p":37},{"n":"3.4.3","t":"重金属浸出浓度","p":40},{"n":"3.4.4","t":"微观结果分析","p":41},{"n":"3.4.5","t":"溶液矿化结果","p":43},{"n":"3.5","t":"黄豆脲酶矿化铅锌尾矿效果影响因素探讨","p":44},{"n":"3.5.1","t":"影响SEICP 技术矿化效果的因素","p":44},{"n":"3.5.2","t":"分析试验验证","p":47},{"n":"3.6","t":"本章小结","p":51},{"n":"4.1","t":"引言","p":52},{"n":"4.2","t":"试验方案及测试方法","p":52},{"n":"4.2.1","t":"试验方案","p":52},{"n":"4.2.2","t":"测试方法","p":53},{"n":"4.3","t":"干湿循环下SEICP 矿化铅锌尾矿的稳定性","p":54},{"n":"4.3.2","t":"砂柱质量损失","p":55},{"n":"4.3.3","t":"砂柱无侧限抗压强度变化","p":56},{"n":"4.3.4","t":"重金属浸出液特征","p":57},{"n":"4.4","t":"酸雨环境下SEICP 矿化铅锌尾矿的稳定性","p":58},{"n":"4.4.1","t":"无侧限抗压强度","p":58},{"n":"4.4.2","t":"重金属浸出浓度","p":59},{"n":"4.5","t":"探讨","p":61},{"n":"4.6","t":"本章小结","p":61}]},"04":{"pages":87,"toc":[{"n":"1.1","t":"研究背景","p":14},{"n":"1.2","t":"BEICP 基本原理及应用现状","p":16},{"n":"1.2.1","t":"基本原理","p":16},{"n":"1.2.2","t":"脲酶提取应用现状","p":17},{"n":"1.2.3","t":"注浆方法应用现状","p":19},{"n":"1.3","t":"BEICP 矿化效果的影响因素","p":20},{"n":"1.3.1","t":"pH 的影响","p":20},{"n":"1.3.2","t":"钙离子浓度的影响","p":21},{"n":"1.4.1","t":"研究目的","p":22},{"n":"1.4.2","t":"研究内容","p":23},{"n":"1.4.3","t":"技术路线","p":24},{"n":"2.1","t":"引  言","p":25},{"n":"2.2","t":"试验材料","p":25},{"n":"2.3","t":"试验方案及测试方法","p":27},{"n":"2.3.1","t":"试验方案","p":27},{"n":"2.3.2","t":"试验测试方法","p":30},{"n":"2.4","t":"试验结果与分析","p":31},{"n":"2.4.1","t":"菌源脲酶溶液性质演变","p":31},{"n":"2.4.2","t":"BEICP 矿化砂柱效果","p":37},{"n":"2.4.3","t":"BEICP 矿化砂柱微观结构特征","p":38},{"n":"2.5","t":"本章小结","p":42},{"n":"3.1","t":"引  言","p":44},{"n":"3.2","t":"试验材料","p":44},{"n":"3.3","t":"试验方案及测试方法","p":45},{"n":"3.3.1","t":"基于浓缩菌液的脲酶提取方法","p":45},{"n":"3.3.2","t":"试验方案","p":46},{"n":"3.3.3","t":"试验测试方法","p":48},{"n":"3.4","t":"试验结果与分析","p":48},{"n":"3.4.1","t":"钙离子浓度的影响","p":48},{"n":"3.4.2","t":"pH 值的影响","p":52},{"n":"3.4.3","t":"BEICP 矿化砂柱效果","p":56},{"n":"3.4.4","t":"BEICP 矿化砂柱微观结构特征","p":58},{"n":"3.5","t":"本章小结","p":59},{"n":"4.1","t":"引  言","p":60},{"n":"4.2","t":"试验材料","p":60},{"n":"4.3","t":"试验方案及测试方法","p":61},{"n":"4.3.1","t":"试验方案","p":61},{"n":"4.3.2","t":"试验测试方法","p":63},{"n":"4.4","t":"试验结果与分析","p":64},{"n":"4.4.1","t":"脲酶的pH 耐受性","p":64},{"n":"4.4.2","t":"BEICP 处理液的性质演变","p":65},{"n":"4.4.3","t":"BEICP 矿化砂柱效果","p":67},{"n":"4.4.4","t":"BEICP 矿化砂柱微观结构特征","p":70},{"n":"4.5","t":"本章小结","p":73},{"n":"5.1","t":"主要结论","p":74},{"n":"5.2","t":"工作展望","p":75},{"n":"3","t":"(S1): 253-257.","p":76}]},"03":{"pages":98,"toc":[{"n":"1.1","t":"选题背景及研究意义","p":15},{"n":"1.2","t":"国内外研究现状","p":16},{"n":"1.2.1","t":"花岗岩残积土工程特性","p":16},{"n":"1.2.2","t":"生物矿化技术类型及影响因素","p":17},{"n":"1.2.3","t":"生物改性处理工艺研究现状","p":19},{"n":"1.3","t":"存在的问题和不足","p":21},{"n":"1.4","t":"本课题主要研究内容及技术路线","p":22},{"n":"1.4.1","t":"研究内容","p":22},{"n":"1.4.2","t":"技术路线","p":23},{"n":"2.1","t":"引  言","p":24},{"n":"2.2","t":"试验材料","p":25},{"n":"2.3","t":"试验方案及方法","p":29},{"n":"2.3.1","t":"试验方案及试样制备","p":29},{"n":"2.3.2","t":"试验测试方法","p":31},{"n":"2.4","t":"试验结果与分析","p":33},{"n":"2.4.1","t":"碳酸钙的含量及分布情况","p":33},{"n":"2.4.2","t":"试样抗崩解性能","p":36},{"n":"2.4.3","t":"微观结构特征","p":39},{"n":"2.4.4","t":"生物改性花岗岩残积土抗崩解性能提升机制","p":41},{"n":"2.5","t":"生物改性花岗岩残积土工程应用探讨","p":42},{"n":"2.6","t":"本章小结","p":43},{"n":"3.1","t":"引  言","p":45},{"n":"3.2","t":"试验材料","p":46},{"n":"3.3","t":"试验方案及方法","p":46},{"n":"3.3.1","t":"试验方案及试样制备","p":46},{"n":"3.3.2","t":"试验测试方法","p":48},{"n":"3.4","t":"试验结果与分析","p":50},{"n":"3.4.1","t":"碳酸钙含量及其分布情况","p":50},{"n":"3.4.2","t":"试样抗崩解性能","p":55},{"n":"3.4.3","t":"试样剪切力学性能","p":61},{"n":"3.5","t":"路堤填筑工艺及有效处理深度探讨","p":69},{"n":"3.6","t":"本章小结","p":71},{"n":"4.1","t":"引言","p":73},{"n":"4.2","t":"试验材料","p":74},{"n":"4.3","t":"试验方案与方法","p":74},{"n":"4.3.1","t":"试验方案及试样制备","p":74},{"n":"4.3.2","t":"试验测试方法","p":78},{"n":"4.4","t":"试验结果分析","p":79},{"n":"4.4.1","t":"不同区域内碳酸钙含量分布特征","p":79},{"n":"4.4.2","t":"干湿循环下不同胶结水平试样抗崩解性能","p":80},{"n":"4.4.3","t":"干湿循环过程中不同胶结水平试样体积变化规律","p":81},{"n":"4.5","t":"本章小结","p":84},{"n":"5.1","t":"本文主要结论","p":86},{"n":"5.2","t":"进一步研究建议","p":87}]}};
+const SC = 'RNQSLTBNKL';
+const LOCAL = location.protocol === 'file:';
+const DOCS = {
+  '01': {name:'01 · 刘润明（2024）粒径效应', read:'01-刘润明-粒径效应-2024/index.html', pdf:'2024-刘润明-毕业论文.pdf'},
+  '02': {name:'02 · 裴嘉龙（2025）铅锌尾矿', read:'02-裴嘉龙-铅锌尾矿-2025/index.html', pdf:'2025-裴嘉龙-毕业论文.pdf'},
+  '03': {name:'03 · 丁兴之（答辩版）残积土抗崩解', read:'03-丁兴之-残积土抗崩解-2026/index.html', pdf:'2026-丁兴之-毕业论文-答辩版.pdf'},
+  '04': {name:'04 · 陈奕伟（2025）低 pH 注浆', read:'04-陈奕伟-低pH注浆-2025/index.html', pdf:'2025-陈奕伟-毕业论文.pdf'}
+};
+
+const q = new URLSearchParams(location.search);
+let cur = DOCS[q.get('doc')] ? q.get('doc') : (localStorage.getItem('rd_doc') || '01');
+let mode = ['split','read','pdf'].includes(q.get('mode')) ? q.get('mode') : (localStorage.getItem('rd_mode') || 'split');
+let view = ['page','scroll'].includes(q.get('view')) ? q.get('view') : (localStorage.getItem('rd_view') || 'page');
+let zoom = 'w';
+let page = parseInt(q.get('page') || localStorage.getItem('rd_pg_' + cur) || '1', 10);
+let pdfDoc = null, numPages = (TOC[cur] && TOC[cur].pages) || 0, token = 0;
+let baseW = 595, baseH = 842;      // 第一页在 scale=1 下的尺寸，用来算滚动模式的占位高度
+let pgEls = [], io = null, queue = [], busy = false, rendered = new Set();
+
+const $ = id => document.getElementById(id);
+const docSel = $('docSel'), chapSel = $('chapSel'), left = $('left');
+const cv = $('cv'), msg = $('msg'), pgIn = $('pgIn'), tot = $('tot');
+const lp = $('lp'), rp = $('rp'), splitter = $('splitter');
+const panePage = $('panePage'), docBox = $('doc'), hint = $('hint');
+
+Object.keys(DOCS).forEach(k => {
+  const o = document.createElement('option');
+  o.value = k; o.textContent = DOCS[k].name;
+  docSel.appendChild(o);
+});
+
+function pdfHref(k){
+  const base = '师兄原文/' + DOCS[k].pdf;
+  return LOCAL ? base : base + '?sharecode=' + SC;
+}
+function fillChapters(){
+  chapSel.innerHTML = '<option value="">跳到章节…</option>';
+  ((TOC[cur] && TOC[cur].toc) || []).forEach(it => {
+    const o = document.createElement('option');
+    o.value = it.p; o.textContent = it.n + ' ' + it.t;
+    o.dataset.t = it.t;
+    chapSel.appendChild(o);
+  });
+}
+function availW(){ return Math.max(Math.min(rp.clientWidth - 26, 980), 220); }
+function availH(){ return Math.max(rp.clientHeight - 26, 220); }
+
+async function loadDoc(k){
+  msg.style.display = 'flex';
+  msg.className = '';
+  msg.textContent = '正在载入原文…';
+  cv.width = 0; cv.height = 0;
+  try {
+    pdfDoc = await pdfjsLib.getDocument({
+      url: pdfHref(k),
+      cMapUrl: './lib/cmaps/',
+      cMapPacked: true,
+      standardFontDataUrl: './lib/standard_fonts/'
+    }).promise;
+    numPages = pdfDoc.numPages;
+    tot.textContent = '/ ' + numPages;
+    const p1 = await pdfDoc.getPage(1);
+    const vp1 = p1.getViewport({scale: 1});
+    baseW = vp1.width; baseH = vp1.height;
+    msg.style.display = 'none';
+    msg.textContent = '';
+    if (view === 'scroll') buildScroll(); else renderPage();
+  } catch (e) {
+    msg.className = 'err';
+    msg.style.display = 'flex';
+    msg.textContent = '原文载入失败：' + (e && e.message ? e.message : e) +
+      (LOCAL ? '（本地双击打开时浏览器禁止读取 PDF，请用网址访问）' : '');
+  }
+}
+
+/* ---------- 翻页模式 ---------- */
+async function renderPage(){
+  if (!pdfDoc) return;
+  const my = ++token;
+  const p = await pdfDoc.getPage(page);
+  if (my !== token) return;
+  const base = p.getViewport({scale: 1});
+  const scale = (zoom === 'h' ? availH() / base.height : availW() / base.width);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const vp = p.getViewport({scale: scale * dpr});
+  cv.width = Math.floor(vp.width);
+  cv.height = Math.floor(vp.height);
+  cv.style.width = Math.floor(vp.width / dpr) + 'px';
+  cv.style.height = Math.floor(vp.height / dpr) + 'px';
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  await p.render({canvasContext: ctx, viewport: vp}).promise;
+  if (my !== token) return;
+  if (zoom === 'h') rp.scrollTop = 0;
+}
+
+/* ---------- 滚动模式 ---------- */
+function buildScroll(){
+  if (!pdfDoc) return;
+  docBox.innerHTML = '';
+  pgEls = [null];
+  rendered.clear();
+  queue.length = 0;
+  const w = Math.round(availW());
+  const h = Math.round(w * baseH / baseW);
+  for (let i = 1; i <= numPages; i++){
+    const d = document.createElement('div');
+    d.className = 'pgbox';
+    d.dataset.p = i;
+    d.style.width = w + 'px';
+    d.style.height = h + 'px';
+    docBox.appendChild(d);
+    pgEls[i] = d;
+  }
+  if (io) io.disconnect();
+  io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      const i = +en.target.dataset.p;
+      if (en.isIntersecting) enqueue(i);
+    });
+  }, {root: rp, rootMargin: '700px 0px'});
+  pgEls.slice(1).forEach(el => io.observe(el));
+  scrollToPage(page, true);
+}
+
+function enqueue(i){
+  if (rendered.has(i) || queue.includes(i)) return;
+  queue.push(i);
+  drain();
+}
+async function drain(){
+  if (busy) return;
+  busy = true;
+  while (queue.length){
+    const i = queue.shift();
+    if (Math.abs(i - currentVisiblePage()) > 5) continue;   // 快速拖动时丢掉远处的请求
+    try { await renderInto(i); } catch (e) { /* 忽略单页失败 */ }
+  }
+  busy = false;
+}
+async function renderInto(i){
+  if (!pdfDoc || !pgEls[i]) return;
+  if (rendered.has(i)) return;
+  rendered.add(i);                        // 先占位，避免重复排队
+  const el = pgEls[i];
+  const p = await pdfDoc.getPage(i);
+  const v0 = p.getViewport({scale: 1});
+  const cssW = el.clientWidth || availW();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const vp = p.getViewport({scale: (cssW / v0.width) * dpr});
+  const c = document.createElement('canvas');
+  c.width = Math.floor(vp.width);
+  c.height = Math.floor(vp.height);
+  await p.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
+  if (view !== 'scroll') return;
+  el.style.height = 'auto';
+  el.innerHTML = '';
+  el.appendChild(c);
+  el.classList.add('loaded');
+}
+function unload(i){
+  const el = pgEls[i];
+  if (!el || !rendered.has(i)) return;
+  el.innerHTML = '';
+  el.classList.remove('loaded');
+  el.style.height = Math.round(el.clientWidth * baseH / baseW) + 'px';
+  rendered.delete(i);
+}
+function scrollToPage(p, instant){
+  const el = pgEls[p];
+  if (!el) return;
+  const top = el.offsetTop - 12;
+  rp.scrollTo({top: Math.max(top, 0), behavior: instant ? 'auto' : 'smooth'});
+}
+function currentVisiblePage(){
+  const st = rp.scrollTop + 60;
+  let curP = 1;
+  for (let i = 1; i <= numPages; i++){
+    const el = pgEls[i];
+    if (!el) continue;
+    if (el.offsetTop <= st) curP = i; else break;
+  }
+  return curP;
+}
+
+/* ---------- 统一跳转 ---------- */
+function goto(p, instant){
+  const t = numPages || 1;
+  page = Math.min(Math.max(parseInt(p, 10) || 1, 1), t);
+  pgIn.value = page;
+  localStorage.setItem('rd_pg_' + cur, page);
+  if (!pdfDoc) return;
+  if (view === 'scroll'){
+    if (!pgEls[1]) buildScroll(); else scrollToPage(page, true);
+  } else {
+    renderPage();
+  }
+}
+function setView(v){
+  view = v;
+  localStorage.setItem('rd_view', v);
+  document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  const isScroll = v === 'scroll';
+  panePage.hidden = isScroll;
+  docBox.hidden = !isScroll;
+  document.querySelector('#zoomSeg button[data-z="h"]').classList.toggle('off', isScroll);
+  hint.textContent = isScroll
+    ? '滚动浏览 · 页码随滚动自动更新'
+    : '← → 翻页 · 拖动分隔条调比例';
+  if (!pdfDoc) return;
+  if (isScroll){
+    buildScroll();
+  } else {
+    if (io) { io.disconnect(); io = null; }
+    docBox.innerHTML = '';
+    pgEls = []; rendered.clear(); queue.length = 0;
+    renderPage();
+  }
+}
+function setDoc(k){
+  cur = k;
+  docSel.value = k;
+  localStorage.setItem('rd_doc', k);
+  left.src = DOCS[k].read + (location.hash || '');
+  $('rawLink').href = pdfHref(k);
+  fillChapters();
+  page = parseInt(q.get('page') || localStorage.getItem('rd_pg_' + k) || '1', 10);
+  pgIn.value = page;
+  numPages = (TOC[k] && TOC[k].pages) || 0;
+  tot.textContent = '/ ' + numPages;
+  if (io) { io.disconnect(); io = null; }
+  docBox.innerHTML = '';
+  pgEls = []; rendered.clear(); queue.length = 0;
+  loadDoc(k);
+}
+function setMode(m){
+  mode = m;
+  localStorage.setItem('rd_mode', m);
+  document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  lp.classList.toggle('hide', m === 'pdf');
+  rp.classList.toggle('hide', m === 'read');
+  splitter.classList.toggle('hide', m !== 'split');
+  if (m === 'read') return;
+  setTimeout(() => {
+    if (!pdfDoc) return;
+    if (view === 'scroll') buildScroll(); else renderPage();
+  }, 60);
+}
+
+docSel.addEventListener('change', e => setDoc(e.target.value));
+document.querySelectorAll('#modeSeg button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.m)));
+document.querySelectorAll('#viewSeg button').forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
+document.querySelectorAll('#zoomSeg button').forEach(b => b.addEventListener('click', () => {
+  if (b.classList.contains('off')) return;
+  zoom = b.dataset.z;
+  document.querySelectorAll('#zoomSeg button').forEach(x => x.classList.toggle('on', x === b));
+  if (view === 'page') renderPage();
+}));
+$('prev').addEventListener('click', () => goto(page - 1));
+$('next').addEventListener('click', () => goto(page + 1));
+pgIn.addEventListener('change', e => goto(e.target.value));
+chapSel.addEventListener('change', e => {
+  if (!e.target.value) return;
+  goto(parseInt(e.target.value, 10));
+  const t = e.target.selectedOptions[0].dataset.t;
+  if (mode !== 'pdf' && t) { try { left.contentWindow.focus(); left.contentWindow.find(t); } catch (err) {} }
+});
+
+let dragging = false;
+splitter.addEventListener('mousedown', e => { dragging = true; e.preventDefault(); document.body.style.userSelect = 'none'; });
+window.addEventListener('mousemove', e => {
+  if (!dragging) return;
+  let pct;
+  if (window.innerWidth <= 860) {
+    pct = Math.min(Math.max((e.clientY - 122) / (window.innerHeight - 122), 0.18), 0.82) * 100;
+  } else {
+    const barH = document.querySelector('.bar').getBoundingClientRect().height;
+    pct = Math.min(Math.max(e.clientX / window.innerWidth, 0.18), 0.82) * 100;
+  }
+  lp.style.flex = '0 0 ' + pct + '%';
+  clearTimeout(window.__rt);
+  window.__rt = setTimeout(() => {
+    if (!pdfDoc) return;
+    if (view === 'scroll') buildScroll(); else renderPage();
+  }, 220);
+});
+window.addEventListener('mouseup', () => { dragging = false; document.body.style.userSelect = ''; });
+window.addEventListener('resize', () => {
+  clearTimeout(window.__rz);
+  window.__rz = setTimeout(() => {
+    if (!pdfDoc) return;
+    if (view === 'scroll') buildScroll(); else renderPage();
+  }, 200);
+});
+
+/* 滚动：更新页码 + 卸载远处页面 */
+let scrollTick = false;
+rp.addEventListener('scroll', () => {
+  if (view !== 'scroll' || scrollTick) return;
+  scrollTick = true;
+  requestAnimationFrame(() => {
+    scrollTick = false;
+    const curP = currentVisiblePage();
+    if (curP !== page){
+      page = curP;
+      pgIn.value = curP;
+      localStorage.setItem('rd_pg_' + cur, curP);
+    }
+    // 卸载离视口过远的页，控制内存
+    const st = rp.scrollTop, vh = rp.clientHeight;
+    for (let i = 1; i <= numPages; i++){
+      const el = pgEls[i];
+      if (!el || !rendered.has(i)) continue;
+      const top = el.offsetTop;
+      if (top + el.offsetHeight < st - 2600 || top > st + vh + 2600) unload(i);
+    }
+  });
+}, {passive: true});
+
+document.addEventListener('keydown', e => {
+  if (['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)) return;
+  const isNext = e.key === 'ArrowRight' || e.key === 'PageDown';
+  const isPrev = e.key === 'ArrowLeft' || e.key === 'PageUp';
+  if (!isNext && !isPrev) return;
+  e.preventDefault();
+  if (view === 'scroll'){
+    // 滚动模式：方向键细滚，翻页键滚一屏
+    const big = e.key === 'PageDown' || e.key === 'PageUp';
+    const step = big ? Math.round(rp.clientHeight * 0.85) : 90;
+    rp.scrollBy({top: isNext ? step : -step, behavior: 'auto'});
+  } else {
+    goto(page + (isNext ? 1 : -1));
+  }
+});
+
+setMode(mode);
+setView(view);
+setDoc(cur);
+</script>
+</body>
+</html>

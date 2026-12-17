@@ -44,4 +44,18 @@ const transcripts = defineCollection({
   }),
 });
 
-export const collections = { blog, notes, transcripts };
+const research = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/research' }),
+  schema: z.object({
+    title: z.string(),
+    category: z.string(),
+    categorySlug: z.string(),
+    order: z.number().default(99),
+    dateLabel: z.string().default(''),
+    version: z.string().default(''),
+    summary: z.string().default(''),
+    tags: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { blog, notes, transcripts, research };

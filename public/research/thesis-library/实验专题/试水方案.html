@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>七天试水方案 · 实验专题</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#fff; --ink:#1a2129; --ink2:#48535f; --ink3:#7b8794; --line:#e3e8ee;
+  --teal:#0f766e; --indigo:#4338ca;
+  --orig-bg:#e7eef7; --mine-bg:#fff7e2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size:14.8px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.layout{max-width:1240px;margin:0 auto;padding:28px 22px 80px;display:grid;
+  grid-template-columns:206px minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr);padding:20px 14px 60px}}
+nav.toc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04)}
+nav.toc .back{display:block;font-size:12px;color:var(--ink3);margin:0 4px 10px}
+nav.toc .back:hover{color:var(--indigo)}
+nav.toc h4{font-size:10.5px;letter-spacing:.16em;color:var(--ink3);margin:0 4px 8px;font-weight:700}
+nav.toc a{display:block;padding:4px 8px;border-radius:7px;font-size:12.5px;color:var(--ink2);line-height:1.5}
+nav.toc a.t3{padding-left:18px;font-size:12px;color:var(--ink3)}
+nav.toc a:hover{background:#f1f4f7;color:var(--ink)}
+nav.toc a.on{background:#e6f4f1;color:#0b5f57;font-weight:600}
+@media(max-width:1000px){nav.toc{display:none}}
+
+header.hero{background:linear-gradient(135deg,#131f2b 0%,#24384a 55%,#2f4a5e 100%);
+  color:#fff;border-radius:18px;padding:30px 34px;margin-bottom:16px;
+  box-shadow:0 10px 30px rgba(19,31,43,.18);position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:250px;height:250px;
+  border-radius:50%;background:rgba(255,255,255,.05)}
+header.hero .kicker{font-size:11.5px;letter-spacing:.18em;opacity:.7;margin-bottom:10px}
+header.hero h1{font-size:24px;margin:0 0 8px;font-weight:700;line-height:1.4}
+header.hero p{margin:0;font-size:13.4px;opacity:.82;color:#fff}
+header.hero .stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px;font-size:12px;opacity:.85}
+header.hero .stats div{white-space:nowrap}
+header.hero .stats b{display:block;font-size:18px;font-weight:700}
+
+.prog{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;
+  background:rgba(244,246,248,.94);backdrop-filter:blur(6px);
+  border:1px solid var(--line);border-radius:12px;padding:9px 14px;margin-bottom:16px;font-size:12.5px;color:var(--ink2)}
+.prog .bar{flex:1;height:6px;border-radius:4px;background:#e3e8ee;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0f766e,#2dd4bf);transition:width .2s}
+.prog b{font-weight:700;color:var(--ink)}
+.prog button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;
+  font-size:12px;color:var(--ink3);cursor:pointer;font-family:inherit}
+.prog button:hover{color:var(--indigo);border-color:#c7d2fe}
+
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:24px 28px 28px;margin-bottom:18px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.035)}
+@media(max-width:640px){section{padding:18px 15px 22px;border-radius:13px}}
+section>h2:first-child{margin-top:0}
+h2{font-size:19px;margin:26px 0 14px;padding-left:11px;border-left:3px solid #334155;
+  font-weight:700;line-height:1.5;scroll-margin-top:64px}
+h3{font-size:15.4px;margin:22px 0 10px;font-weight:700;color:#243040;scroll-margin-top:64px}
+h3.dayh{background:#eef4f8;border-left:3px solid var(--teal);border-radius:0 8px 8px 0;
+  padding:7px 12px;font-size:15.6px}
+p{margin:9px 0}
+ul,ol{margin:9px 0;padding-left:22px}
+li{margin:5px 0}
+li.task{list-style:none;margin:7px 0 7px -18px;display:flex;gap:9px;align-items:flex-start;line-height:1.75}
+li.task input{margin-top:6px;width:15px;height:15px;accent-color:#0f766e;flex:0 0 auto;cursor:pointer}
+li.task input:checked+span, li.task.done{opacity:.55}
+.mk{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:20px;font-weight:700;
+  margin-right:6px;vertical-align:1px;letter-spacing:.04em}
+.mk1{background:#e6f4f1;color:#0b5f57}
+.mk2{background:#eae8fb;color:#3a30a8}
+.who{display:inline-block;font-size:11px;padding:0 7px;border-radius:20px;background:#f0f3f7;
+  color:#6b7a89;margin-left:4px;vertical-align:1px}
+p.label{display:inline-block;font-size:11.5px;letter-spacing:.06em;color:#0b5f57;background:#e6f4f1;
+  border-radius:20px;padding:2px 11px;margin:14px 0 6px;font-weight:700}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:12.9px;background:#fff}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);
+  padding:8px 10px;text-align:left;vertical-align:top;line-height:1.65;word-break:break-word}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+th{background:#f3f5f8;font-size:12.3px;font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#fafcfd}
+blockquote{margin:12px 0;padding:9px 15px;border-left:3px solid #ecd9a8;background:#fffbf0;
+  border-radius:0 8px 8px 0;color:#6b5316;font-size:13.6px}
+hr{display:none}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:.92em;font-family:Consolas,monospace}
+
+.fig{margin:20px 0 24px}
+.figwrap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+  border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px}
+.figinner{display:flex;justify-content:center}
+.figinner svg{display:block;max-width:100%;height:auto}
+.fig.tall .figinner svg{max-width:520px}
+.fig figcaption{font-size:12.6px;color:var(--ink3);text-align:center;margin-top:9px;line-height:1.7}
+.fig figcaption b{color:var(--ink2)}
+.fig-hint{display:none;font-size:11.4px;color:var(--ink3);text-align:center;margin-top:3px}
+@media(max-width:820px){.fig.wide .figinner{min-width:860px;justify-content:flex-start}.fig-hint{display:block}}
+
+li.task p{margin:0}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0 6px}
+@media(max-width:980px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.day{background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:11px 10px 12px;
+  display:flex;flex-direction:column;gap:3px;min-height:132px}
+.day.key{background:#eef7f5;border-color:#bfe0da}
+.day.end{background:#fffbf0;border-color:#ecd9a8}
+.day b{font-size:16px;font-weight:700;color:var(--ink)}
+.day span{font-size:11px;color:var(--ink3);letter-spacing:.02em}
+.day i{font-style:normal;font-size:12.8px;font-weight:700;color:#1b3b4a;line-height:1.45;margin-top:2px}
+.day em{font-style:normal;font-size:11.6px;color:var(--ink2);line-height:1.55}
+
+footer{text-align:center;color:var(--ink3);font-size:12.4px;padding:24px 0 0;line-height:2}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../../research/blog-theme-bridge.css" />
+<script>
+(() => {
+  try {
+    const s = localStorage.getItem('baijiu-theme');
+    const d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', s === 'dark' || s === 'light' ? s : (d ? 'dark' : 'light'));
+  } catch {}
+})();
+</script>
+
+</head>
+<body>
+
+<!-- injected by sync-research.py -->
+<div class="bj-research-bar" data-pagefind-ignore>
+  <div class="bj-research-bar-left">
+    <a href="../../../research/">← 返回科研板块</a>
+    <span class="bj-research-crumb">/</span><a href="../index.html">师兄论文精读库</a>
+    <span class="bj-research-crumb">/ 试水方案</span>
+  </div>
+  <div class="bj-research-actions">
+    <button type="button" class="bj-bar-btn" onclick="(() => { const c=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; const n=c==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme', n); try{localStorage.setItem('baijiu-theme', n)}catch{} })()">昼/宵</button>
+    <button type="button" class="bj-bar-btn" onclick="window.print()">打印</button>
+  </div>
+</div>
+
+<div class="layout">
+<nav class="toc" id="toc">
+  <a class="back" href="index.html">← 实验专题</a>
+  <h4>骨架</h4>
+  <a class="t2" href="#s1">0 先把时间账算清楚</a>
+      <a class="t3" href="#s1-1">0.1 三种开工情形，你对号入座</a>
+      <a class="t2" href="#s2">1 一周版做什么</a>
+      <a class="t3" href="#s2-1">1.1 三组料</a>
+      <a class="t3" href="#s2-2">1.2 五个看得见的产出</a>
+      <a class="t3" href="#s2-3">1.3 明确不做的</a>
+      <a class="t2" href="#s3">2 逐日排期</a>
+      <a class="t3" href="#s3-1">D1　10 月 29 日 周四　备料与试拌</a>
+      <a class="t3" href="#s3-2">D2　10 月 30 日 周五　正式拌和与料浆测试</a>
+      <a class="t3" href="#s3-3">D3　10 月 31 日 周六　脱模与整理</a>
+      <a class="t3" href="#s3-4">D4　11 月 1 日 周日　3 d 强度</a>
+      <a class="t3" href="#s3-5">D5　11 月 2 日 周一　补测与判断</a>
+      <a class="t3" href="#s3-6">D6　11 月 3 日 周二　做汇报</a>
+      <a class="t3" href="#s3-7">D7　11 月 4 日 周三　组会</a>
+      <a class="t2" href="#s4">3 组会五页怎么讲</a>
+      <a class="t3" href="#s4-1">3.1 五页骨架</a>
+      <a class="t3" href="#s4-2">3.2 第四页那三张图怎么讲</a>
+      <a class="t3" href="#s4-3">3.3 三个必答问题</a>
+      <a class="t2" href="#s5">4 两周版加什么</a>
+      <a class="t2" href="#s6">5 极限压缩版（只剩三天）</a>
+      <a class="t2" href="#s7">6 仪器总清单</a>
+      <a class="t3" href="#s7-1">6.1 试水必用（这一周就要）</a>
+      <a class="t3" href="#s7-2">6.2 第二周才用</a>
+      <a class="t3" href="#s7-3">6.3 送测</a>
+      <a class="t2" href="#s8">7 现场最容易卡住的五件事</a>
+      <a class="t2" href="#s9">8 这一周真正要得到的东西</a>
+</nav>
+<main data-pagefind-body>
+<header class="hero">
+  <div class="kicker">LAB · 一周最小可跑版本</div>
+  <h1>七天试水方案</h1>
+  <p>组会前七天怎么安排：每天用什么仪器、做哪些动作、当天出什么结果，以及那五页 PPT 怎么讲。</p>
+  <div class="stats">
+    <div><b>7</b>天</div>
+    <div><b>3</b>组料</div>
+    <div><b>5</b>个产出</div>
+    <div><b>9</b>个试件</div>
+  </div>
+</header>
+
+<div class="prog">
+  <span>勾选进度</span>
+  <span class="bar"><i id="pbar"></i></span>
+  <b id="pnum">0 / 34</b>
+  <button id="prst" type="button">清空</button>
+</div>
+
+<section id="sec-intro">
+<p>版本 v1.0　编制：白玖　日期：2026-10-28</p>
+<p>用途：一周后组会要交东西，先用最小代价跑一轮，拿到看得见的结果。</p>
+<p>这份文件回答三个问题：一周内能拿到什么、每天用什么仪器、组会那五页怎么讲。</p>
+<p>配套文件是同目录的《实验步骤清单-v1.0.md》和《尾矿充填-生物矿化复现实验方案-v1.0.md》。试水跑通之后，按那两份往下走。</p>
+<hr>
+</section>
+<section id="sec-s1">
+<h2 id="s1">0 先把时间账算清楚</h2>
+<p>组会按 11 月 4 日周三算。今天 10 月 28 日，还有 7 天。</p>
+<p>强度是硬约束，绕不过去：拌和当天记为 D0，3 d 强度要 D0+3，7 d 强度要 D0+7。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>拌和日</th>
+<th>3 d 强度</th>
+<th>7 d 强度</th>
+<th>组会能拿到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 月 29 日（周四）</td>
+<td>11 月 1 日周日</td>
+<td>11 月 5 日周四</td>
+<td>3 d 强度有，7 d 差一天，可口头交代</td>
+</tr>
+<tr>
+<td>10 月 30 日（周五）</td>
+<td>11 月 2 日周一</td>
+<td>11 月 6 日周五</td>
+<td>3 d 强度有，做图只剩两天</td>
+</tr>
+<tr>
+<td>11 月 2 日（周一）</td>
+<td>11 月 5 日周四</td>
+<td>之后</td>
+<td>组会只有料浆性能和试件照片</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>结论很直接：拌和不能晚于 10 月 30 日。想更稳就 29 日拌。</p>
+<h3 id="s1-1">0.1 三种开工情形，你对号入座</h3>
+<p>情形一，手上已有干尾矿样（最好的情况）。</p>
+<p>可能是师兄留下的那批铅锌尾矿，或者课题组库房里存的。先问一句，有就直接用，D1 就能拌和。</p>
+<p>但要注意：必须确认是不是同一批、有没有风化结块。风化过的样和师兄的数据对不上，横向比较就没有基准了。如果拿不准，做一次浸出看看锌浓度，师兄那批一次浸出锌有 120 mg/L 左右，差太多说明不是同一批。</p>
+<p>情形二，有湿尾矿，还没干。</p>
+<p>D1 上午取 20 kg，摊在两个托盘上，进 60℃ 烘箱烘 4 h，中途翻两次。或者用电风扇对着吹加翻动，一天能到半干。</p>
+<p>严格讲 60℃ 烘干会轻微改变硫化物形态，正式试验不能这么干，但试水可以。文档里注明&quot;本次为快速制样，正式试验按气干法重做&quot;就行。</p>
+<p>情形三，还没取样。</p>
+<p>D1 去现场取样，摊开气干。按 3 天算，D4 才能拌和，那组会就只能拿料浆性能和两天龄期，强度基本没有。</p>
+<p>这种情况建议把组会重点改成&quot;方案汇报加料浆初步数据&quot;，别硬吹强度。方案本身做得扎实，也是成果。</p>
+<hr>
+</section>
+<section id="sec-s2">
+<h2 id="s2">1 一周版做什么</h2>
+<p>只做一件事：证明化学胶凝这套料能拌、能测、能成型。酶放到第二周。</p>
+<p>理由很实在。酶要提前 12 h 静置再加离心，多一天准备；而化学体系当天就能拌。先把骨架跑通，组会上讲&quot;化学骨架已经站住，酶下周上&quot;，逻辑清楚，风险也小。</p>
+<h3 id="s2-1">1.1 三组料</h3>
+<figure class="fig wide"><div class="figwrap"><div class="figinner"><svg id="lb1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" viewBox="0 0 710.96875 263" role="graphics-document document" aria-roledescription="flowchart-v2" width="711" height="263"><style>#lb1{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:15px;fill:#1a2129;}#lb1 .error-icon{fill:#fffbf0;}#lb1 .error-text{fill:#00040f;stroke:#00040f;}#lb1 .edge-thickness-normal{stroke-width:1px;}#lb1 .edge-thickness-thick{stroke-width:3.5px;}#lb1 .edge-pattern-solid{stroke-dasharray:0;}#lb1 .edge-thickness-invisible{stroke-width:0;fill:none;}#lb1 .edge-pattern-dashed{stroke-dasharray:3;}#lb1 .edge-pattern-dotted{stroke-dasharray:2;}#lb1 .marker{fill:#8fa3b5;stroke:#8fa3b5;}#lb1 .marker.cross{stroke:#8fa3b5;}#lb1 svg{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:15px;}#lb1 p{margin:0;}#lb1 .label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;color:#1a2129;}#lb1 .cluster-label text{fill:#00040f;}#lb1 .cluster-label span{color:#00040f;}#lb1 .cluster-label span p{background-color:transparent;}#lb1 .label text,#lb1 span{fill:#1a2129;color:#1a2129;}#lb1 .node rect,#lb1 .node circle,#lb1 .node ellipse,#lb1 .node polygon,#lb1 .node path{fill:#eef2f5;stroke:#b9c6d3;stroke-width:1px;}#lb1 .rough-node .label text,#lb1 .node .label text,#lb1 .image-shape .label,#lb1 .icon-shape .label{text-anchor:middle;}#lb1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#lb1 .rough-node .label,#lb1 .node .label,#lb1 .image-shape .label,#lb1 .icon-shape .label{text-align:center;}#lb1 .node.clickable{cursor:pointer;}#lb1 .root .anchor path{fill:#8fa3b5!important;stroke-width:0;stroke:#8fa3b5;}#lb1 .arrowheadPath{fill:#0b0b0b;}#lb1 .edgePath .path{stroke:#8fa3b5;stroke-width:2.0px;}#lb1 .flowchart-link{stroke:#8fa3b5;fill:none;}#lb1 .edgeLabel{background-color:#ffffff;text-align:center;}#lb1 .edgeLabel p{background-color:#ffffff;}#lb1 .edgeLabel rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#lb1 .labelBkg{background-color:rgba(255, 255, 255, 0.5);}#lb1 .cluster rect{fill:#fbfcfd;stroke:#e3e8ee;stroke-width:1px;}#lb1 .cluster text{fill:#00040f;}#lb1 .cluster span{color:#00040f;}#lb1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-size:12px;background:#fffbf0;border:1px solid #ecd9a8;border-radius:2px;pointer-events:none;z-index:100;}#lb1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#1a2129;}#lb1 rect.text{fill:none;stroke-width:0;}#lb1 .icon-shape,#lb1 .image-shape{background-color:#ffffff;text-align:center;}#lb1 .icon-shape p,#lb1 .image-shape p{background-color:#ffffff;padding:2px;}#lb1 .icon-shape rect,#lb1 .image-shape rect{opacity:0.5;background-color:#ffffff;fill:#ffffff;}#lb1 :root{--mermaid-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;}</style><g><marker id="lb1_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="lb1_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="lb1_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="lb1_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="lb1_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="lb1_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M85.143,99L93.286,89.25C101.429,79.5,117.714,60,135.774,50.25C153.833,40.5,173.667,40.5,183.583,40.5L193.5,40.5" id="L_T_S1_0" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#lb1_flowchart-v2-pointEnd)"></path><path d="M108,131.5L112.333,131.5C116.667,131.5,125.333,131.5,138.333,131.5C151.333,131.5,168.667,131.5,177.333,131.5L186,131.5" id="L_T_S2_1" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#lb1_flowchart-v2-pointEnd)"></path><path d="M85.143,164L93.286,173.75C101.429,183.5,117.714,203,129.524,212.75C141.333,222.5,148.667,222.5,152.333,222.5L156,222.5" id="L_T_S3_2" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#lb1_flowchart-v2-pointEnd)"></path><path d="M317.672,40.5L328.255,40.5C338.839,40.5,360.005,40.5,379.936,49.78C399.866,59.061,418.561,77.621,427.908,86.901L437.255,96.182" id="L_S1_M_3" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#lb1_flowchart-v2-pointEnd)"></path><path d="M325.172,131.5L334.505,131.5C343.839,131.5,362.505,131.5,375.505,131.5C388.505,131.5,395.839,131.5,399.505,131.5L403.172,131.5" id="L_S2_M_4" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#lb1_flowchart-v2-pointEnd)"></path><path d="M355.172,222.5L359.505,222.5C363.839,222.5,372.505,222.5,386.186,213.22C399.866,203.939,418.561,185.379,427.908,176.099L437.255,166.818" id="L_S3_M_5" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#lb1_flowchart-v2-pointEnd)"></path><path d="M538.484,131.5L542.818,131.5C547.151,131.5,555.818,131.5,563.818,131.5C571.818,131.5,579.151,131.5,582.818,131.5L586.484,131.5" id="L_M_O_6" class=" edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style="" marker-end="url(#lb1_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel "></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default  " id="flowchart-T-0" transform="translate(58, 131.5)"><rect class="basic label-container" style="" x="-50" y="-32.5" width="100" height="65"></rect><g class="label" style="" transform="translate(-30, -22.5)"><rect></rect><foreignObject width="60" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>尾矿<br>烘干过筛</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-S1-1" transform="translate(257.5859375, 40.5)"><rect class="basic label-container" style="" x="-60.0859375" y="-32.5" width="120.171875" height="65"></rect><g class="label" style="" transform="translate(-40.0859375, -22.5)"><rect></rect><foreignObject width="80.171875" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>S1 尾矿加水<br>基线 2 L</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-S2-3" transform="translate(257.5859375, 131.5)"><rect class="basic label-container" style="" x="-67.5859375" y="-32.5" width="135.171875" height="65"></rect><g class="label" style="" transform="translate(-47.5859375, -22.5)"><rect></rect><foreignObject width="95.171875" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>S2 尾矿加矿渣<br>100:12　3 L</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-S3-5" transform="translate(257.5859375, 222.5)"><rect class="basic label-container" style="" x="-97.5859375" y="-32.5" width="195.171875" height="65"></rect><g class="label" style="" transform="translate(-77.5859375, -22.5)"><rect></rect><foreignObject width="155.171875" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>S3 尾矿加矿渣加磷石膏<br>100:12:4　3 L</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-M-7" transform="translate(472.828125, 131.5)"><rect class="basic label-container" style="" x="-65.65625" y="-32.5" width="131.3125" height="65"></rect><g class="label" style="" transform="translate(-45.65625, -22.5)"><rect></rect><foreignObject width="91.3125" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>浓度 72%<br>每组 3 个试件</p></span></div></foreignObject></g></g><g class="node default  " id="flowchart-O-13" transform="translate(646.7265625, 131.5)"><rect class="basic label-container" style="" x="-56.2421875" y="-32.5" width="112.484375" height="65"></rect><g class="label" style="" transform="translate(-36.2421875, -22.5)"><rect></rect><foreignObject width="72.484375" height="45"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel "><p>9 个试件<br>共 8 L 料浆</p></span></div></foreignObject></g></g></g></g></g></svg></div></div><figcaption><b>图 1　三组料的组成与用量</b>　同一批尾矿分三份，只改胶凝材料。浓度统一 72%，每组三个试件，合计 8 L 料浆。</figcaption><div class="fig-hint">图较宽，手机上可左右滑动查看</div></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>组号</th>
+<th>组成</th>
+<th>作用</th>
+<th>料浆量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>尾矿 + 水</td>
+<td>素尾矿什么样，做基线</td>
+<td>2 L</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>尾矿 + 矿渣 + 水</td>
+<td>纯化学胶凝，用户点名的固定组</td>
+<td>3 L</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>尾矿 + 矿渣 + 磷石膏 + 水</td>
+<td>加磷石膏，看有无增益</td>
+<td>3 L</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>配比按干基质量份：S2 是尾矿 100 加矿渣 12；S3 是尾矿 100 加矿渣 12 加磷石膏 4。石灰这一轮先不加，减少一个变量，第二轮再加。</p>
+<p>浓度统一 72%，即固体总质量占料浆总质量的 72%。</p>
+<p>每组浇 3 个 φ75×150 试件，共 9 个。三组料浆合计 8 L，两个人一下午能拌完。</p>
+<h3 id="s2-2">1.2 五个看得见的产出</h3>
+<p>组会上能拿出手的东西就这五样，全部一周内能拿到：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>产出</th>
+<th>形态</th>
+<th>什么时候有</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>屈服应力随时间变化曲线</td>
+<td>一张折线图，三条线（S1、S2、S3）</td>
+<td>D2 当天</td>
+</tr>
+<tr>
+<td>凝结曲线</td>
+<td>一张折线图，贯入阻力对时间</td>
+<td>D2 当晚到 D3</td>
+</tr>
+<tr>
+<td>扩展度与泌水率</td>
+<td>一张表</td>
+<td>D2 当天</td>
+</tr>
+<tr>
+<td>3 d 单轴抗压强度</td>
+<td>柱状图，三组对比，带误差棒</td>
+<td>D4</td>
+</tr>
+<tr>
+<td>试件实物照片</td>
+<td>成型、脱模、压坏三种状态</td>
+<td>D3 与 D4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>第一条曲线是最值钱的。九篇师兄论文里没有一篇画过屈服应力随时间的变化，这是别人没有的东西，而且一天就能出来。</p>
+<h3 id="s2-3">1.3 明确不做的</h3>
+<p>这一周不做：豆酶提取、酶活测定、重金属浸出、碳酸钙含量、孔隙结构、干湿循环。</p>
+<p>不是不重要，是来不及。硬塞进来会导致每样都做一半，组会上讲不出一句完整结论。</p>
+<hr>
+</section>
+<section id="sec-s3">
+<h2 id="s3">2 逐日排期</h2>
+<div class="days">
+  <div class="day"><b>D1</b><span>10-29 周四</span><i>备料与试拌</i><em>确认矿源 · 测含水率 · 试拌一小锅</em></div>
+  <div class="day key"><b>D2</b><span>10-30 周五</span><i>正式拌和与料浆测试</i><em>三组料 · 九件试件 · 两套曲线</em></div>
+  <div class="day"><b>D3</b><span>10-31 周六</span><i>脱模与整理</i><em>量尺寸 · 称重 · 拍照 · 处理数据</em></div>
+  <div class="day"><b>D4</b><span>11-01 周日</span><i>3 d 强度</i><em>加载速率 1.0 mm/min · 记破坏形态</em></div>
+  <div class="day"><b>D5</b><span>11-02 周一</span><i>补测与判断</i><em>三张核心图定稿</em></div>
+  <div class="day"><b>D6</b><span>11-03 周二</span><i>做汇报</i><em>五页骨架 · 装盒带试件</em></div>
+  <div class="day end"><b>D7</b><span>11-04 周三</span><i>组会</i><em>五页 PPT · 三个试件 · 一张数据表</em></div>
+</div>
+<p>每天分三块：要用的仪器、要做的动作、当天产出。仪器栏里标了&quot;预约&quot;的要提前打招呼。</p>
+<h3 id="s3-1" class="dayh">D1　10 月 29 日 周四　备料与试拌</h3>
+<p class="label">要用的仪器</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>仪器</th>
+<th>用途</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电子台秤（0.1 g，量程 30 kg）</td>
+<td>称尾矿、称水</td>
+<td>必备</td>
+</tr>
+<tr>
+<td>烘箱</td>
+<td>测含水率，快速烘干</td>
+<td>必备</td>
+</tr>
+<tr>
+<td>标准筛（2 mm、5 mm）</td>
+<td>过筛去杂物</td>
+<td>必备</td>
+</tr>
+<tr>
+<td>搅拌机（净浆或砂浆搅拌机）</td>
+<td>试拌</td>
+<td>预约</td>
+</tr>
+<tr>
+<td>试模 φ75×150（9 套）</td>
+<td>成型</td>
+<td>提前领</td>
+</tr>
+<tr>
+<td>游标卡尺</td>
+<td>量试件尺寸</td>
+<td>必备</td>
+</tr>
+<tr>
+<td>塑料桶、托盘、搪瓷盘</td>
+<td>装料、摊料</td>
+<td>必备</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="label">要做的动作</p>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-1"> 上午，确认尾矿来源。有干样直接用；湿样摊盘进 60℃ 烘箱，烘 4 h，中途翻两次。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-2"> 取 20 g 样测含水率。105℃ 烘 8 h 到恒重，算含水率。这一步下午才出结果，所以先用 10% 估着算料，出来再校正。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-3"> 过 2 mm 筛，去掉石子杂草。称出三组各自需要的量，分袋装，写好组号。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-4"> 下午，试拌一小锅（500 g 干料），只看两件事：这料拌得动吗、拌完稠不稠。不测任何数，就用手感和眼睛。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-5"> 试拌完把锅洗干净，把明天的料全部称好分袋。</li>
+</ul>
+<p class="label">当天产出</p>
+<p>一句结论：这料能不能拌。能拌就继续，拌不动（太干、结团、搅不动）就要在明天正式拌之前把浓度降 2 到 4 个百分点。</p>
+<h3 id="s3-2" class="dayh">D2　10 月 30 日 周五　正式拌和与料浆测试</h3>
+<p>这是最关键的一天。三组料、九件试件、两套曲线，全在今天。</p>
+<p class="label">要用的仪器</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>仪器</th>
+<th>用途</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>砂浆搅拌机</td>
+<td>拌和三组料</td>
+<td>预约，一整天占用</td>
+</tr>
+<tr>
+<td>电子台秤（0.1 g）</td>
+<td>称料称水</td>
+<td>必备</td>
+</tr>
+<tr>
+<td>扩展度筒（截锥圆模，上口 50、下口 100、高 150 mm）</td>
+<td>测流动度</td>
+<td>必备，没有就用坍落度筒</td>
+</tr>
+<tr>
+<td>钢尺（500 mm）</td>
+<td>量扩展直径</td>
+<td>必备</td>
+</tr>
+<tr>
+<td>量筒 1000 mL（3 个）</td>
+<td>测泌水率</td>
+<td>必备</td>
+</tr>
+<tr>
+<td>旋转流变仪（桨式转子，控温 25℃）</td>
+<td>测屈服应力与粘度</td>
+<td>预约，只有一台，要排队</td>
+</tr>
+<tr>
+<td>恒温水浴（25℃）</td>
+<td>流变杯保温</td>
+<td>必备</td>
+</tr>
+<tr>
+<td>贯入阻力仪（贯入针 100 mm²）</td>
+<td>测凝结时间</td>
+<td>必备</td>
+</tr>
+<tr>
+<td>试模 φ75×150（9 套）</td>
+<td>成型</td>
+<td>已备</td>
+</tr>
+<tr>
+<td>密封取样杯 250 mL（24 个）</td>
+<td>分装流变杯</td>
+<td>必备</td>
+</tr>
+<tr>
+<td>温度记录仪或热电偶</td>
+<td>测水化温升</td>
+<td>可选</td>
+</tr>
+<tr>
+<td>抹刀、捣棒、漏斗</td>
+<td>装模</td>
+<td>必备</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="label">要做的动作</p>
+<p>上午，先拌 S1。</p>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-6"> 按算好的配比称料，干拌 1 min，加水，搅拌 180 s，开始计时记 T0。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-7"> T0+1 min 内测扩展度：筒提起后量两个垂直方向的直径，取平均。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-8"> 取 1 L 料浆装量筒，静置测泌水，30、60、120 min 各读一次刻度。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-9"> 装 3 个试件，分三层，每层插捣 25 下。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-10"> 装 1 个凝结试模，记装模时刻。</li>
+</ul>
+<p>上午到中午，拌 S2、S3，重复上面五步。</p>
+<p>注意：S3 加了磷石膏，凝结可能变慢，装模后要盯着。</p>
+<p>下午，测流变。</p>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-11"> 每组在拌和后分装 8 个 250 mL 密封杯，立刻放进 25℃ 水浴。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-12"> 在 5、20、40、60、90、120、180、240 min 各取一杯测。每杯只测一次，测完不倒回。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-13"> 剪切程序：50 s⁻¹ 预剪 30 s，然后 0.1 到 100 s⁻¹ 分 10 级升速，每级 10 s，取每级最后 5 s 的平均值。再反向降速测一遍。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-14"> 三组都测，共 24 杯。按每杯 8 min 算，需要 3.2 h，一个人下午加晚上刚好。</li>
+</ul>
+<p>如果时间不够，优先保 S2 和 S3（有胶凝材料的），S1 素尾矿的流变可以只测 4 个时刻。</p>
+<p>傍晚到夜里，贯入阻力。</p>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-15"> 从装模后 30 min 起，每 30 min 测一次，记贯入阻力值。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-16"> 一直测到贯入阻力超过 28 MPa（终凝），或者超过晚上 10 点就停，第二天早上补测一次。</li>
+</ul>
+<p>三组同时进行，每 30 min 轮流压一次，一次约 3 min，三组 9 min，间隔够。</p>
+<p class="label">当天产出</p>
+<p>三张图的数据全在手上：扩展度表、泌水率表、流变原始数据、贯入阻力原始数据。当晚把流变数据拟合成屈服应力和粘度，出第一张图。</p>
+<h3 id="s3-3" class="dayh">D3　10 月 31 日 周六　脱模与整理</h3>
+<p class="label">要用的仪器</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>仪器</th>
+<th>用途</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标准养护箱（20±2℃，湿度 &gt;90%）</td>
+<td>养试件</td>
+<td>提前开启稳定 24 h</td>
+</tr>
+<tr>
+<td>游标卡尺</td>
+<td>量尺寸</td>
+<td>必备</td>
+</tr>
+<tr>
+<td>电子天平（0.1 g）</td>
+<td>称重</td>
+<td>必备</td>
+</tr>
+<tr>
+<td>相机或手机</td>
+<td>拍照</td>
+<td>必备，要拍原图</td>
+</tr>
+<tr>
+<td>计算机</td>
+<td>拟合与作图</td>
+<td>必备</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="label">要做的动作</p>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-17"> 24 h 脱模。九个试件逐个脱，编号写在试件侧面（用记号笔写在顶面）。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-18"> 每个量三个位置的直径和高度，取平均，记下来。尺寸偏差超过 2 mm 的单独标注。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-19"> 称重，算表观密度。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-20"> 拍三张照片：脱模后的整组、单个试件侧面、试件顶面。以后对比破坏形态要用。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-21"> 放进养护箱，温度 20℃、湿度 90% 以上，记入箱时间。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-22"> 下午处理数据：算扩展度、泌水率、拟合流变参数、画凝结曲线。</li>
+</ul>
+<p class="label">当天产出</p>
+<p>扩展度表、泌水率表、屈服应力-时间曲线、凝结曲线。四样东西全部成形。</p>
+<h3 id="s3-4" class="dayh">D4　11 月 1 日 周日　3 d 强度</h3>
+<p class="label">要用的仪器</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>仪器</th>
+<th>用途</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>压力试验机（量程覆盖 0.1 到 10 MPa，可设 1.0 mm/min）</td>
+<td>测单轴抗压</td>
+<td>预约，重点</td>
+</tr>
+<tr>
+<td>游标卡尺</td>
+<td>测破坏面尺寸</td>
+<td>必备</td>
+</tr>
+<tr>
+<td>相机</td>
+<td>拍破坏形态</td>
+<td>必备</td>
+</tr>
+<tr>
+<td>烘箱</td>
+<td>测破坏后含水率</td>
+<td>可选</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="label">要做的动作</p>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-23"> 到龄期取出试件，量尺寸，记录。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-24"> 放到压力机承压板正中，加载速率设 1.0 mm/min，开始加载，记开始时刻。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-25"> 记破坏荷载，同时记从加载到破坏用了多少秒。如果不到 120 s，说明加载太快，要降速重做。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-26"> 拍破坏形态：竖向劈裂、斜面剪切、还是鼓胀，三类的强度不一样，要分开记。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-27"> 记录峰值后继续压一点，看残余段什么样。</li>
+</ul>
+<p class="label">当天产出</p>
+<p>三组各三个试件的 3 d 强度，算平均值和标准差，画柱状图带误差棒。</p>
+<h3 id="s3-5" class="dayh">D5　11 月 2 日 周一　补测与判断</h3>
+<p class="label">要用的仪器</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>仪器</th>
+<th>用途</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>压力试验机</td>
+<td>补测不合格试件</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>贯入阻力仪</td>
+<td>补测凝结</td>
+<td>若 D2 没测完</td>
+</tr>
+<tr>
+<td>计算机</td>
+<td>作图与写汇报</td>
+<td>必备</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="label">要做的动作</p>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-28"> 若 D2 有试件成型不合格（掉角、缺料），今天补做一组，但要另记龄期。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-29"> 若凝结没测到终凝，今天接着测。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-30"> 把三张核心图定稿：流变曲线、凝结曲线、强度柱状图。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-31"> 写一页数据小结，把数写清楚，别写形容词。</li>
+</ul>
+<h3 id="s3-6" class="dayh">D6　11 月 3 日 周二　做汇报</h3>
+<p class="label">要用的仪器</p>
+<p>无，坐电脑前。</p>
+<p class="label">要做的动作</p>
+<ul>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-32"> 按第 3 节的五页骨架做 PPT。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-33"> 把试件装盒，准备带到组会（选三组各一个，共三个）。</li>
+<li class="task"><input type="checkbox" class="ck" data-k="shishui-34"> 想好三个可能被问到的问题，各准备一句回答（见 3.3）。</li>
+</ul>
+<h3 id="s3-7" class="dayh">D7　11 月 4 日 周三　组会</h3>
+<p>带三样东西去：五页 PPT、三个试件实物、一张数据表。</p>
+<p>实物比 PPT 有说服力。让导师拿在手里捏一下，比讲十句&quot;强度达到多少&quot;管用。</p>
+<hr>
+</section>
+<section id="sec-s4">
+<h2 id="s4">3 组会五页怎么讲</h2>
+<h3 id="s4-1">3.1 五页骨架</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>页</th>
+<th>标题</th>
+<th>放什么</th>
+<th>讲多久</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>题目与问题</td>
+<td>一句话说清做什么，配一张尾矿处置三条出路的简图</td>
+<td>1 min</td>
+</tr>
+<tr>
+<td>2</td>
+<td>复现谁、改什么</td>
+<td>裴嘉龙四段证据链一张表，右边列出我们换的三项指标</td>
+<td>2 min</td>
+</tr>
+<tr>
+<td>3</td>
+<td>这两周做了什么</td>
+<td>逐日排期表，标已完成和进行中</td>
+<td>1 min</td>
+</tr>
+<tr>
+<td>4</td>
+<td>初步数据</td>
+<td>三张图排一页：流变曲线、凝结曲线、3 d 强度</td>
+<td>4 min</td>
+</tr>
+<tr>
+<td>5</td>
+<td>下一步与需要什么</td>
+<td>第二周引酶安排，加需要借的仪器</td>
+<td>2 min</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>十句话讲完，剩下时间留给提问。</p>
+<h3 id="s4-2">3.2 第四页那三张图怎么讲</h3>
+<p>流变曲线这张是重点，讲三句话：</p>
+<p>第一句，三条线的屈服应力都随时间上涨，说明料浆在拌完之后还在继续反应，泵送是有时间窗口的。</p>
+<p>第二句，加矿渣的比不加的高多少，说明胶凝材料一进来，料浆立刻变稠。</p>
+<p>第三句，这是我查过的九篇师兄论文里没有的数据，他们都在处理完成后才测，中间这个过程是空的。</p>
+<p>凝结曲线讲两句：初凝在多少分钟，终凝在多少小时，能不能满足充填循环。如果磷石膏那组明显变慢，这就是一个有价值的观察。</p>
+<p>强度柱状图讲两句：3 d 到了多少，趋势对不对，7 d 在测，明天出。</p>
+<h3 id="s4-3">3.3 三个必答问题</h3>
+<p>问：为什么不用水泥，要用矿渣。</p>
+<p>答：矿渣是固废，成本低，而且这个课题的落点是尾矿加磷石膏加矿渣三个固废一起吃，水泥只是激发剂。这一轮连水泥都没加，只用石灰。</p>
+<p>问：强度这么低，有什么用。</p>
+<p>答：3 d 的数是早期值，二步采充填要求 28 d 到 1 MPa，现在还不能下结论。而且这一轮的目的不是冲强度，是先把测试方法跑通，看这套料能不能测出稳定的数。</p>
+<p>问：氨氮怎么办。</p>
+<p>答：已经算过，按师兄那个尿素用量搬进充填体，浸出氨氮会超地下水标准几百倍，所以第二周引酶的时候会把尿素压到 0.1 mol/L 以下，并且配一组后处理。这是这个课题要做的新东西，前人没做过。</p>
+<p>第三个问题答好了，会显得你想得比做得多。</p>
+<hr>
+</section>
+<section id="sec-s5">
+<h2 id="s5">4 两周版加什么</h2>
+<p>如果组会能推到 11 月 11 日，或者你想一次做扎实，第二周加四件事。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>加什么</th>
+<th>用什么仪器</th>
+<th>什么时候</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>豆酶提取与活性测定</td>
+<td>磁力搅拌器、离心机、电导率仪、浊度仪、pH 计</td>
+<td>D8 上午提酶，D9 上午测</td>
+</tr>
+<tr>
+<td>第四、五组料（加酶、加尿素）</td>
+<td>同上加搅拌机</td>
+<td>D9 拌和</td>
+</tr>
+<tr>
+<td>7 d 与 14 d 强度</td>
+<td>压力试验机</td>
+<td>D9 与 D16</td>
+</tr>
+<tr>
+<td>碳酸钙含量（酸洗法）</td>
+<td>烘箱、天平、酸洗容器</td>
+<td>D10 到 D12</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>第二周的组别设计：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>组号</th>
+<th>组成</th>
+<th>回答什么问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S4</td>
+<td>S3 + 豆酶 + 尿素（不加钙）</td>
+<td>用户点名的对照组，无钙时酶还起不起作用</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>S3 + 豆酶 + 尿素 + 氯化钙</td>
+<td>完整体系</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>S3 + 尿素（不加酶）</td>
+<td>排除尿素自己水解的干扰</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>这三组一加，归因就完整了：到底是酶在起作用，还是尿素自己在碱性里水解，还是酶蛋白本身在吸附，三者能拆开。</p>
+<p>碳酸钙含量测出来，还能和师兄的 5.90% 对一下，看我们的体系在哪一档。</p>
+<hr>
+</section>
+<section id="sec-s6">
+<h2 id="s6">5 极限压缩版（只剩三天）</h2>
+<p>万一尾矿到得晚，或者仪器排不上，只剩三天，砍到这个程度：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>天</th>
+<th>做什么</th>
+<th>出什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 天</td>
+<td>只拌两组：S2（矿渣）和 S3（矿渣加磷石膏）。各 3 件，共 6 件</td>
+<td>扩展度、泌水率</td>
+</tr>
+<tr>
+<td>第 2 天</td>
+<td>脱模、拍照、测流变（只测 S3，8 个时刻）</td>
+<td>流变曲线</td>
+</tr>
+<tr>
+<td>第 3 天</td>
+<td>数据作图，做 PPT</td>
+<td>两张图</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>强度赶不上就明说&quot;强度在测，下周补&quot;。不要为了凑数据把 24 h 的值当 3 d 报，这种事一旦被发现，后面所有数据都会被怀疑。</p>
+<hr>
+</section>
+<section id="sec-s7">
+<h2 id="s7">6 仪器总清单</h2>
+<p>按&quot;现在就要准备&quot;的顺序排。标预约的要提前三天打招呼，标送测的要问清周期。</p>
+<h3 id="s7-1">6.1 试水必用（这一周就要）</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>仪器</th>
+<th>关键参数</th>
+<th>在哪</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电子台秤</td>
+<td>0.1 g，量程 30 kg</td>
+<td>实验室</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>电子天平</td>
+<td>0.1 g 与 0.0001 g 各一台</td>
+<td>实验室</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>烘箱</td>
+<td>室温到 200℃</td>
+<td>实验室</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>标准筛</td>
+<td>2 mm、5 mm</td>
+<td>实验室</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>砂浆搅拌机</td>
+<td>容量 5 到 10 L</td>
+<td>实验室</td>
+<td>要预约</td>
+</tr>
+<tr>
+<td>旋转流变仪</td>
+<td>桨式转子，控温 25℃</td>
+<td>重点实验室</td>
+<td>要预约，只有一台</td>
+</tr>
+<tr>
+<td>贯入阻力仪</td>
+<td>贯入针 100 mm²</td>
+<td>实验室</td>
+<td>要确认有没有</td>
+</tr>
+<tr>
+<td>压力试验机</td>
+<td>0.1 到 10 MPa，可设 1.0 mm/min</td>
+<td>实验室</td>
+<td>要预约</td>
+</tr>
+<tr>
+<td>标准养护箱</td>
+<td>20±2℃，湿度 &gt;90%</td>
+<td>实验室</td>
+<td>要提前开</td>
+</tr>
+<tr>
+<td>量筒</td>
+<td>1000 mL，三个</td>
+<td>实验室</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>扩展度筒</td>
+<td>上口 50、下口 100、高 150 mm</td>
+<td>实验室</td>
+<td>没有就用坍落度筒改</td>
+</tr>
+<tr>
+<td>试模</td>
+<td>φ75×150，9 套</td>
+<td>实验室</td>
+<td>要确认数量</td>
+</tr>
+<tr>
+<td>游标卡尺</td>
+<td>量程 200 mm，精度 0.02 mm</td>
+<td>实验室</td>
+<td>现成</td>
+</tr>
+<tr>
+<td>密封取样杯</td>
+<td>250 mL，24 个</td>
+<td>耗材</td>
+<td>要买</td>
+</tr>
+<tr>
+<td>恒温水浴</td>
+<td>25℃ 可控</td>
+<td>实验室</td>
+<td>要确认</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="s7-2">6.2 第二周才用</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>仪器</th>
+<th>关键参数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>磁力搅拌器</td>
+<td>配 5 L 容器，500 r/min</td>
+<td>提酶</td>
+</tr>
+<tr>
+<td>台式离心机</td>
+<td>≥10000 r/min，50 mL 转子</td>
+<td>提酶</td>
+</tr>
+<tr>
+<td>电导率仪</td>
+<td>0 到 200 mS/cm，精度 0.01</td>
+<td>测酶活</td>
+</tr>
+<tr>
+<td>浊度仪</td>
+<td>0 到 1000 NTU</td>
+<td>测豆酶液浊度</td>
+</tr>
+<tr>
+<td>pH 计</td>
+<td>精度 0.01</td>
+<td>全程</td>
+</tr>
+<tr>
+<td>分光光度计</td>
+<td>波长覆盖 420 与 540 nm</td>
+<td>测氨氮与尿素</td>
+</tr>
+<tr>
+<td>恒温振荡器</td>
+<td>满足 HJ 557，振荡频率 110 次每分</td>
+<td>浸出制样</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="s7-3">6.3 送测</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>送哪</th>
+<th>周期</th>
+<th>什么时候送</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重金属全量与浸出液</td>
+<td>分析测试中心，ICP</td>
+<td>三到五个工作日</td>
+<td>第二周</td>
+</tr>
+<tr>
+<td>粒度（激光）</td>
+<td>同上</td>
+<td>两到三天</td>
+<td>第一周可先不送</td>
+</tr>
+<tr>
+<td>矿渣与磷石膏 XRF</td>
+<td>同上</td>
+<td>三到五天</td>
+<td>第一周送</td>
+</tr>
+<tr>
+<td>XRD 与 SEM</td>
+<td>同上</td>
+<td>一周</td>
+<td>第三周后</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>送测周期要提前问清楚。浸出液如果第五天才出结果，那第二周的组会就讲不了重金属，得提前送。</p>
+<hr>
+</section>
+<section id="sec-s8">
+<h2 id="s8">7 现场最容易卡住的五件事</h2>
+<p>第一件，流变仪只有一台。三个人排队等，一天只能测一组。对策是先排好时段，把 S1 素尾矿的测试放到最后，它最不重要。</p>
+<p>第二件，拌和机容量不够。一次拌 8 L 料，普通净浆搅拌机装不下，要用砂浆搅拌机。如果只有小的，就分两次拌，但同一组的料必须一次拌完，不能跨批次。</p>
+<p>第三件，磷石膏结块。磷石膏吸潮后结硬块，直接拌会有干块夹在料里测不准。提前一天摊开晾，或者过 1 mm 筛。</p>
+<p>第四件，试模漏浆。老试模底缝不严，装完料浆从底下渗水。装之前用胶带缠一圈底缝，或者垫一层保鲜膜。</p>
+<p>第五件，凝结测试没人守。贯入阻力要连续测 12 h，中间断了就前功尽弃。三个人排班，一人四小时，晚上十点后停，第二天早上补一次终凝。</p>
+<hr>
+</section>
+<section id="sec-s9">
+<h2 id="s9">8 这一周真正要得到的东西</h2>
+<p>一句话：证明这套料能拌、能量、能测，并且三个数（屈服应力、初凝时间、3 d 强度）有合理的变化趋势。</p>
+<p>有趋势就说明方法通了，后面换配比、加酶、测 28 d，都是在这个框架里填数。</p>
+<p>没有趋势也不是白做。比如发现三组料的屈服应力都差不多，说明 12% 的矿渣对料浆稠度影响不大，这本身是个结论，下一轮直接把胶材提到 18% 再试。试水的价值在于告诉你哪条路不用走，不在于一次就做对。</p>
+</section>
+
+<footer>
+  编制：白玖　·　版本 v1.0　·　2026-10-28<br>
+  <span style="font-size:12px;color:#9aa5b1">勾选状态只保存在本机浏览器，换设备不跟随；清空按钮只影响本页。</span>
+</footer>
+</main>
+</div>
+
+<script>
+var KEY = 'lab-shishui-';
+var boxes = [].slice.call(document.querySelectorAll('.ck'));
+var bar = document.getElementById('pbar');
+var num = document.getElementById('pnum');
+
+function paint(){
+  var n = boxes.filter(function(b){ return b.checked; }).length;
+  num.textContent = n + ' / ' + boxes.length;
+  bar.style.width = boxes.length ? (n / boxes.length * 100) + '%' : '0%';
+}
+boxes.forEach(function(b){
+  if (localStorage.getItem(KEY + b.dataset.k) === '1') b.checked = true;
+  b.addEventListener('change', function(){
+    if (b.checked) localStorage.setItem(KEY + b.dataset.k, '1');
+    else localStorage.removeItem(KEY + b.dataset.k);
+    paint();
+  });
+});
+document.getElementById('prst').addEventListener('click', function(){
+  boxes.forEach(function(b){ b.checked = false; localStorage.removeItem(KEY + b.dataset.k); });
+  paint();
+});
+paint();
+
+var links = [].slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+var secs = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+function spy(){
+  var idx = 0;
+  for (var i = 0; i < secs.length; i++){
+    var el = secs[i];
+    if (el && el.getBoundingClientRect().top < 150) idx = i;
+  }
+  links.forEach(function(a, i){ a.classList.toggle('on', i === idx); });
+}
+document.addEventListener('scroll', function(){ requestAnimationFrame(spy); }, {passive:true});
+spy();
+</script>
+</body>
+</html>
