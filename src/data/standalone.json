@@ -32,6 +32,22 @@
     "urlPath": "standalone/elastoplasticity/c2-equations.html"
   },
   {
+    "title": "两类平面问题、边界条件与按位移求解",
+    "course": "弹塑性力学",
+    "courseSlug": "elastoplasticity",
+    "lesson": "第 3 次课 (C3)",
+    "lessonOrder": 3,
+    "dateLabel": "12-16",
+    "teacher": "张婷",
+    "summary": "平面应力与平面应变问题、物理方程与弹性常数转换、三类边界条件与例题、圣维南原理与按位移求解（位移法）。",
+    "tags": [
+      "弹塑性力学",
+      "专业课笔记"
+    ],
+    "slug": "elastoplasticity/c3-plane-problems",
+    "urlPath": "standalone/elastoplasticity/c3-plane-problems.html"
+  },
+  {
     "title": "数值分析 · 知识大赏（交互式幻灯片）",
     "course": "数值分析",
     "courseSlug": "numerical-analysis",
