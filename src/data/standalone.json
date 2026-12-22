@@ -48,6 +48,22 @@
     "urlPath": "standalone/elastoplasticity/c3-plane-problems.html"
   },
   {
+    "title": "《弹塑性力学》第 4 次课：按应力求解、应力张量分解与屈服面几何概念",
+    "course": "弹塑性力学",
+    "courseSlug": "elastoplasticity",
+    "lesson": "第 4 次课 (C4)",
+    "lessonOrder": 4,
+    "dateLabel": "12-22",
+    "teacher": "张婷",
+    "summary": "弹塑性力学第4次课笔记：按应力求解与艾里应力函数、逆解法/半逆解法、应力张量分解与偏应力不变量、八面体应力、Lode参数、π平面与屈服面特征。",
+    "tags": [
+      "弹塑性力学",
+      "专业课笔记"
+    ],
+    "slug": "elastoplasticity/c4",
+    "urlPath": "standalone/elastoplasticity/c4.html"
+  },
+  {
     "title": "数值分析 · 知识大赏（交互式幻灯片）",
     "course": "数值分析",
     "courseSlug": "numerical-analysis",

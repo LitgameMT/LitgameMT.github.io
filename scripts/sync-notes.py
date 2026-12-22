@@ -168,7 +168,13 @@ def extract_summary(body: str) -> str:
     for ln in body.splitlines():
         ln = ln.strip()
         if ln and not ln.startswith(("#", ">", "---", "|", "!")):
-            s = re.sub(r"\*\*|\*|`", "", ln)
+            # 跳过纯时间戳行（如 [00:02] / **[00:02]**）与分隔线，摘要取正文首段
+            s = re.sub(r"\*\*|\*|`", "", ln).strip()
+            if re.fullmatch(r"\[\d{1,2}:\d{2}(?::\d{2})?\]", s) or re.fullmatch(r"[-*_]{3,}", s):
+                continue
+            # 摘要为纯文本列表：去掉 LaTeX 定界符与命令，保留可读符号
+            s = re.sub(r"\$([^$\n]+)\$", lambda m: re.sub(r"\\[a-zA-Z]+|[{}^_\\]", "", m.group(1)) or "", s)
+            s = re.sub(r"\$\$?", "", s)
             return s[:130] + ("…" if len(s) > 130 else "")
     return ""
 

@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="弹塑性力学第4次课笔记：按应力求解与艾里应力函数、逆解法/半逆解法、应力张量分解与偏应力不变量、八面体应力、Lode参数、π平面与屈服面特征。" />
+  <title>弹塑性力学 C4：按应力求解、应力张量分解与屈服面几何概念 — 课堂笔记</title>
+
+  <!-- Inter & Noto Sans SC 字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX 数学公式渲染 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --navy: #142d52;
+      --navy-mid: #1e4278;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --crimson: #b91c1c;
+      --crimson-soft: #fef2f2;
+      --crimson-border: #fecaca;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.78;
+      font-size: 15.5px;
+      overflow-x: hidden;
+    }
+
+    /* 主体两栏布局 */
+    .layout {
+      display: grid;
+      grid-template-columns: 265px minmax(0, 1fr);
+      max-width: 1340px;
+      width: 100%;
+      margin: 0 auto;
+      gap: 28px;
+      padding: 24px 24px 64px;
+    }
+
+    /* 左侧粘性目录 */
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 8px 12px;
+    }
+
+    .sidebar-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-light);
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .print-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+    }
+
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc li {
+      margin: 2px 0;
+    }
+
+    .toc a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.4px;
+      line-height: 1.45;
+      border-left: 3px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .toc a:hover {
+      background: #f1f5f9;
+      color: var(--navy);
+    }
+
+    .toc a.active {
+      background: #eff6ff;
+      color: var(--navy);
+      font-weight: 700;
+      border-left-color: var(--navy);
+    }
+
+    .toc .toc-sub a {
+      padding-left: 20px;
+      font-size: 12.6px;
+      color: var(--text-light);
+    }
+
+    .toc .toc-sub a.active {
+      color: var(--navy-mid);
+      background: #f0f9ff;
+      border-left-color: var(--teal);
+    }
+
+    /* 右侧主内容区 */
+    .main {
+      min-width: 0;
+      width: 100%;
+    }
+
+    /* Hero 头部 */
+    .hero {
+      background: linear-gradient(135deg, #0f2342 0%, #1c3d6e 52%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 32px 36px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(15, 35, 66, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -52px;
+      top: -52px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      font-size: 14.8px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 72ch;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.94);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 14px;
+    }
+
+    .hero-meta span strong {
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    /* 内容卡片 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 30px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 20.5px;
+      font-weight: 800;
+      color: var(--navy);
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      margin: 26px 0 12px;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--navy-mid);
+      padding-left: 11px;
+      border-left: 4px solid var(--teal);
+    }
+
+    h4 {
+      margin: 18px 0 8px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    p {
+      margin: 8px 0 12px;
+    }
+
+    ul, ol {
+      margin: 8px 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    /* 提示框与公式框 */
+    .callout {
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0 18px;
+      border-left: 4px solid var(--navy);
+      background: var(--surface-subtle);
+      font-size: 14.5px;
+    }
+
+    .callout.teal {
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      border-left: 4px solid var(--teal);
+    }
+
+    .callout.amber {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+    }
+
+    .callout.indigo {
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      border-left: 4px solid var(--indigo);
+    }
+
+    .callout.crimson {
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+      border-left: 4px solid var(--crimson);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .callout.teal .callout-title { color: var(--teal); }
+    .callout.amber .callout-title { color: var(--amber); }
+    .callout.indigo .callout-title { color: var(--indigo); }
+    .callout.crimson .callout-title { color: var(--crimson); }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--indigo);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0 16px;
+      overflow-x: auto;
+    }
+
+    .formula-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .footnote {
+      font-size: 12.8px;
+      color: var(--text-light);
+      border-top: 1px dashed var(--border-strong);
+      margin-top: 10px;
+      padding-top: 8px;
+      line-height: 1.6;
+    }
+
+    /* 表格样式 */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: #ffffff;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 13px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.62;
+    }
+
+    th {
+      background: #eff6ff;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #fafcff;
+    }
+
+    /* SVG 图示容器 */
+    .figure-box {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 16px 16px 12px;
+      margin: 18px 0 22px;
+      text-align: center;
+    }
+
+    .figure-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .figure-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-light);
+      line-height: 1.55;
+    }
+
+    .figure-caption strong {
+      color: var(--navy);
+    }
+
+    /* 重点考点列表 */
+    .exam-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .exam-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .exam-num {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ea580c;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 28px;
+      line-height: 1.6;
+    }
+
+    /* 移动端与平板响应式适配 */
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 14px 14px 48px;
+        gap: 18px;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+
+      .card {
+        padding: 20px 18px;
+      }
+
+      .hero {
+        padding: 24px 20px;
+      }
+
+      .hero h1 {
+        font-size: 22px;
+      }
+    }
+
+    /* 打印友好样式 */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .sidebar,
+      .print-btn {
+        display: none !important;
+      }
+
+      .layout {
+        display: block;
+        max-width: 100%;
+        padding: 0;
+        gap: 0;
+      }
+
+      .hero {
+        background: #142d52 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        box-shadow: none;
+        padding: 20px 24px;
+        margin-bottom: 16px;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        padding: 18px 20px;
+        margin-bottom: 16px;
+        break-inside: avoid-page;
+      }
+
+      .figure-box,
+      .formula-box,
+      .callout,
+      .exam-item,
+      .table-wrap {
+        break-inside: avoid;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- injected by sync-notes.py -->
+<style>
+  .baijiu-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .baijiu-top-bar a {
+    color: #16325c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .baijiu-top-bar a:hover { color: #0f766e; }
+  .baijiu-print-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .baijiu-print-btn:hover { border-color: #16325c; color: #16325c; }
+  @media print { .baijiu-top-bar { display: none !important; } }
+</style>
+<div class="baijiu-top-bar" data-pagefind-ignore>
+  <a href="../../notes/">← 返回白玖课程笔记库</a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span style="font-size:12.5px;color:#64748b;">独立交互 HTML 讲义</span>
+    <button type="button" class="baijiu-print-btn" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+  </div>
+</div>
+
+  <div class="layout">
+    <!-- 左侧粘性目录 -->
+    <aside class="sidebar" aria-label="课程目录">
+      <div class="sidebar-header">
+        <span class="sidebar-title">本节目录</span>
+        <button type="button" class="print-btn" onclick="window.print()" title="打印或导出 PDF">打印讲义</button>
+      </div>
+      <ul class="toc" id="toc">
+        <li><a href="#sec-overview">一、课堂概要与课前回顾</a></li>
+        <li><a href="#sec-detail">二、知识点详解与例题重构</a></li>
+        <li class="toc-sub"><a href="#sec-2-1">2.1 按应力求解与相容方程</a></li>
+        <li class="toc-sub"><a href="#sec-2-2">2.2 常体力简化与艾里应力函数</a></li>
+        <li class="toc-sub"><a href="#sec-2-3">2.3 逆解法与半逆解法例题</a></li>
+        <li class="toc-sub"><a href="#sec-2-4">2.4 应力张量分解与 J1/J2/J3</a></li>
+        <li class="toc-sub"><a href="#sec-2-5">2.5 八面体应力与等效应力</a></li>
+        <li class="toc-sub"><a href="#sec-2-6">2.6 三维莫尔圆与 Lode 参数</a></li>
+        <li class="toc-sub"><a href="#sec-2-7">2.7 屈服条件、π平面与子午面</a></li>
+        <li><a href="#sec-exam">三、重点与考点</a></li>
+        <li><a href="#sec-todo">四、课后待办与下节预告</a></li>
+      </ul>
+    </aside>
+
+    <!-- 右侧主内容 -->
+    <main data-pagefind-body class="main">
+      <header class="hero">
+        <div class="hero-kicker">福州大学紫金地质与矿业学院 · 弹塑性力学第 4 次课</div>
+        <h1>《弹塑性力学》第 4 次课：按应力求解、应力张量分解与屈服面几何概念</h1>
+        <p class="hero-sub">
+          基于课堂转写校对稿（C4P1 + C4P2）与最新第 3–4 次课课件（P115–P166）整理，涵盖按应力求解平面应力问题、艾里应力函数、逆解法/半逆解法、偏应力不变量、八面体应力、应力 Lode 参数及主应力空间与屈服面几何特征。
+        </p>
+        <div class="hero-meta">
+          <span><strong>授课教师：</strong>张婷</span>
+          <span><strong>上课日期：</strong>2026-12-22</span>
+          <span><strong>整理：</strong>白玖</span>
+          <span><strong>对应课件：</strong>第3-4次课PPT P115–P166</span>
+        </div>
+      </header>
+
+      <!-- 一、课堂概要与课前回顾 -->
+      <section class="card" id="sec-overview">
+        <h2><span class="sec-badge">01</span>一、课堂概要与课前回顾</h2>
+        <p>
+          本次课前半段完成弹性力学平面问题求解的另一条基本路线——<strong>按应力求解（应力法）</strong>，通过消去位移与应变导出<strong>相容方程</strong>，引入<strong>艾里应力函数</strong> $\Phi$ 将 3 个应力分量统一为一个标量函数，并演示了<strong>逆解法</strong>与<strong>半逆解法</strong>在矩形长梁与简支梁中的经典应用。后半段正式进入<strong>塑性力学屈服条件与破坏条件</strong>模块，从<strong>应力张量分解</strong>出发，依次建立<strong>偏应力不变量 $J_1, J_2, J_3$</strong>、<strong>八面体应力与等效应力</strong>、<strong>三维应力莫尔圆与 Lode 参数 $\mu_\sigma$</strong>，最后在<strong>主应力空间</strong>中刻画 <strong>$\pi$ 平面、子午平面（$p\text{-}q$ 平面）</strong>与屈服面的几何对称特征。
+        </p>
+
+        <div class="callout teal">
+          <div class="callout-title">课前回顾要点（平面应力与平面应变的转换）</div>
+          <ul style="margin: 0;">
+            <li>两类平面问题的<strong>平衡微分方程</strong>与<strong>几何方程</strong>完全一致，<strong>唯一区别在于物理方程</strong>。</li>
+            <li>因此掌握了<strong>平面应力问题</strong>的求解方法后，只需对弹性模量 $E$ 和泊松比 $\mu$ 进行相应代换，即可直接推广到<strong>平面应变问题</strong>。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 二、知识点详解与例题重构 -->
+      <section class="card" id="sec-detail">
+        <h2><span class="sec-badge">02</span>二、知识点详解与例题重构</h2>
+
+        <!-- 2.1 按应力求解与相容方程 -->
+        <h3 id="sec-2-1">2.1 按应力求解平面应力问题与相容方程</h3>
+        <p>
+          <strong>按应力求解（应力法）</strong>以平面内 3 个应力分量 $\sigma_x, \sigma_y, \tau_{xy}$ 为基本未知函数（比位移法的 2 个未知函数 $u, v$ 多一个），需将应变与位移全部用应力表示：
+        </p>
+        <ul>
+          <li><strong>应变用应力表示</strong>：直接代入<strong>物理方程</strong>即可。</li>
+          <li><strong>位移用应力表示</strong>：需通过应变和<strong>几何方程</strong>积分得到，表达式不仅复杂，还会引入积分未知项。因此按应力求解时，<strong>通常只考虑全部边界均为应力边界条件（$S = S_\sigma$）的问题</strong>。</li>
+        </ul>
+
+        <p>
+          <strong>补充方程——相容方程（变形协调条件）推导</strong>：平衡微分方程只有 2 个，而未知应力有 3 个，需再补充 1 个方程。对平面几何方程第三式 $\gamma_{xy} = \frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}$ 分别对 $x$ 和 $y$ 求偏导，消去位移 $u, v$，得用应变表示的<strong>相容方程</strong>：
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-label">用应变表示的相容方程（变形协调条件）</div>
+          $$\frac{\partial^2 \varepsilon_x}{\partial y^2} + \frac{\partial^2 \varepsilon_y}{\partial x^2} = \frac{\partial^2 \gamma_{xy}}{\partial x \partial y}$$
+        </div>
+
+        <p>
+          再将平面应力物理方程代入上式消去应变，并利用<strong>平衡微分方程</strong>消去剪应力偏导项 $\frac{\partial^2 \tau_{xy}}{\partial x \partial y}$，即得<strong>用应力表示的相容方程</strong>（课件 P117）：
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-label">用应力表示的相容方程（平面应力问题）</div>
+          $$\nabla^2(\sigma_x + \sigma_y) = -(1+\mu)\left(\frac{\partial f_x}{\partial x} + \frac{\partial f_y}{\partial y}\right), \qquad \nabla^2 = \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2}$$
+          <div class="footnote">其中 $\nabla^2$ 为<strong>拉普拉斯（Laplace）算子</strong>。按应力求解平面应力问题必须同时满足：① 域 $A$ 内的平衡微分方程（2 个）；② 域 $A$ 内的相容方程（1 个）；③ 边界上的应力边界条件。</div>
+        </div>
+
+        <!-- 2.2 常体力简化与艾里应力函数 -->
+        <h3 id="sec-2-2">2.2 常体力简化与艾里应力函数</h3>
+        <p>
+          在<strong>常体力</strong>（$f_x, f_y$ 为常数，如自重）条件下，体积力偏导为零，相容方程右边简化为 $0$：
+        </p>
+        <div class="formula-box">
+          <div class="formula-label">常体力下按应力求解的三组控制条件（课件 P119–P120）</div>
+          $$\text{(a) 相容方程：}\nabla^2(\sigma_x + \sigma_y) = 0$$
+          $$\text{(b) 平衡方程：}\frac{\partial \sigma_x}{\partial x} + \frac{\partial \tau_{yx}}{\partial y} + f_x = 0, \qquad \frac{\partial \sigma_y}{\partial y} + \frac{\partial \tau_{xy}}{\partial x} + f_y = 0$$
+          $$\text{(c) 应力边界：}(l\sigma_x + m\tau_{yx})_s = \overline{f}_x, \qquad (m\sigma_y + l\tau_{xy})_s = \overline{f}_y$$
+          <div class="footnote">
+            <strong>重要结论</strong>：在①常体力、②单连体、③全部为应力边界条件（$S = S_\sigma$）下，以上 (a)–(c) 均<strong>不包含弹性常数 $E, \mu$</strong>，因此应力分布与弹性常数无关，且平面应力与平面应变解出的应力完全相同。
+          </div>
+        </div>
+
+        <p>
+          <strong>艾里（Airy）应力函数 $\Phi$</strong>：常体力下平衡微分方程的通解 = <strong>非齐次特解</strong>（如取 $\sigma_x = -f_x x,\; \sigma_y = -f_y y,\; \tau_{xy}=0$）+ <strong>齐次通解</strong>（艾里给出）：
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-label">平衡微分方程通解与双调和相容方程（课件 P121–P122, P131）</div>
+          $$\sigma_x = \frac{\partial^2 \Phi}{\partial y^2} - f_x x, \qquad \sigma_y = \frac{\partial^2 \Phi}{\partial x^2} - f_y y, \qquad \tau_{xy} = -\frac{\partial^2 \Phi}{\partial x \partial y}$$
+          <div class="footnote">
+            将上述通解代入相容方程 $\nabla^2(\sigma_x+\sigma_y)=0$，得到关于标量函数 $\Phi$ 的四阶偏微分方程（<strong>双调和方程</strong>）：<strong>$\nabla^4 \Phi = \nabla^2(\nabla^2 \Phi) = 0$</strong>。如此仅需求解一个未知函数 $\Phi$ 即可确定全部 3 个应力分量。
+          </div>
+        </div>
+
+        <!-- 2.3 逆解法与半逆解法例题 -->
+        <h3 id="sec-2-3">2.3 逆解法与半逆解法例题</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 18%;">求解方法</th>
+                <th style="width: 34%;">基本思路与步骤</th>
+                <th style="width: 48%;">课堂典型例题（无体力简化）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>逆解法</strong><br/>（课件 P123–P130）</td>
+                <td>
+                  1. 先假设满足 $\nabla^4\Phi=0$ 的应力函数 $\Phi$；<br/>
+                  2. 代入通解公式求应力 $\sigma_x, \sigma_y, \tau_{xy}$；<br/>
+                  3. 由边界形状与 $(l, m)$ 反推边界上的面力 $\overline{f}_x, \overline{f}_y$，从而确定所解决的问题。
+                </td>
+                <td>
+                  <strong>例 1（一次式）</strong>：$\Phi = ax+by+c \implies$ 全应力与面力均为 $0$，故加减一次式不影响应力。<br/>
+                  <strong>例 2（二次式）</strong>：$\Phi = ax^2+bxy+cy^2 \implies \sigma_x=2c,\; \sigma_y=2a,\; \tau_{xy}=-b$，对应常量均匀应力和边界面力（课堂口述简化为常数 $C, A, -B$）。<br/>
+                  <strong>例 3（矩形长梁，$l \gg h$）</strong>：$\Phi = \frac{F}{2h^3}xy(3h^2-4y^2)$，满足 $\nabla^4\Phi=0$；求得 $\sigma_x=-\frac{12Fxy}{h^3},\; \sigma_y=0,\; \tau_{xy}=-\frac{3F}{2h}\left(1-4\frac{y^2}{h^2}\right)$。上下大边界（$y=\pm h/2$）面力为 $0$，左右小边界（$x=0, l$）对应剪力 $F$ 与弯矩 $M$ 作用。
+                </td>
+              </tr>
+              <tr>
+                <td><strong>半逆解法</strong><br/>（课件 P131–P135）</td>
+                <td>
+                  1. 根据受力特点假设<strong>部分应力分量</strong>的函数形式；<br/>
+                  2. 由应力反推艾里应力函数 $\Phi$ 的形式；<br/>
+                  3. 代入 $\nabla^4\Phi=0$ 解出待定函数；<br/>
+                  4. 校核全部应力边界条件。
+                </td>
+                <td>
+                  <strong>例 1（简支梁受均布荷载 $q$，长 $2l$、高 $h$）</strong>：<br/>
+                  • 由材料力学知 $M=ql(l+x)-\frac{1}{2}q(l+x)^2$，$F_s=-ql+q(l+x)$，故假设 $\sigma_x$ 为 $x$ 的二次式、$\tau_{xy}$ 为 $x$ 的一次式、$\sigma_y = f(y)$（最简单）。<br/>
+                  • 选用 $\frac{\partial^2\Phi}{\partial x^2}=\sigma_y=f(y)$ 对 $x$ 积分两次，得 $\Phi = \frac{x^2}{2}f(y) + xf_1(y) + f_2(y)$。<br/>
+                  • 代入 $\nabla^4\Phi=0$ 后按 $x^2, x^1, x^0$ 的系数分别为 $0$，得到 3 个常微分方程求解 $f(y), f_1(y), f_2(y)$。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 2.4 应力张量分解与偏应力不变量 -->
+        <h3 id="sec-2-4">2.4 应力张量分解与偏应力不变量 $J_1, J_2, J_3$</h3>
+        <p>
+          进入塑性力学后，首先将物体的变形分为两类：<strong>体积改变</strong>（由各向相等的<strong>球形应力张量 / 静水压力</strong>引起）与<strong>形状改变</strong>（由剩余的<strong>偏量应力张量</strong>引起）：
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-label">应力张量分解（课件 P137–P138）</div>
+          $$\sigma_{ij} = \sigma_m \delta_{ij} + S_{ij} = \begin{bmatrix} \sigma_m & 0 & 0 \\ 0 & \sigma_m & 0 \\ 0 & 0 & \sigma_m \end{bmatrix} + \begin{bmatrix} \sigma_x-\sigma_m & \tau_{xy} & \tau_{xz} \\ \tau_{yx} & \sigma_y-\sigma_m & \tau_{yz} \\ \tau_{zx} & \tau_{zy} & \sigma_z-\sigma_m \end{bmatrix}$$
+          <div class="footnote">其中 $\sigma_m = \dfrac{1}{3}\sigma_{kk} = \dfrac{1}{3}(\sigma_x+\sigma_y+\sigma_z) = \dfrac{1}{3}I_1$ 为<strong>平均正应力（静水压力）</strong>。</div>
+        </div>
+
+        <!-- SVG 图示 1：应力张量分解示意图 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 220" width="860" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="应力张量分解示意图：总应力张量等于球形应力张量加偏量应力张量">
+            <defs>
+              <marker id="arr-s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+              </marker>
+              <marker id="arr-s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+              </marker>
+              <marker id="arr-s3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+              </marker>
+            </defs>
+
+            <!-- 卡片1：总应力张量 -->
+            <rect x="20" y="18" width="230" height="184" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="135" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#142d52">总应力张量 σᵢⱼ</text>
+            <polygon points="95,96 155,96 155,156 95,156" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" />
+            <polygon points="95,96 118,76 178,76 155,96" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.6" />
+            <polygon points="155,96 178,76 178,136 155,156" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.6" />
+            <line x1="166" y1="116" x2="206" y2="116" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-s1)" />
+            <text x="212" y="120" font-size="12" font-weight="700" fill="#1d4ed8">σy</text>
+            <line x1="136" y1="86" x2="136" y2="56" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-s1)" />
+            <text x="148" y="64" font-size="12" font-weight="700" fill="#1d4ed8">σz</text>
+            <text x="135" y="184" text-anchor="middle" font-size="12" fill="#475569">正应力 + 剪应力</text>
+
+            <!-- 等号 -->
+            <text x="285" y="118" text-anchor="middle" font-size="28" font-weight="800" fill="#142d52">=</text>
+
+            <!-- 卡片2：球形应力张量 -->
+            <rect x="320" y="18" width="225" height="184" rx="10" fill="#f0fdfa" stroke="#99f6e4" />
+            <text x="432" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">球形应力张量 σₘδᵢⱼ</text>
+            <polygon points="392,96 452,96 452,156 392,156" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+            <polygon points="392,96 415,76 475,76 452,96" fill="#99f6e4" stroke="#0f766e" stroke-width="1.6" />
+            <polygon points="452,96 475,76 475,136 452,156" fill="#5eead4" stroke="#0f766e" stroke-width="1.6" />
+            <line x1="463" y1="116" x2="500" y2="116" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-s2)" />
+            <text x="506" y="120" font-size="12" font-weight="700" fill="#0f766e">σₘ</text>
+            <line x1="433" y1="86" x2="433" y2="56" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-s2)" />
+            <text x="446" y="64" font-size="12" font-weight="700" fill="#0f766e">σₘ</text>
+            <text x="432" y="184" text-anchor="middle" font-size="12" font-weight="600" fill="#0f766e">只引起体积改变（静水压力）</text>
+
+            <!-- 加号 -->
+            <text x="580" y="118" text-anchor="middle" font-size="28" font-weight="800" fill="#142d52">+</text>
+
+            <!-- 卡片3：偏量应力张量 -->
+            <rect x="615" y="18" width="225" height="184" rx="10" fill="#fffbeb" stroke="#fde68a" />
+            <text x="728" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#b45309">偏量应力张量 Sᵢⱼ</text>
+            <polygon points="684,96 744,96 744,156 684,156" fill="#fef3c7" stroke="#b45309" stroke-width="2" />
+            <polygon points="684,96 707,76 767,76 744,96" fill="#fde68a" stroke="#b45309" stroke-width="1.6" />
+            <polygon points="744,96 767,76 767,136 744,156" fill="#fcd34d" stroke="#b45309" stroke-width="1.6" />
+            <line x1="755" y1="116" x2="790" y2="116" stroke="#b45309" stroke-width="2" marker-end="url(#arr-s3)" />
+            <text x="795" y="120" font-size="11.5" font-weight="700" fill="#b45309">S₂</text>
+            <line x1="726" y1="86" x2="726" y2="56" stroke="#b45309" stroke-width="2" marker-end="url(#arr-s3)" />
+            <text x="738" y="64" font-size="11.5" font-weight="700" fill="#b45309">S₃</text>
+            <text x="728" y="184" text-anchor="middle" font-size="12" font-weight="600" fill="#b45309">只引起形状改变（控制屈服）</text>
+          </svg>
+          <div class="figure-caption">
+            <strong>图 1：</strong>应力张量分解示意图——总应力张量 = 球形应力张量（平均应力 $\sigma_m$）+ 偏量应力张量（$S_{ij} = \sigma_{ij} - \sigma_m\delta_{ij}$）。
+          </div>
+        </div>
+
+        <p>
+          <strong>主偏量应力与偏应力不变量</strong>：主偏量应力为 $S_i = \sigma_i - \sigma_m$（$i=1,2,3$），满足特征三次方程 $\lambda^3 - J_1\lambda^2 - J_2\lambda - J_3 = 0$，其中 <strong>$J_1, J_2, J_3$ 为偏应力不变量</strong>（不随坐标系旋转变化）：
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-label">偏应力不变量（重点熟记 $J_1$ 与 $J_2$，课件 P140–P141）</div>
+          $$J_1 = S_x + S_y + S_z = S_1 + S_2 + S_3 = I_1 - 3\sigma_m \equiv 0$$
+          $$J_2 = \frac{1}{6}\Big[(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2\Big] = \frac{1}{2}S_{ij}S_{ij}$$
+          $$J_3 = |S_{ij}| = S_1 S_2 S_3$$
+        </div>
+
+        <!-- 2.5 八面体应力、等效应力与等效剪应力 -->
+        <h3 id="sec-2-5">2.5 八面体应力、等效应力与等效剪应力</h3>
+        <p>
+          沿主应力方向取坐标轴，与三坐标轴成<strong>等倾角</strong>的 8 个面组成<strong>八面体</strong>，其法线方向余弦满足 $|l_1| = |l_2| = |l_3| = \dfrac{1}{\sqrt{3}}$。利用斜截面应力公式可得八面体上的正应力 $\sigma_8$ 与剪应力 $\tau_8$：
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-label">八面体正应力、剪应力与等效应力（课件 P142–P145）</div>
+          $$\sigma_8 = \frac{1}{3}(\sigma_1 + \sigma_2 + \sigma_3) = \frac{1}{3}I_1 = \sigma_m$$
+          $$\tau_8 = \frac{1}{3}\sqrt{(\sigma_1-\sigma_2)^2 + (\sigma_2-\sigma_3)^2 + (\sigma_3-\sigma_1)^2} = \sqrt{\frac{2}{3}J_2}$$
+          $$\text{等效应力：}\overline{\sigma} = \frac{3}{\sqrt{2}}\tau_8 = \sqrt{3J_2} \qquad \text{等效剪应力：}T = \sqrt{J_2}$$
+          <div class="footnote">
+            <strong>“等效”来源</strong>：① <strong>简单拉伸</strong>时（$\sigma_1=\sigma,\; \sigma_2=\sigma_3=0$），$J_2=\frac{1}{3}\sigma^2 \implies \overline{\sigma}=\sigma$；② <strong>纯剪</strong>时（$\sigma_1=\tau,\; \sigma_2=0,\; \sigma_3=-\tau$），$J_2=\tau^2 \implies T=\tau$。
+          </div>
+        </div>
+
+        <!-- 2.6 三维应力莫尔圆与应力 Lode 参数 -->
+        <h3 id="sec-2-6">2.6 三维应力莫尔圆与应力 Lode 参数</h3>
+        <p>
+          对于已知主应力 $\sigma_1 \ge \sigma_2 \ge \sigma_3$ 的一点，两两主应力之间可画出 3 个莫尔圆，任意斜截面上的 $(\sigma, \tau)$ 都落在最大圆与两个内圆之间的<strong>阴影区域</strong>内。若叠加一个<strong>球形应力状态</strong>（静水压力），3 个圆的直径不变，仅沿横轴<strong>整体平移</strong>；圆的大小仅取决于偏应力张量。
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-label">应力 Lode 参数 $\mu_\sigma$（课件 P147–P150）</div>
+          $$\mu_\sigma = \frac{\sigma_2 - \dfrac{\sigma_1+\sigma_3}{2}}{\dfrac{\sigma_1-\sigma_3}{2}} = 2\frac{\sigma_2-\sigma_3}{\sigma_1-\sigma_3} - 1 \qquad (-1 \le \mu_\sigma \le 1)$$
+          <div class="footnote">
+            <strong>物理意义</strong>：与平均应力无关，表征中间主应力 $\sigma_2$ 在 $\sigma_1, \sigma_3$ 之间的相对位置，反映中间主应力对屈服的贡献。三类简单加载状态对应值：<strong>单向拉伸</strong> $\mu_\sigma = -1$、<strong>纯剪</strong> $\mu_\sigma = 0$、<strong>单向压缩</strong> $\mu_\sigma = 1$。
+          </div>
+        </div>
+
+        <!-- SVG 图示 2：三维应力莫尔圆与 Lode 参数几何示意 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 250" width="860" height="250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三维应力莫尔圆与 Lode 参数几何示意图">
+            <defs>
+              <marker id="arr-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+              </marker>
+            </defs>
+
+            <!-- 左：三维应力莫尔圆 -->
+            <rect x="20" y="16" width="490" height="218" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="265" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#142d52">三维应力莫尔圆（σ₁ ≥ σ₂ ≥ σ₃）</text>
+
+            <!-- 坐标轴 -->
+            <line x1="65" y1="150" x2="475" y2="150" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-m)" />
+            <text x="485" y="154" font-size="13" font-weight="700" fill="#334155">σ</text>
+            <line x1="90" y1="212" x2="90" y2="54" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-m)" />
+            <text x="90" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">τ</text>
+
+            <!-- 大圆（σ3 到 σ1） -->
+            <circle cx="285" cy="150" r="140" fill="#dbeafe" fill-opacity="0.55" stroke="#1d4ed8" stroke-width="2" />
+            <!-- 左内圆（σ3 到 σ2） -->
+            <circle cx="235" cy="150" r="90" fill="#ffffff" stroke="#0f766e" stroke-width="2" />
+            <!-- 右内圆（σ2 到 σ1） -->
+            <circle cx="375" cy="150" r="50" fill="#ffffff" stroke="#b45309" stroke-width="2" />
+
+            <!-- 关键点标注（确保距圆弧至少 15px 留白） -->
+            <circle cx="145" cy="150" r="3.5" fill="#1e293b" />
+            <text x="145" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Q₃(σ₃)</text>
+
+            <circle cx="285" cy="150" r="3.5" fill="#1d4ed8" />
+            <text x="285" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">A</text>
+
+            <circle cx="325" cy="150" r="3.5" fill="#0f766e" />
+            <text x="325" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Q₂(σ₂)</text>
+
+            <circle cx="425" cy="150" r="3.5" fill="#b45309" />
+            <text x="425" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Q₁(σ₁)</text>
+
+            <text x="285" y="210" text-anchor="middle" font-size="11.5" fill="#475569">阴影区 = 任意斜截面 (σ, τ) 可能位置；μσ = Q₂A / Q₁A</text>
+
+            <!-- 右：三种简单加载状态的 Lode 参数 -->
+            <rect x="530" y="16" width="310" height="218" rx="10" fill="#f0fdfa" stroke="#99f6e4" />
+            <text x="685" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">Lode 参数取值范围 [-1, 1]</text>
+
+            <!-- 数轴 -->
+            <line x1="570" y1="120" x2="800" y2="120" stroke="#0f766e" stroke-width="2.5" />
+            <!-- -1 -->
+            <circle cx="585" cy="120" r="6" fill="#1d4ed8" />
+            <text x="585" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">μσ = -1</text>
+            <text x="585" y="148" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">单向拉伸</text>
+            <text x="585" y="166" text-anchor="middle" font-size="11" fill="#64748b">σ₁&gt;0, σ₂=σ₃=0</text>
+            <!-- 0 -->
+            <circle cx="685" cy="120" r="6" fill="#0f766e" />
+            <text x="685" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">μσ = 0</text>
+            <text x="685" y="148" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">纯剪状态</text>
+            <text x="685" y="166" text-anchor="middle" font-size="11" fill="#64748b">σ₁=-σ₃, σ₂=0</text>
+            <!-- +1 -->
+            <circle cx="785" cy="120" r="6" fill="#b45309" />
+            <text x="785" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">μσ = +1</text>
+            <text x="785" y="148" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">单向压缩</text>
+            <text x="785" y="166" text-anchor="middle" font-size="11" fill="#64748b">σ₁=σ₂=0, σ₃&lt;0</text>
+
+            <text x="685" y="206" text-anchor="middle" font-size="11.5" fill="#475569">μσ 相等 ⇒ 两应力状态对应的莫尔圆相似</text>
+          </svg>
+          <div class="figure-caption">
+            <strong>图 2：</strong>三维应力莫尔圆及阴影域（左）与三种简单应力状态对应的 Lode 参数位置（右）。
+          </div>
+        </div>
+
+        <!-- 2.7 屈服条件、主应力空间、π平面与子午平面 -->
+        <h3 id="sec-2-7">2.7 屈服条件、主应力空间、$\pi$ 平面与子午平面</h3>
+        <p>
+          <strong>屈服条件</strong>描述物体由弹性状态过渡到塑性状态的临界条件。忽略时间与温度影响，对于均匀各向同性材料，屈服函数可用 3 个相互独立的应力不变量表示：
+        </p>
+        <ul>
+          <li><strong>一般岩土材料</strong>：$F(p, q, \theta_\sigma) = 0$（或 $F(I_1, J_2, J_3) = 0$），其中 $p = \sigma_m = \frac{I_1}{3}$ 为平均压力，$q = \sqrt{3J_2}$ 为广义剪应力，$\theta_\sigma$ 为洛德角。</li>
+          <li><strong>金属材料</strong>：静水压力（体积变形）不引起塑性变形，可省去 $p$ 或 $I_1$，简化为 $F(q, \theta_\sigma) = 0$（主应力空间中表现为<strong>等截面柱状体</strong>）。</li>
+        </ul>
+
+        <p>
+          <strong>主应力空间中的两个重要平面</strong>（课件 P155–P160）：
+        </p>
+        <ul>
+          <li><strong>$\pi$ 平面（偏量平面）</strong>：与三坐标轴成等倾角的平面，方程为 $\sigma_1 + \sigma_2 + \sigma_3 = \sqrt{3}\,r$（$r$ 为原点 $O$ 到该平面的距离）。该平面上各点平均应力相同（$\sigma_\pi = \sqrt{3}\,p$），剪应力 $\tau_\pi = \sqrt{2J_2} = \sqrt{\frac{2}{3}}\,q$，其方向由逆时针为正的<strong>洛德角 $\theta_\sigma$</strong> 确定。</li>
+          <li><strong>子午平面（$p\text{-}q$ 平面）</strong>：过原点且垂直于 $\pi$ 平面的任意平面（对应给定洛德角 $\theta_\sigma$），有无数个。</li>
+        </ul>
+
+        <!-- SVG 图示 3：π平面剪切屈服线六边形对称特征与子午平面(p-q)屈服线 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 270" width="860" height="270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="π平面上岩土材料剪切屈服线六边形对称特征与子午平面(p-q)屈服线示意图">
+            <defs>
+              <marker id="arr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+              </marker>
+            </defs>
+
+            <!-- 左：π平面上岩土材料六边形屈服线 -->
+            <rect x="20" y="16" width="405" height="238" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="222" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#142d52">π 平面上的剪切屈服线（6 个 60° 对称扇区）</text>
+
+            <!-- 三个主应力投影轴（间隔120°） -->
+            <line x1="222" y1="146" x2="222" y2="58" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-p)" />
+            <text x="234" y="66" font-size="12" font-weight="700" fill="#334155">σ₂</text>
+            <line x1="222" y1="146" x2="144" y2="191" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-p)" />
+            <text x="122" y="204" font-size="12" font-weight="700" fill="#334155">σ₃</text>
+            <line x1="222" y1="146" x2="300" y2="191" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-p)" />
+            <text x="306" y="204" font-size="12" font-weight="700" fill="#334155">σ₁</text>
+
+            <!-- 辅助水平 x 轴与洛德角 -->
+            <line x1="112" y1="146" x2="332" y2="146" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3" />
+            <path d="M 262 146 A 40 40 0 0 0 256 126" fill="none" stroke="#b45309" stroke-width="1.8" />
+            <text x="276" y="138" font-size="11.5" font-weight="700" fill="#b45309">θσ</text>
+
+            <!-- 封闭六边形剪切屈服线 -->
+            <polygon points="222,76 283,111 283,181 222,216 161,181 161,111" fill="#ccfbf1" fill-opacity="0.45" stroke="#0f766e" stroke-width="2.5" />
+            <text x="200" y="166" font-size="12" font-weight="800" fill="#0f766e">I 弹性区</text>
+            <text x="318" y="114" font-size="11.5" font-weight="700" fill="#b91c1c">II 屈服区</text>
+            <text x="222" y="240" text-anchor="middle" font-size="11.5" fill="#475569">封闭曲线 · 向径有且仅有一交点 · 关于三轴对称</text>
+
+            <!-- 右：子午平面 (p-q 平面) 四区域划分 -->
+            <rect x="445" y="16" width="395" height="238" rx="10" fill="#f0fdfa" stroke="#99f6e4" />
+            <text x="642" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">子午平面（p-q 平面）剪切与体积屈服线</text>
+
+            <!-- p, q 坐标轴 -->
+            <line x1="490" y1="205" x2="800" y2="205" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-p)" />
+            <text x="812" y="209" font-size="13" font-weight="700" fill="#334155">p</text>
+            <line x1="490" y1="205" x2="490" y2="62" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-p)" />
+            <text x="490" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">q</text>
+
+            <!-- q 剪切屈服线（向上开） -->
+            <path d="M 490 165 Q 610 100 765 82" fill="none" stroke="#1d4ed8" stroke-width="2.5" />
+            <text x="720" y="75" font-size="11.5" font-weight="700" fill="#1d4ed8">剪切屈服线 (q)</text>
+
+            <!-- p 体积屈服线（帽盖封闭） -->
+            <path d="M 650 99 Q 718 118 740 205" fill="none" stroke="#b45309" stroke-width="2.5" />
+            <text x="752" y="152" font-size="11.5" font-weight="700" fill="#b45309">体积屈服</text>
+            <text x="752" y="168" font-size="11.5" font-weight="700" fill="#b45309">线 (p)</text>
+
+            <!-- 四个区域标注 -->
+            <text x="595" y="170" font-size="12.5" font-weight="800" fill="#0f766e">I 弹性区</text>
+            <text x="542" y="114" font-size="11.5" font-weight="700" fill="#1d4ed8">II q屈服</text>
+            <text x="692" y="182" font-size="11.5" font-weight="700" fill="#b45309">III p屈服</text>
+            <text x="652" y="72" font-size="11.5" font-weight="700" fill="#b91c1c">IV 完全屈服</text>
+
+            <text x="642" y="240" text-anchor="middle" font-size="11.5" fill="#475569">剪切屈服线 + 体积屈服线共同围成封闭弹性域</text>
+          </svg>
+          <div class="figure-caption">
+            <strong>图 3：</strong>$\pi$ 平面上岩土材料剪切屈服线的三个基本特征（左）与子午平面（$p\text{-}q$ 平面）四区域划分（右，对应课件 P161–P166）。
+          </div>
+        </div>
+
+        <div class="callout amber">
+          <div class="callout-title">$\pi$ 平面上剪切屈服线的三条核心特征（课件 P166）</div>
+          <ol style="margin: 0;">
+            <li>是一条<strong>封闭曲线</strong>或者一个点（如无粘聚力非粘性土在原点处）；</li>
+            <li>与从坐标原点出发的任意向径<strong>必相交一次，且仅相交一次</strong>；</li>
+            <li>关于三个主应力坐标轴对称，因此 <strong>6 个 $60^\circ$ 扇形区域的形状完全相同</strong>。</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 三、重点与考点 -->
+      <section class="card" id="sec-exam">
+        <h2><span class="sec-badge">03</span>三、重点与考点</h2>
+        <div class="exam-list">
+          <div class="exam-item">
+            <div class="exam-num">1</div>
+            <div>
+              <strong>按应力求解的控制条件与常体力特征</strong>：熟记相容方程 $\nabla^2(\sigma_x+\sigma_y)=-(1+\mu)\left(\frac{\partial f_x}{\partial x}+\frac{\partial f_y}{\partial y}\right)$；理解在常体力、单连体、全应力边界条件下，<strong>应力解与弹性常数 $E, \mu$ 无关</strong>。
+            </div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">2</div>
+            <div>
+              <strong>艾里应力函数 $\Phi$ 与逆解法/半逆解法</strong>：掌握 $\sigma_x=\frac{\partial^2\Phi}{\partial y^2}-f_x x,\; \sigma_y=\frac{\partial^2\Phi}{\partial x^2}-f_y y,\; \tau_{xy}=-\frac{\partial^2\Phi}{\partial x\partial y}$ 及 $\nabla^4\Phi=0$；会用逆解法判断多项式对应的受力状态，理解简支梁半逆解法的假设思路。
+            </div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">3</div>
+            <div>
+              <strong>偏应力不变量与等效应力</strong>：必须牢记 $J_1 \equiv 0$、$J_2 = \frac{1}{6}[(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2]$ 以及等效应力 $\overline{\sigma} = \sqrt{3J_2}$、等效剪应力 $T = \sqrt{J_2}$。
+            </div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">4</div>
+            <div>
+              <strong>Lode 参数与屈服面几何特征</strong>：熟记单向拉伸 $\mu_\sigma=-1$、纯剪 $\mu_\sigma=0$、单向压缩 $\mu_\sigma=1$；掌握 $\pi$ 平面与子午平面的定义、岩土材料体积屈服线与剪切屈服线的封闭特性。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 四、课后待办与下节预告 -->
+      <section class="card" id="sec-todo">
+        <h2><span class="sec-badge">04</span>四、课后待办与下节预告</h2>
+        <ul>
+          <li><strong>课后练习</strong>：推导例 3（矩形长梁）由 $\Phi = \frac{F}{2h^3}xy(3h^2-4y^2)$ 求得的边界分布面力；熟背 $I_1, J_2, \overline{\sigma}, \mu_\sigma$ 的计算公式。</li>
+          <li><strong>下节课预告</strong>：学习<strong>金属材料屈服面</strong>（Tresca、Von Mises、双剪应力准则）与<strong>岩土材料屈服面</strong>（Mohr-Coulomb、Drucker-Prager 等）的数学表达式与几何图形。</li>
+        </ul>
+      </section>
+
+      <footer>
+        《弹塑性力学》第 4 次课课堂笔记 · 授课：张婷 · 整理：白玖 · 日期：2026-12-22 · 对应课件：P115–P166
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // 渲染页面内所有 LaTeX 数学公式
+      if (typeof window.renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      // 左侧粘性目录滚动高亮（scroll-spy）
+      const tocLinks = Array.from(document.querySelectorAll("#toc a"));
+      const sections = tocLinks
+        .map(function (link) {
+          const href = link.getAttribute("href");
+          return href ? document.querySelector(href) : null;
+        })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window && sections.length > 0) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                const activeHref = "#" + entry.target.id;
+                tocLinks.forEach(function (link) {
+                  link.classList.toggle("active", link.getAttribute("href") === activeHref);
+                });
+              }
+            });
+          },
+          {
+            rootMargin: "-14% 0px -72% 0px",
+            threshold: 0
+          }
+        );
+
+        sections.forEach(function (sec) {
+          observer.observe(sec);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
