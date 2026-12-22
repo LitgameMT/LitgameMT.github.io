@@ -51,32 +51,7 @@ const recentNotes = [
   })),
 ].slice(0, 6);
 
-const craftProjects = [
-  {
-    name: '双轨课程知识库',
-    meta: 'Astro 5 / KaTeX / Pagefind',
-    desc: '将课堂录音转写、板书推演与定制 SVG 交互讲义收束进同一静态检索系统。',
-    href: withBase('notes/'),
-  },
-  {
-    name: '白玖笔记 Android 客户端',
-    meta: 'Java / WebView / GitHub Actions',
-    desc: '零冗余依赖的轻量网页播放器套壳，随博客同步构建 Release APK。',
-    href: `${SITE.githubUrl}/releases`,
-  },
-  {
-    name: '岩土与数值计算推导',
-    meta: '弹塑性力学 / 数值分析 / 岩爆预测',
-    desc: '从主应力空间本构关系到三次样条插值，完整保留每一步公式与物理解释。',
-    href: withBase('notes/numerical-analysis/c1/'),
-  },
-  {
-    name: '极坐标弹幕几何实验',
-    meta: 'Canvas 2D / 参数方程离散',
-    desc: '上方实时运行的三套平面几何轨迹，使用玫瑰线与黄金角螺旋离散生成。',
-    href: '#spellcardControls',
-  },
-];
+const totalNotesCount = mdNotes.length + standalone.length;
 ---
 
 <BaseLayout title={SITE.title} activeNav="home" isHeroTop={true}>
@@ -125,19 +100,176 @@ const craftProjects = [
   <main class="container home-main">
     <section class="home-section">
       <div class="section-header">
-        <h2>项目与技术栈</h2>
+        <h2>作品与企划</h2>
         <a href={withBase('about/')}>架构说明 →</a>
       </div>
-      <div class="craft-grid">
-        {craftProjects.map((item) => (
-          <a class="craft-row" href={item.href}>
-            <div class="craft-top">
-              <h3>{item.name}</h3>
-              <span class="craft-meta">{item.meta}</span>
+
+      <div class="showcase-bento">
+        <!-- 1. 鼠音 Shuyin (Wide Flagship 7-col) -->
+        <a
+          class="product-tile tile-wide tile-shuyin"
+          href="https://github.com/LitgameMT/shuyin-app/releases/latest"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="tile-copy">
+            <h3>鼠音 · Shuyin</h3>
+            <p>
+              轻量全平台聚合播放轻社交软件。粘贴抖音、B 站分享链接直解析无水印播放，支持长按 2× 倍速与 512 MB 本地视频缓存，手机与桌面端实时互通。
+            </p>
+            <div class="tile-foot">
+              <span class="tile-spec">Android · Windows · 鸿蒙 · Mac</span>
+              <span class="tile-cta">获取最新版 <span class="arrow">→</span></span>
             </div>
-            <p>{item.desc}</p>
-          </a>
-        ))}
+          </div>
+
+          <div class="tile-stage" aria-hidden="true">
+            <svg viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="12" y="14" width="136" height="162" rx="14" class="svg-panel" />
+              <rect x="24" y="28" width="112" height="72" rx="8" class="svg-accent-soft" />
+              <polygon points="72,54 72,76 92,65" class="svg-accent-fill" />
+              <rect x="24" y="110" width="74" height="7" rx="3.5" class="svg-line-strong" />
+              <rect x="24" y="124" width="108" height="5" rx="2.5" class="svg-line" />
+              <rect x="24" y="142" width="112" height="4" rx="2" class="svg-line" />
+              <rect x="24" y="142" width="68" height="4" rx="2" class="svg-accent-fill" />
+              <rect x="110" y="152" width="26" height="14" rx="4" class="svg-accent-soft" />
+              <text x="123" y="162" text-anchor="middle" class="svg-mono-accent">2.0×</text>
+
+              <rect x="160" y="28" width="88" height="54" rx="10" class="svg-panel" />
+              <circle cx="176" cy="46" r="6" class="svg-accent-fill" opacity="0.85" />
+              <rect x="188" y="42" width="46" height="6" rx="3" class="svg-line-strong" />
+              <rect x="170" y="60" width="66" height="5" rx="2.5" class="svg-line" />
+              <rect x="170" y="70" width="42" height="5" rx="2.5" class="svg-line" />
+
+              <rect x="160" y="94" width="88" height="68" rx="10" class="svg-panel" />
+              <circle cx="176" cy="112" r="6" class="svg-violet-fill" opacity="0.85" />
+              <rect x="188" y="108" width="48" height="6" rx="3" class="svg-line-strong" />
+              <rect x="170" y="126" width="68" height="24" rx="5" class="svg-soft-fill" />
+              <text x="204" y="141" text-anchor="middle" class="svg-mono">512MB 缓存</text>
+            </svg>
+          </div>
+        </a>
+
+        <!-- 2. 弔图博物馆 (5-col) -->
+        <a
+          class="product-tile tile-narrow tile-museum"
+          href="https://litgamemt.github.io/diaotu-museum/"
+          target="_blank"
+          rel="noopener"
+        >
+          <div class="tile-copy">
+            <h3>弔图博物馆</h3>
+            <p>
+              昔人修史于竹帛，今人留影于梗图。按年分仓收录 2020–2026 年 8,293 张馆藏梗图，集成 OCR 与 AI 策展及馆外投稿审核。
+            </p>
+          </div>
+
+          <div class="tile-stage stage-compact" aria-hidden="true">
+            <svg viewBox="0 0 320 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="16" y1="22" x2="304" y2="22" class="svg-stroke" />
+              <circle cx="34" cy="22" r="4" class="svg-line-strong" />
+              <circle cx="94" cy="22" r="4" class="svg-line-strong" />
+              <circle cx="154" cy="22" r="4" class="svg-violet-fill" />
+              <circle cx="214" cy="22" r="4" class="svg-accent-fill" />
+              <circle cx="274" cy="22" r="5" class="svg-accent-fill" />
+              <text x="34" y="12" text-anchor="middle" class="svg-mono">2020</text>
+              <text x="154" y="12" text-anchor="middle" class="svg-mono">2023</text>
+              <text x="274" y="12" text-anchor="middle" class="svg-mono-accent">2026</text>
+
+              <rect x="16" y="38" width="66" height="66" rx="8" class="svg-panel" />
+              <rect x="24" y="46" width="50" height="34" rx="4" class="svg-soft-fill" />
+              <rect x="24" y="88" width="38" height="5" rx="2.5" class="svg-line" />
+
+              <rect x="92" y="38" width="66" height="66" rx="8" class="svg-panel" />
+              <rect x="100" y="46" width="50" height="34" rx="4" class="svg-accent-soft" />
+              <rect x="100" y="88" width="44" height="5" rx="2.5" class="svg-line-strong" />
+
+              <rect x="168" y="38" width="66" height="66" rx="8" class="svg-panel" />
+              <rect x="176" y="46" width="50" height="34" rx="4" class="svg-violet-soft" />
+              <rect x="176" y="88" width="34" height="5" rx="2.5" class="svg-line" />
+
+              <rect x="244" y="38" width="60" height="66" rx="8" class="svg-panel" />
+              <text x="274" y="70" text-anchor="middle" class="svg-mono-accent">8,293</text>
+              <text x="274" y="86" text-anchor="middle" class="svg-mono">ITEMS</text>
+            </svg>
+          </div>
+
+          <div class="tile-foot">
+            <span class="tile-spec">7 年分仓 · GLM-OCR · AI 策展</span>
+            <span class="tile-cta">进入展馆 <span class="arrow">→</span></span>
+          </div>
+        </a>
+
+        <!-- 3. 科研进展与整理 (5-col) -->
+        <a class="product-tile tile-narrow tile-research" href={withBase('research/')}>
+          <div class="tile-copy">
+            <h3>科研进展与整理</h3>
+            <p>
+              围绕尾矿生物矿化（MICP / EICP）与砷氟协同固化，系统归档 4 届师兄论文精读库、选题调研报告、综述与试验方案框架。
+            </p>
+          </div>
+
+          <div class="tile-stage stage-compact" aria-hidden="true">
+            <svg viewBox="0 0 320 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M56 56 L124 34 M56 56 L124 80 M176 34 L256 56 M176 80 L256 56" class="svg-stroke" stroke-dasharray="3 3" />
+              <rect x="14" y="38" width="62" height="36" rx="8" class="svg-panel" />
+              <text x="45" y="60" text-anchor="middle" class="svg-mono">选题调研</text>
+
+              <rect x="98" y="16" width="104" height="34" rx="8" class="svg-panel" />
+              <text x="150" y="37" text-anchor="middle" class="svg-mono-accent">4篇精读 · 184图</text>
+
+              <rect x="98" y="64" width="104" height="34" rx="8" class="svg-panel" />
+              <text x="150" y="85" text-anchor="middle" class="svg-mono">MICP 综述 v1.6</text>
+
+              <rect x="224" y="38" width="82" height="36" rx="8" class="svg-accent-soft" />
+              <text x="265" y="60" text-anchor="middle" class="svg-mono-accent">砷氟试验 v2.3</text>
+            </svg>
+          </div>
+
+          <div class="tile-foot">
+            <span class="tile-spec">选题 · 精读 · 综述 · 实验 · 心得</span>
+            <span class="tile-cta">进入科研档案 <span class="arrow">→</span></span>
+          </div>
+        </a>
+
+        <!-- 4. 双轨课程笔记库 (Wide Flagship 7-col) -->
+        <a class="product-tile tile-wide tile-notes" href={withBase('notes/')}>
+          <div class="tile-copy">
+            <h3>双轨课程笔记库</h3>
+            <p>
+              5 门专业课 Markdown 与独立 SVG 交互讲义双轨收录，配套 19 份校对教师原稿备查、Pagefind 全站瞬时检索与轻量 Android 客户端。
+            </p>
+            <div class="tile-foot">
+              <span class="tile-spec">5 门课程 · {totalNotesCount} 份讲义 · 19 份原稿</span>
+              <span class="tile-cta">浏览笔记库 <span class="arrow">→</span></span>
+            </div>
+          </div>
+
+          <div class="tile-stage" aria-hidden="true">
+            <svg viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="14" width="64" height="162" rx="10" class="svg-panel" />
+              <rect x="20" y="28" width="44" height="6" rx="3" class="svg-line-strong" />
+              <rect x="20" y="44" width="38" height="5" rx="2.5" class="svg-accent-fill" />
+              <rect x="20" y="58" width="42" height="5" rx="2.5" class="svg-line" />
+              <rect x="20" y="72" width="34" height="5" rx="2.5" class="svg-line" />
+              <rect x="20" y="86" width="40" height="5" rx="2.5" class="svg-line" />
+              <rect x="20" y="100" width="32" height="5" rx="2.5" class="svg-line" />
+
+              <rect x="84" y="14" width="166" height="162" rx="10" class="svg-panel" />
+              <rect x="98" y="28" width="96" height="8" rx="4" class="svg-line-strong" />
+              <rect x="98" y="44" width="136" height="5" rx="2.5" class="svg-line" />
+              <rect x="98" y="55" width="118" height="5" rx="2.5" class="svg-line" />
+
+              <rect x="98" y="72" width="138" height="44" rx="7" class="svg-soft-fill" />
+              <text x="167" y="98" text-anchor="middle" class="svg-formula">∇·σ + f = 0</text>
+
+              <rect x="98" y="128" width="64" height="34" rx="6" class="svg-accent-soft" />
+              <text x="130" y="149" text-anchor="middle" class="svg-mono-accent">SVG 讲义</text>
+              <rect x="170" y="128" width="66" height="34" rx="6" class="svg-violet-soft" />
+              <text x="203" y="149" text-anchor="middle" class="svg-mono">Pagefind</text>
+            </svg>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -365,49 +497,168 @@ const craftProjects = [
     margin-bottom: 56px;
   }
 
-  /* Craft Grid (1px hairline grid, no nested card cages) */
-  .craft-grid {
+  /* Flagship Product Showcase (Asymmetric 12-col Bento) */
+  .showcase-bento {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid var(--border);
-    border-left: 1px solid var(--border);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 18px;
   }
-  .craft-row {
-    padding: 22px 24px;
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    background: var(--surface);
-    color: inherit;
-    transition: background-color 0.18s var(--ease-out);
-  }
-  .craft-row:hover {
-    background: var(--surface-soft);
-    color: inherit;
-  }
-  .craft-top {
+  .product-tile {
+    position: relative;
     display: flex;
-    align-items: baseline;
+    flex-direction: column;
     justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 8px;
+    gap: 18px;
+    padding: 26px 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: inherit;
+    overflow: hidden;
+    transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
   }
-  .craft-row h3 {
-    margin: 0;
-    font-size: var(--text-body);
+  .product-tile:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+    color: inherit;
+  }
+  .tile-wide {
+    grid-column: span 7;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(210px, 0.92fr);
+    align-items: center;
+    gap: 22px;
+  }
+  .tile-narrow {
+    grid-column: span 5;
+  }
+  .tile-copy {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .product-tile h3 {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-size: var(--text-heading);
     font-weight: 700;
+    letter-spacing: -0.02em;
     color: var(--ink);
   }
-  .craft-meta {
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    color: var(--ink-faint);
-  }
-  .craft-row p {
+  .product-tile p {
     margin: 0;
     font-size: var(--text-sm);
     color: var(--ink-muted);
-    line-height: 1.65;
+    line-height: 1.72;
+  }
+  .tile-foot {
+    margin-top: auto;
+    padding-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border);
+  }
+  .tile-wide .tile-copy p {
+    margin-bottom: 18px;
+  }
+  .tile-spec {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+  }
+  .tile-cta {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .tile-cta .arrow {
+    display: inline-block;
+    transition: transform 0.18s var(--ease-out);
+  }
+  .product-tile:hover .tile-cta .arrow {
+    transform: translateX(3px);
+  }
+
+  .tile-stage {
+    border-radius: var(--radius-sm);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    padding: 8px;
+    transition: transform 0.24s var(--ease-out);
+  }
+  .product-tile:hover .tile-stage {
+    transform: translateY(-3px);
+  }
+  .tile-stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .stage-compact {
+    padding: 10px 8px;
+  }
+
+  /* Showcase SVG Semantic Tokens */
+  .svg-panel {
+    fill: var(--surface);
+    stroke: var(--border-strong);
+    stroke-width: 1;
+  }
+  .svg-soft-fill {
+    fill: var(--surface-soft);
+  }
+  .svg-accent-soft {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+    stroke-opacity: 0.28;
+    stroke-width: 1;
+  }
+  .svg-violet-soft {
+    fill: var(--violet-soft);
+    stroke: var(--violet);
+    stroke-opacity: 0.28;
+    stroke-width: 1;
+  }
+  .svg-accent-fill {
+    fill: var(--accent);
+  }
+  .svg-violet-fill {
+    fill: var(--violet);
+  }
+  .svg-line-strong {
+    fill: var(--ink);
+    opacity: 0.22;
+  }
+  .svg-line {
+    fill: var(--ink);
+    opacity: 0.12;
+  }
+  .svg-stroke {
+    stroke: var(--border-strong);
+    stroke-width: 1.25;
+  }
+  .svg-mono {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    fill: var(--ink-muted);
+  }
+  .svg-mono-accent {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    fill: var(--accent);
+  }
+  .svg-formula {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    fill: var(--ink);
   }
 
   /* Course Index */
@@ -585,7 +836,15 @@ const craftProjects = [
       font-size: 0.8125rem;
       white-space: nowrap;
     }
-    .craft-grid,
+    .showcase-bento {
+      grid-template-columns: 1fr;
+    }
+    .tile-wide,
+    .tile-narrow {
+      grid-column: span 1;
+      grid-template-columns: 1fr;
+      padding: 20px;
+    }
     .split-editorial {
       grid-template-columns: 1fr;
     }
