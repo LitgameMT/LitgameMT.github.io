@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>弹塑性力学 · 7 关授课目录全景图鉴（零基础版）</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #F6F5F0;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFECE4;
+      --ink-primary: #151A22;
+      --ink-secondary: #4B5563;
+      --ink-muted: #6B7280;
+      --border-line: #E2DFD5;
+      --accent-blue: #1D4ED8;
+      --accent-terra: #C2410C;
+      --accent-teal: #0F766E;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .surface-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      border-radius: 16px;
+      box-shadow: 0 1px 3px rgba(21, 26, 34, 0.04);
+    }
+
+    .nav-btn {
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-btn.active {
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      border-color: var(--ink-primary);
+    }
+
+    .control-btn {
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .control-btn:active {
+      transform: translateY(1px);
+    }
+
+    .control-btn.selected {
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      border-color: var(--accent-blue);
+    }
+
+    .control-btn.selected-terra {
+      background-color: var(--accent-terra);
+      color: #FFFFFF;
+      border-color: var(--accent-terra);
+    }
+
+    .control-btn.selected-teal {
+      background-color: var(--accent-teal);
+      color: #FFFFFF;
+      border-color: var(--accent-teal);
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+    }
+
+    .terra-range {
+      accent-color: var(--accent-terra) !important;
+    }
+
+    .teal-range {
+      accent-color: var(--accent-teal) !important;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      background: #FCFBF8;
+      border: 1px solid var(--border-line);
+    }
+
+    .connector-arrow {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 18px;
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .roadmap-node {
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .roadmap-node:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-2px);
+    }
+
+    .formula-box {
+      font-family: 'Inter', 'Noto Sans SC', monospace;
+      background: #F8F7F3;
+      border: 1px solid var(--border-line);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: var(--ink-primary);
+    }
+
+    .term-btn {
+      font-family: 'Inter', 'Noto Sans SC', monospace;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      cursor: pointer;
+    }
+
+    .term-btn.active-term {
+      background-color: var(--accent-blue);
+      color: #FFFFFF;
+      border-color: var(--accent-blue);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .analogy-box {
+      background: #FAF9F6;
+      border: 1px solid var(--border-line);
+      border-left: 3px solid var(--accent-teal);
+      border-radius: 0 12px 12px 0;
+      padding: 12px 16px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .roadmap-node:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+<!-- injected by sync-notes.py -->
+<style>
+  html { scroll-padding-top: 104px; }
+  body > .baijiu-top-bar ~ header.sticky { top: 47px !important; }
+  .baijiu-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .baijiu-top-bar a {
+    color: #16325c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .baijiu-top-bar a:hover { color: #0f766e; }
+  .baijiu-print-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .baijiu-print-btn:hover { border-color: #16325c; color: #16325c; }
+  @media print { .baijiu-top-bar { display: none !important; } }
+</style>
+<div class="baijiu-top-bar" data-pagefind-ignore>
+  <a href="../../notes/">← 返回白玖课程笔记库</a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span style="font-size:12.5px;color:#64748b;">独立交互 HTML 讲义</span>
+    <button type="button" class="baijiu-print-btn" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+  </div>
+</div>
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-[#E2DFD5] bg-[#F6F5F0]/95 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-2.5 min-w-0 shrink-0">
+        <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#151A22] text-white font-semibold text-xs">
+          弹塑
+        </div>
+        <div class="text-sm sm:text-base font-bold tracking-tight text-[#151A22] truncate">弹塑性力学 · 7 关图鉴</div>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-0.5" aria-label="七关导航">
+        <a href="#roadmap" class="nav-btn rounded-lg border border-transparent px-2 py-1.5 text-xs font-medium text-[#4B5563] hover:bg-[#EFECE4]">全局</a>
+        <a href="#stage-1" class="nav-btn rounded-lg border border-transparent px-2 py-1.5 text-xs font-medium text-[#4B5563] hover:bg-[#EFECE4]">01 绪论</a>
+        <a href="#stage-2" class="nav-btn rounded-lg border border-transparent px-2 py-1.5 text-xs font-medium text-[#4B5563] hover:bg-[#EFECE4]">02 三大方程</a>
+        <a href="#stage-3" class="nav-btn rounded-lg border border-transparent px-2 py-1.5 text-xs font-medium text-[#4B5563] hover:bg-[#EFECE4]">03 平面求解</a>
+        <a href="#stage-4" class="nav-btn rounded-lg border border-transparent px-2 py-1.5 text-xs font-medium text-[#4B5563] hover:bg-[#EFECE4]">04 岩土与屈服</a>
+        <a href="#stage-5" class="nav-btn rounded-lg border border-transparent px-2 py-1.5 text-xs font-medium text-[#4B5563] hover:bg-[#EFECE4]">05 加载与流动</a>
+        <a href="#stage-6" class="nav-btn rounded-lg border border-transparent px-2 py-1.5 text-xs font-medium text-[#4B5563] hover:bg-[#EFECE4]">06 本构与硬化</a>
+        <a href="#stage-7" class="nav-btn rounded-lg border border-transparent px-2 py-1.5 text-xs font-medium text-[#4B5563] hover:bg-[#EFECE4]">07 Abaqus</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="glossaryToggleBtn" type="button" class="control-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5 text-xs font-medium text-[#151A22] hover:border-[#0F766E] hover:text-[#0F766E]">
+          符号速查表
+        </button>
+        <button id="syllabusToggleBtn" type="button" class="control-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5 text-xs font-medium text-[#151A22] hover:border-[#1D4ED8] hover:text-[#1D4ED8]">
+          课程安排
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Collapsible Math Symbol Glossary Drawer -->
+  <section id="glossaryPanel" class="hidden border-b border-[#E2DFD5] bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+      <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-lg font-bold text-[#151A22]">零基础数学符号“人话翻译表”（随时点开查）</h2>
+          <p class="text-sm text-[#4B5563] mt-1">记住下面 8 个核心符号，整门课 7 个关卡的公式都能直接看懂。</p>
+        </div>
+        <button id="closeGlossaryBtn" type="button" class="text-sm font-medium text-[#4B5563] hover:text-[#151A22]">收起</button>
+      </div>
+      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 text-sm">
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-3">
+          <div class="font-mono font-bold text-[#1D4ED8]">σ（正应力） / τ（剪应力）</div>
+          <div class="text-[#4B5563] mt-1">σ 是垂直切面的“拉力/压力压强”；τ 是平行切面的“搓动力压强”，单位都是 MPa。</div>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-3">
+          <div class="font-mono font-bold text-[#0F766E]">ε（正应变） / γ（剪应变）</div>
+          <div class="text-[#4B5563] mt-1">ε 是长度伸长或缩短的百分比（ΔL/L）；γ 是原来 90° 直角被搓歪了多少弧度。</div>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-3">
+          <div class="font-mono font-bold text-[#C2410C]">∂σ/∂x（偏导数）</div>
+          <div class="text-[#4B5563] mt-1">等于“只沿着 x 方向走一小步，σ 变化得有多快（斜率）”，用来算微元体左右两面的力差。</div>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-3">
+          <div class="font-mono font-bold text-[#151A22]">dσ / dε（微增量）</div>
+          <div class="text-[#4B5563] mt-1">代表“这一小步新增加的应力或应变”。塑性变形记住历史，所以只能一步步算增量。</div>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-3">
+          <div class="font-mono font-bold text-[#1D4ED8]">σ<sub>ij</sub> 与 δ<sub>ij</sub>（下标简写）</div>
+          <div class="text-[#4B5563] mt-1">σ<sub>ij</sub> 就是 3×3 应力表里的第 i 行第 j 列；δ<sub>ij</sub> 是开关：i=j 时为 1，i≠j 时为 0。</div>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-3">
+          <div class="font-mono font-bold text-[#0F766E]">p（静水压） / q（等效应力）</div>
+          <div class="text-[#4B5563] mt-1">p 是四面八方平均挤压力（压体积）；q 是把各方向剪力折算成一个总数值（拧形状）。</div>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-3">
+          <div class="font-mono font-bold text-[#C2410C]">c（粘聚力） / φ（内摩擦角）</div>
+          <div class="text-[#4B5563] mt-1">c 是颗粒间胶水粘力，φ 是越压越难滑的摩擦角；ψ 是剪胀角，控制剪切时的膨胀幅度。</div>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-3">
+          <div class="font-mono font-bold text-[#151A22]">[De] 与 [Dep]（刚度矩阵）</div>
+          <div class="text-[#4B5563] mt-1">高中弹簧 F = k·x 里劲度系数 k 的三维升级版，告诉软件给多少变形会产生多少应力。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collapsible Syllabus Drawer -->
+  <section id="syllabusPanel" class="hidden border-b border-[#E2DFD5] bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+      <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+        <div>
+          <h2 class="text-lg font-bold text-[#151A22]">《岩土弹塑性力学》授课计划与考核说明（36 学时）</h2>
+          <p class="text-sm text-[#4B5563] mt-1">考核方式：开卷考试 70% + 数值模拟比赛 30%。以下 7 个教学模块与页面 7 关完全一一对应。</p>
+        </div>
+        <button id="closeSyllabusBtn" type="button" class="text-sm font-medium text-[#4B5563] hover:text-[#151A22]">收起</button>
+      </div>
+      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 text-sm">
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-3">
+          <div class="font-semibold text-[#151A22]">第 1 次课（3 学时）</div>
+          <div class="text-[#4B5563] mt-1">绪论、基本概念</div>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-3">
+          <div class="font-semibold text-[#151A22]">第 2 次课（3 学时）</div>
+          <div class="text-[#4B5563] mt-1">三大基本方程</div>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-3">
+          <div class="font-semibold text-[#151A22]">第 3 次课（3 学时）</div>
+          <div class="text-[#4B5563] mt-1">平面问题的求解</div>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-3">
+          <div class="font-semibold text-[#151A22]">第 4-5 次课（6 学时）</div>
+          <div class="text-[#4B5563] mt-1">岩土弹性力学和屈服条件/破坏条件</div>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-3">
+          <div class="font-semibold text-[#151A22]">第 6 次课（3 学时）</div>
+          <div class="text-[#4B5563] mt-1">加载条件与流动法则</div>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-3">
+          <div class="font-semibold text-[#151A22]">第 7 次课（3 学时）</div>
+          <div class="text-[#4B5563] mt-1">本构关系与硬化准则</div>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-3">
+          <div class="font-semibold text-[#151A22]">第 8-9 次课（9 学时）</div>
+          <div class="text-[#4B5563] mt-1">Abaqus 数值建模（建模、材料属性、裂纹、网格、计算步、后处理）</div>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-3">
+          <div class="font-semibold text-[#151A22]">第 11-12 次课（6 学时）</div>
+          <div class="text-[#4B5563] mt-1">数值模拟比赛（30%）与开卷考试（70%）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main data-pagefind-body class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 space-y-14">
+    <!-- Hero + 7-Stage Roadmap -->
+    <section id="roadmap" class="space-y-6">
+      <div class="max-w-4xl space-y-3">
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#151A22] leading-tight">
+          《弹塑性力学》通关指南
+        </h1>
+        <p class="text-base text-[#4B5563]">
+          完全对齐你的课程进度表（第 1 次课到第 9 次课），专为 0 基础同学设计。每一关都坚持<strong>“① 先用高中物理和生活类比讲清概念 → ② 逐项点击解剖复杂公式 → ③ 亲手拖动动画实验验证”</strong>的节奏，让你每节课上课前都能一眼看穿全局。
+        </p>
+      </div>
+
+      <!-- 7-Stage Progressive Roadmap -->
+      <div class="surface-card p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-lg font-bold text-[#151A22]">7 关递进学习地图（与授课计划 1:1 对应）</h2>
+          <span class="text-xs text-[#6B7280]">点击任意关卡直接跳转</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <a href="#stage-1" class="roadmap-node block rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4">
+            <div class="text-xs font-semibold text-[#1D4ED8]">第 1 关 · 第 1 次课（3学时）</div>
+            <div class="mt-1 text-base font-bold text-[#151A22]">绪论、基本概念</div>
+            <p class="mt-1 text-xs text-[#4B5563]">弹性 vs 塑性本质、应力应变与不变量、岩土 6 个怪脾气。</p>
+          </a>
+
+          <a href="#stage-2" class="roadmap-node block rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4">
+            <div class="text-xs font-semibold text-[#1D4ED8]">第 2 关 · 第 2 次课（3学时）</div>
+            <div class="mt-1 text-base font-bold text-[#151A22]">三大基本方程</div>
+            <p class="mt-1 text-xs text-[#4B5563]">平衡、几何、物理 8 个方程如何闭环锁死弹性变形。</p>
+          </a>
+
+          <a href="#stage-3" class="roadmap-node block rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4">
+            <div class="text-xs font-semibold text-[#0F766E]">第 3 关 · 第 3 次课（3学时）</div>
+            <div class="mt-1 text-base font-bold text-[#151A22]">平面问题的求解</div>
+            <p class="mt-1 text-xs text-[#4B5563]">平面应力 vs 平面应变、边界条件、圣维南原理与位移法。</p>
+          </a>
+
+          <a href="#stage-4" class="roadmap-node block rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4">
+            <div class="text-xs font-semibold text-[#0F766E]">第 4 关 · 第 4-5 次课（6学时）</div>
+            <div class="mt-1 text-base font-bold text-[#151A22]">岩土弹性与屈服/破坏条件</div>
+            <p class="mt-1 text-xs text-[#4B5563]">应力分解 p/q、压硬与剪胀、π 平面与 Mises / M-C / D-P 屈服面。</p>
+          </a>
+
+          <a href="#stage-5" class="roadmap-node block rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4">
+            <div class="text-xs font-semibold text-[#C2410C]">第 5 关 · 第 6 次课（3学时）</div>
+            <div class="mt-1 text-base font-bold text-[#151A22]">加载条件与流动法则</div>
+            <p class="mt-1 text-xs text-[#4B5563]">加卸载判定、Drucker 公设、关联 vs 非关联流动与剪胀角 ψ。</p>
+          </a>
+
+          <a href="#stage-6" class="roadmap-node block rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4">
+            <div class="text-xs font-semibold text-[#C2410C]">第 6 关 · 第 7 次课（3学时）</div>
+            <div class="mt-1 text-base font-bold text-[#151A22]">本构关系与硬化准则</div>
+            <p class="mt-1 text-xs text-[#4B5563]">等向/随动/混合硬化演化、增量刚度矩阵 [Dep] 与剑桥等岩土模型。</p>
+          </a>
+
+          <a href="#stage-7" class="roadmap-node block rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 sm:col-span-2 lg:col-span-2">
+            <div class="text-xs font-semibold text-[#151A22]">第 7 关 · 第 8-9 次课（9学时）</div>
+            <div class="mt-1 text-base font-bold text-[#151A22]">Abaqus 数值建模实战</div>
+            <p class="mt-1 text-xs text-[#4B5563]">完整贯通建模、材料属性、裂纹、划分网格、计算步（隐式/显式）与后处理，亲手跑砂岩隧道开挖沙盒。</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 1 ==================== -->
+    <section id="stage-1" class="space-y-6 scroll-mt-20">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E2DFD5] pb-3">
+        <h2 class="text-2xl font-bold text-[#151A22]">第 1 关：绪论、基本概念</h2>
+        <span class="text-sm text-[#6B7280]">第 1 次课（3 学时） · PPT 第 3 至 47 页</span>
+      </div>
+
+      <!-- STEP 1A -->
+      <div class="surface-card p-5 sm:p-6 space-y-5">
+        <div class="step-header">
+          <span class="step-num bg-[#0F766E]">1</span>
+          <span>先听人话讲概念：弹性 vs 塑性、应力应变与岩土的 6 个怪脾气</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-2">
+            <h3 class="text-base font-bold text-[#151A22]">弹性 vs 塑性：橡皮筋和回形针的区别</h3>
+            <p class="text-sm text-[#4B5563]">
+              高中物理拉弹簧满足 F = k·x，松手弹回原样，这叫<strong>弹性</strong>（应力和应变一一对应，不记历史）。把回形针掰弯后松手，它弹回一点但再也变不直，留下的永久弯曲就是<strong>塑性变形（残余变形 ε<sup>p</sup>）</strong>。
+            </p>
+            <p class="text-sm text-[#4B5563]">
+              <strong>为什么必须学塑性？</strong>材料进入塑性后还能继续承载；更重要的是，塑性区的不断扩展是隧道塌方、岩石破裂前最关键的预警信号。
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-2">
+            <h3 class="text-base font-bold text-[#151A22]">应力、应变与主应力不变量</h3>
+            <p class="text-sm text-[#4B5563]">
+              力除以截面积叫<strong>应力 σ = F/A</strong>（截面上的压强），伸长量除以原长叫<strong>应变 ε = ΔL/L</strong>（变形百分比）。三维一点有 6 个独立应力分量；旋转坐标系总能找到三个剪应力为 0 的“主平面”，对应的法向力就是<strong>三大主应力 σ<sub>1</sub> ≥ σ<sub>2</sub> ≥ σ<sub>3</sub></strong>，拼出的<strong>不变量 I<sub>1</sub>, I<sub>2</sub>, I<sub>3</sub></strong> 不随坐标系歪斜而改变。
+            </p>
+          </div>
+        </div>
+
+        <div class="analogy-box text-sm text-[#151A22] space-y-1">
+          <div class="font-bold text-[#0F766E]">岩土为什么比金属难算？记住岩土的 6 个怪脾气</div>
+          <p class="text-[#4B5563]">
+            岩土是固液气多相颗粒体，具备<strong>① 压硬性</strong>（围压越大越硬）、<strong>② 等压屈服</strong>（含孔隙，四面等压也能压出永久压缩）、<strong>③ 剪胀性</strong>（剪切时颗粒互相爬坡导致体积膨胀）、<strong>④ 硬化（松散土）与软化（完整岩块）</strong>、<strong>⑤ 拉压不等</strong>（耐压不耐拉）、<strong>⑥ 流变性</strong>（随时间蠕变）。
+          </p>
+        </div>
+      </div>
+
+      <!-- STEP 1B -->
+      <div class="surface-card p-5 sm:p-6 space-y-4">
+        <div class="step-header">
+          <span class="step-num bg-[#1D4ED8]">2</span>
+          <span>公式逐项解剖：为什么塑性只能写“增量形式”？</span>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-3" data-dissector="f1">
+          <div class="flex flex-wrap items-center gap-2 text-base font-semibold">
+            <button type="button" class="term-btn active-term rounded-lg border border-[#D4D0C5] bg-white px-3 py-1.5" data-exp="【这一小步的应力变化 dσ】塑性变形记住历史，同一个应变值在加载和卸载时对应不同应力，所以只能算每一步的微增量 dσ。">dσ</button>
+            <span class="text-[#6B7280]">=</span>
+            <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-3 py-1.5" data-exp="【弹性模量 E】材料刚度常数（弹簧劲度系数 k 的升级版）。即使已经进入塑性，松手卸载时依然严格按斜率 E 往回弹！">E</button>
+            <span class="text-[#6B7280]">· (</span>
+            <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-3 py-1.5" data-exp="【总应变增量 dε】这一步产生的总变形 = 弹性变形增量 dεe + 塑性变形增量 dεp。">dε</button>
+            <span class="text-[#6B7280]">−</span>
+            <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-3 py-1.5" data-exp="【塑性应变增量 dεp】这一步永久滑移、回不去的变形。总变形扣掉它，剩下的才是真正产生弹性恢复力的部分！">dε<sup>p</sup></button>
+            <span class="text-[#6B7280]">)</span>
+          </div>
+          <div class="dissector-output rounded-lg bg-white border border-[#E2DFD5] p-3 text-sm text-[#151A22]">
+            【这一小步的应力变化 dσ】塑性变形记住历史，同一个应变值在加载和卸载时对应不同应力，所以只能算每一步的微增量 dσ。
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 1C: Lab 1 -->
+      <div class="surface-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="step-header">
+              <span class="step-num bg-[#C2410C]">3</span>
+              <span>动手玩动画实验 1：弹性 vs 塑性加卸载模拟器</span>
+            </div>
+            <p class="text-sm text-[#4B5563]">点“自动演示加卸载”或手动把滑块拉过屈服点 A 再往回卸载，观察应力降为 0 时试件会永久停在 ε<sup>p</sup> 处（再也缩不回原点 0），且卸载斜线与初始弹性线平行。</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="lab1ModeIdeal" type="button" class="control-btn selected rounded-lg border border-[#D4D0C5] px-3 py-1.5 text-xs font-medium">理想塑性</button>
+            <button id="lab1ModeHarden" type="button" class="control-btn rounded-lg border border-[#D4D0C5] bg-white px-3 py-1.5 text-xs font-medium text-[#151A22]">应变硬化（松散土）</button>
+            <button id="lab1ModeSoften" type="button" class="control-btn rounded-lg border border-[#D4D0C5] bg-white px-3 py-1.5 text-xs font-medium text-[#151A22]">应变软化（完整岩块）</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
+          <div class="lg:col-span-8">
+            <canvas id="lab1Canvas" width="760" height="340"></canvas>
+          </div>
+          <div class="lg:col-span-4 space-y-4">
+            <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-3">
+              <div class="flex items-center justify-between text-sm">
+                <label for="lab1StrainSlider" class="font-semibold text-[#151A22]">当前总应变 ε</label>
+                <span id="lab1StrainVal" class="font-mono font-semibold text-[#1D4ED8]">0.00%</span>
+              </div>
+              <input id="lab1StrainSlider" type="range" min="0" max="100" value="38" class="w-full" />
+              <div class="flex gap-2 pt-1">
+                <button id="lab1AutoBtn" type="button" class="control-btn flex-1 rounded-lg bg-[#151A22] px-3 py-2 text-xs font-medium text-white hover:bg-[#1D4ED8]">自动演示加卸载</button>
+                <button id="lab1ResetBtn" type="button" class="control-btn rounded-lg border border-[#D4D0C5] bg-white px-3 py-2 text-xs font-medium text-[#151A22] hover:bg-[#EFECE4]">重置试件</button>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-[#E2DFD5] bg-white p-4 space-y-2 text-sm">
+              <div class="flex justify-between"><span class="text-[#4B5563]">当前状态</span><span id="lab1StateText" class="font-semibold text-[#0F766E]">未加载</span></div>
+              <div class="flex justify-between"><span class="text-[#4B5563]">当前应力 σ</span><span id="lab1StressVal" class="font-mono font-semibold text-[#151A22]">0.0 MPa</span></div>
+              <div class="flex justify-between"><span class="text-[#4B5563]">弹性应变 εe（可恢复）</span><span id="lab1EeVal" class="font-mono font-semibold text-[#0F766E]">0.00%</span></div>
+              <div class="flex justify-between"><span class="text-[#4B5563]">塑性应变 εp（永久残留）</span><span id="lab1EpVal" class="font-mono font-semibold text-[#C2410C]">0.00%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector-arrow text-sm text-[#151A22]">
+        <span class="font-bold text-[#1D4ED8] shrink-0">递进到第 2 关 →</span>
+        <span>第 1 关认识了应力、应变、位移这三个核心物理量。下一步的问题是：物体内部任意一点同时有这 8 个未知数，怎样列出一套严密的方程组把它们全部算出来？这就进入第 2 关：三大基本方程。</span>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: THREE EQUATIONS ==================== -->
+    <section id="stage-2" class="space-y-6 scroll-mt-20">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E2DFD5] pb-3">
+        <h2 class="text-2xl font-bold text-[#151A22]">第 2 关：三大基本方程</h2>
+        <span class="text-sm text-[#6B7280]">第 2 次课（3 学时） · PPT 第 48 至 81 页</span>
+      </div>
+
+      <!-- STEP 2A -->
+      <div class="surface-card p-5 sm:p-6 space-y-5">
+        <div class="step-header">
+          <span class="step-num bg-[#0F766E]">1</span>
+          <span>先听人话讲概念：为什么平面问题刚好需要 3 组共 8 个方程？</span>
+        </div>
+
+        <p class="text-sm text-[#4B5563]">
+          在连续、均匀、各向同性、完全弹性、小变形这五大基本假定下，二维平面内每一点有 <strong>8 个未知数</strong>：3 个应力（σ<sub>x</sub>, σ<sub>y</sub>, τ<sub>xy</sub>）、3 个应变（ε<sub>x</sub>, ε<sub>y</sub>, γ<sub>xy</sub>）、2 个位移（u, v）。要解出唯一答案，必须凑齐 <strong>2 + 3 + 3 = 8 个独立方程</strong>：
+        </p>
+
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-3 text-sm">
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-1.5">
+            <div class="font-bold text-[#1D4ED8]">① 平衡微分方程（2 个方程）</div>
+            <p class="text-[#4B5563]"><strong>原理（接轨理论力学）：</strong>从物体内部切出一个小方块，要求它在 X、Y 方向受力平衡、力矩平衡（由此推出剪应力互等 τ<sub>xy</sub> = τ<sub>yx</sub>）。</p>
+            <p class="text-[#4B5563]"><strong>用处：</strong>把外力（重力/体力）和内部应力分布锁死在一起。</p>
+          </div>
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-1.5">
+            <div class="font-bold text-[#0F766E]">② 几何方程（3 个方程）</div>
+            <p class="text-[#4B5563]"><strong>原理：</strong>如果右端点比左端点多挪动了 0.2mm，中间就被拉长了 0.2mm。用位移 (u, v) 的空间变化率直接算出拉伸应变 ε 和剪应变 γ（实验里用 45° 应变花实测）。</p>
+            <p class="text-[#4B5563]"><strong>用处：</strong>把“位置移动”翻译成“材料变形”。</p>
+          </div>
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-1.5">
+            <div class="font-bold text-[#C2410C]">③ 物理 / 本构方程（3 个方程）</div>
+            <p class="text-[#4B5563]"><strong>原理：</strong>广义胡克定律，用弹性模量 E（有多硬）和泊松比 μ（拉长时变细多少）把应力和应变挂钩。</p>
+            <p class="text-[#4B5563]"><strong>用处：</strong>区分橡胶和花岗岩的唯一桥梁，补齐最后 3 个方程！</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2B -->
+      <div class="surface-card p-5 sm:p-6 space-y-4">
+        <div class="step-header">
+          <span class="step-num bg-[#1D4ED8]">2</span>
+          <span>公式逐项解剖：把偏导数 ∂ 翻译成“相邻两面的力差”</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-3" data-dissector="f2a">
+            <div class="text-xs font-semibold text-[#6B7280]">x 方向平衡微分方程</div>
+            <div class="flex flex-wrap items-center gap-1.5 text-sm font-semibold">
+              <button type="button" class="term-btn active-term rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【左右两面的正应力差】微元体右面拉力 σx 减去左面拉力 σx，除以宽度 dx。左右拉力一样大时这一项为 0。">∂σ<sub>x</sub> / ∂x</button>
+              <span class="text-[#6B7280]">+</span>
+              <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【上下两面的剪应力差】顶面往右搓的 τyx 减去底面往左搓的 τyx，除以高度 dy。虽然作用在上下表面，但方向朝左右，所以参与 x 方向平衡！">∂τ<sub>yx</sub> / ∂y</button>
+              <span class="text-[#6B7280]">+</span>
+              <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【体力 X】作用在每立方米体积上的外力（如斜坡岩石的重力分量）。">X</button>
+              <span class="text-[#6B7280]">=</span>
+              <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【静力平衡】合力为 0，微元体稳稳待在原地不会飞走。">0</button>
+            </div>
+            <div class="dissector-output rounded-lg bg-white border border-[#E2DFD5] p-3 text-xs sm:text-sm text-[#151A22]">
+              【左右两面的正应力差】微元体右面拉力 σx 减去左面拉力 σx，除以宽度 dx。左右拉力一样大时这一项为 0。
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-3" data-dissector="f2b">
+            <div class="text-xs font-semibold text-[#6B7280]">广义胡克定律（物理/本构方程）</div>
+            <div class="flex flex-wrap items-center gap-1.5 text-sm font-semibold">
+              <button type="button" class="term-btn active-term rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【x 方向最终伸长率 εx】材料横向拉长了多少，同时受横向拉力和竖向拉力的共同影响。">ε<sub>x</sub></button>
+              <span class="text-[#6B7280]">=</span>
+              <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【直接拉伸项 σx / E】横向拉力越大、材料越软（E 越小），横向伸长越多。">σ<sub>x</sub> / E</button>
+              <span class="text-[#6B7280]">−</span>
+              <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【泊松横向收缩项 μ·σy / E】就像竖着拉长橡皮筋、横向会变细一样，竖向拉力 σy 会把横向往回拉，μ 就是泊松比（岩石约 0.2）。">μ · (σ<sub>y</sub> / E)</button>
+            </div>
+            <div class="dissector-output rounded-lg bg-white border border-[#E2DFD5] p-3 text-xs sm:text-sm text-[#151A22]">
+              【x 方向最终伸长率 εx】材料横向拉长了多少，同时受横向拉力和竖向拉力的共同影响。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2C: NEW Lab 2 (3-Equations Live Micro-Element Loop) -->
+      <div class="surface-card p-5 sm:p-6 space-y-5">
+        <div class="space-y-1">
+          <div class="step-header">
+            <span class="step-num bg-[#C2410C]">3</span>
+            <span>动手玩动画实验 2：微元体三大方程联动仪（位移 → 应变 → 应力 → 平衡）</span>
+          </div>
+          <p class="text-sm text-[#4B5563]">拖动微元体的横向拉伸 u 和剪切错动 γ，再调大泊松比 μ，亲眼看“几何方程”算出变形、“本构方程”算出 σx / τxy、“平衡方程”自动配平四条边上的反力箭头！</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
+          <div class="lg:col-span-8">
+            <canvas id="labEqCanvas" width="760" height="310"></canvas>
+          </div>
+          <div class="lg:col-span-4 space-y-3">
+            <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-3">
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm mb-1">
+                  <label for="eqStretchSlider" class="font-semibold text-[#1D4ED8]">横向拉伸应变 εx</label>
+                  <span id="eqStretchVal" class="font-mono font-semibold text-[#1D4ED8]">0.30%</span>
+                </div>
+                <input id="eqStretchSlider" type="range" min="0" max="60" value="30" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm mb-1">
+                  <label for="eqShearSlider" class="font-semibold text-[#C2410C]">剪切扭歪角 γxy</label>
+                  <span id="eqShearVal" class="font-mono font-semibold text-[#C2410C]">0.20%</span>
+                </div>
+                <input id="eqShearSlider" type="range" min="0" max="50" value="20" class="w-full terra-range" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm mb-1">
+                  <label for="eqMuSlider" class="font-semibold text-[#0F766E]">泊松比 μ（越拉越细程度）</label>
+                  <span id="eqMuVal" class="font-mono font-semibold text-[#0F766E]">0.25</span>
+                </div>
+                <input id="eqMuSlider" type="range" min="5" max="45" value="25" class="w-full teal-range" />
+              </div>
+            </div>
+            <div class="rounded-xl border border-[#E2DFD5] bg-white p-3.5 space-y-1.5 text-xs sm:text-sm">
+              <div class="flex justify-between"><span class="text-[#4B5563]">泊松引起竖向收缩 εy</span><span id="eqEyVal" class="font-mono font-semibold text-[#0F766E]">-0.08%</span></div>
+              <div class="flex justify-between"><span class="text-[#4B5563]">本构算出正应力 σx</span><span id="eqSxVal" class="font-mono font-semibold text-[#1D4ED8]">36.0 MPa</span></div>
+              <div class="flex justify-between"><span class="text-[#4B5563]">互等剪应力 τxy = τyx</span><span id="eqTauVal" class="font-mono font-semibold text-[#C2410C]">9.6 MPa</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector-arrow text-sm text-[#151A22]">
+        <span class="font-bold text-[#1D4ED8] shrink-0">递进到第 3 关 →</span>
+        <span>方程列好了，但三维空间有 15 个偏微分方程，边界上的力又弯弯曲曲，怎么才解得出来？第 3 关教你三大简化绝招：降维成两类平面问题 + 圣维南原理简化边界 + 选择按位移求解或按应力求解！</span>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: PLANE PROBLEM SOLVING ==================== -->
+    <section id="stage-3" class="space-y-6 scroll-mt-20">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E2DFD5] pb-3">
+        <h2 class="text-2xl font-bold text-[#151A22]">第 3 关：平面问题的求解</h2>
+        <span class="text-sm text-[#6B7280]">第 3 次课（3 学时） · PPT 第 82 至 112 页</span>
+      </div>
+
+      <!-- STEP 3A -->
+      <div class="surface-card p-5 sm:p-6 space-y-5">
+        <div class="step-header">
+          <span class="step-num bg-[#0F766E]">1</span>
+          <span>先听人话讲概念：圣维南原理、两类平面问题与位移法/应力法</span>
+        </div>
+
+        <div class="analogy-box space-y-2 text-sm">
+          <div class="font-bold text-[#0F766E] text-base">零基础秒懂“圣维南原理（Saint-Venant's Principle）”</div>
+          <p class="text-[#151A22]">
+            <strong>生活类比：</strong>拿一块厚海绵，同样用 10 牛顿力压左端：<strong>压法 A</strong> 用一根食指狠戳中心；<strong>压法 B</strong> 用整个手掌平压。紧挨手指的地方凹陷差别巨大，但往右超过海绵厚度 h 之后，海绵内部感受到的压力分布几乎一模一样！
+          </p>
+          <p class="text-[#4B5563]">
+            <strong>用处：</strong>只要在次要边界上把复杂的真实受力替换成“合力、合力矩相同”的简单均布力，只影响局部近处，远处应力不变！它让复杂工程边界瞬间变得可手算。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 text-sm">
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-1.5">
+            <h3 class="font-bold text-[#151A22]">两类平面问题：把三维压扁成二维</h3>
+            <p class="text-[#4B5563]">
+              <strong>平面应力（薄板）：</strong>厚度极薄且前后悬空，厚度方向没受力（σ<sub>z</sub> = 0），但拉长时会变薄（ε<sub>z</sub> ≠ 0）。<br/>
+              <strong>平面应变（水坝、挡土墙、煤矿巷道）：</strong>沿长度方向无限长，前后被岩土顶死动不了（ε<sub>z</sub> = 0），因此憋出了挤压反力（σ<sub>z</sub> ≠ 0）。两类问题只需替换等效 E 和 μ 就能互换公式！
+            </p>
+          </div>
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-1.5">
+            <h3 class="font-bold text-[#151A22]">两种求解路线：按位移求解 vs 按应力求解</h3>
+            <p class="text-[#4B5563]">
+              <strong>按位移求解（位移法）：</strong>把位移 u, v 当核心未知数，代入几何与本构方程消掉应力和应变。适用性极广，直接就是第 7 关有限元软件（Abaqus）的底层算法！<br/>
+              <strong>按应力求解（应力法）：</strong>把应力当未知数（须额外满足变形协调条件），适合边界全给外力的经典解析题。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3B -->
+      <div class="surface-card p-5 sm:p-6 space-y-4">
+        <div class="step-header">
+          <span class="step-num bg-[#1D4ED8]">2</span>
+          <span>公式逐项解剖：为什么平面应变会凭空多出一个轴向应力 σz？</span>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-3" data-dissector="f3p">
+          <div class="text-xs font-semibold text-[#6B7280]">平面应变（如超长隧道切片）轴向憋出的挤压应力公式</div>
+          <div class="flex flex-wrap items-center gap-1.5 text-sm sm:text-base font-semibold">
+            <button type="button" class="term-btn active-term rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【沿隧道轴向憋出的应力 σz】虽然没人在隧道两头刻意施压，但只要前后岩体把切片顶死不让它变厚，内部就必然产生这个反作用力！">σ<sub>z</sub></button>
+            <span class="text-[#6B7280]">=</span>
+            <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【泊松比 μ】控制横向挤压转化为轴向膨胀趋势的比例。如果 μ = 0（材料受压完全不往侧面鼓），那 σz 才会等于 0。">μ</button>
+            <span class="text-[#6B7280]">· (</span>
+            <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【截面内的水平与竖向应力之和 σx + σy】截面受压越厉害，岩石越想往前后鼓出去，前后岩体顶回去的 σz 就越大！">σ<sub>x</sub> + σ<sub>y</sub></button>
+            <span class="text-[#6B7280]">)</span>
+          </div>
+          <div class="dissector-output rounded-lg bg-white border border-[#E2DFD5] p-3 text-xs sm:text-sm text-[#151A22]">
+            【沿隧道轴向憋出的应力 σz】虽然没人在隧道两头刻意施压，但只要前后岩体把切片顶死不让它变厚，内部就必然产生这个反作用力！
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3C: Lab 3 (Saint-Venant + Plane Stress/Strain) -->
+      <div class="surface-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="step-header">
+              <span class="step-num bg-[#C2410C]">3</span>
+              <span>动手玩动画实验 3：圣维南原理应力扩散 & 两类平面问题演示</span>
+            </div>
+            <p class="text-sm text-[#4B5563]">把探测截面往右拖过绿色的 1.0 h 界限，切换 3 种加载方式看右侧橙色曲线迅速与绿色均布线重合；再切换标签对比平面应力与平面应变。</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="lab2TabSV" type="button" class="control-btn selected rounded-lg border border-[#D4D0C5] px-3 py-1.5 text-xs font-medium">圣维南原理演示</button>
+            <button id="lab2TabPlane" type="button" class="control-btn rounded-lg border border-[#D4D0C5] bg-white px-3 py-1.5 text-xs font-medium text-[#151A22]">平面应力 vs 平面应变</button>
+          </div>
+        </div>
+
+        <div id="lab2PanelSV" class="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
+          <div class="lg:col-span-8">
+            <canvas id="lab2SVCanvas" width="760" height="320"></canvas>
+          </div>
+          <div class="lg:col-span-4 space-y-4">
+            <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-3">
+              <div class="text-sm font-semibold text-[#151A22]">左端边界加载方式（合力均为 F）</div>
+              <div class="grid grid-cols-1 gap-2">
+                <button id="svLoadPoint" type="button" class="control-btn selected rounded-lg border border-[#D4D0C5] px-3 py-2 text-xs font-medium text-left">1. 中心单点集中力 F（一根手指戳）</button>
+                <button id="svLoadDual" type="button" class="control-btn rounded-lg border border-[#D4D0C5] bg-white px-3 py-2 text-xs font-medium text-left text-[#151A22]">2. 上下双点对称力 F/2 + F/2</button>
+                <button id="svLoadUniform" type="button" class="control-btn rounded-lg border border-[#D4D0C5] bg-white px-3 py-2 text-xs font-medium text-left text-[#151A22]">3. 等效均布压力 q = F/h（手掌平压）</button>
+              </div>
+            </div>
+            <div class="rounded-xl border border-[#E2DFD5] bg-white p-4 space-y-2 text-sm">
+              <div class="flex items-center justify-between">
+                <label for="svProbeSlider" class="font-semibold text-[#151A22]">探测截面位置 x/h</label>
+                <span id="svProbeVal" class="font-mono font-semibold text-[#1D4ED8]">0.35 h</span>
+              </div>
+              <input id="svProbeSlider" type="range" min="10" max="240" value="35" class="w-full" />
+              <div class="flex justify-between pt-1">
+                <span class="text-[#4B5563]">与均布解最大偏差</span>
+                <span id="svDiffVal" class="font-mono font-semibold text-[#C2410C]">64.2%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="lab2PanelPlane" class="hidden grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
+          <div class="lg:col-span-8">
+            <canvas id="lab2PlaneCanvas" width="760" height="320"></canvas>
+          </div>
+          <div class="lg:col-span-4 space-y-4">
+            <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-2">
+              <div class="text-sm font-semibold text-[#151A22]">切换工程简化模型</div>
+              <button id="planeModeStress" type="button" class="control-btn selected w-full rounded-lg border border-[#D4D0C5] px-3 py-2 text-xs font-medium text-left">平面应力问题（薄板、薄梁）</button>
+              <button id="planeModeStrain" type="button" class="control-btn w-full rounded-lg border border-[#D4D0C5] bg-white px-3 py-2 text-xs font-medium text-left text-[#151A22]">平面应变问题（水坝、挡土墙、煤矿巷道）</button>
+            </div>
+            <div id="planeDescBox" class="rounded-xl border border-[#E2DFD5] bg-white p-4 text-sm space-y-2">
+              <div class="font-bold text-[#151A22]" id="planeTitle">平面应力：厚度极薄，前后无约束</div>
+              <p class="text-[#4B5563]" id="planeExplain">厚度方向没有外力，因此 σz = τzx = τzy = 0；但因为泊松效应，受拉时板会变薄，所以厚度方向应变 εz ≠ 0。</p>
+              <div class="formula-box text-xs" id="planeFormula">σz = 0，εz = -(μ/E)(σx + σy) ≠ 0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector-arrow text-sm text-[#151A22]">
+        <span class="font-bold text-[#1D4ED8] shrink-0">递进到第 4 关 →</span>
+        <span>弹性阶段的求解工具已经配齐！现在正式进入岩土与塑性的大门：怎样把三维复杂应力拆解清楚、解释岩土特有的摩擦弹性，并画出判定材料“何时开始屈服破坏”的红线？进入 6 学时重头戏第 4 关！</span>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: GEOTECH ELASTICITY & YIELD ==================== -->
+    <section id="stage-4" class="space-y-6 scroll-mt-20">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E2DFD5] pb-3">
+        <h2 class="text-2xl font-bold text-[#151A22]">第 4 关：岩土弹性力学和屈服条件 / 破坏条件</h2>
+        <span class="text-sm text-[#6B7280]">第 4-5 次课（6 学时） · PPT 第 113 至 187 页</span>
+      </div>
+
+      <!-- STEP 4A -->
+      <div class="surface-card p-5 sm:p-6 space-y-5">
+        <div class="step-header">
+          <span class="step-num bg-[#0F766E]">1</span>
+          <span>先听人话讲概念：把三维应力一分为二，再画出屈服“安全围栏”</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 text-sm">
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-2">
+            <h3 class="font-bold text-[#151A22]">① 应力张量分解与岩土摩擦体弹性</h3>
+            <p class="text-[#4B5563]">
+              把复杂三维应力一刀切成两半：<strong>球形张量（静水压力 p = I<sub>1</sub>/3）</strong>像海底均匀水压，只改变体积；<strong>偏量张量（偏应力 S<sub>ij</sub>，大小用 q = √(3J<sub>2</sub>) 衡量）</strong>专门负责把物体搓歪拉长。
+            </p>
+            <p class="text-[#4B5563]">
+              对岩土摩擦体来说，正应力 σ 越大，颗粒咬合摩擦力越强，剪切模量 Gs = G + σ·k 随围压升高（压硬性），且剪切时密排颗粒被迫互相爬坡引发体积膨胀（剪胀性）。
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-2">
+            <h3 class="font-bold text-[#151A22]">② 屈服面、π 平面与 4 大经典屈服准则</h3>
+            <p class="text-[#4B5563]">
+              三维主应力空间里的临界“安全围栏”叫<strong>屈服面 F(σ) = 0</strong>（垂直静水压力轴横切出来的二维图叫<strong>π 平面</strong>）。
+            </p>
+            <p class="text-[#4B5563]">
+              <strong>金属</strong>不怕水压，屈服面是直筒圆柱：<strong>Von Mises（光滑圆）</strong>和 <strong>Tresca（正六边形）</strong>。<br/>
+              <strong>岩土</strong>越压越强，屈服面是甜筒圆锥：<strong>莫尔-库伦（不规则六边形，有 6 个尖角导致软件难收敛）</strong>和 <strong>Drucker-Prager（光滑圆锥，Abaqus 用来近似 M-C 消除尖角）</strong>；节理裂隙岩体还常用 <strong>Hoek-Brown 准则</strong>。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4B -->
+      <div class="surface-card p-5 sm:p-6 space-y-4">
+        <div class="step-header">
+          <span class="step-num bg-[#1D4ED8]">2</span>
+          <span>公式逐项解剖：应力分解公式 & Drucker-Prager 岩土屈服准则</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-3" data-dissector="f3a">
+            <div class="text-xs font-semibold text-[#6B7280]">应力张量分解公式</div>
+            <div class="flex flex-wrap items-center gap-1.5 text-sm font-semibold">
+              <button type="button" class="term-btn active-term rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【总应力张量 σij】记录三维一点受力的 3×3 表格。">σ<sub>ij</sub></button>
+              <span class="text-[#6B7280]">=</span>
+              <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【静水压力 p = I1/3】三个正应力的平均值，只负责压缩体积。">p</button>
+              <span class="text-[#6B7280]">·</span>
+              <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【开关符号 δij】i=j 时为 1，i≠j 时为 0，表示静水压力只产生正应力，绝不产生剪应力！">δ<sub>ij</sub></button>
+              <span class="text-[#6B7280]">+</span>
+              <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【偏应力张量 Sij】扣掉平均水压剩下的不均匀应力，专门负责扭曲形状。">S<sub>ij</sub></button>
+            </div>
+            <div class="dissector-output rounded-lg bg-white border border-[#E2DFD5] p-3 text-xs sm:text-sm text-[#151A22]">
+              【总应力张量 σij】记录三维一点受力的 3×3 表格。
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-3" data-dissector="f4a">
+            <div class="text-xs font-semibold text-[#6B7280]">Drucker-Prager（D-P）岩土屈服准则</div>
+            <div class="flex flex-wrap items-center gap-1.5 text-sm font-semibold">
+              <button type="button" class="term-btn active-term rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【摩擦压硬项 α·I1】I1 反映围压，α 由内摩擦角 φ 换算而来。围压越大，岩土能扛住的剪应力越大！">α · I<sub>1</sub></button>
+              <span class="text-[#6B7280]">+</span>
+              <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【等效剪应力 √J2】偏应力总强度，在 π 平面上是一个没有尖角的光滑圆，数值计算极易收敛。">√J<sub>2</sub></button>
+              <span class="text-[#6B7280]">=</span>
+              <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【粘聚强度项 k】由岩土粘聚力 c 和 φ 换算的红线常数。左边小于 k 为弹性，等于 k 即屈服。">k</button>
+            </div>
+            <div class="dissector-output rounded-lg bg-white border border-[#E2DFD5] p-3 text-xs sm:text-sm text-[#151A22]">
+              【摩擦压硬项 α·I1】I1 反映围压，α 由内摩擦角 φ 换算而来。围压越大，岩土能扛住的剪应力越大！
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-3 lg:col-span-2" data-dissector="f3b">
+            <div class="text-xs font-semibold text-[#6B7280]">岩土摩擦体弹性剪应力公式（解释压硬性）</div>
+            <div class="flex flex-wrap items-center gap-1.5 text-sm font-semibold">
+              <button type="button" class="term-btn active-term rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【总剪应力 τ】把岩土搓动时，材料内部产生的总抵抗剪力。">τ</button>
+              <span class="text-[#6B7280]">= (</span>
+              <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【固有剪切模量 G】来自颗粒间胶结“粘聚力”的抗剪刚度。">G</button>
+              <span class="text-[#6B7280]">+</span>
+              <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【摩擦增强项 σ·k】岩土独有！正压力 σ 越大，颗粒咬合摩擦力越强，等效剪切模量 Gs = G + σ·k 随围压升高。">σ · k</button>
+              <span class="text-[#6B7280]">) ·</span>
+              <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【剪应变 γ】物体被搓歪的角度变化。">γ</button>
+            </div>
+            <div class="dissector-output rounded-lg bg-white border border-[#E2DFD5] p-3 text-xs sm:text-sm text-[#151A22]">
+              【总剪应力 τ】把岩土搓动时，材料内部产生的总抵抗剪力。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4C: Lab 4A (Tensor Decomposition & Dilatancy) -->
+      <div class="surface-card p-5 sm:p-6 space-y-5">
+        <div class="space-y-1">
+          <div class="step-header">
+            <span class="step-num bg-[#C2410C]">3A</span>
+            <span>动手玩动画实验 4A：应力张量拆解仪与微观颗粒剪胀</span>
+          </div>
+          <p class="text-sm text-[#4B5563]">切换“纯静水压”和“纯剪切剪胀”，观察 p 如何压密增硬、q 如何迫使密排岩土颗粒爬坡抬升。</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
+          <div class="lg:col-span-8">
+            <canvas id="lab3Canvas" width="760" height="340"></canvas>
+          </div>
+          <div class="lg:col-span-4 space-y-4">
+            <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-3">
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <label for="lab3PSlider" class="font-semibold text-[#0F766E]">静水压力 p（球形张量 σm）</label>
+                  <span id="lab3PVal" class="font-mono font-semibold text-[#0F766E]">20 MPa</span>
+                </div>
+                <input id="lab3PSlider" type="range" min="0" max="80" value="20" class="w-full teal-range" />
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <label for="lab3QSlider" class="font-semibold text-[#C2410C]">偏剪应力 q（偏量张量 √3J2）</label>
+                  <span id="lab3QVal" class="font-mono font-semibold text-[#C2410C]">15 MPa</span>
+                </div>
+                <input id="lab3QSlider" type="range" min="0" max="60" value="15" class="w-full terra-range" />
+              </div>
+              <div class="flex gap-2 pt-1">
+                <button id="lab3PresetHydro" type="button" class="control-btn flex-1 rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5 text-xs font-medium text-[#151A22] hover:bg-[#EFECE4]">纯静水压</button>
+                <button id="lab3PresetShear" type="button" class="control-btn flex-1 rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5 text-xs font-medium text-[#151A22] hover:bg-[#EFECE4]">纯剪切剪胀</button>
+                <button id="lab3PresetBoth" type="button" class="control-btn flex-1 rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5 text-xs font-medium text-[#151A22] hover:bg-[#EFECE4]">深埋高应力</button>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-[#E2DFD5] bg-white p-4 space-y-2 text-sm">
+              <div class="flex justify-between"><span class="text-[#4B5563]">岩土等效剪切模量 Gs</span><span id="lab3GsVal" class="font-mono font-semibold text-[#1D4ED8]">5.40 GPa</span></div>
+              <div class="flex justify-between"><span class="text-[#4B5563]">体积变化率 ΔV/V</span><span id="lab3VolVal" class="font-mono font-semibold text-[#151A22]">-0.42%</span></div>
+              <div class="flex justify-between"><span class="text-[#4B5563]">剪胀效应</span><span id="lab3DilateState" class="font-semibold text-[#0F766E]">轻微压密</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4D: Lab 4B (Pi-Plane Yield Criteria) -->
+      <div class="surface-card p-5 sm:p-6 space-y-5">
+        <div class="space-y-1">
+          <div class="step-header">
+            <span class="step-num bg-[#C2410C]">3B</span>
+            <span>动手玩动画实验 4B：π 平面四大屈服准则与围压对比</span>
+          </div>
+          <p class="text-sm text-[#4B5563]">勾选 4 种经典屈服准则并拖动围压 p，亲眼看金属（圆柱）截面纹丝不动，而岩土（圆锥）截面随围压显著扩大！</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
+          <div class="lg:col-span-7">
+            <canvas id="lab4Canvas" width="660" height="390"></canvas>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-2.5">
+              <div class="text-sm font-semibold text-[#151A22]">叠加显示屈服准则（勾选对比）</div>
+              <label class="flex items-center gap-2 text-sm cursor-pointer">
+                <input id="chkMises" type="checkbox" checked class="h-4 w-4 accent-[#1D4ED8]" />
+                <span class="inline-block h-2.5 w-2.5 rounded-full bg-[#1D4ED8]"></span>
+                <span>Von Mises（金属 · 光滑圆，无尖角）</span>
+              </label>
+              <label class="flex items-center gap-2 text-sm cursor-pointer">
+                <input id="chkTresca" type="checkbox" class="h-4 w-4 accent-[#6366F1]" />
+                <span class="inline-block h-2.5 w-2.5 rounded-full bg-[#6366F1]"></span>
+                <span>Tresca（金属 · 正六边形，单剪）</span>
+              </label>
+              <label class="flex items-center gap-2 text-sm cursor-pointer">
+                <input id="chkMC" type="checkbox" checked class="h-4 w-4 accent-[#C2410C]" />
+                <span class="inline-block h-2.5 w-2.5 rounded-full bg-[#C2410C]"></span>
+                <span>Mohr-Coulomb（岩土 · 不规则六边形）</span>
+              </label>
+              <label class="flex items-center gap-2 text-sm cursor-pointer">
+                <input id="chkDP" type="checkbox" checked class="h-4 w-4 accent-[#0F766E]" />
+                <span class="inline-block h-2.5 w-2.5 rounded-full bg-[#0F766E]"></span>
+                <span>Drucker-Prager（岩土 · 光滑外接圆）</span>
+              </label>
+            </div>
+
+            <div class="rounded-xl border border-[#E2DFD5] bg-white p-4 space-y-2">
+              <div class="flex justify-between text-sm mb-1">
+                <label for="lab4PSlider" class="font-semibold text-[#151A22]">围压 / 静水压力 p</label>
+                <span id="lab4PVal" class="font-mono font-semibold text-[#C2410C]">25 MPa</span>
+              </div>
+              <input id="lab4PSlider" type="range" min="5" max="60" value="25" class="w-full terra-range" />
+              <p class="text-xs text-[#6B7280]">注意莫尔-库伦六边形是“不规则”的：长角对应压缩强度高，短角对应拉伸强度低（拉压不等）。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector-arrow text-sm text-[#151A22]">
+        <span class="font-bold text-[#1D4ED8] shrink-0">递进到第 5 关 →</span>
+        <span>第 4 关划好了“何时屈服”的红线。但应力点碰到红线之后，怎么判断下一步是在继续塑性加载还是松手卸载？如果继续加载，永久变形会往哪个方向流（剪得多还是胀得多）？这就进入第 5 关：加载条件与流动法则！</span>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 5: LOADING & FLOW RULE ==================== -->
+    <section id="stage-5" class="space-y-6 scroll-mt-20">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E2DFD5] pb-3">
+        <h2 class="text-2xl font-bold text-[#151A22]">第 5 关：加载条件与流动法则</h2>
+        <span class="text-sm text-[#6B7280]">第 6 次课（3 学时） · PPT 第 188 至 228 页</span>
+      </div>
+
+      <!-- STEP 5A -->
+      <div class="surface-card p-5 sm:p-6 space-y-5">
+        <div class="step-header">
+          <span class="step-num bg-[#0F766E]">1</span>
+          <span>先听人话讲概念：怎么判加载/卸载？为什么岩土不能套关联流动？</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 text-sm">
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-2">
+            <h3 class="font-bold text-[#151A22]">① 加载条件：应力增量冲向圈外还是圈内？</h3>
+            <p class="text-[#4B5563]">
+              当应力点正好站在屈服面 F = 0 上时，下一步的应力增量 dσ 决定了材料命运：
+              <strong>冲向屈服面外侧（dσ · n &gt; 0）</strong>叫<strong>加载</strong>，产生新的塑性变形；
+              <strong>贴着屈服面切线走（dσ · n = 0）</strong>叫<strong>中性变载</strong>；
+              <strong>退回屈服面内侧（dσ · n &lt; 0）</strong>叫<strong>卸载</strong>，立刻变回弹性回弹！
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-2">
+            <h3 class="font-bold text-[#151A22]">② Drucker 公设与关联 vs 非关联流动</h3>
+            <p class="text-[#4B5563]">
+              <strong>Drucker 稳定性公设</strong>推出两条基石：屈服面必须<strong>外凸</strong>，且稳定金属满足<strong>关联流动（塑性势面 Q = 屈服面 F）</strong>，即永久变形方向 dε<sup>p</sup> 垂直于屈服面。
+            </p>
+            <p class="text-[#4B5563]">
+              <strong>岩土痛点：</strong>如果莫尔-库伦硬用关联流动（剪胀角 ψ = 内摩擦角 φ），算出的岩石体积膨胀会比真实试验大好几倍！因此岩土必须采用<strong>非关联流动法则（Q ≠ F）</strong>，取更小的剪胀角 ψ 来精准控制膨胀量。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5B -->
+      <div class="surface-card p-5 sm:p-6 space-y-4">
+        <div class="step-header">
+          <span class="step-num bg-[#1D4ED8]">2</span>
+          <span>公式逐项解剖：流动法则（定方向）+ 一致性条件（定大小）</span>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-3" data-dissector="f4b">
+          <div class="text-xs font-semibold text-[#6B7280]">塑性位势流动法则</div>
+          <div class="flex flex-wrap items-center gap-1.5 text-sm sm:text-base font-semibold">
+            <button type="button" class="term-btn active-term rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【塑性应变增量 dεp】这一加载步里，材料各个方向新产生的永久变形。">dε<sub>ij</sub><sup>p</sup></button>
+            <span class="text-[#6B7280]">=</span>
+            <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【塑性因子 dλ（定大小）】决定永久变形“流多远”的正标量。它通过一致性条件 dF = (∂F/∂σ)dσ + (∂F/∂H)dH = 0（加载时应力点必须紧贴在演化后的屈服面上）唯一解出。">dλ</button>
+            <span class="text-[#6B7280]">·</span>
+            <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【塑性势面外法向 ∂Q/∂σ（定方向）】垂直于曲面 Q=0 向外的方向箭头！金属取 Q=F（关联），岩土取 Q≠F（非关联，由剪胀角 ψ 控制斜率）。">∂Q / ∂σ<sub>ij</sub></button>
+          </div>
+          <div class="dissector-output rounded-lg bg-white border border-[#E2DFD5] p-3 text-xs sm:text-sm text-[#151A22]">
+            【塑性应变增量 dεp】这一加载步里，材料各个方向新产生的永久变形。
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5C: Lab 5 -->
+      <div class="surface-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="step-header">
+              <span class="step-num bg-[#C2410C]">3</span>
+              <span>动手玩动画实验 5：关联 vs 非关联流动法则演示</span>
+            </div>
+            <p class="text-sm text-[#4B5563]">切换“非关联流动”并调小剪胀角 ψ，看蓝色塑性应变箭头 dε<sup>p</sup> 变陡、右侧岩样从“过度鼓包”恢复到真实合理的剪胀量！</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="flowAssocBtn" type="button" class="control-btn selected-terra rounded-lg border border-[#D4D0C5] px-3 py-1.5 text-xs font-medium">关联流动（Q = F）</button>
+            <button id="flowNonAssocBtn" type="button" class="control-btn rounded-lg border border-[#D4D0C5] bg-white px-3 py-1.5 text-xs font-medium text-[#151A22]">非关联流动（Q ≠ F）</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
+          <div class="lg:col-span-8">
+            <canvas id="lab5Canvas" width="760" height="330"></canvas>
+          </div>
+          <div class="lg:col-span-4 space-y-4">
+            <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-3">
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <label for="lab5PhiSlider" class="font-semibold text-[#151A22]">内摩擦角 φ（决定屈服面斜率）</label>
+                  <span id="lab5PhiVal" class="font-mono font-semibold text-[#C2410C]">35°</span>
+                </div>
+                <input id="lab5PhiSlider" type="range" min="15" max="45" value="35" class="w-full terra-range" />
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <label for="lab5PsiSlider" class="font-semibold text-[#151A22]">剪胀角 ψ（决定势面斜率）</label>
+                  <span id="lab5PsiVal" class="font-mono font-semibold text-[#0F766E]">35°</span>
+                </div>
+                <input id="lab5PsiSlider" type="range" min="0" max="45" value="35" disabled class="w-full teal-range opacity-60" />
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-[#E2DFD5] bg-white p-4 space-y-2 text-sm">
+              <div class="flex justify-between"><span class="text-[#4B5563]">剪胀比 |dεv<sup>p</sup> / dγ<sup>p</sup>|</span><span id="lab5DilRatio" class="font-mono font-semibold text-[#C2410C]">0.70</span></div>
+              <p id="lab5Insight" class="text-xs text-[#4B5563] pt-1">当前为关联流动（ψ = φ = 35°），体积膨胀远超真实岩土试验值。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector-arrow text-sm text-[#151A22]">
+        <span class="font-bold text-[#1D4ED8] shrink-0">递进到第 6 关 →</span>
+        <span>流动法则搞清了“变形往哪流”，但材料屈服后还会越压越硬（屈服面不断长大或平移），怎样把屈服面、硬化准则和流动法则全部打包进一个矩阵里，写出完整的弹塑性本构关系？进入第 6 关！</span>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 6: CONSTITUTIVE & HARDENING ==================== -->
+    <section id="stage-6" class="space-y-6 scroll-mt-20">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E2DFD5] pb-3">
+        <h2 class="text-2xl font-bold text-[#151A22]">第 6 关：本构关系与硬化准则</h2>
+        <span class="text-sm text-[#6B7280]">第 7 次课（3 学时） · PPT 第 200 至 206 页 & 第 229 至 283 页</span>
+      </div>
+
+      <!-- STEP 6A -->
+      <div class="surface-card p-5 sm:p-6 space-y-5">
+        <div class="step-header">
+          <span class="step-num bg-[#0F766E]">1</span>
+          <span>先听人话讲概念：三大硬化准则、刚度矩阵 [Dep] 与经典岩土模型</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-3 text-sm">
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-1.5">
+            <h3 class="font-bold text-[#151A22]">① 三大硬化准则（围栏怎么变）</h3>
+            <p class="text-[#4B5563]">
+              <strong>等向硬化：</strong>屈服面中心不动、均匀变大（岩土静力分析最常用）；<br/>
+              <strong>随动硬化：</strong>大小不变、整体平移（反映地震等往复加载时的包辛格效应：正向拉硬了，反向压反而变软）；<br/>
+              <strong>混合硬化：</strong>边平移边放大。
+            </p>
+          </div>
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-1.5">
+            <h3 class="font-bold text-[#151A22]">② 组装弹塑性刚度矩阵 [Dep]</h3>
+            <p class="text-[#4B5563]">
+              把弹性刚度矩阵 [De]（各向同性只需 E, μ 两个常数）和塑性流动/硬化结合，得到通用增量本构矩阵 <strong>[Dep] = [De] - [Dp]</strong>。再通过“有效应力与有效塑性应变”，就能把实验室单轴曲线直接输入三维程序！
+            </p>
+          </div>
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-1.5">
+            <h3 class="font-bold text-[#151A22]">③ 经典岩土本构模型巡礼</h3>
+            <p class="text-[#4B5563]">
+              <strong>莫尔-库伦 / D-P：</strong>通用岩土入门首选；<br/>
+              <strong>剑桥模型（Cam-Clay）：</strong>带封闭“帽子”屈服面，专治正常固结粘土的等压屈服与临界状态；<br/>
+              此外还有砂土 Lade 模型、Desai 单面模型、南水双屈服面模型。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6B -->
+      <div class="surface-card p-5 sm:p-6 space-y-4">
+        <div class="step-header">
+          <span class="step-num bg-[#1D4ED8]">2</span>
+          <span>公式逐项解剖：把前 5 关浓缩成一行有限元核心矩阵方程</span>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-3" data-dissector="f5a">
+          <div class="text-xs font-semibold text-[#6B7280]">通用弹塑性增量本构方程</div>
+          <div class="flex flex-wrap items-center gap-1.5 text-sm sm:text-base font-semibold">
+            <button type="button" class="term-btn active-term rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【6 个应力增量列向量 {dσ}】这一计算步里，微小单元内部 6 个应力分量分别增加了多少。">{dσ}</button>
+            <span class="text-[#6B7280]">= (</span>
+            <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【弹性刚度矩阵 [De]】6×6 常数表（只需 E, μ 即可填满）。未屈服时电脑直接用它乘以 {dε}。">[D<sub>e</sub>]</button>
+            <span class="text-[#6B7280]">−</span>
+            <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【塑性折减矩阵 [Dp]】把屈服面 ∂F/∂σ、势面 ∂Q/∂σ 和硬化模量 H 全部塞进去！因为前面是减号，材料屈服后总刚度 [Dep] 立刻变软。">[D<sub>p</sub>]</button>
+            <span class="text-[#6B7280]">) ·</span>
+            <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【6 个总应变增量列向量 {dε}】电脑根据单元节点位移算出来的这一步微小变形。">{dε}</button>
+          </div>
+          <div class="dissector-output rounded-lg bg-white border border-[#E2DFD5] p-3 text-xs sm:text-sm text-[#151A22]">
+            【6 个应力增量列向量 {dσ}】这一计算步里，微小单元内部 6 个应力分量分别增加了多少。
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6C: Lab 6 (Hardening Evolution Dedicated Canvas) -->
+      <div class="surface-card p-5 sm:p-6 space-y-5">
+        <div class="space-y-1">
+          <div class="step-header">
+            <span class="step-num bg-[#C2410C]">3</span>
+            <span>动手玩动画实验 6：三大硬化准则动态演化实验室</span>
+          </div>
+          <p class="text-sm text-[#4B5563]">分别切换“等向 / 随动 / 混合硬化”，点击“施加超载推演”，看应力点冲出初始虚线屈服面时，后继屈服面如何放大或平移！</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
+          <div class="lg:col-span-7">
+            <canvas id="labHardCanvas" width="660" height="350"></canvas>
+          </div>
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-3">
+              <div class="text-sm font-semibold text-[#151A22]">选择硬化准则</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button id="hardIso" type="button" class="control-btn selected-terra rounded-lg border border-[#D4D0C5] px-2 py-2 text-xs font-medium">等向强化</button>
+                <button id="hardKin" type="button" class="control-btn rounded-lg border border-[#D4D0C5] bg-white px-2 py-2 text-xs font-medium text-[#151A22]">随动强化</button>
+                <button id="hardMix" type="button" class="control-btn rounded-lg border border-[#D4D0C5] bg-white px-2 py-2 text-xs font-medium text-[#151A22]">混合强化</button>
+              </div>
+              <div class="flex gap-2 pt-1">
+                <button id="lab4PushBtn" type="button" class="control-btn flex-1 rounded-lg bg-[#151A22] px-3 py-2 text-xs font-medium text-white hover:bg-[#C2410C]">施加超载推演</button>
+                <button id="lab4ResetBtn" type="button" class="control-btn rounded-lg border border-[#D4D0C5] bg-white px-3 py-2 text-xs font-medium text-[#151A22] hover:bg-[#EFECE4]">复位</button>
+              </div>
+              <p id="lab4HardDesc" class="text-xs text-[#4B5563] leading-relaxed">等向强化：屈服面中心不动，向四周均匀放大，岩土静力分析最常用。</p>
+            </div>
+            <div class="rounded-xl border border-[#E2DFD5] bg-white p-4 text-xs text-[#4B5563] space-y-1.5">
+              <div class="font-semibold text-[#151A22]">注意看随动强化的“包辛格效应”</div>
+              <p>选择“随动强化”推演后，屈服面往右上角平移了：虽然右上角抗压能力提高了，但左下角（反向受拉）离原点更近了，代表反向更容易屈服！</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector-arrow text-sm text-[#151A22]">
+        <span class="font-bold text-[#1D4ED8] shrink-0">递进到第 7 关 →</span>
+        <span>全部理论大功告成！现在把本构矩阵 [Dep]、材料参数和网格交给有限元软件 Abaqus，进入占 9 个学时和 30% 比赛成绩的第 7 关：Abaqus 数值建模实战！</span>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 7: ABAQUS NUMERICAL MODELING ==================== -->
+    <section id="stage-7" class="space-y-6 scroll-mt-20">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E2DFD5] pb-3">
+        <h2 class="text-2xl font-bold text-[#151A22]">第 7 关：Abaqus 数值建模实战</h2>
+        <span class="text-sm text-[#6B7280]">第 8-9 次课（9 学时） · PPT 第 284 至 302 页</span>
+      </div>
+
+      <!-- STEP 7A -->
+      <div class="surface-card p-5 sm:p-6 space-y-5">
+        <div class="step-header">
+          <span class="step-num bg-[#0F766E]">1</span>
+          <span>先听人话讲概念：Abaqus 教学大纲要求的 6 大核心环节</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 text-sm">
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-1">
+            <div class="font-bold text-[#151A22]">1. 建模（Part &amp; Assembly）</div>
+            <p class="text-[#4B5563]">画出岩体、隧道或边坡几何形状并装配。<strong>最大坑点：</strong>Abaqus 不自带单位！必须自己保持量纲协调（如长度用 mm，力用 N，应力/模量就必须用 MPa）。</p>
+          </div>
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-1">
+            <div class="font-bold text-[#151A22]">2. 材料属性（Property）</div>
+            <p class="text-[#4B5563]">输入弹性模量 E、泊松比 μ，以及塑性模型（如 M-C 或 D-P 的摩擦角 β、剪胀角 ψ、粘聚力与硬化曲线）。</p>
+          </div>
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-1">
+            <div class="font-bold text-[#151A22]">3. 裂纹与接触（Interaction）</div>
+            <p class="text-[#4B5563]">定义岩体节理面接触摩擦，或用扩展有限元（XFEM）/内聚力单元模拟岩石裂纹萌生与扩展。</p>
+          </div>
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-1">
+            <div class="font-bold text-[#151A22]">4. 划分网格（Mesh）</div>
+            <p class="text-[#4B5563]">把连续岩体切成有限个小单元（绿 = 结构化最规整，黄 = 扫掠，粉红 = 自由网格）。洞周应力集中区需要加密网格！</p>
+          </div>
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-1">
+            <div class="font-bold text-[#151A22]">5. 计算步与求解（Step &amp; Load）</div>
+            <p class="text-[#4B5563]">先做<strong>地应力平衡步</strong>（让原岩有应力没位移），再做<strong>开挖卸载步</strong>。静力选<strong>隐式（Standard）</strong>，冲击岩爆选<strong>显式（Explicit）</strong>。</p>
+          </div>
+          <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-1">
+            <div class="font-bold text-[#151A22]">6. 后处理（Visualization）</div>
+            <p class="text-[#4B5563]">提交 Job 算完后，查看 Mises 应力云图、<strong>PEEQ 等效塑性应变云图</strong>（直接圈出塑性破坏区）和位移矢量图。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 7B -->
+      <div class="surface-card p-5 sm:p-6 space-y-4">
+        <div class="step-header">
+          <span class="step-num bg-[#1D4ED8]">2</span>
+          <span>公式逐项解剖：如何把课本里的 (c, φ) 换算成 Abaqus 的 D-P 参数？</span>
+        </div>
+        <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-3" data-dissector="f7a">
+          <div class="text-xs font-semibold text-[#6B7280]">Abaqus 线性 Drucker-Prager 参数换算（PPT 第 299 页重点）</div>
+          <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-semibold">
+            <button type="button" class="term-btn active-term rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【Abaqus 摩擦角 β】Abaqus 线性 D-P 界面里要你填的第一个参数，由理论参数 α 通过 tanβ = 3√3·α 换算得到。">tanβ = 3√3 · α</button>
+            <span class="text-[#6B7280]">；</span>
+            <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【Abaqus 粘聚力 d】由理论常数 k 乘以 √3 换算得到，决定屈服线在纵轴上的截距。">d = √3 · k</button>
+            <span class="text-[#6B7280]">；</span>
+            <button type="button" class="term-btn rounded-lg border border-[#D4D0C5] bg-white px-2.5 py-1.5" data-exp="【Abaqus 剪胀角 ψ】取值范围 0 ≤ ψ ≤ β。填 ψ = β 就是关联流动，填 ψ < β 就是岩土常用的非关联流动！">0 ≤ ψ ≤ β</button>
+          </div>
+          <div class="dissector-output rounded-lg bg-white border border-[#E2DFD5] p-3 text-xs sm:text-sm text-[#151A22]">
+            【Abaqus 摩擦角 β】Abaqus 线性 D-P 界面里要你填的第一个参数，由理论参数 α 通过 tanβ = 3√3·α 换算得到。
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 7C: Lab 7 (Abaqus Sandstone Tunnel Excavation) -->
+      <div class="surface-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="step-header">
+              <span class="step-num bg-[#C2410C]">3</span>
+              <span>动手玩动画实验 7：Abaqus 砂岩隧道开挖与 PEEQ 塑性区沙盒</span>
+            </div>
+            <p class="text-sm text-[#4B5563]">复现课件第 300 页案例（砂岩 E = 12 GPa，μ = 0.2，c = 10 MPa）。试着把“侧压系数 k”从 0.60 拖到 1.40，观察红色 PEEQ 塑性区如何从边墙转移到拱顶并形成蝶形破坏！</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="femMeshCoarse" type="button" class="control-btn rounded-lg border border-[#D4D0C5] bg-white px-3 py-1.5 text-xs font-medium text-[#151A22]">粗网格</button>
+            <button id="femMeshFine" type="button" class="control-btn selected rounded-lg border border-[#D4D0C5] px-3 py-1.5 text-xs font-medium">加密网格</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
+          <div class="lg:col-span-8">
+            <canvas id="lab6Canvas" width="760" height="360"></canvas>
+          </div>
+          <div class="lg:col-span-4 space-y-4">
+            <div class="rounded-xl border border-[#E2DFD5] bg-[#FAF9F6] p-4 space-y-3">
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <label for="femStressSlider" class="font-semibold text-[#151A22]">原始地应力 σ0</label>
+                  <span id="femStressVal" class="font-mono font-semibold text-[#C2410C]">50 MPa</span>
+                </div>
+                <input id="femStressSlider" type="range" min="15" max="80" value="50" class="w-full terra-range" />
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1">
+                  <label for="femRatioSlider" class="font-semibold text-[#151A22]">侧压系数 k（水平/竖向）</label>
+                  <span id="femRatioVal" class="font-mono font-semibold text-[#1D4ED8]">0.60</span>
+                </div>
+                <input id="femRatioSlider" type="range" min="30" max="150" value="60" class="w-full" />
+              </div>
+              <div class="flex gap-2 pt-1">
+                <button id="femExcavateBtn" type="button" class="control-btn flex-1 rounded-lg bg-[#C2410C] px-3 py-2 text-xs font-medium text-white hover:bg-[#9A3412]">重新演播开挖</button>
+                <button id="femResetBtn" type="button" class="control-btn rounded-lg border border-[#D4D0C5] bg-white px-3 py-2 text-xs font-medium text-[#151A22] hover:bg-[#EFECE4]">恢复原岩</button>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-[#E2DFD5] bg-white p-4 space-y-2 text-sm">
+              <div class="flex justify-between"><span class="text-[#4B5563]">开挖进度</span><span id="femProgVal" class="font-mono font-semibold text-[#151A22]">100%（开挖完成）</span></div>
+              <div class="flex justify-between"><span class="text-[#4B5563]">最大塑性区半径</span><span id="femRadiusVal" class="font-mono font-semibold text-[#C2410C]">1.00 R</span></div>
+              <div class="flex justify-between"><span class="text-[#4B5563]">围岩稳定评估</span><span id="femRiskVal" class="font-semibold text-[#0F766E]">原岩静力平衡</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#E2DFD5] bg-white mt-12">
+    <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B7280]">
+      <span>严格对齐《岩土弹塑性力学》授课计划 7 大模块（36 学时）</span>
+      <span>概念人话 · 公式解剖 · 交互实验三位一体学习图鉴</span>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== UTILITIES ====================
+    function setupHiDPI(canvas, logicalW, logicalH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = logicalW * dpr;
+      canvas.height = logicalH * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return ctx;
+    }
+
+    // Drawers
+    const syllabusBtn = document.getElementById('syllabusToggleBtn');
+    const syllabusPanel = document.getElementById('syllabusPanel');
+    const closeSyllabusBtn = document.getElementById('closeSyllabusBtn');
+    const glossaryBtn = document.getElementById('glossaryToggleBtn');
+    const glossaryPanel = document.getElementById('glossaryPanel');
+    const closeGlossaryBtn = document.getElementById('closeGlossaryBtn');
+
+    syllabusBtn.addEventListener('click', () => {
+      glossaryPanel.classList.add('hidden');
+      syllabusPanel.classList.toggle('hidden');
+    });
+    closeSyllabusBtn.addEventListener('click', () => syllabusPanel.classList.add('hidden'));
+
+    glossaryBtn.addEventListener('click', () => {
+      syllabusPanel.classList.add('hidden');
+      glossaryPanel.classList.toggle('hidden');
+    });
+    closeGlossaryBtn.addEventListener('click', () => glossaryPanel.classList.add('hidden'));
+
+    // Formula Dissectors
+    document.querySelectorAll('[data-dissector]').forEach(box => {
+      const btns = box.querySelectorAll('.term-btn');
+      const output = box.querySelector('.dissector-output');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btns.forEach(b => b.classList.remove('active-term'));
+          btn.classList.add('active-term');
+          output.textContent = btn.getAttribute('data-exp') || '';
+        });
+      });
+    });
+
+    // Active nav highlighting
+    const navLinks = Array.from(document.querySelectorAll('header nav a'));
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    function updateActiveNav() {
+      const scrollY = window.scrollY + 120;
+      let currentId = sections[0]?.id || '';
+      for (const sec of sections) {
+        if (sec.offsetTop <= scrollY) currentId = sec.id;
+      }
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+      });
+    }
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+
+    // ==================== STAGE 1 LAB: ELASTIC VS PLASTIC ====================
+    (function initLab1() {
+      const canvas = document.getElementById('lab1Canvas');
+      const W = 760, H = 340;
+      const ctx = setupHiDPI(canvas, W, H);
+
+      const slider = document.getElementById('lab1StrainSlider');
+      const strainVal = document.getElementById('lab1StrainVal');
+      const stressVal = document.getElementById('lab1StressVal');
+      const eeVal = document.getElementById('lab1EeVal');
+      const epVal = document.getElementById('lab1EpVal');
+      const stateText = document.getElementById('lab1StateText');
+
+      const btnIdeal = document.getElementById('lab1ModeIdeal');
+      const btnHarden = document.getElementById('lab1ModeHarden');
+      const btnSoften = document.getElementById('lab1ModeSoften');
+      const btnAuto = document.getElementById('lab1AutoBtn');
+      const btnReset = document.getElementById('lab1ResetBtn');
+
+      let mode = 'ideal';
+      const E = 200, epsY = 0.25, sigY = 50;
+      let maxReachedEps = 0;
+      let path = [{ e: 0, s: 0 }];
+      let autoAnim = null;
+
+      function yieldCurveStress(eps) {
+        if (eps <= epsY) return E * eps;
+        const over = eps - epsY;
+        if (mode === 'ideal') return sigY;
+        if (mode === 'harden') return sigY + 42 * over;
+        return Math.max(18, sigY - 45 * over);
+      }
+
+      function getLockedEp() {
+        if (maxReachedEps <= epsY) return 0;
+        return Math.max(0, maxReachedEps - yieldCurveStress(maxReachedEps) / E);
+      }
+
+      function computeState(rawEps) {
+        const lockedEp = getLockedEp();
+        // Free tensile unloading cannot shrink below permanent plastic strain ep without applying reverse compression
+        const eps = Math.max(lockedEp, rawEps);
+        let ep = lockedEp;
+        let sigma, state;
+        if (eps >= maxReachedEps - 1e-6) {
+          maxReachedEps = Math.max(maxReachedEps, eps);
+          sigma = yieldCurveStress(eps);
+          if (eps <= epsY) {
+            ep = 0;
+            state = eps === 0 ? '未加载' : '线弹性加载（可完全恢复）';
+          } else {
+            ep = Math.max(0, eps - sigma / E);
+            state = mode === 'ideal' ? '理想塑性流动' : (mode === 'harden' ? '塑性应变硬化' : '塑性应变软化');
+          }
+        } else {
+          sigma = Math.max(0, E * (eps - ep));
+          state = (sigma <= 0.05 && ep > 0.001) ? '完全卸载（停在 εp，回不到原点）' : '弹性卸载（斜率 = E）';
+        }
+        return { eps, sigma, ee: sigma / E, ep: Math.max(0, ep), state };
+      }
+
+      function setEps(valNorm) {
+        const rawEps = valNorm / 100;
+        const st = computeState(rawEps);
+        // Keep slider physically locked at or above permanent plastic strain ep
+        const minSlider = Math.round(st.ep * 100);
+        if (Number(slider.value) < minSlider) slider.value = minSlider;
+        const last = path[path.length - 1];
+        if (!last || Math.hypot(last.e - st.eps, last.s - st.sigma) > 0.005) {
+          path.push({ e: st.eps, s: st.sigma });
+          if (path.length > 300) path.shift();
+        }
+        strainVal.textContent = (st.eps * 10).toFixed(2) + '%';
+        stressVal.textContent = st.sigma.toFixed(1) + ' MPa';
+        eeVal.textContent = (st.ee * 10).toFixed(2) + '%';
+        epVal.textContent = (st.ep * 10).toFixed(2) + '%';
+        stateText.textContent = st.state;
+        stateText.style.color = st.ep > 0.002 ? '#C2410C' : '#0F766E';
+        draw(st);
+      }
+
+      function draw(st) {
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#F3F1EA';
+        ctx.fillRect(20, 20, 225, 300);
+        ctx.strokeStyle = '#E2DFD5';
+        ctx.strokeRect(20, 20, 225, 300);
+        ctx.fillStyle = '#151A22';
+        ctx.font = '600 13px "Noto Sans SC", Inter, sans-serif';
+        ctx.fillText('实时试件变形演示', 36, 44);
+
+        const baseLen = 110, stretch = st.eps * 75;
+        const barW = baseLen + stretch, barH = Math.max(34, 52 - st.eps * 14);
+        const barX = 44, barY = 165 - barH / 2;
+
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = '#9CA3AF';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(barX, 165 - 26, baseLen, 52);
+        ctx.setLineDash([]);
+
+        const epPx = st.ep * 75;
+        const eePx = Math.max(0, stretch - epPx);
+        // Base length + permanent plastic extension (orange) + recoverable elastic extension (teal)
+        ctx.fillStyle = st.ep > 0.002 ? '#FED7AA' : '#CCFBF1';
+        ctx.fillRect(barX, barY, baseLen, barH);
+        if (epPx > 0.5) {
+          ctx.fillStyle = '#FB923C';
+          ctx.fillRect(barX + baseLen, barY, epPx, barH);
+        }
+        if (eePx > 0.5) {
+          ctx.fillStyle = '#5EEAD4';
+          ctx.fillRect(barX + baseLen + epPx, barY, eePx, barH);
+        }
+        ctx.strokeStyle = st.ep > 0.002 ? '#C2410C' : '#0F766E';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(barX, barY, barW, barH);
+
+        if (st.ep > 0.12) {
+          ctx.strokeStyle = '#9A3412';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          const cx = barX + barW * 0.55;
+          ctx.moveTo(cx - 8, barY + 6);
+          ctx.lineTo(cx + 2, barY + barH * 0.45);
+          ctx.lineTo(cx - 5, barY + barH - 6);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = '#374151';
+        ctx.fillRect(barX - 8, 120, 8, 90);
+
+        if (st.sigma > 1) {
+          const ax = barX + barW + 4, aLen = Math.min(34, 10 + st.sigma * 0.35);
+          ctx.strokeStyle = '#1D4ED8'; ctx.fillStyle = '#1D4ED8'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(ax, 165); ctx.lineTo(ax + aLen, 165); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(ax + aLen + 6, 165); ctx.lineTo(ax + aLen - 2, 160); ctx.lineTo(ax + aLen - 2, 170); ctx.closePath(); ctx.fill();
+        }
+
+        ctx.font = '500 12px "Noto Sans SC", Inter, sans-serif';
+        ctx.fillStyle = '#6B7280';
+        ctx.fillText('虚线框 = 原始长度', 36, 250);
+        ctx.fillStyle = st.ep > 0.002 ? '#C2410C' : '#0F766E';
+        ctx.fillText(st.ep > 0.002 ? '已产生永久塑性伸长，松手回不去了' : '弹性区内，松手可完全弹回原长', 36, 272);
+
+        const ox = 315, oy = 285, gx = 405, gy = 235, maxSig = 90;
+        ctx.strokeStyle = '#ECE9E0'; ctx.lineWidth = 1;
+        for (let i = 1; i <= 4; i++) {
+          const y = oy - (gy * i) / 4;
+          ctx.beginPath(); ctx.moveTo(ox, y); ctx.lineTo(ox + gx, y); ctx.stroke();
+        }
+
+        ctx.strokeStyle = '#151A22'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(ox, oy - gy - 12); ctx.lineTo(ox, oy); ctx.lineTo(ox + gx + 12, oy); ctx.stroke();
+        ctx.fillStyle = '#151A22'; ctx.font = '600 12px "Noto Sans SC", Inter, sans-serif';
+        ctx.fillText('应力 σ (MPa)', ox - 10, oy - gy - 18);
+        ctx.fillText('应变 ε', ox + gx - 24, oy + 22);
+
+        ctx.setLineDash([5, 4]); ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const e = i / 100, s = yieldCurveStress(e);
+          const px = ox + e * gx, py = oy - (s / maxSig) * gy;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+
+        const yx = ox + epsY * gx, yy = oy - (sigY / maxSig) * gy;
+        ctx.fillStyle = '#6B7280'; ctx.beginPath(); ctx.arc(yx, yy, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '500 11px "Noto Sans SC", Inter, sans-serif';
+        ctx.fillText('屈服点 A (σe)', yx - 10, yy - 10);
+
+        ctx.strokeStyle = '#1D4ED8'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        path.forEach((pt, idx) => {
+          const px = ox + pt.e * gx, py = oy - (pt.s / maxSig) * gy;
+          if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+
+        if (st.ep > 0.002) {
+          const epx = ox + st.ep * gx;
+          ctx.strokeStyle = '#C2410C'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(epx, oy); ctx.stroke();
+          ctx.fillStyle = '#C2410C'; ctx.font = '600 11px "Noto Sans SC", Inter, sans-serif';
+          ctx.fillText('永久塑性应变 εp', ox + Math.max(4, (epx - ox) / 2 - 36), oy + 18);
+        }
+
+        const cpx = ox + st.eps * gx, cpy = oy - (st.sigma / maxSig) * gy;
+        ctx.fillStyle = st.ep > 0.002 ? '#C2410C' : '#0F766E';
+        ctx.beginPath(); ctx.arc(cpx, cpy, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2; ctx.stroke();
+      }
+
+      function resetLab1() {
+        if (autoAnim) { cancelAnimationFrame(autoAnim); autoAnim = null; }
+        maxReachedEps = 0; path = [{ e: 0, s: 0 }]; slider.value = 0; setEps(0);
+      }
+      function setMode(m, activeBtn) {
+        mode = m;
+        [btnIdeal, btnHarden, btnSoften].forEach(b => { b.classList.remove('selected'); b.classList.add('bg-white', 'text-[#151A22]'); });
+        activeBtn.classList.add('selected'); activeBtn.classList.remove('bg-white', 'text-[#151A22]');
+        resetLab1();
+      }
+      btnIdeal.addEventListener('click', () => setMode('ideal', btnIdeal));
+      btnHarden.addEventListener('click', () => setMode('harden', btnHarden));
+      btnSoften.addEventListener('click', () => setMode('soften', btnSoften));
+      slider.addEventListener('input', () => { if (autoAnim) { cancelAnimationFrame(autoAnim); autoAnim = null; } setEps(Number(slider.value)); });
+      btnReset.addEventListener('click', resetLab1);
+      btnAuto.addEventListener('click', () => {
+        resetLab1();
+        let t = 0;
+        const peakV = 72;
+        function step() {
+          t += 0.014;
+          if (t <= 1) {
+            const v = t * peakV;
+            slider.value = Math.round(v); setEps(v);
+            autoAnim = requestAnimationFrame(step);
+          } else if (t <= 1.75) {
+            const epTarget = getLockedEp() * 100;
+            const frac = (t - 1) / 0.75;
+            const v = peakV - frac * (peakV - epTarget);
+            slider.value = Math.round(v); setEps(v);
+            autoAnim = requestAnimationFrame(step);
+          } else {
+            const epTarget = getLockedEp() * 100;
+            slider.value = Math.round(epTarget); setEps(epTarget);
+            autoAnim = null;
+          }
+        }
+        autoAnim = requestAnimationFrame(step);
+      });
+
+      for (let v = 0; v <= 64; v += 4) setEps(v);
+      const initEp = getLockedEp() * 100;
+      for (let v = 60; v >= initEp; v -= 4) setEps(v);
+      setEps(initEp);
+      slider.value = Math.round(initEp);
+    })();
+
+    // ==================== STAGE 2 LAB: THREE EQUATIONS MICRO-ELEMENT ====================
+    (function initLabEq() {
+      const canvas = document.getElementById('labEqCanvas');
+      const W = 760, H = 310;
+      const ctx = setupHiDPI(canvas, W, H);
+
+      const sSlider = document.getElementById('eqStretchSlider');
+      const gSlider = document.getElementById('eqShearSlider');
+      const mSlider = document.getElementById('eqMuSlider');
+      const sVal = document.getElementById('eqStretchVal');
+      const gVal = document.getElementById('eqShearVal');
+      const mVal = document.getElementById('eqMuVal');
+      const eyVal = document.getElementById('eqEyVal');
+      const sxVal = document.getElementById('eqSxVal');
+      const tauVal = document.getElementById('eqTauVal');
+
+      function drawArrow(x1, y1, x2, y2, color) {
+        ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        const a = Math.atan2(y2 - y1, x2 - x1);
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - 8 * Math.cos(a - 0.45), y2 - 8 * Math.sin(a - 0.45));
+        ctx.lineTo(x2 - 8 * Math.cos(a + 0.45), y2 - 8 * Math.sin(a + 0.45));
+        ctx.closePath(); ctx.fill();
+      }
+
+      function draw() {
+        const ex = Number(sSlider.value) / 10000; // 0 .. 0.006
+        const gxy = Number(gSlider.value) / 10000; // 0 .. 0.005
+        const mu = Number(mSlider.value) / 100; // 0.05 .. 0.45
+        const E = 12000; // MPa (sandstone 12 GPa)
+        const G = E / (2 * (1 + mu));
+        const ey = -mu * ex;
+        const sx = E * ex;
+        const tau = G * gxy;
+
+        sVal.textContent = (ex * 100).toFixed(2) + '%';
+        gVal.textContent = (gxy * 100).toFixed(2) + '%';
+        mVal.textContent = mu.toFixed(2);
+        eyVal.textContent = (ey * 100).toFixed(2) + '%';
+        sxVal.textContent = sx.toFixed(1) + ' MPa';
+        tauVal.textContent = tau.toFixed(1) + ' MPa';
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Left: Deformed Micro-Element with balanced stress arrows (x: 20..360)
+        ctx.fillStyle = '#F8F7F3';
+        ctx.fillRect(18, 18, 340, 274);
+        ctx.strokeStyle = '#E2DFD5';
+        ctx.strokeRect(18, 18, 340, 274);
+        ctx.fillStyle = '#151A22';
+        ctx.font = '700 13px "Noto Sans SC", Inter, sans-serif';
+        ctx.fillText('微元体变形与四面受力平衡演示', 34, 42);
+
+        const cx = 188, cy = 165, base = 96;
+        const halfW = (base / 2) * (1 + ex * 85);
+        const halfH = (base / 2) * (1 + ey * 85);
+        const sh = gxy * 4800;
+
+        // Original ghost square
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = '#9CA3AF'; ctx.lineWidth = 1.4;
+        ctx.strokeRect(cx - base / 2, cy - base / 2, base, base);
+        ctx.setLineDash([]);
+
+        // Deformed parallelogram
+        ctx.fillStyle = '#DBEAFE';
+        ctx.strokeStyle = '#1D4ED8'; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(cx - halfW + sh, cy - halfH);
+        ctx.lineTo(cx + halfW + sh, cy - halfH);
+        ctx.lineTo(cx + halfW - sh, cy + halfH);
+        ctx.lineTo(cx - halfW - sh, cy + halfH);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        // Balanced normal stress arrows (left & right)
+        if (sx > 1) {
+          const al = 16 + sx * 0.4;
+          drawArrow(cx + halfW + 8, cy, cx + halfW + 8 + al, cy, '#1D4ED8');
+          drawArrow(cx - halfW - 8, cy, cx - halfW - 8 - al, cy, '#1D4ED8');
+          ctx.fillStyle = '#1D4ED8'; ctx.font = '600 11px Inter, sans-serif';
+          ctx.fillText('σx', cx + halfW + 14 + al, cy + 4);
+        }
+        // Balanced reciprocal shear stress arrows (all 4 edges)
+        if (tau > 0.5) {
+          const tl = 16 + tau * 1.1;
+          drawArrow(cx - tl / 2 + sh, cy - halfH - 10, cx + tl / 2 + sh, cy - halfH - 10, '#C2410C');
+          drawArrow(cx + tl / 2 - sh, cy + halfH + 10, cx - tl / 2 - sh, cy + halfH + 10, '#C2410C');
+          drawArrow(cx + halfW + 10, cy + tl / 2, cx + halfW + 10, cy - tl / 2, '#C2410C');
+          drawArrow(cx - halfW - 10, cy - tl / 2, cx - halfW - 10, cy + tl / 2, '#C2410C');
+          ctx.fillStyle = '#C2410C'; ctx.font = '600 11px Inter, sans-serif';
+          ctx.fillText('τyx = τxy', cx - 22 + sh, cy - halfH - 18);
+        }
+
+        // Right: Closed 3-Equation Pipeline Diagram (x: 382..742)
+        const cards = [
+          { y: 24, color: '#0F766E', bg: '#F0FDFA', title: '① 几何方程（3个）', desc: `位移变化 → 算出 εx=${(ex*100).toFixed(2)}%, εy=${(ey*100).toFixed(2)}%, γxy=${(gxy*100).toFixed(2)}%` },
+          { y: 118, color: '#1D4ED8', bg: '#EFF6FF', title: '② 物理/本构方程（3个）', desc: `胡克定律(E=12GPa, μ=${mu.toFixed(2)}) → σx=${sx.toFixed(1)} MPa, τxy=${tau.toFixed(1)} MPa` },
+          { y: 212, color: '#C2410C', bg: '#FFF7ED', title: '③ 平衡微分方程（2个）', desc: `校验左右/上下力差 + 剪应力互等 (τxy = τyx) → 静力平衡！` }
+        ];
+        cards.forEach((c, idx) => {
+          ctx.fillStyle = c.bg;
+          ctx.strokeStyle = c.color;
+          ctx.lineWidth = 1.6;
+          ctx.fillRect(386, c.y, 354, 72);
+          ctx.strokeRect(386, c.y, 354, 72);
+          ctx.fillStyle = c.color;
+          ctx.font = '700 13px "Noto Sans SC", Inter, sans-serif';
+          ctx.fillText(c.title, 402, c.y + 26);
+          ctx.fillStyle = '#374151';
+          ctx.font = '500 12px "Noto Sans SC", Inter, sans-serif';
+          ctx.fillText(c.desc, 402, c.y + 52);
+
+          if (idx < 2) {
+            drawArrow(563, c.y + 74, 563, c.y + 92, '#6B7280');
+          }
+        });
+      }
+
+      [sSlider, gSlider, mSlider].forEach(el => el.addEventListener('input', draw));
+      draw();
+    })();
+
+    // ==================== STAGE 3 LAB: SAINT-VENANT & PLANE ====================
+    (function initLab2() {
+      const tabSV = document.getElementById('lab2TabSV');
+      const tabPlane = document.getElementById('lab2TabPlane');
+      const panelSV = document.getElementById('lab2PanelSV');
+      const panelPlane = document.getElementById('lab2PanelPlane');
+
+      const svCanvas = document.getElementById('lab2SVCanvas');
+      const svCtx = setupHiDPI(svCanvas, 760, 320);
+      const planeCanvas = document.getElementById('lab2PlaneCanvas');
+      const planeCtx = setupHiDPI(planeCanvas, 760, 320);
+
+      let loadType = 'point', probeXH = 0.35, planeMode = 'stress';
+      const btnPoint = document.getElementById('svLoadPoint');
+      const btnDual = document.getElementById('svLoadDual');
+      const btnUniform = document.getElementById('svLoadUniform');
+      const probeSlider = document.getElementById('svProbeSlider');
+      const probeVal = document.getElementById('svProbeVal');
+      const diffVal = document.getElementById('svDiffVal');
+
+      function stressProfile(xh, yNorm, type) {
+        const decay = Math.exp(-3.1 * xh);
+        if (type === 'uniform') return 1.0;
+        if (type === 'point') {
+          const peak = Math.exp(-((yNorm * yNorm) / (0.018 + 0.08 * xh * xh)));
+          return 1.0 + decay * (2.2 * peak - 0.65);
+        }
+        const p1 = Math.exp(-Math.pow(yNorm - 0.32, 2) / (0.015 + 0.07 * xh * xh));
+        const p2 = Math.exp(-Math.pow(yNorm + 0.32, 2) / (0.015 + 0.07 * xh * xh));
+        return 1.0 + decay * (1.5 * (p1 + p2) - 0.72);
+      }
+
+      function drawSV() {
+        const W = 760, H = 320;
+        svCtx.clearRect(0, 0, W, H);
+        const bx = 95, by = 60, bw = 480, bh = 190, cols = 48, rows = 20;
+        const cw = bw / cols, ch = bh / rows;
+
+        for (let c = 0; c < cols; c++) {
+          const xh = ((c + 0.5) / cols) * 2.5;
+          for (let r = 0; r < rows; r++) {
+            const yn = (r + 0.5) / rows - 0.5;
+            const s = stressProfile(xh, yn, loadType);
+            const t = Math.max(0, Math.min(1, (s - 0.3) / 2.2));
+            const R = Math.round(220 + (194 - 220) * t + (t > 0.5 ? 20 : 0));
+            const G = Math.round(245 - 155 * t);
+            const B = Math.round(238 - 205 * t);
+            svCtx.fillStyle = `rgb(${Math.min(255, R)}, ${Math.max(50, G)}, ${Math.max(20, B)})`;
+            svCtx.fillRect(bx + c * cw, by + r * ch, cw + 0.6, ch + 0.6);
+          }
+        }
+        svCtx.strokeStyle = '#151A22'; svCtx.lineWidth = 2; svCtx.strokeRect(bx, by, bw, bh);
+
+        const x1h = bx + (1.0 / 2.5) * bw;
+        svCtx.setLineDash([5, 4]); svCtx.strokeStyle = '#0F766E'; svCtx.lineWidth = 1.5;
+        svCtx.beginPath(); svCtx.moveTo(x1h, by - 14); svCtx.lineTo(x1h, by + bh + 18); svCtx.stroke();
+        svCtx.setLineDash([]);
+        svCtx.fillStyle = '#0F766E'; svCtx.font = '600 12px "Noto Sans SC", Inter, sans-serif';
+        svCtx.fillText('x = 1.0 h（圣维南界限）', x1h - 62, by - 20);
+
+        svCtx.strokeStyle = '#1D4ED8'; svCtx.fillStyle = '#1D4ED8'; svCtx.lineWidth = 2.5;
+        function arrow(y) {
+          svCtx.beginPath(); svCtx.moveTo(bx - 52, y); svCtx.lineTo(bx - 8, y); svCtx.stroke();
+          svCtx.beginPath(); svCtx.moveTo(bx - 2, y); svCtx.lineTo(bx - 12, y - 5); svCtx.lineTo(bx - 12, y + 5); svCtx.closePath(); svCtx.fill();
+        }
+        if (loadType === 'point') { arrow(by + bh / 2); svCtx.font = '600 12px Inter, sans-serif'; svCtx.fillText('F', bx - 68, by + bh / 2 + 4); }
+        else if (loadType === 'dual') { arrow(by + bh * 0.18); arrow(by + bh * 0.82); svCtx.font = '600 11px Inter, sans-serif'; svCtx.fillText('F/2', bx - 74, by + bh * 0.18 + 4); svCtx.fillText('F/2', bx - 74, by + bh * 0.82 + 4); }
+        else { for (let i = 0; i < 6; i++) arrow(by + 16 + (i * (bh - 32)) / 5); svCtx.font = '600 12px Inter, sans-serif'; svCtx.fillText('q', bx - 68, by + bh / 2 + 4); }
+
+        const px = bx + (probeXH / 2.5) * bw;
+        svCtx.strokeStyle = '#1D4ED8'; svCtx.lineWidth = 2.5;
+        svCtx.beginPath(); svCtx.moveTo(px, by - 6); svCtx.lineTo(px, by + bh + 6); svCtx.stroke();
+
+        const cx = 615;
+        svCtx.fillStyle = '#151A22'; svCtx.font = '600 12px "Noto Sans SC", Inter, sans-serif';
+        svCtx.fillText('截面应力分布 σx', cx - 10, by - 16);
+        svCtx.strokeStyle = '#9CA3AF'; svCtx.lineWidth = 1;
+        svCtx.beginPath(); svCtx.moveTo(cx, by); svCtx.lineTo(cx, by + bh); svCtx.stroke();
+
+        svCtx.setLineDash([4, 4]); svCtx.strokeStyle = '#0F766E';
+        svCtx.beginPath(); svCtx.moveTo(cx + 42, by); svCtx.lineTo(cx + 42, by + bh); svCtx.stroke();
+        svCtx.setLineDash([]);
+
+        let maxDev = 0;
+        svCtx.strokeStyle = '#C2410C'; svCtx.lineWidth = 2.5;
+        svCtx.beginPath();
+        for (let i = 0; i <= 40; i++) {
+          const yn = i / 40 - 0.5, s = stressProfile(probeXH, yn, loadType);
+          maxDev = Math.max(maxDev, Math.abs(s - 1.0));
+          const x = cx + Math.min(110, s * 42), y = by + (i / 40) * bh;
+          if (i === 0) svCtx.moveTo(x, y); else svCtx.lineTo(x, y);
+        }
+        svCtx.stroke();
+
+        probeVal.textContent = probeXH.toFixed(2) + ' h';
+        diffVal.textContent = (maxDev * 100).toFixed(1) + '%';
+        diffVal.style.color = maxDev < 0.08 ? '#0F766E' : '#C2410C';
+        svCtx.fillStyle = '#6B7280'; svCtx.font = '500 11px "Noto Sans SC", Inter, sans-serif';
+        svCtx.fillText('绿色虚线 = 均布参考解', cx - 12, by + bh + 24);
+      }
+
+      function drawPlane() {
+        const W = 760, H = 320;
+        planeCtx.clearRect(0, 0, W, H);
+        if (planeMode === 'stress') {
+          planeCtx.fillStyle = '#151A22'; planeCtx.font = '700 15px "Noto Sans SC", Inter, sans-serif';
+          planeCtx.fillText('平面应力模型：薄板（厚度 t ≪ 长度 L）', 36, 40);
+          const x = 180, y = 85, w = 260, h = 165, d = 16;
+          planeCtx.fillStyle = '#DBEAFE'; planeCtx.strokeStyle = '#1D4ED8'; planeCtx.lineWidth = 2;
+          planeCtx.fillRect(x, y, w, h); planeCtx.strokeRect(x, y, w, h);
+          planeCtx.fillStyle = '#93C5FD';
+          planeCtx.beginPath(); planeCtx.moveTo(x + w, y); planeCtx.lineTo(x + w + d, y - d * 0.7); planeCtx.lineTo(x + w + d, y + h - d * 0.7); planeCtx.lineTo(x + w, y + h); planeCtx.closePath(); planeCtx.fill(); planeCtx.stroke();
+          planeCtx.fillStyle = '#BFDBFE';
+          planeCtx.beginPath(); planeCtx.moveTo(x, y); planeCtx.lineTo(x + d, y - d * 0.7); planeCtx.lineTo(x + w + d, y - d * 0.7); planeCtx.lineTo(x + w, y); planeCtx.closePath(); planeCtx.fill(); planeCtx.stroke();
+          planeCtx.strokeStyle = '#C2410C'; planeCtx.lineWidth = 2.5;
+          [y + 40, y + 85, y + 130].forEach(ay => {
+            planeCtx.beginPath(); planeCtx.moveTo(x - 50, ay); planeCtx.lineTo(x - 6, ay); planeCtx.stroke();
+            planeCtx.beginPath(); planeCtx.moveTo(x + w + d + 6, ay - 6); planeCtx.lineTo(x + w + d + 50, ay - 6); planeCtx.stroke();
+          });
+          planeCtx.fillStyle = '#151A22'; planeCtx.font = '600 13px "Noto Sans SC", Inter, sans-serif';
+          planeCtx.fillText('面内受力：σx, σy, τxy', 515, 130);
+          planeCtx.fillStyle = '#0F766E'; planeCtx.fillText('前后表面自由：σz = 0', 515, 165);
+          planeCtx.fillStyle = '#C2410C'; planeCtx.fillText('厚度会变薄：εz ≠ 0', 515, 200);
+        } else {
+          planeCtx.fillStyle = '#151A22'; planeCtx.font = '700 15px "Noto Sans SC", Inter, sans-serif';
+          planeCtx.fillText('平面应变模型：超长隧道 / 挡土墙 / 水坝（沿 Z 轴无限长）', 36, 40);
+          const x = 130, y = 105, w = 220, h = 145, dx = 150, dy = -48;
+          planeCtx.fillStyle = '#E5E7EB'; planeCtx.strokeStyle = '#6B7280'; planeCtx.lineWidth = 1.5;
+          planeCtx.fillRect(x + dx, y + dy, w, h); planeCtx.strokeRect(x + dx, y + dy, w, h);
+          planeCtx.fillStyle = '#D1D5DB';
+          planeCtx.beginPath(); planeCtx.moveTo(x, y); planeCtx.lineTo(x + dx, y + dy); planeCtx.lineTo(x + w + dx, y + dy); planeCtx.lineTo(x + w, y); planeCtx.closePath(); planeCtx.fill(); planeCtx.stroke();
+          planeCtx.fillStyle = '#9CA3AF';
+          planeCtx.beginPath(); planeCtx.moveTo(x + w, y); planeCtx.lineTo(x + w + dx, y + dy); planeCtx.lineTo(x + w + dx, y + h + dy); planeCtx.lineTo(x + w, y + h); planeCtx.closePath(); planeCtx.fill(); planeCtx.stroke();
+          planeCtx.fillStyle = '#FEF3C7'; planeCtx.strokeStyle = '#C2410C'; planeCtx.lineWidth = 2.5;
+          planeCtx.fillRect(x, y, w, h); planeCtx.strokeRect(x, y, w, h);
+          planeCtx.fillStyle = '#FCFBF8';
+          planeCtx.beginPath(); planeCtx.arc(x + w / 2, y + h * 0.62, 34, Math.PI, 0); planeCtx.lineTo(x + w / 2 + 34, y + h); planeCtx.lineTo(x + w / 2 - 34, y + h); planeCtx.closePath(); planeCtx.fill(); planeCtx.stroke();
+          planeCtx.fillStyle = '#151A22'; planeCtx.font = '600 13px "Noto Sans SC", Inter, sans-serif';
+          planeCtx.fillText('任取中间切片分析', 530, 125);
+          planeCtx.fillStyle = '#0F766E'; planeCtx.fillText('前后被岩体顶死：εz = 0', 530, 160);
+          planeCtx.fillStyle = '#C2410C'; planeCtx.fillText('产生挤压反力：σz = μ(σx+σy)', 530, 195);
+        }
+      }
+
+      tabSV.addEventListener('click', () => {
+        tabSV.classList.add('selected'); tabSV.classList.remove('bg-white', 'text-[#151A22]');
+        tabPlane.classList.remove('selected'); tabPlane.classList.add('bg-white', 'text-[#151A22]');
+        panelSV.classList.remove('hidden'); panelPlane.classList.add('hidden'); drawSV();
+      });
+      tabPlane.addEventListener('click', () => {
+        tabPlane.classList.add('selected'); tabPlane.classList.remove('bg-white', 'text-[#151A22]');
+        tabSV.classList.remove('selected'); tabSV.classList.add('bg-white', 'text-[#151A22]');
+        panelPlane.classList.remove('hidden'); panelSV.classList.add('hidden'); drawPlane();
+      });
+      function setLoadType(t, btn) {
+        loadType = t;
+        [btnPoint, btnDual, btnUniform].forEach(b => { b.classList.remove('selected'); b.classList.add('bg-white', 'text-[#151A22]'); });
+        btn.classList.add('selected'); btn.classList.remove('bg-white', 'text-[#151A22]'); drawSV();
+      }
+      btnPoint.addEventListener('click', () => setLoadType('point', btnPoint));
+      btnDual.addEventListener('click', () => setLoadType('dual', btnDual));
+      btnUniform.addEventListener('click', () => setLoadType('uniform', btnUniform));
+      probeSlider.addEventListener('input', () => { probeXH = Number(probeSlider.value) / 100; drawSV(); });
+
+      const btnStress = document.getElementById('planeModeStress');
+      const btnStrain = document.getElementById('planeModeStrain');
+      const pTitle = document.getElementById('planeTitle'), pExplain = document.getElementById('planeExplain'), pFormula = document.getElementById('planeFormula');
+      btnStress.addEventListener('click', () => {
+        planeMode = 'stress';
+        btnStress.classList.add('selected'); btnStress.classList.remove('bg-white', 'text-[#151A22]');
+        btnStrain.classList.remove('selected'); btnStrain.classList.add('bg-white', 'text-[#151A22]');
+        pTitle.textContent = '平面应力：厚度极薄，前后无约束';
+        pExplain.textContent = '厚度方向没有外力，因此 σz = τzx = τzy = 0；但因为泊松效应，受拉时板会变薄，所以厚度方向应变 εz ≠ 0。';
+        pFormula.textContent = 'σz = 0，εz = -(μ/E)(σx + σy) ≠ 0'; drawPlane();
+      });
+      btnStrain.addEventListener('click', () => {
+        planeMode = 'strain';
+        btnStrain.classList.add('selected'); btnStrain.classList.remove('bg-white', 'text-[#151A22]');
+        btnStress.classList.remove('selected'); btnStress.classList.add('bg-white', 'text-[#151A22]');
+        pTitle.textContent = '平面应变：沿长度方向无限延伸';
+        pExplain.textContent = '水坝、挡土墙、煤矿巷道等结构前后被相邻岩土顶住，沿轴向无法伸长（εz = 0），因此内部必然憋出轴向应力 σz ≠ 0。';
+        pFormula.textContent = 'εz = 0，σz = μ(σx + σy) ≠ 0'; drawPlane();
+      });
+      drawSV();
+    })();
+
+    // ==================== STAGE 4A LAB: TENSOR DECOMPOSITION ====================
+    (function initLab3() {
+      const canvas = document.getElementById('lab3Canvas');
+      const W = 760, H = 340;
+      const ctx = setupHiDPI(canvas, W, H);
+
+      const pSlider = document.getElementById('lab3PSlider');
+      const qSlider = document.getElementById('lab3QSlider');
+      const pVal = document.getElementById('lab3PVal'), qVal = document.getElementById('lab3QVal');
+      const gsVal = document.getElementById('lab3GsVal'), volVal = document.getElementById('lab3VolVal'), dilateState = document.getElementById('lab3DilateState');
+
+      function draw() {
+        const p = Number(pSlider.value), q = Number(qSlider.value);
+        pVal.textContent = p + ' MPa'; qVal.textContent = q + ' MPa';
+        gsVal.textContent = (4.0 + 0.07 * p).toFixed(2) + ' GPa';
+        const comp = -0.025 * p, dilate = Math.max(0, (q - 10) * 0.045 * (1 - p / 130)), dV = comp + dilate;
+        volVal.textContent = (dV >= 0 ? '+' : '') + dV.toFixed(2) + '%';
+        if (dilate > Math.abs(comp) + 0.15) { dilateState.textContent = '显著剪胀（颗粒爬坡膨胀）'; dilateState.style.color = '#C2410C'; }
+        else if (p > 45) { dilateState.textContent = '高压压密 + 压硬增强'; dilateState.style.color = '#1D4ED8'; }
+        else { dilateState.textContent = '轻微压密平衡'; dilateState.style.color = '#0F766E'; }
+
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#F8F7F3'; ctx.fillRect(18, 18, 224, 304); ctx.strokeStyle = '#E2DFD5'; ctx.strokeRect(18, 18, 224, 304);
+        ctx.fillStyle = '#0F766E'; ctx.font = '700 13px "Noto Sans SC", Inter, sans-serif'; ctx.fillText('① 球形张量 p：只改变体积', 32, 42);
+        const s1 = 100 - p * 0.36, c1x = 130, c1y = 175;
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = '#9CA3AF'; ctx.strokeRect(c1x - 50, c1y - 50, 100, 100); ctx.setLineDash([]);
+        ctx.fillStyle = '#CCFBF1'; ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 2;
+        ctx.fillRect(c1x - s1 / 2, c1y - s1 / 2, s1, s1); ctx.strokeRect(c1x - s1 / 2, c1y - s1 / 2, s1, s1);
+        if (p > 2) {
+          const al = 10 + p * 0.25; ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 2;
+          [[c1x, c1y - s1/2 - al - 6, c1x, c1y - s1/2 - 4],[c1x, c1y + s1/2 + al + 6, c1x, c1y + s1/2 + 4],[c1x - s1/2 - al - 6, c1y, c1x - s1/2 - 4, c1y],[c1x + s1/2 + al + 6, c1y, c1x + s1/2 + 4, c1y]]
+            .forEach(([x1,y1,x2,y2]) => { ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); });
+        }
+        ctx.fillStyle = '#4B5563'; ctx.font = '500 12px "Noto Sans SC", Inter, sans-serif'; ctx.fillText('四面等压，形状始终是正方形', 42, 298);
+
+        ctx.fillStyle = '#F8F7F3'; ctx.fillRect(262, 18, 224, 304); ctx.strokeStyle = '#E2DFD5'; ctx.strokeRect(262, 18, 224, 304);
+        ctx.fillStyle = '#C2410C'; ctx.font = '700 13px "Noto Sans SC", Inter, sans-serif'; ctx.fillText('② 偏量张量 q：只扭曲形状', 276, 42);
+        const c2x = 374, c2y = 175, shear = q * 0.65;
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = '#9CA3AF'; ctx.strokeRect(c2x - 50, c2y - 50, 100, 100); ctx.setLineDash([]);
+        ctx.fillStyle = '#FFEDD5'; ctx.strokeStyle = '#C2410C'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(c2x - 50 + shear, c2y - 50); ctx.lineTo(c2x + 50 + shear, c2y - 50); ctx.lineTo(c2x + 50 - shear, c2y + 50); ctx.lineTo(c2x - 50 - shear, c2y + 50); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#4B5563'; ctx.font = '500 12px "Noto Sans SC", Inter, sans-serif'; ctx.fillText('等面积错动，专门负责“搓变形”', 284, 298);
+
+        ctx.fillStyle = '#F8F7F3'; ctx.fillRect(506, 18, 236, 304); ctx.strokeStyle = '#E2DFD5'; ctx.strokeRect(506, 18, 236, 304);
+        ctx.fillStyle = '#151A22'; ctx.font = '700 13px "Noto Sans SC", Inter, sans-serif'; ctx.fillText('③ 岩土微观颗粒：剪胀机理', 520, 42);
+        const grainR = 22, baseY = 220, shiftX = Math.min(22, q * 0.38);
+        const climbY = Math.sqrt(Math.max(0, Math.pow(2 * grainR, 2) - Math.pow(grainR - shiftX, 2))) - Math.sqrt(3) * grainR;
+        const topRowY = baseY - Math.sqrt(3) * grainR - Math.max(0, climbY) + p * 0.08;
+        ctx.fillStyle = '#374151'; ctx.fillRect(530, topRowY - grainR - 12, 186, 8);
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = '#9CA3AF';
+        ctx.beginPath(); ctx.moveTo(525, baseY - Math.sqrt(3) * grainR - grainR - 8); ctx.lineTo(725, baseY - Math.sqrt(3) * grainR - grainR - 8); ctx.stroke(); ctx.setLineDash([]);
+        for (let i = 0; i < 4; i++) { ctx.fillStyle = '#D6D3C9'; ctx.strokeStyle = '#57534E'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(556 + i * 44, baseY, grainR, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+        for (let i = 0; i < 3; i++) { ctx.fillStyle = climbY > 3 ? '#FDBA74' : '#BFDBFE'; ctx.strokeStyle = climbY > 3 ? '#C2410C' : '#1D4ED8'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(578 + i * 44 + shiftX, topRowY, grainR, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+        ctx.fillStyle = '#4B5563'; ctx.font = '500 12px "Noto Sans SC", Inter, sans-serif';
+        ctx.fillText(climbY > 3 ? '剪切迫使颗粒相互爬坡 → 体积膨胀！' : '增大剪应力 q 观察颗粒爬坡抬升', 524, 298);
+      }
+
+      pSlider.addEventListener('input', draw); qSlider.addEventListener('input', draw);
+      document.getElementById('lab3PresetHydro').addEventListener('click', () => { pSlider.value = 70; qSlider.value = 0; draw(); });
+      document.getElementById('lab3PresetShear').addEventListener('click', () => { pSlider.value = 10; qSlider.value = 55; draw(); });
+      document.getElementById('lab3PresetBoth').addEventListener('click', () => { pSlider.value = 60; qSlider.value = 45; draw(); });
+      draw();
+    })();
+
+    // ==================== STAGE 4B LAB: PI-PLANE YIELD CRITERIA ====================
+    (function initLab4() {
+      const canvas = document.getElementById('lab4Canvas');
+      const W = 660, H = 390;
+      const ctx = setupHiDPI(canvas, W, H);
+      const chkMises = document.getElementById('chkMises'), chkTresca = document.getElementById('chkTresca');
+      const chkMC = document.getElementById('chkMC'), chkDP = document.getElementById('chkDP');
+      const pSlider = document.getElementById('lab4PSlider'), pVal = document.getElementById('lab4PVal');
+
+      function draw() {
+        const p = Number(pSlider.value);
+        pVal.textContent = p + ' MPa';
+        ctx.clearRect(0, 0, W, H);
+        const cx = W / 2, cy = H / 2 + 12;
+
+        [{ ang: -Math.PI / 2, label: 'σ1' }, { ang: Math.PI / 6, label: 'σ2' }, { ang: (5 * Math.PI) / 6, label: 'σ3' }].forEach(a => {
+          const x2 = cx + Math.cos(a.ang) * 172, y2 = cy + Math.sin(a.ang) * 172;
+          ctx.strokeStyle = '#D1D5DB'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x2, y2); ctx.stroke();
+          ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx - Math.cos(a.ang) * 140, cy - Math.sin(a.ang) * 140); ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = '#374151'; ctx.font = '700 13px Inter, sans-serif';
+          ctx.fillText(a.label, x2 + Math.cos(a.ang) * 14 - 8, y2 + Math.sin(a.ang) * 14 + 4);
+        });
+
+        const rMises = 80;
+        if (chkMises.checked) {
+          ctx.strokeStyle = '#1D4ED8'; ctx.fillStyle = 'rgba(29, 78, 216, 0.06)'; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.arc(cx, cy, rMises, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+        if (chkTresca.checked) {
+          ctx.strokeStyle = '#6366F1'; ctx.lineWidth = 2; ctx.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const ang = -Math.PI / 2 + (i * Math.PI) / 3;
+            const px = cx + Math.cos(ang) * rMises, py = cy + Math.sin(ang) * rMises;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath(); ctx.stroke();
+        }
+        const rComp = 44 + p * 1.85, rTens = rComp * 0.64;
+        if (chkDP.checked) {
+          ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 2; ctx.setLineDash([6, 3]);
+          ctx.beginPath(); ctx.arc(cx, cy, rComp, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+        }
+        if (chkMC.checked) {
+          ctx.strokeStyle = '#C2410C'; ctx.fillStyle = 'rgba(194, 65, 12, 0.08)'; ctx.lineWidth = 2.6; ctx.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const ang = -Math.PI / 2 + (i * Math.PI) / 3, r = (i % 2 === 0) ? rComp : rTens;
+            const px = cx + Math.cos(ang) * r, py = cy + Math.sin(ang) * r;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+        ctx.fillStyle = '#151A22'; ctx.font = '600 12px "Noto Sans SC", Inter, sans-serif';
+        ctx.fillText('π 平面截面视图（静水压力轴垂直屏幕）', 18, 26);
+        ctx.fillStyle = '#6B7280'; ctx.font = '500 11px "Noto Sans SC", Inter, sans-serif';
+        ctx.fillText('圈内 = 弹性安全区，碰到边界 = 屈服', 18, 44);
+      }
+      [chkMises, chkTresca, chkMC, chkDP, pSlider].forEach(el => el.addEventListener('input', draw));
+      draw();
+    })();
+
+    // ==================== STAGE 5 LAB: FLOW RULE ====================
+    (function initLab5() {
+      const canvas = document.getElementById('lab5Canvas');
+      const W = 760, H = 330;
+      const ctx = setupHiDPI(canvas, W, H);
+      const btnAssoc = document.getElementById('flowAssocBtn'), btnNon = document.getElementById('flowNonAssocBtn');
+      const phiSlider = document.getElementById('lab5PhiSlider'), psiSlider = document.getElementById('lab5PsiSlider');
+      const phiVal = document.getElementById('lab5PhiVal'), psiVal = document.getElementById('lab5PsiVal');
+      const dilRatio = document.getElementById('lab5DilRatio'), insight = document.getElementById('lab5Insight');
+      let associated = true;
+
+      function draw() {
+        const phi = Number(phiSlider.value);
+        if (associated) psiSlider.value = phi;
+        else if (Number(psiSlider.value) > phi) psiSlider.value = phi;
+        const psi = Number(psiSlider.value);
+        phiVal.textContent = phi + '°'; psiVal.textContent = psi + '°';
+
+        const radPhi = (phi * Math.PI) / 180, radPsi = (psi * Math.PI) / 180, ratio = Math.tan(radPsi);
+        dilRatio.textContent = ratio.toFixed(2);
+        dilRatio.style.color = ratio > 0.45 ? '#C2410C' : '#0F766E';
+        insight.textContent = associated
+          ? `当前为关联流动（ψ = φ = ${phi}°）：dεp 垂直于屈服面，体积膨胀比高达 ${ratio.toFixed(2)}，远超真实岩土试验值。`
+          : `当前为非关联流动（ψ = ${psi}° < φ = ${phi}°）：dεp 垂直于更平缓的塑性势面 Q，膨胀被合理抑制，贴合真实岩石与砂土。`;
+
+        ctx.clearRect(0, 0, W, H);
+        const ox = 70, oy = 275, gx = 390, gy = 225;
+        ctx.strokeStyle = '#151A22'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(ox, oy - gy - 10); ctx.lineTo(ox, oy); ctx.lineTo(ox + gx, oy); ctx.stroke();
+        ctx.fillStyle = '#151A22'; ctx.font = '600 12px "Noto Sans SC", Inter, sans-serif';
+        ctx.fillText('偏应力 q', ox - 20, oy - gy - 18); ctx.fillText('静水压力 p', ox + gx - 65, oy + 22);
+
+        const cPx = 38, slopeF = Math.tan(radPhi) * 0.85;
+        ctx.strokeStyle = '#C2410C'; ctx.lineWidth = 2.8;
+        ctx.beginPath(); ctx.moveTo(ox, oy - cPx); ctx.lineTo(ox + 340, oy - cPx - 340 * slopeF); ctx.stroke();
+        ctx.fillStyle = '#C2410C'; ctx.fillText('屈服面 F = 0（斜率由 φ 决定）', ox + 175, oy - cPx - 190 * slopeF - 14);
+
+        const px = ox + 180, py = oy - cPx - 180 * slopeF, slopeQ = Math.tan(radPsi) * 0.85;
+        ctx.setLineDash([6, 4]); ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(px - 110, py + 110 * slopeQ); ctx.lineTo(px + 130, py - 130 * slopeQ); ctx.stroke(); ctx.setLineDash([]);
+        if (!associated) { ctx.fillStyle = '#0F766E'; ctx.fillText('塑性势面 Q = 0（斜率由 ψ 决定）', px + 24, py - 24 * slopeQ + 18); }
+
+        const len = 82, norm = Math.hypot(slopeQ, 1), vx = (-slopeQ / norm) * len, vy = (-1 / norm) * len;
+        ctx.setLineDash([3, 3]); ctx.strokeStyle = '#6B7280'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, py + vy); ctx.lineTo(px + vx, py + vy); ctx.stroke(); ctx.setLineDash([]);
+
+        ctx.strokeStyle = '#1D4ED8'; ctx.fillStyle = '#1D4ED8'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + vx, py + vy); ctx.stroke();
+        const ang = Math.atan2(vy, vx);
+        ctx.beginPath(); ctx.moveTo(px + vx, py + vy); ctx.lineTo(px + vx - 10 * Math.cos(ang - 0.4), py + vy - 10 * Math.sin(ang - 0.4)); ctx.lineTo(px + vx - 10 * Math.cos(ang + 0.4), py + vy - 10 * Math.sin(ang + 0.4)); ctx.closePath(); ctx.fill();
+        ctx.font = '700 12px Inter, sans-serif'; ctx.fillText('dεp', px + vx - 28, py + vy + 4);
+        ctx.fillStyle = '#C2410C'; ctx.font = '600 11px "Noto Sans SC", Inter, sans-serif';
+        if (Math.abs(vx) > 8) ctx.fillText('体积膨胀 dεvp', px + vx - 14, py + vy - 10);
+        ctx.fillStyle = '#374151'; ctx.fillText('剪切变形 dγp', px + 8, py + vy / 2);
+        ctx.fillStyle = '#151A22'; ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = '#F8F7F3'; ctx.fillRect(505, 22, 235, 286); ctx.strokeStyle = '#E2DFD5'; ctx.strokeRect(505, 22, 235, 286);
+        ctx.fillStyle = '#151A22'; ctx.font = '700 13px "Noto Sans SC", Inter, sans-serif'; ctx.fillText('对应岩样剪胀结果', 525, 48);
+        const baseW = 76, baseH = 128, sx = 622, sy = 178, swell = ratio * 38;
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = '#9CA3AF'; ctx.strokeRect(sx - baseW / 2, sy - baseH / 2, baseW, baseH); ctx.setLineDash([]);
+        ctx.fillStyle = ratio > 0.45 ? '#FED7AA' : '#CCFBF1'; ctx.strokeStyle = ratio > 0.45 ? '#C2410C' : '#0F766E'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(sx - baseW / 2, sy - baseH / 2 + 8); ctx.quadraticCurveTo(sx - baseW / 2 - swell, sy, sx - baseW / 2, sy + baseH / 2 - 8);
+        ctx.lineTo(sx + baseW / 2, sy + baseH / 2 - 8); ctx.quadraticCurveTo(sx + baseW / 2 + swell, sy, sx + baseW / 2, sy - baseH / 2 + 8); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = ratio > 0.45 ? '#C2410C' : '#0F766E'; ctx.font = '600 12px "Noto Sans SC", Inter, sans-serif';
+        ctx.fillText(ratio > 0.45 ? '预测膨胀过度（不符实际）' : '预测剪胀合理（贴合试验）', 540, 282);
+      }
+
+      btnAssoc.addEventListener('click', () => {
+        associated = true; btnAssoc.classList.add('selected-terra'); btnAssoc.classList.remove('bg-white', 'text-[#151A22]');
+        btnNon.classList.remove('selected-teal'); btnNon.classList.add('bg-white', 'text-[#151A22]');
+        psiSlider.disabled = true; psiSlider.classList.add('opacity-60'); draw();
+      });
+      btnNon.addEventListener('click', () => {
+        associated = false; btnNon.classList.add('selected-teal'); btnNon.classList.remove('bg-white', 'text-[#151A22]');
+        btnAssoc.classList.remove('selected-terra'); btnAssoc.classList.add('bg-white', 'text-[#151A22]');
+        psiSlider.disabled = false; psiSlider.classList.remove('opacity-60');
+        psiSlider.value = Math.max(0, Math.round(Number(phiSlider.value) * 0.35)); draw();
+      });
+      phiSlider.addEventListener('input', draw); psiSlider.addEventListener('input', draw); draw();
+    })();
+
+    // ==================== STAGE 6 LAB: HARDENING EVOLUTION ====================
+    (function initLabHard() {
+      const canvas = document.getElementById('labHardCanvas');
+      const W = 660, H = 350;
+      const ctx = setupHiDPI(canvas, W, H);
+      const btnIso = document.getElementById('hardIso'), btnKin = document.getElementById('hardKin'), btnMix = document.getElementById('hardMix');
+      const btnPush = document.getElementById('lab4PushBtn'), btnReset = document.getElementById('lab4ResetBtn'), hardDesc = document.getElementById('lab4HardDesc');
+      let hardMode = 'iso', pushProgress = 0.85, animId = null;
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        const cx = W / 2, cy = H / 2 + 8, r0 = 76;
+
+        // Axes
+        ctx.strokeStyle = '#D1D5DB'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(cx - 210, cy); ctx.lineTo(cx + 210, cy); ctx.moveTo(cx, cy - 145); ctx.lineTo(cx, cy + 145); ctx.stroke();
+        ctx.fillStyle = '#374151'; ctx.font = '600 12px Inter, sans-serif';
+        ctx.fillText('σ1', cx + 216, cy + 4); ctx.fillText('σ2', cx + 8, cy - 135);
+
+        // Initial yield surface (dashed)
+        ctx.setLineDash([5, 4]); ctx.strokeStyle = '#9CA3AF'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, cy, r0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+
+        const scaleBoost = hardMode === 'iso' ? (1 + 0.42 * pushProgress) : (hardMode === 'mix' ? (1 + 0.22 * pushProgress) : 1.0);
+        const shiftDist = hardMode === 'kin' ? (48 * pushProgress) : (hardMode === 'mix' ? (26 * pushProgress) : 0);
+        const ang = -Math.PI / 5;
+        const sx = Math.cos(ang) * shiftDist, sy = Math.sin(ang) * shiftDist;
+
+        // Subsequent yield surface
+        ctx.strokeStyle = '#C2410C'; ctx.fillStyle = 'rgba(194, 65, 12, 0.08)'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(cx + sx, cy + sy, r0 * scaleBoost, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // Center dot of subsequent surface
+        if (shiftDist > 1) {
+          ctx.fillStyle = '#C2410C'; ctx.beginPath(); ctx.arc(cx + sx, cy + sy, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.font = '600 11px "Noto Sans SC", Inter, sans-serif';
+          ctx.fillText('新中心 α', cx + sx + 8, cy + sy + 14);
+        }
+
+        // Stress point on boundary
+        const ptX = cx + sx + Math.cos(ang) * r0 * scaleBoost;
+        const ptY = cy + sy + Math.sin(ang) * r0 * scaleBoost;
+        ctx.strokeStyle = '#151A22'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ptX, ptY); ctx.stroke();
+        ctx.fillStyle = '#151A22'; ctx.beginPath(); ctx.arc(ptX, ptY, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '600 11px "Noto Sans SC", Inter, sans-serif';
+        ctx.fillText('当前应力点', ptX + 10, ptY - 6);
+
+        ctx.fillStyle = '#151A22'; ctx.font = '600 12px "Noto Sans SC", Inter, sans-serif';
+        ctx.fillText('虚线 = 初始屈服面，橙色实线 = 硬化后的后继屈服面', 18, 24);
+      }
+
+      function setHardMode(m, btn, desc) {
+        hardMode = m;
+        [btnIso, btnKin, btnMix].forEach(b => { b.classList.remove('selected-terra'); b.classList.add('bg-white', 'text-[#151A22]'); });
+        btn.classList.add('selected-terra'); btn.classList.remove('bg-white', 'text-[#151A22]');
+        hardDesc.textContent = desc; draw();
+      }
+      btnIso.addEventListener('click', () => setHardMode('iso', btnIso, '等向强化：屈服面中心不动，向四周均匀放大，岩土静力分析最常用。'));
+      btnKin.addEventListener('click', () => setHardMode('kin', btnKin, '随动强化：屈服面大小不变、整体平移，用来反映循环加卸载时的包辛格效应。'));
+      btnMix.addEventListener('click', () => setHardMode('mix', btnMix, '混合强化：屈服面既随应力点平移，又同步放大。'));
+
+      btnPush.addEventListener('click', () => {
+        if (animId) cancelAnimationFrame(animId);
+        pushProgress = 0;
+        function step() {
+          pushProgress = Math.min(1, pushProgress + 0.025); draw();
+          if (pushProgress < 1) animId = requestAnimationFrame(step); else animId = null;
+        }
+        animId = requestAnimationFrame(step);
+      });
+      btnReset.addEventListener('click', () => { if (animId) { cancelAnimationFrame(animId); animId = null; } pushProgress = 0; draw(); });
+      draw();
+    })();
+
+    // ==================== STAGE 7 LAB: ABAQUS TUNNEL EXCAVATION ====================
+    (function initLab6() {
+      const canvas = document.getElementById('lab6Canvas');
+      const W = 760, H = 360;
+      const ctx = setupHiDPI(canvas, W, H);
+      const stressSlider = document.getElementById('femStressSlider'), ratioSlider = document.getElementById('femRatioSlider');
+      const stressVal = document.getElementById('femStressVal'), ratioVal = document.getElementById('femRatioVal');
+      const progVal = document.getElementById('femProgVal'), radiusVal = document.getElementById('femRadiusVal'), riskVal = document.getElementById('femRiskVal');
+      const btnCoarse = document.getElementById('femMeshCoarse'), btnFine = document.getElementById('femMeshFine');
+      const btnExcavate = document.getElementById('femExcavateBtn'), btnReset = document.getElementById('femResetBtn');
+      let fineMesh = true, excProg = 1, animId = null;
+
+      function peeqAt(rNorm, theta, sigma0, k, prog) {
+        if (rNorm < 1.0) return 0;
+        const r2 = 1 / (rNorm * rNorm), r4 = r2 * r2;
+        const sTheta = sigma0 * (0.5 * (1 + k) * (1 + r2) - 0.5 * (1 - k) * (1 + 3 * r4) * Math.cos(2 * theta));
+        const sRad = sigma0 * (0.5 * (1 + k) * (1 - r2) + 0.5 * (1 - k) * (1 - 4 * r2 + 3 * r4) * Math.cos(2 * theta));
+        const excess = (sTheta - (36 + 2.8 * Math.max(0, sRad))) * prog;
+        return Math.max(0, excess / 65);
+      }
+      function colorForPEEQ(v) {
+        const t = Math.max(0, Math.min(1, v));
+        if (t < 0.02) return '#1E3A8A'; if (t < 0.25) return '#0284C7'; if (t < 0.5) return '#10B981'; if (t < 0.72) return '#F59E0B'; return '#DC2626';
+      }
+
+      function draw() {
+        const sigma0 = Number(stressSlider.value), k = Number(ratioSlider.value) / 100;
+        stressVal.textContent = sigma0 + ' MPa'; ratioVal.textContent = k.toFixed(2);
+        progVal.textContent = Math.round(excProg * 100) + '%' + (excProg === 0 ? '（未开挖）' : (excProg >= 1 ? '（开挖完成）' : '（卸载中）'));
+        ctx.clearRect(0, 0, W, H);
+        const cx = 280, cy = 180, tunnelR = 54, rings = fineMesh ? 14 : 7, segs = fineMesh ? 48 : 24, maxR = 165;
+        let maxPlastR = 1.0;
+
+        for (let i = 0; i < rings; i++) {
+          const r1 = tunnelR + ((maxR - tunnelR) * i) / rings, r2 = tunnelR + ((maxR - tunnelR) * (i + 1)) / rings;
+          const rMid = ((r1 + r2) / 2) / tunnelR;
+          for (let j = 0; j < segs; j++) {
+            const a1 = (j * Math.PI * 2) / segs, a2 = ((j + 1) * Math.PI * 2) / segs;
+            const peeq = peeqAt(rMid, (a1 + a2) / 2, sigma0, k, excProg);
+            if (peeq > 0.05) maxPlastR = Math.max(maxPlastR, rMid);
+            ctx.fillStyle = colorForPEEQ(peeq);
+            ctx.beginPath(); ctx.arc(cx, cy, r2, a1, a2); ctx.arc(cx, cy, r1, a2, a1, true); ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = fineMesh ? 0.6 : 1.0; ctx.stroke();
+          }
+        }
+        ctx.beginPath(); ctx.arc(cx, cy, tunnelR, 0, Math.PI * 2);
+        ctx.fillStyle = excProg > 0.05 ? '#FCFBF8' : '#1E3A8A'; ctx.fill();
+        ctx.strokeStyle = '#151A22'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = excProg > 0.05 ? '#151A22' : '#FFFFFF'; ctx.font = '600 12px "Noto Sans SC", Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(excProg > 0.05 ? '开挖洞室' : '原岩未挖', cx, cy + 4); ctx.textAlign = 'left';
+
+        ctx.fillStyle = '#374151'; ctx.font = '600 12px "Noto Sans SC", Inter, sans-serif';
+        ctx.fillText(`竖向地应力 σv = ${sigma0} MPa`, cx - 72, 14); ctx.fillText(`水平 σh = ${(sigma0 * k).toFixed(0)} MPa`, 12, cy + 4);
+
+        ctx.fillStyle = '#F8F7F3'; ctx.fillRect(545, 24, 195, 312); ctx.strokeStyle = '#E2DFD5'; ctx.strokeRect(545, 24, 195, 312);
+        ctx.fillStyle = '#151A22'; ctx.font = '700 13px "Noto Sans SC", Inter, sans-serif'; ctx.fillText('PEEQ 等效塑性应变', 562, 50);
+        [{ color: '#DC2626', label: '> 0.72 严重塑性/岩爆预警' },{ color: '#F59E0B', label: '0.50 ~ 0.72 塑性扩展区' },{ color: '#10B981', label: '0.25 ~ 0.50 屈服过渡区' },{ color: '#0284C7', label: '0.02 ~ 0.25 轻微屈服' },{ color: '#1E3A8A', label: '0.00 弹性安全围岩' }]
+          .forEach((it, idx) => { const ly = 72 + idx * 34; ctx.fillStyle = it.color; ctx.fillRect(562, ly, 18, 18); ctx.fillStyle = '#374151'; ctx.font = '500 11px "Noto Sans SC", Inter, sans-serif'; ctx.fillText(it.label, 588, ly + 13); });
+        ctx.fillStyle = '#6B7280'; ctx.font = '500 11px "Noto Sans SC", Inter, sans-serif';
+        ctx.fillText('提示：调节侧压系数 k ≠ 1', 562, 266); ctx.fillText('可看到经典“蝶形”塑性区', 562, 284);
+
+        radiusVal.textContent = maxPlastR.toFixed(2) + ' R';
+        if (excProg === 0) { riskVal.textContent = '原岩静力平衡'; riskVal.style.color = '#0F766E'; }
+        else if (maxPlastR > 1.85) { riskVal.textContent = '高岩爆/大变形风险，需强支护'; riskVal.style.color = '#DC2626'; }
+        else if (maxPlastR > 1.3) { riskVal.textContent = '洞周形成塑性圈，需锚杆支护'; riskVal.style.color = '#C2410C'; }
+        else { riskVal.textContent = '围岩基本处于弹性稳定状态'; riskVal.style.color = '#0F766E'; }
+      }
+
+      btnCoarse.addEventListener('click', () => { fineMesh = false; btnCoarse.classList.add('selected'); btnCoarse.classList.remove('bg-white', 'text-[#151A22]'); btnFine.classList.remove('selected'); btnFine.classList.add('bg-white', 'text-[#151A22]'); draw(); });
+      btnFine.addEventListener('click', () => { fineMesh = true; btnFine.classList.add('selected'); btnFine.classList.remove('bg-white', 'text-[#151A22]'); btnCoarse.classList.remove('selected'); btnCoarse.classList.add('bg-white', 'text-[#151A22]'); draw(); });
+      stressSlider.addEventListener('input', draw); ratioSlider.addEventListener('input', draw);
+      btnExcavate.addEventListener('click', () => {
+        if (animId) cancelAnimationFrame(animId); excProg = 0;
+        function step() { excProg = Math.min(1, excProg + 0.03); draw(); if (excProg < 1) animId = requestAnimationFrame(step); else animId = null; }
+        animId = requestAnimationFrame(step);
+      });
+      btnReset.addEventListener('click', () => { if (animId) { cancelAnimationFrame(animId); animId = null; } excProg = 0; draw(); });
+      draw();
+    })();
+  </script>
+</body>
+</html>

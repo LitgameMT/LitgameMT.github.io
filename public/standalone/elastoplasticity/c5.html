@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="涵盖屈服条件、π平面特征、Tresca/Von Mises/双剪应力金属准则、Mohr-Coulomb/Drucker-Prager/广义Tresca/高红-郑颖人能量准则、Zienkiewicz-Pande与Hoek-Brown岩土准则及形状函数。" />
+  <title>弹塑性力学（第 5 次课）：屈服条件与屈服面、金属与岩土材料屈服准则及形状函数</title>
+
+  <!-- Inter & Noto Sans SC 字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX 数学公式渲染 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --navy: #142d52;
+      --navy-mid: #1e4278;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --crimson: #b91c1c;
+      --crimson-soft: #fef2f2;
+      --crimson-border: #fecaca;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.78;
+      font-size: 15.2px;
+      overflow-x: hidden;
+    }
+
+    /* 主体两栏布局 */
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      gap: 26px;
+      padding: 24px 24px 64px;
+    }
+
+    /* 左侧粘性目录 */
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 8px 12px;
+    }
+
+    .sidebar-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-light);
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .print-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+    }
+
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc li { margin: 2px 0; }
+
+    .toc a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.3px;
+      line-height: 1.45;
+      border-left: 3px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .toc a:hover {
+      background: #f1f5f9;
+      color: var(--navy);
+    }
+
+    .toc a.active {
+      background: #eff6ff;
+      color: var(--navy);
+      font-weight: 700;
+      border-left-color: var(--navy);
+    }
+
+    .toc .toc-sub a {
+      padding-left: 20px;
+      font-size: 12.6px;
+      color: var(--text-light);
+    }
+
+    .toc .toc-sub a.active {
+      color: var(--navy-mid);
+      background: #f0f9ff;
+      border-left-color: var(--teal);
+    }
+
+    /* 主内容区 */
+    .main {
+      min-width: 0;
+      width: 100%;
+    }
+
+    /* Hero 头部 */
+    .hero {
+      background: linear-gradient(135deg, #0f2342 0%, #1c3d6e 52%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 32px 36px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(15, 35, 66, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -52px;
+      top: -52px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      font-size: 14.6px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 74ch;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 13.4px;
+      color: rgba(255, 255, 255, 0.94);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 14px;
+    }
+
+    .hero-meta span strong {
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    /* 内容卡片 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 30px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      margin: 26px 0 12px;
+      font-size: 17.2px;
+      font-weight: 700;
+      color: var(--navy-mid);
+      padding-left: 11px;
+      border-left: 4px solid var(--teal);
+    }
+
+    h4 {
+      margin: 18px 0 8px;
+      font-size: 15.2px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    p { margin: 8px 0 12px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin: 5px 0; }
+
+    /* 提示框与公式框 */
+    .callout {
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0 18px;
+      border-left: 4px solid var(--navy);
+      background: var(--surface-subtle);
+      font-size: 14.3px;
+    }
+
+    .callout.teal {
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      border-left: 4px solid var(--teal);
+    }
+
+    .callout.amber {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+    }
+
+    .callout.indigo {
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      border-left: 4px solid var(--indigo);
+    }
+
+    .callout.crimson {
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+      border-left: 4px solid var(--crimson);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .callout.teal .callout-title { color: var(--teal); }
+    .callout.amber .callout-title { color: var(--amber); }
+    .callout.indigo .callout-title { color: var(--indigo); }
+    .callout.crimson .callout-title { color: var(--crimson); }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--indigo);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0 16px;
+      overflow-x: auto;
+    }
+
+    .formula-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .footnote {
+      font-size: 12.8px;
+      color: var(--text-light);
+      border-top: 1px dashed var(--border-strong);
+      margin-top: 10px;
+      padding-top: 8px;
+      line-height: 1.6;
+    }
+
+    /* 表格样式 */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+      background: #ffffff;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    th {
+      background: #eff6ff;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #fafcff;
+    }
+
+    /* SVG 图示容器 */
+    .figure-box {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 16px 16px 12px;
+      margin: 18px 0 22px;
+      text-align: center;
+    }
+
+    .figure-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .figure-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-light);
+      line-height: 1.55;
+    }
+
+    .figure-caption strong { color: var(--navy); }
+
+    /* 重点考点列表 */
+    .exam-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .exam-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .exam-num {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ea580c;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 28px;
+      line-height: 1.6;
+    }
+
+    /* 响应式适配 */
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 14px 14px 48px;
+        gap: 18px;
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+      .card { padding: 20px 18px; }
+      .hero { padding: 24px 20px; }
+      .hero h1 { font-size: 21px; }
+    }
+
+    /* 打印友好样式 */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 12.8px;
+        line-height: 1.62;
+      }
+      .sidebar, .print-btn { display: none !important; }
+      .layout {
+        display: block;
+        max-width: 100%;
+        padding: 0;
+        gap: 0;
+      }
+      .hero {
+        background: #142d52 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        box-shadow: none;
+        padding: 20px 24px;
+        margin-bottom: 14px;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        padding: 16px 20px;
+        margin-bottom: 14px;
+        break-inside: avoid-page;
+      }
+      .figure-box, .formula-box, .callout, .exam-item, .table-wrap {
+        break-inside: avoid;
+      }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- injected by sync-notes.py -->
+<style>
+  html { scroll-padding-top: 104px; }
+  body > .baijiu-top-bar ~ header.sticky { top: 47px !important; }
+  .baijiu-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .baijiu-top-bar a {
+    color: #16325c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .baijiu-top-bar a:hover { color: #0f766e; }
+  .baijiu-print-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .baijiu-print-btn:hover { border-color: #16325c; color: #16325c; }
+  @media print { .baijiu-top-bar { display: none !important; } }
+</style>
+<div class="baijiu-top-bar" data-pagefind-ignore>
+  <a href="../../notes/">← 返回白玖课程笔记库</a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span style="font-size:12.5px;color:#64748b;">独立交互 HTML 讲义</span>
+    <button type="button" class="baijiu-print-btn" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+  </div>
+</div>
+
+  <div class="layout">
+    <!-- 左侧粘性目录 -->
+    <aside class="sidebar" aria-label="课程目录">
+      <div class="sidebar-header">
+        <span class="sidebar-title">本节目录</span>
+        <button type="button" class="print-btn" onclick="window.print()" title="打印或导出 PDF">打印讲义</button>
+      </div>
+      <ul class="toc" id="toc">
+        <li><a href="#sec-overview">一、课堂概要与课前回顾</a></li>
+        <li><a href="#sec-detail">二、知识点详解与推导</a></li>
+        <li class="toc-sub"><a href="#sec-2-1">2.1 π 平面屈服线对称性与原则</a></li>
+        <li class="toc-sub"><a href="#sec-2-2">2.2 金属材料屈服面</a></li>
+        <li class="toc-sub"><a href="#sec-2-3">2.3 岩土材料屈服面</a></li>
+        <li class="toc-sub"><a href="#sec-2-4">2.4 偏平面形状函数 g(θσ)</a></li>
+        <li><a href="#sec-exam">三、重点与考点</a></li>
+        <li><a href="#sec-todo">四、课后待办与下节预告</a></li>
+      </ul>
+    </aside>
+
+    <!-- 主内容 -->
+    <main data-pagefind-body class="main">
+      <header class="hero">
+        <div class="hero-kicker">福州大学紫金地质与矿业学院 · 弹塑性力学第 5 次课</div>
+        <h1>《弹塑性力学（第 5 次课）》：屈服条件与屈服面、金属与岩土材料屈服准则及形状函数</h1>
+        <p class="hero-sub">
+          基于课堂转写校对稿（C5P1）与对应课件（弹塑性力学C5.pdf，P137–P188）整理，完整覆盖金属与岩土材料经典屈服准则的数学表达式、几何特征、参数标定与偏平面形状函数。
+        </p>
+        <div class="hero-meta">
+          <span><strong>授课教师：</strong>张婷</span>
+          <span><strong>整理：</strong>白玖</span>
+          <span><strong>对应课件：</strong>P137–P188（弹塑性力学C5.pdf）</span>
+        </div>
+      </header>
+
+      <!-- 一、课堂概要与课前回顾 -->
+      <section class="card" id="sec-overview">
+        <h2><span class="sec-badge">01</span>一、课堂概要与课前回顾</h2>
+        <p>
+          本次课系统梳理并讲授了第四章<strong>《屈服条件和破坏条件》</strong>的核心内容。课程在回顾弹性力学消元法与应力空间概念后，依次展开：<strong>$\pi$ 平面剪切屈服线的对称性</strong>与屈服条件检验标准；<strong>金属材料三大屈服准则</strong>（Tresca、Von Mises、双剪应力准则）；<strong>岩土材料经典与修正屈服准则</strong>（Mohr-Coulomb、Drucker-Prager、广义 Tresca、高红-郑颖人三维能量准则、Zienkiewicz-Pande 修正条件、统一屈服条件及 Hoek-Brown 岩体准则）；以及用于描述偏平面屈服曲线轮廓的<strong>形状函数 $g(\theta_\sigma)$</strong>。
+        </p>
+
+        <div class="callout teal">
+          <div class="callout-title">课前回顾要点（弹性力学求解路线与主应力空间）</div>
+          <ul style="margin: 0;">
+            <li><strong>弹性力学消元法</strong>：最终求解应力、应变、位移三大类量，分为<strong>按位移求解（位移法）</strong>与<strong>按应力求解（应力法）</strong>。其中按应力求解引入艾里应力函数 $\Phi$，分为<strong>逆解法</strong>（先猜满足 $\nabla^4\Phi=0$ 的 $\Phi$，再求应力与面力，注意一次式对应零应力状态可忽略）与<strong>半逆解法</strong>（先假设部分应力形式，反推 $\Phi$ 再代入相容方程求解）。</li>
+            <li><strong>应力张量分解与不变量</strong>：总应力张量分解为球形应力张量（平均应力/静水压力 $\sigma_m = I_1/3$）与偏量应力张量 $S_{ij}$，屈服条件中最常用的是 <strong>$I_1$ 与 $J_2$</strong>，并定义了八面体应力、等效应力 $\overline{\sigma}=\sqrt{3J_2}$ 与 Lode 参数 $\mu_\sigma$。</li>
+            <li><strong>主应力空间两个关键平面</strong>：<strong>$\pi$ 平面（偏量平面）</strong>与三坐标轴成等倾角（法线方向余弦均为 $\frac{1}{\sqrt{3}}$），其上各点静水压力相同，只含偏应力分量；<strong>子午平面</strong>过原点且垂直于 $\pi$ 平面；<strong>洛德角 $\theta_\sigma$</strong> 用于定义 $\pi$ 平面上剪应力的方向。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 二、知识点详解与推导 -->
+      <section class="card" id="sec-detail">
+        <h2><span class="sec-badge">02</span>二、知识点详解与推导</h2>
+
+        <!-- 2.1 -->
+        <h3 id="sec-2-1">2.1 $\pi$ 平面剪切屈服线的对称性与屈服条件原则</h3>
+        <ul>
+          <li><strong>为何关于三个主应力轴对称？</strong>因为偏应力第二不变量 $J_2 = \frac{1}{6}\big[(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2\big]$ 在任意对调两个主应力（如 $\sigma_2 \leftrightarrow \sigma_3$）时保持不变，故广义剪应力 $q = \sqrt{3J_2}$ 与屈服曲线关于三个主应力轴均对称。</li>
+          <li><strong>岩土材料 vs 金属材料的对称性差异</strong>：
+            <ul>
+              <li><strong>岩土材料</strong>：拉压强度不等（抗压远大于抗拉），因此在 $\pi$ 平面上由 <strong>6 个 $60^\circ$ 扇形区域</strong>构成且形状完全相同。</li>
+              <li><strong>金属材料</strong>：拉压强度相等（拉压等强），屈服曲线在主应力轴正向与负向距原点距离相等，因此进一步简化为 <strong>12 个 $30^\circ$ 扇形区域</strong>完全相同。</li>
+            </ul>
+          </li>
+          <li><strong>屈服条件应遵循的力学原则与检验标准</strong>：
+            <ul>
+              <li><strong>力学原则</strong>：屈服条件既是弹塑性的分界面，也是弹性的极限，因此可用<strong>弹性力学</strong>来推导屈服条件，必须满足弹性的应力-应变关系及能量理论等。</li>
+              <li><strong>检验标准</strong>：① 符合实验结果；② 理论依据明确、完备并符合实际情况（例如 Tresca 条件未考虑中间主应力/三剪状态）；③ 满足力学基本原则。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- 2.2 -->
+        <h3 id="sec-2-2">2.2 金属材料屈服面</h3>
+
+        <h4>（1）Tresca 条件（单剪屈服条件）</h4>
+        <p>当最大剪应力达到某一极限值 $k$ 时，材料发生屈服。若规定主应力顺序 $\sigma_1 \ge \sigma_2 \ge \sigma_3$，则：</p>
+        <div class="formula-box">
+          <div class="formula-label">Tresca 屈服条件（课件 P157–P158）</div>
+          $$\tau_{\max} = \frac{\sigma_1 - \sigma_3}{2} = k$$
+          $$\text{不排序时的 6 个等价方程：}\quad \sigma_1 - \sigma_2 = \pm 2k, \qquad \sigma_2 - \sigma_3 = \pm 2k, \qquad \sigma_3 - \sigma_1 = \pm 2k$$
+          <div class="footnote">在 $\pi$ 平面上为<strong>正六边形</strong>（存在尖角，不利于数值计算）；在 $\sigma_3 = 0$ 的二维 $\sigma_1\text{-}\sigma_2$ 平面上，上述 6 式退化为 $\sigma_1=\pm 2k$、$\sigma_2=\pm 2k$、$\sigma_1-\sigma_2=\pm 2k$ 六条直线围成的<strong>不规则六边形</strong>。</div>
+        </div>
+
+        <h4>（2）Von Mises 条件（三剪屈服条件）</h4>
+        <p>为克服 Tresca 条件在棱边尖角处的数学困难，Mises 提出以偏应力第二不变量 $J_2$ 达到常数 $C$ 作为屈服判据：</p>
+        <div class="formula-box">
+          <div class="formula-label">Von Mises 屈服条件与三类实验标定（课件 P159–P161）</div>
+          $$J_2 = C \qquad \Longleftrightarrow \qquad (\sigma_1-\sigma_2)^2 + (\sigma_2-\sigma_3)^2 + (\sigma_3-\sigma_1)^2 = 6C$$
+          <ul>
+            <li><strong>单轴拉伸</strong>（$\sigma_1=\sigma_s,\; \sigma_2=\sigma_3=0$）：$J_2 = \dfrac{\sigma_s^2}{3} = C$；</li>
+            <li><strong>单轴压缩</strong>（$\sigma_1=\sigma_2=0,\; \sigma_3=-\sigma_{\text{压}}$）：$J_2 = \dfrac{\sigma_{\text{压}}^2}{3} = C \implies \sigma_s = \sigma_{\text{压}}$（符合金属拉压等强）；</li>
+            <li><strong>纯剪试验</strong>（$\sigma_1=\tau_s,\; \sigma_2=0,\; \sigma_3=-\tau_s$）：$J_2 = \tau_s^2 = C \implies \mathbf{\sigma_s = \sqrt{3}\,\tau_s}$。</li>
+          </ul>
+          <div class="footnote">
+            <strong>与 Tresca 的几何关系（$\pi$ 平面上 Mises 为圆，$PQ=\sqrt{2J_2}=\sqrt{2C}$）</strong>：① 若规定<strong>简单拉伸</strong>时二者重合，则 Tresca 六边形<strong>内接于</strong> Mises 圆；② 若规定<strong>纯剪</strong>时二者重合，则 Tresca 六边形<strong>外接于</strong> Mises 圆。
+          </div>
+        </div>
+
+        <!-- 图 1：Tresca 六边形、Mises 圆与 σ1-σ2 二维屈服面 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 280" width="860" height="280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="π平面上Tresca六边形与Mises圆的内外接关系，以及σ1-σ2二维平面屈服面">
+            <defs>
+              <marker id="arr-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+              </marker>
+            </defs>
+
+            <!-- 左图：π平面上 Tresca 内接/外接与 Mises 圆 -->
+            <rect x="18" y="16" width="406" height="248" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="221" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#142d52">π 平面：Mises 圆与内/外接 Tresca 六边形</text>
+
+            <!-- 三主应力投影轴 -->
+            <line x1="221" y1="150" x2="221" y2="58" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr-k)" />
+            <text x="234" y="66" font-size="12" font-weight="700" fill="#334155">σ₂'</text>
+            <line x1="221" y1="150" x2="132" y2="202" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr-k)" />
+            <text x="114" y="212" font-size="12" font-weight="700" fill="#334155">σ₃'</text>
+            <line x1="221" y1="150" x2="310" y2="202" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr-k)" />
+            <text x="316" y="212" font-size="12" font-weight="700" fill="#334155">σ₁'</text>
+
+            <!-- 外接 Tresca 六边形 (r_v = 78) -->
+            <polygon points="221,72 288.5,111 288.5,189 221,228 153.5,189 153.5,111" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="6,3" />
+            <!-- Mises 圆 (r = 67.5) -->
+            <circle cx="221" cy="150" r="67.5" fill="#ccfbf1" fill-opacity="0.35" stroke="#0f766e" stroke-width="2.6" />
+            <!-- 内接 Tresca 六边形 (r = 67.5) -->
+            <polygon points="221,82.5 279.5,116.25 279.5,183.75 221,217.5 162.5,183.75 162.5,116.25" fill="none" stroke="#1d4ed8" stroke-width="2.2" />
+
+            <!-- 图例文字 -->
+            <text x="72" y="102" font-size="11.5" font-weight="700" fill="#b45309">外接 Tresca</text>
+            <text x="72" y="116" font-size="10.5" fill="#64748b">（纯剪重合）</text>
+            <text x="312" y="102" font-size="11.5" font-weight="700" fill="#0f766e">Mises 圆</text>
+            <text x="312" y="116" font-size="10.5" fill="#64748b">（J₂ = C）</text>
+            <text x="308" y="156" font-size="11.5" font-weight="700" fill="#1d4ed8">内接 Tresca</text>
+            <text x="308" y="170" font-size="10.5" fill="#64748b">（单拉重合）</text>
+            <text x="221" y="250" text-anchor="middle" font-size="11.5" fill="#475569">金属拉压等强 ⇒ 12 个 30° 扇区对称</text>
+
+            <!-- 右图：σ1-σ2 二维屈服面 (σ3 = 0) -->
+            <rect x="444" y="16" width="398" height="248" rx="10" fill="#f0fdfa" stroke="#99f6e4" />
+            <text x="643" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">σ₁-σ₂ 二维平面屈服面（σ₃ = 0）</text>
+
+            <!-- 坐标轴 -->
+            <line x1="518" y1="150" x2="778" y2="150" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-k)" />
+            <text x="786" y="154" font-size="12.5" font-weight="700" fill="#334155">σ₁</text>
+            <line x1="643" y1="232" x2="643" y2="62" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-k)" />
+            <text x="643" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">σ₂</text>
+
+            <!-- Tresca 二维六边形 (2k = 62px) -->
+            <polygon points="643,88 705,88 705,150 643,212 581,212 581,150" fill="#dbeafe" fill-opacity="0.48" stroke="#1d4ed8" stroke-width="2.4" />
+            <!-- Mises 二维倾斜椭圆（示意） -->
+            <ellipse cx="643" cy="150" rx="84" ry="52" transform="rotate(-45 643 150)" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="5,3" />
+
+            <!-- 轴截距标注 -->
+            <text x="716" y="168" font-size="11.5" font-weight="700" fill="#1e293b">2k</text>
+            <text x="556" y="144" font-size="11.5" font-weight="700" fill="#1e293b">-2k</text>
+            <text x="652" y="80" font-size="11.5" font-weight="700" fill="#1e293b">2k</text>
+            <text x="652" y="224" font-size="11.5" font-weight="700" fill="#1e293b">-2k</text>
+            <text x="718" y="96" font-size="11" font-weight="700" fill="#1d4ed8">σ₁=2k</text>
+            <text x="526" y="198" font-size="11" font-weight="700" fill="#1d4ed8">σ₂=-2k</text>
+            <text x="643" y="250" text-anchor="middle" font-size="11.5" fill="#475569">实线：Tresca 6 条边界 · 虚线：Mises 椭圆</text>
+          </svg>
+          <div class="figure-caption">
+            <strong>图 1：</strong>$\pi$ 平面上 Mises 圆与内接/外接 Tresca 六边形的几何关系（左）及 $\sigma_3 = 0$ 时 $\sigma_1\text{-}\sigma_2$ 二维屈服面（右）。
+          </div>
+        </div>
+
+        <h4>（3）双剪应力屈服条件（课件 P162）</h4>
+        <p>
+          Tresca 为单剪条件，Von Mises 为三剪条件。由于三个主剪应力满足 $\tau_{12}+\tau_{23}=\tau_{13}$，只有两个是独立变量。双剪应力准则认为由<strong>两个较大的主剪应力平均值</strong>决定屈服：
+        </p>
+        <div class="formula-box">
+          <div class="formula-label">双剪应力屈服条件</div>
+          $$\begin{cases}
+          F(\tau_{13},\tau_{12}) = \dfrac{1}{2}(\tau_{13}+\tau_{12}) = \dfrac{1}{2}\!\left[\sigma_1 - \dfrac{1}{2}(\sigma_2+\sigma_3)\right] = k & (\tau_{12} > \tau_{23}) \\[8pt]
+          F(\tau_{13},\tau_{23}) = \dfrac{1}{2}(\tau_{13}+\tau_{23}) = \dfrac{1}{2}\!\left[\dfrac{1}{2}(\sigma_1+\sigma_2) - \sigma_3\right] = k & (\tau_{12} < \tau_{23})
+          \end{cases}$$
+        </div>
+
+        <!-- 2.3 -->
+        <h3 id="sec-2-3">2.3 岩土材料屈服面</h3>
+
+        <h4>（1）Mohr-Coulomb（莫尔-库仑）条件</h4>
+        <p>
+          注意符号约定：弹塑性力学中<strong>以拉为正</strong>，因此岩土抗剪强度包线写作 $\tau_n = c - \sigma_n \tan\varphi$（与土力学中以压为正的“$+$”号相反）。在主应力空间中为开口随静水压力变大的<strong>不规则六角锥体</strong>。
+        </p>
+        <p>
+          <strong>从主应力空间投影至 $\pi$ 平面及直角坐标 $(x, y)$ 推导</strong>（课件 P165–P168）：
+        </p>
+        <div class="formula-box">
+          <div class="formula-label">主应力投影至 $\pi$ 平面与直角坐标变换</div>
+          $$\sigma_i' = \sigma_i\cos\beta = \sqrt{\frac{2}{3}}\,\sigma_i \quad (i=1,2,3)$$
+          $$x = \frac{\sqrt{3}}{2}(\sigma_1' - \sigma_3') = \frac{1}{\sqrt{2}}(\sigma_1 - \sigma_3), \qquad y = \sigma_2' - \frac{1}{2}(\sigma_1' + \sigma_3') = \frac{2\sigma_2 - \sigma_1 - \sigma_3}{\sqrt{6}}$$
+          $$\tan\theta_\sigma = \frac{y}{x} = \frac{1}{\sqrt{3}}\,\frac{2\sigma_2 - \sigma_1 - \sigma_3}{\sigma_1 - \sigma_3} = \frac{1}{\sqrt{3}}\,\mu_\sigma$$
+          <div class="footnote">
+            将极限平衡方程 $\frac{1}{2}(\sigma_1-\sigma_3) = c\cos\varphi - \frac{1}{2}(\sigma_1+\sigma_3)\sin\varphi$ 转为偏应力 $S_i = \sigma_i - \sigma_m$ 并代入 $(x, y)$，得到在 $-30^\circ \le \theta_\sigma \le 30^\circ$（满足 $\sigma_1 \ge \sigma_2 \ge \sigma_3$）区间内的直线段方程：
+            $$\frac{x}{\sqrt{2}} = c\cos\varphi + \frac{\sin\varphi}{\sqrt{6}}\,y - \sigma_m\sin\varphi$$
+            其余 5 个 $60^\circ$ 区间利用对称性直接画出。
+          </div>
+        </div>
+
+        <h4>（2）广义 Mises（Drucker-Prager，D-P）条件与 5 种逼近圆</h4>
+        <p>
+          为消除 Mohr-Coulomb 在棱边处的尖角，同时保留岩土材料的静水压力相关性，在 Mises 准则中加入 $I_1$ 项，得到 <strong>Drucker-Prager 条件</strong>（在主应力空间为圆锥面，$\pi$ 平面上为圆形，Abaqus/ANSYS 常用）：
+        </p>
+        <div class="formula-box">
+          <div class="formula-label">Drucker-Prager 屈服准则（课件 P169–P171）</div>
+          $$\alpha I_1 + \sqrt{J_2} = k$$
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 10%;">编号</th>
+                <th style="width: 34%;">逼近圆种类</th>
+                <th style="width: 28%;">参数 $\alpha$</th>
+                <th style="width: 28%;">参数 $k$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>DP1</strong></td>
+                <td>外角点外接圆</td>
+                <td>$\dfrac{2\sin\varphi}{\sqrt{3}(3-\sin\varphi)}$</td>
+                <td>$\dfrac{6c\cos\varphi}{\sqrt{3}(3-\sin\varphi)}$</td>
+              </tr>
+              <tr>
+                <td><strong>DP2</strong></td>
+                <td>内角点外接圆（内角内接圆）</td>
+                <td>$\dfrac{2\sin\varphi}{\sqrt{3}(3+\sin\varphi)}$</td>
+                <td>$\dfrac{6c\cos\varphi}{\sqrt{3}(3+\sin\varphi)}$</td>
+              </tr>
+              <tr>
+                <td><strong>DP3</strong></td>
+                <td>Mohr-Coulomb 等面积圆</td>
+                <td>$\dfrac{2\sqrt{3}\sin\varphi}{\sqrt{2\sqrt{3}\pi(9-\sin^2\varphi)}}$</td>
+                <td>$\dfrac{6\sqrt{3}c\cos\varphi}{\sqrt{2\sqrt{3}\pi(9-\sin^2\varphi)}}$</td>
+              </tr>
+              <tr>
+                <td><strong>DP4</strong></td>
+                <td>内切圆（平面应变关联流动法则）</td>
+                <td>$\dfrac{\sin\varphi}{\sqrt{3(3+\sin^2\varphi)}}$</td>
+                <td>$\dfrac{3c\cos\varphi}{\sqrt{3(3+\sin^2\varphi)}}$</td>
+              </tr>
+              <tr>
+                <td><strong>DP5</strong></td>
+                <td>平面应变圆（平面应变非关联法则）</td>
+                <td>$\dfrac{\sin\varphi}{3}$</td>
+                <td>$c\cos\varphi$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 图 2：Mohr-Coulomb 不规则六边形与 Drucker-Prager 逼近圆对比 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 270" width="860" height="270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="π平面上Mohr-Coulomb不规则六边形与Drucker-Prager各种逼近圆对比">
+            <defs>
+              <marker id="arr-mc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+              </marker>
+            </defs>
+
+            <rect x="18" y="14" width="824" height="242" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="430" y="38" text-anchor="middle" font-size="14.5" font-weight="800" fill="#142d52">π 平面：Mohr-Coulomb 不规则六边形与 Drucker-Prager 逼近圆（DP1–DP4）对比</text>
+
+            <!-- 中心点 (320, 145) -->
+            <line x1="320" y1="145" x2="320" y2="52" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr-mc)" />
+            <text x="334" y="60" font-size="12" font-weight="700" fill="#334155">σ₂</text>
+            <line x1="320" y1="145" x2="220" y2="203" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr-mc)" />
+            <text x="200" y="212" font-size="12" font-weight="700" fill="#334155">σ₃</text>
+            <line x1="320" y1="145" x2="420" y2="203" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr-mc)" />
+            <text x="428" y="212" font-size="12" font-weight="700" fill="#334155">σ₁</text>
+
+            <!-- DP1 外角外接圆 (r = 90) -->
+            <circle cx="320" cy="145" r="90" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6,3" />
+            <!-- DP3 等面积圆 (r = 71) -->
+            <circle cx="320" cy="145" r="71" fill="none" stroke="#4338ca" stroke-width="1.8" stroke-dasharray="3,3" />
+            <!-- DP2 内角外接圆 (r = 62) -->
+            <circle cx="320" cy="145" r="62" fill="none" stroke="#0f766e" stroke-width="2" />
+            <!-- DP4 内切圆 (r = 55) -->
+            <circle cx="320" cy="145" r="55" fill="#ccfbf1" fill-opacity="0.3" stroke="#b45309" stroke-width="1.6" />
+
+            <!-- Mohr-Coulomb 不规则六边形 (外角 r=90, 内角 r=62) -->
+            <polygon points="320,83 398,100 374,176 320,235 266,176 242,100" fill="none" stroke="#142d52" stroke-width="2.8" />
+
+            <!-- 右侧清晰图例卡片 -->
+            <rect x="500" y="64" width="316" height="162" rx="8" fill="#ffffff" stroke="#e2e8f0" />
+            <text x="518" y="88" font-size="13" font-weight="800" fill="#142d52">图例说明（岩土拉压不等）</text>
+
+            <line x1="518" y1="112" x2="554" y2="112" stroke="#142d52" stroke-width="2.8" />
+            <text x="564" y="116" font-size="12.2" fill="#1e293b">Mohr-Coulomb 不规则六边形（有尖角）</text>
+
+            <line x1="518" y1="138" x2="554" y2="138" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6,3" />
+            <text x="564" y="142" font-size="12.2" fill="#b91c1c">DP1：外角点外接圆（偏于危险/上限）</text>
+
+            <line x1="518" y1="164" x2="554" y2="164" stroke="#4338ca" stroke-width="1.8" stroke-dasharray="3,3" />
+            <text x="564" y="168" font-size="12.2" fill="#4338ca">DP3：等面积逼近圆</text>
+
+            <line x1="518" y1="190" x2="554" y2="190" stroke="#0f766e" stroke-width="2" />
+            <text x="564" y="194" font-size="12.2" fill="#0f766e">DP2：内角点外接圆（过内角）</text>
+
+            <line x1="518" y1="214" x2="554" y2="214" stroke="#b45309" stroke-width="1.6" />
+            <text x="564" y="218" font-size="12.2" fill="#b45309">DP4：内切圆（偏于安全/下限）</text>
+          </svg>
+          <div class="figure-caption">
+            <strong>图 2：</strong>$\pi$ 平面上 Mohr-Coulomb 不规则六边形与 Drucker-Prager 逼近圆对比（对应课件 P164、P171）。
+          </div>
+        </div>
+
+        <h4>（3）其他常用岩土屈服准则汇总</h4>
+        <ul>
+          <li><strong>广义 Tresca 条件</strong>（课件 P172）：在 Tresca 基础上引入 $I_1$，在主应力空间为六角锥体，$\pi$ 平面上仍为随静水压力变大的六边形：$\sqrt{J_2}\cos\theta_\sigma + \alpha I_1 - k = 0$（$-30^\circ\le\theta_\sigma\le 30^\circ$）。</li>
+          <li><strong>高红-郑颖人三维能量屈服条件</strong>（课件 P173–P179）：从三向莫尔圆的三个极限平衡面出发，计算考虑摩擦应力的剪切应变能 $w_{fij} = \frac{(\tau_{ij}+\sigma_{ij}\tan\varphi_{ij})^2}{2G}$：
+            <ul>
+              <li><strong>单剪能量准则</strong>（取最大 $w_{f13}=k$）：开方后直接退化为 <strong>Mohr-Coulomb 应力条件</strong>；</li>
+              <li><strong>三剪能量准则</strong>（$w_{f12}+w_{f23}+w_{f13}=k$）：考虑了中间主应力，在子午面和 $\pi$ 平面上均位于 M-C 外侧；若忽略摩擦剪应力，则退化为 <strong>Von Mises 条件</strong>。</li>
+            </ul>
+          </li>
+          <li><strong>Zienkiewicz-Pande（辛克维兹-潘德）条件</strong>（课件 P180–P182）：修正 M-C 尖角，使 $\pi$ 平面曲线光滑过渡（在 $\theta_\sigma = \pm 30^\circ$ 处 $dg/d\theta_\sigma = 0$）：
+            $$F = \beta\sigma_m^2 + \alpha_1\sigma_m - k + \overline{\sigma}_+^2 = 0, \qquad \overline{\sigma}_+ = \frac{\sqrt{J_2}}{g(\theta_\sigma)}$$
+            子午面上随参数 $\beta$ 取值可表现为<strong>双曲线、抛物线、椭圆</strong>三种形式。
+          </li>
+          <li><strong>Hoek-Brown（霍克-布朗）条件</strong>（课件 P185）：专门针对<strong>含结构面的岩体</strong>（而非完整室内岩样），广泛用于工程岩体评估：
+            $$F = \sigma_1 - \sigma_3 - \sqrt{m\sigma_c\sigma_3 + s\sigma_c^2}$$
+            其中 $\sigma_c$ 为单轴抗压强度，$m, s$ 为反映岩石性质与破碎程度的岩体材料常数。
+          </li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">岩土统一屈服条件 $F=\beta p^2+\alpha_1 p-k+\overline{\sigma}_+^n=0$</th>
+                <th style="width: 10%;">$n$</th>
+                <th style="width: 16%;">$\beta$</th>
+                <th style="width: 16%;">$\alpha_1$</th>
+                <th style="width: 14%;">$k$</th>
+                <th style="width: 20%;">形状函数 $g(\theta_\sigma)$</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tresca（单剪金属）</strong></td>
+                <td>$1$</td>
+                <td>$0$</td>
+                <td>$0$</td>
+                <td>$2\sigma_s/\sqrt{3}$</td>
+                <td>$\sqrt{3}/(2\cos\theta_\sigma)$</td>
+              </tr>
+              <tr>
+                <td><strong>Von Mises（三剪金属）</strong></td>
+                <td>$1$</td>
+                <td>$0$</td>
+                <td>$0$</td>
+                <td>$\sqrt{C}$</td>
+                <td>$1$</td>
+              </tr>
+              <tr>
+                <td><strong>Mohr-Coulomb（单剪岩土）</strong></td>
+                <td>$1$</td>
+                <td>$0$</td>
+                <td>$\tan\varphi$</td>
+                <td>$c$</td>
+                <td>$\dfrac{3-\sin\varphi}{2(\sqrt{3}\cos\theta_\sigma-\sin\theta_\sigma\sin\varphi)}$</td>
+              </tr>
+              <tr>
+                <td><strong>Z-P 双曲线 / 抛物线 / 椭圆</strong></td>
+                <td>$2$</td>
+                <td>$-\tan^2\varphi / 0 / \tan^2\varphi$</td>
+                <td>按参数取值</td>
+                <td>按参数取值</td>
+                <td>$\dfrac{2K}{(1+K)-(1-K)\sin 3\theta_\sigma}$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 图 3：Zienkiewicz-Pande 光滑过渡与高红-郑颖人能量屈服线对比 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 265" width="860" height="265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zienkiewicz-Pande光滑过渡屈服曲线与高红-郑颖人能量屈服线对比">
+            <defs>
+              <marker id="arr-z" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+              </marker>
+            </defs>
+
+            <!-- 左：π平面光滑过渡对比 -->
+            <rect x="18" y="14" width="406" height="236" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="221" y="38" text-anchor="middle" font-size="13.8" font-weight="800" fill="#142d52">π 平面：能量屈服线 & Z-P 光滑过渡</text>
+
+            <line x1="221" y1="138" x2="221" y2="54" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr-z)" />
+            <text x="234" y="62" font-size="12" font-weight="700" fill="#334155">σ₂</text>
+            <line x1="221" y1="138" x2="136" y2="188" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr-z)" />
+            <text x="118" y="198" font-size="12" font-weight="700" fill="#334155">σ₃</text>
+            <line x1="221" y1="138" x2="306" y2="188" stroke="#64748b" stroke-width="1.3" marker-end="url(#arr-z)" />
+            <text x="312" y="198" font-size="12" font-weight="700" fill="#334155">σ₁</text>
+
+            <!-- M-C 六边形 -->
+            <polygon points="221,82 287,98 269,165 221,210 173,165 155,98" fill="none" stroke="#142d52" stroke-width="2" />
+            <!-- 高红-郑颖人能量屈服线（外包曲边三角） -->
+            <path d="M 221,76 Q 272,78 292,98 Q 300,136 271,168 Q 252,196 221,214 Q 190,196 171,168 Q 142,136 150,98 Q 170,78 221,76 Z" fill="#ccfbf1" fill-opacity="0.32" stroke="#0f766e" stroke-width="2.4" />
+
+            <!-- 光滑角点标注 -->
+            <circle cx="292" cy="98" r="3.5" fill="#b45309" />
+            <text x="330" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">θσ=±30°</text>
+            <text x="330" y="110" text-anchor="middle" font-size="10.5" fill="#475569">dg/dθσ = 0</text>
+            <text x="221" y="236" text-anchor="middle" font-size="11.5" fill="#475569">内：M-C 六边形 · 外：能量/Z-P 光滑曲线（切线连续）</text>
+
+            <!-- 右：子午面对比 -->
+            <rect x="444" y="14" width="398" height="236" rx="10" fill="#f0fdfa" stroke="#99f6e4" />
+            <text x="643" y="38" text-anchor="middle" font-size="13.8" font-weight="800" fill="#0f766e">子午平面：M-C 与能量屈服线、Z-P 二次曲线</text>
+
+            <line x1="490" y1="196" x2="800" y2="196" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-z)" />
+            <text x="812" y="200" font-size="12.5" font-weight="700" fill="#334155">-σₘ</text>
+            <line x1="540" y1="216" x2="540" y2="58" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-z)" />
+            <text x="540" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">q / σ₊</text>
+
+            <!-- M-C 直线 -->
+            <line x1="495" y1="186" x2="775" y2="92" stroke="#142d52" stroke-width="2" />
+            <text x="760" y="114" font-size="11.5" font-weight="700" fill="#142d52">M-C 屈服线</text>
+
+            <!-- 能量屈服线（略高） -->
+            <line x1="495" y1="168" x2="775" y2="74" stroke="#0f766e" stroke-width="2.2" />
+            <text x="720" y="69" font-size="11.5" font-weight="700" fill="#0f766e">三剪能量屈服线（考虑摩擦）</text>
+
+            <!-- Z-P 双曲线平滑过渡 -->
+            <path d="M 526,184 Q 548,148 770,86" fill="none" stroke="#b45309" stroke-width="2.2" stroke-dasharray="5,3" />
+            <text x="646" y="168" font-size="11.2" font-weight="700" fill="#b45309">Z-P 双曲/抛物/椭圆修正</text>
+            <text x="643" y="236" text-anchor="middle" font-size="11.5" fill="#475569">能量屈服线抗剪承载高于 M-C；Z-P 消除尖顶</text>
+          </svg>
+          <div class="figure-caption">
+            <strong>图 3：</strong>$\pi$ 平面上 Zienkiewicz-Pande 光滑过渡（$\theta_\sigma=\pm 30^\circ$ 处切线连续）与高红-郑颖人能量屈服线对比示意（对应课件 P179–P182）。
+          </div>
+        </div>
+
+        <!-- 2.4 -->
+        <h3 id="sec-2-4">2.4 偏平面上屈服函数的形状函数 $g(\theta_\sigma)$</h3>
+        <p>
+          形状函数 $g(\theta_\sigma)$ 描述屈服面在 $\pi$ 平面上相对<strong>三轴压缩半径 $r_c$</strong> 的变化规律：
+        </p>
+        <div class="formula-box">
+          <div class="formula-label">形状函数定义与三条必须满足的条件（课件 P186–P187）</div>
+          $$g(\theta_\sigma) = \frac{\sqrt{J_2}}{\overline{\sigma}_+} = \frac{r_\sigma}{r_c} = \frac{q}{q_m}$$
+          <ol style="margin: 8px 0 0;">
+            <li><strong>外凸性</strong>：曲线必须是<strong>凸曲线</strong>；</li>
+            <li><strong>端点标定</strong>：$g(30^\circ) = 1$（<strong>三轴压缩</strong>，$r_\sigma(30^\circ) = r_c$）；$g(-30^\circ) = K = \dfrac{r_l}{r_c}$（<strong>三轴拉伸</strong>，$r_\sigma(-30^\circ) = r_l$）；</li>
+            <li><strong>角点光滑</strong>：当 $\theta_\sigma = \pm 30^\circ$ 时，$\dfrac{dg(\theta_\sigma)}{d\theta_\sigma} = 0$（确保对称轴处切线连续无尖角）。</li>
+          </ol>
+          <div class="footnote">
+            <strong>三轴压缩与三轴拉伸主应力状态（以拉为正）</strong>：三轴压缩（$\sigma_1 = \sigma_2 = -\sigma_{\text{围}},\; \sigma_3 = -\sigma_{\text{轴}}$）；三轴拉伸（先施加一方向压应力，再增加另两方向压应力，$\sigma_1 = -\sigma_{\text{先}},\; \sigma_2 = \sigma_3 = -\sigma_{\text{后}}$）。代入 $\tan\theta_\sigma = \frac{1}{\sqrt{3}}\frac{2\sigma_2-\sigma_1-\sigma_3}{\sigma_1-\sigma_3}$ 即可验证分别对应 $\theta_\sigma = \pm 30^\circ$。
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、重点与考点 -->
+      <section class="card" id="sec-exam">
+        <h2><span class="sec-badge">03</span>三、重点与考点</h2>
+        <div class="exam-list">
+          <div class="exam-item">
+            <div class="exam-num">1</div>
+            <div><strong>金属与岩土 $\pi$ 平面对称性差异</strong>：金属材料拉压等强 $\implies$ 12 个 $30^\circ$ 对称扇区；岩土材料拉压不等 $\implies$ 6 个 $60^\circ$ 对称扇区。</div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">2</div>
+            <div><strong>Von Mises 参数标定及与 Tresca 的内外接关系</strong>：熟记 $C = \sigma_s^2/3 = \tau_s^2$ 与 $\sigma_s = \sqrt{3}\tau_s$；单拉重合时 Tresca <strong>内接</strong>于 Mises 圆，纯剪重合时 Tresca <strong>外接</strong>于 Mises 圆。</div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">3</div>
+            <div><strong>Mohr-Coulomb 投影公式与拉正压负符号</strong>：弹塑性力学以拉为正时写作 $\tau_n = c - \sigma_n\tan\varphi$；熟记 $\pi$ 平面投影系数 $\sqrt{2/3}$ 及 $\tan\theta_\sigma = \mu_\sigma/\sqrt{3}$。</div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">4</div>
+            <div><strong>Drucker-Prager 消除尖角与 5 种匹配参数</strong>：DP1–DP5 通过与 M-C 外角、内角、等面积、平面应变关联/非关联圆逼近，解决棱角数值计算不收敛问题。</div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">5</div>
+            <div><strong>形状函数三条件与 $\pm 30^\circ$ 含义</strong>：凸曲线；$g(30^\circ)=1$（三轴压缩）、$g(-30^\circ)=K$（三轴拉伸）；$\left.\frac{dg}{d\theta_\sigma}\right|_{\pm 30^\circ} = 0$。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 四、课后待办与下节预告 -->
+      <section class="card" id="sec-todo">
+        <h2><span class="sec-badge">04</span>四、课后待办与下节预告</h2>
+        <ul>
+          <li><strong>课后计算练习</strong>：根据课堂给出的三轴压缩与三轴拉伸主应力表达式，代入 $\tan\theta_\sigma = \frac{1}{\sqrt{3}}\frac{2\sigma_2-\sigma_1-\sigma_3}{\sigma_1-\sigma_3}$ 验证 $\theta_\sigma = \pm 30^\circ$。</li>
+          <li><strong>下节课预告</strong>：预习下一节<strong>加载条件（后继屈服面 / 强化模型）与流动法则（关联 / 非关联流动准则）</strong>。</li>
+        </ul>
+      </section>
+
+      <footer>
+        《弹塑性力学》第 5 次课课堂笔记 · 授课：张婷 · 整理：白玖 · 对应课件：P137–P188（弹塑性力学C5.pdf）
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // 渲染页面内所有 LaTeX 数学公式
+      if (typeof window.renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      // 左侧粘性目录滚动高亮（scroll-spy）
+      const tocLinks = Array.from(document.querySelectorAll("#toc a"));
+      const sections = tocLinks
+        .map(function (link) {
+          const href = link.getAttribute("href");
+          return href ? document.querySelector(href) : null;
+        })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window && sections.length > 0) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                const activeHref = "#" + entry.target.id;
+                tocLinks.forEach(function (link) {
+                  link.classList.toggle("active", link.getAttribute("href") === activeHref);
+                });
+              }
+            });
+          },
+          {
+            rootMargin: "-14% 0px -72% 0px",
+            threshold: 0
+          }
+        );
+
+        sections.forEach(function (sec) {
+          observer.observe(sec);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

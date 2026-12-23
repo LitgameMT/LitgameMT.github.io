@@ -1,5 +1,21 @@
 [
   {
+    "title": "弹塑性力学 · 7 关授课目录全景图鉴（零基础版）",
+    "course": "弹塑性力学",
+    "courseSlug": "elastoplasticity",
+    "lesson": "全景图鉴",
+    "lessonOrder": 0,
+    "dateLabel": "总览",
+    "teacher": "张婷",
+    "summary": "按 7 关递进串联全课程：绪论与基本概念、三大基本方程、平面问题求解、岩土与屈服条件、加载条件与流动法则、本构与硬化准则、Abaqus 数值建模，附交互演示与符号速查表。",
+    "tags": [
+      "弹塑性力学",
+      "专业课笔记"
+    ],
+    "slug": "elastoplasticity/seven-gates-map",
+    "urlPath": "standalone/elastoplasticity/seven-gates-map.html"
+  },
+  {
     "title": "弹塑性力学绪论与基本概念（含 9 张 SVG 图示）",
     "course": "弹塑性力学",
     "courseSlug": "elastoplasticity",
@@ -62,6 +78,22 @@
     ],
     "slug": "elastoplasticity/c4",
     "urlPath": "standalone/elastoplasticity/c4.html"
+  },
+  {
+    "title": "《弹塑性力学（第 5 次课）》：屈服条件与屈服面、金属与岩土材料屈服准则及形状函数",
+    "course": "弹塑性力学",
+    "courseSlug": "elastoplasticity",
+    "lesson": "第 5 次课 (C5)",
+    "lessonOrder": 5,
+    "dateLabel": "12-23",
+    "teacher": "张婷",
+    "summary": "涵盖屈服条件、π平面特征、Tresca/Von Mises/双剪应力金属准则、Mohr-Coulomb/Drucker-Prager/广义Tresca/高红-郑颖人能量准则、Zienkiewicz-Pande与Hoek-Brown岩土准则及形状函数。",
+    "tags": [
+      "弹塑性力学",
+      "专业课笔记"
+    ],
+    "slug": "elastoplasticity/c5",
+    "urlPath": "standalone/elastoplasticity/c5.html"
   },
   {
     "title": "数值分析 · 知识大赏（交互式幻灯片）",

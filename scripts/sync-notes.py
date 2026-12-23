@@ -31,6 +31,16 @@ SOURCES = [
         "html_dir": Path(r"g:\ai-study\弹塑性力学\笔记"),
         "standalone": [
             {
+                "src": Path(r"g:\ai-study\弹塑性力学\笔记\弹塑性力学-7关授课目录全景图鉴.html"),
+                "slug": "seven-gates-map",
+                "lesson": "全景图鉴",
+                "lessonOrder": 0,
+                "dateLabel": "总览",
+                "title": "弹塑性力学 · 7 关授课目录全景图鉴（零基础版）",
+                "summary": "按 7 关递进串联全课程：绪论与基本概念、三大基本方程、平面问题求解、岩土与屈服条件、加载条件与流动法则、本构与硬化准则、Abaqus 数值建模，附交互演示与符号速查表。",
+                "mode": "article",
+            },
+            {
                 "src": Path(r"g:\ai-study\弹塑性力学\笔记\C1-弹塑性力学绪论与基本概念-12.9.html"),
                 "slug": "c1-intro",
                 "lesson": "第 1 次课 (C1)",
@@ -259,6 +269,8 @@ def inject_standalone_nav(html_text: str, mode: str) -> str:
     bar = """
 <!-- injected by sync-notes.py -->
 <style>
+  html { scroll-padding-top: 104px; }
+  body > .baijiu-top-bar ~ header.sticky { top: 47px !important; }
   .baijiu-top-bar {
     position: sticky;
     top: 0;
