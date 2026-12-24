@@ -61,7 +61,7 @@ const { Content, headings } = await render(item);
         <Giscus />
       </div>
 
-      <TocAside headings={headings} />
+      <TocAside headings={headings} maxDepth={4} />
     </div>
   </main>
 </BaseLayout>

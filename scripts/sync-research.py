@@ -67,6 +67,15 @@ EXP_SOURCES = [
         "dateLabel": "2026-12",
         "tags": ["研究进度", "图表规划"],
     },
+    {
+        "src": Path(r"F:\desktop\小论文与实验（砷氟固化）\小论文框架方案\路线评估-生物固化价值与转碱激发对接方案.md"),
+        "slug": "route-evaluation-bio-alkali",
+        "title": "宏益金尾矿砷氟固化研究路线评估：生物固化价值与转碱激发对接方案",
+        "version": "路线评估",
+        "order": 5,
+        "dateLabel": "2026-12-24",
+        "tags": ["路线评估", "砷氟固化", "豆酶 EICP", "碱激发"],
+    },
 ]
 
 THEME_BRIDGE_CSS = """/* 博客统一视觉适配层（博丽和纸 · 昼 / 红魔夜宴 · 宵） */
