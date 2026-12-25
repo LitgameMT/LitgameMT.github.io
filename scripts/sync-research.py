@@ -1,11 +1,10 @@
 # -*- coding: utf-8 -*-
 """
 一键同步科研板块资料到 Astro 博客工程：
-1. 适配并同步《选题建议-网页版.html》 -> public/research/topic-advice/index.html
-2. 适配并同步《师兄论文精读》静态网页库 -> public/research/thesis-library/（排除大体积原始 PDF 与未脱敏纯文本）
-3. 将《生物矿化强化尾矿基充填材料综述-v1.6.docx》转换为 Markdown + 提取插图 -> src/content/research/reviews/
-4. 同步《小论文与实验（砷氟固化）》实验框架、实验方案与原料实测数据 -> src/content/research/experiments/
-5. 生成 src/data/research-standalone.json；保留 src/content/research/insights/ 不被覆盖。
+1. 适配并同步《师兄论文精读》静态网页库 -> public/research/thesis-library/（仅保留精读版，排除原始 PDF、阅读原文页、pdf.js 库与未脱敏纯文本）
+2. 将《生物矿化强化尾矿基充填材料综述-v1.6.docx》转换为 Markdown + 提取插图 -> src/content/research/reviews/
+3. 同步《小论文与实验（砷氟固化）》实验框架、实验方案与原料实测数据 -> src/content/research/experiments/
+4. 生成 src/data/research-standalone.json；保留 src/content/research/insights/ 不被覆盖。
 """
 import json
 import os
@@ -259,9 +258,29 @@ header.hero {
 """
 
 
+def _load_sanitize_rules():
+    """从本地未追踪配置 scripts/.sanitize.local.json 或环境变量读取脱敏词表。"""
+    replacements = {}
+    remove_ids = []
+    cfg_path = Path(__file__).resolve().parent / ".sanitize.local.json"
+    if cfg_path.exists():
+        data = json.loads(cfg_path.read_text(encoding="utf-8"))
+        replacements.update(data.get("replacements", {}))
+        remove_ids.extend(data.get("remove_ids", []))
+    env_rep = os.environ.get("BAIJIU_SANITIZE_REPLACEMENTS", "").strip()
+    if env_rep:
+        replacements.update(json.loads(env_rep))
+    env_ids = os.environ.get("BAIJIU_SANITIZE_IDS", "").strip()
+    if env_ids:
+        remove_ids.extend(x.strip() for x in env_ids.split(",") if x.strip())
+    return replacements, list(dict.fromkeys(remove_ids))
+
+
 def sanitize_text(text: str) -> str:
-    text = text.replace("REAL_NAME_REDACTED", "白玖")
-    for sid in ("SID_1_REDACTED", "SID_2_REDACTED", "SID_3_REDACTED"):
+    replacements, remove_ids = _load_sanitize_rules()
+    for src, dst in replacements.items():
+        text = text.replace(src, dst)
+    for sid in remove_ids:
         text = text.replace(sid, "")
     text = re.sub(r"（Tel:\s*1\d{10}\s*/\s*[^）)]+）", "", text)
     text = re.sub(r"Tel[:：]\s*1\d{10}\s*[|｜/]*\s*", "", text)
@@ -459,50 +478,29 @@ def main():
 
     standalone_items = []
 
-    # 1. 选题建议网页版 v3
-    if TOPIC_HTML_SRC.exists():
-        out_dir = RESEARCH_PUB_OUT / "topic-advice"
-        out_dir.mkdir(parents=True, exist_ok=True)
-        raw = TOPIC_HTML_SRC.read_text(encoding="utf-8-sig", errors="replace")
-        raw = sanitize_text(raw)
-        html_out = inject_research_shell(raw, rel_depth_to_root=2, crumb_label="选题调研 · 尾矿固化方向 v3")
-        (out_dir / "index.html").write_text(html_out, encoding="utf-8")
-        standalone_items.append({
-            "category": "选题调研",
-            "categorySlug": "topics",
-            "title": "尾矿固化方向 · 选题建议交互报告（v3）",
-            "version": "v3",
-            "order": 1,
-            "summary": "基于课题组既有工作与文献缺口，对比分析尾矿生物矿化固化多条候选选题的技术路线、创新点与可行性风险。",
-            "urlPath": "research/topic-advice/index.html",
-            "format": "交互网页",
-        })
-        print("[TOPIC] 选题建议-网页版.html -> public/research/topic-advice/index.html")
-
-    # 2. 师兄论文精读整个静态网页库
+    # 1. 师兄论文精读整个静态网页库（仅保留精读版，排除 topic-advice 及阅读原文相关文件）
     if THESIS_LIB_SRC.exists():
         dst_lib = RESEARCH_PUB_OUT / "thesis-library"
         dst_lib.mkdir(parents=True, exist_ok=True)
         html_count = 0
         for root_dir, dirs, files in os.walk(THESIS_LIB_SRC):
             rel_dir = Path(root_dir).relative_to(THESIS_LIB_SRC)
-            # 排除大体积原始 PDF 目录
-            dirs[:] = [d for d in dirs if d != "师兄原文"]
+            # 排除大体积原始 PDF 目录与 pdf.js 原文阅读器依赖
+            dirs[:] = [d for d in dirs if d not in ("师兄原文", "lib")]
             target_dir = dst_lib / rel_dir
             target_dir.mkdir(parents=True, exist_ok=True)
 
             for fname in files:
                 src_f = Path(root_dir) / fname
-                # 排除未脱敏论文全文 txt 与大 PDF
-                if fname.endswith(".pdf") or fname.endswith("-论文全文提取.txt"):
+                # 排除未脱敏论文全文 txt、大 PDF 及原文阅读入口
+                if fname.endswith(".pdf") or fname.endswith("-论文全文提取.txt") or fname in ("原文.html", "reader.html"):
                     continue
                 dst_f = target_dir / fname
                 if fname.endswith(".html"):
                     raw = src_f.read_text(encoding="utf-8-sig", errors="replace")
                     raw = sanitize_text(raw)
-                    # 原文.html 说明原始 PDF 仅本地归档
-                    if fname == "原文.html":
-                        raw = raw.replace("师兄原文/", "#local-pdf-archive-")
+                    # 移除精读页内指向原文阅读器的链接与按钮
+                    raw = re.sub(r'<a\b[^>]*href="[^"]*(?:reader\.html|原文\.html)[^"]*"[^>]*>.*?</a>', '', raw, flags=re.S)
                     depth = 2 + (0 if str(rel_dir) == "." else len(rel_dir.parts))
                     back_sub_href = "" if (str(rel_dir) == "." and fname == "index.html") else (
                         "./index.html" if str(rel_dir) == "." else "../index.html"

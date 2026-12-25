@@ -1,15 +1,5 @@
 [
   {
-    "category": "选题调研",
-    "categorySlug": "topics",
-    "title": "尾矿固化方向 · 选题建议交互报告（v3）",
-    "version": "v3",
-    "order": 1,
-    "summary": "基于课题组既有工作与文献缺口，对比分析尾矿生物矿化固化多条候选选题的技术路线、创新点与可行性风险。",
-    "urlPath": "research/topic-advice/index.html",
-    "format": "交互网页"
-  },
-  {
     "category": "师兄论文精读",
     "categorySlug": "thesis-library",
     "title": "师兄论文精读库 · 总览入口（4 篇学位论文 + 184 张原图）",

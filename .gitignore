@@ -8,4 +8,7 @@ release/
 android/.gradle/
 android/app/build/
 android/local.properties
+scripts/.sanitize.local.json
+__pycache__/
+*.pyc
 

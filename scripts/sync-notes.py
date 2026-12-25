@@ -8,6 +8,7 @@
 5. 生成 src/content/notes/<course>/*.md 与 src/data/standalone.json。
 """
 import json
+import os
 import re
 import shutil
 from pathlib import Path
@@ -126,10 +127,30 @@ SOURCES = [
 ]
 
 
+def _load_sanitize_rules():
+    """从本地未追踪配置 scripts/.sanitize.local.json 或环境变量读取脱敏词表。"""
+    replacements = {}
+    remove_ids = []
+    cfg_path = Path(__file__).resolve().parent / ".sanitize.local.json"
+    if cfg_path.exists():
+        data = json.loads(cfg_path.read_text(encoding="utf-8"))
+        replacements.update(data.get("replacements", {}))
+        remove_ids.extend(data.get("remove_ids", []))
+    env_rep = os.environ.get("BAIJIU_SANITIZE_REPLACEMENTS", "").strip()
+    if env_rep:
+        replacements.update(json.loads(env_rep))
+    env_ids = os.environ.get("BAIJIU_SANITIZE_IDS", "").strip()
+    if env_ids:
+        remove_ids.extend(x.strip() for x in env_ids.split(",") if x.strip())
+    return replacements, list(dict.fromkeys(remove_ids))
+
+
 def sanitize_text(text: str) -> str:
     """去除真实姓名、学号、手机号、邮箱等隐私信息。"""
-    text = text.replace("REAL_NAME_REDACTED", "白玖")
-    for sid in ("SID_1_REDACTED", "SID_2_REDACTED", "SID_3_REDACTED"):
+    replacements, remove_ids = _load_sanitize_rules()
+    for src, dst in replacements.items():
+        text = text.replace(src, dst)
+    for sid in remove_ids:
         text = text.replace(sid, "")
 
     # 弹塑性力学 HTML 教师联系方式片段清理
