@@ -498,6 +498,12 @@ def main():
                 continue
             html_raw = src.read_text(encoding="utf-8-sig", errors="replace")
             html_clean = sanitize_text(html_raw)
+            # KaTeX 改为站内自托管（public/vendor/katex），避免 jsdelivr 不可达时公式原样显示
+            html_clean = re.sub(
+                r"https?://cdn\.jsdelivr\.net/npm/katex@[^/\"']+/dist/",
+                "../../vendor/katex/",
+                html_clean,
+            )
             html_injected = inject_standalone_nav(html_clean, st["mode"])
 
             out_dir = STANDALONE_OUT / c_slug
