@@ -51,7 +51,6 @@ const recentNotes = [
   })),
 ].slice(0, 6);
 
-const totalNotesCount = mdNotes.length + standalone.length;
 ---
 
 <BaseLayout title={SITE.title} activeNav="home" isHeroTop={true}>
@@ -186,23 +185,28 @@ const totalNotesCount = mdNotes.length + standalone.length;
           </div>
         </a>
 
-        <!-- 4. 双轨课程笔记库 (Wide Flagship 7-col) -->
-        <a class="product-tile tile-wide tile-notes" href={withBase('notes/')}>
+        <!-- 4. 美猪酷猫游戏库 (Wide Flagship 7-col) -->
+        <a
+          class="product-tile tile-wide tile-games"
+          href="https://litgamemt.github.io/meizhu-kumao-games/"
+          target="_blank"
+          rel="noopener"
+        >
           <div class="tile-copy">
-            <h3>双轨课程笔记库</h3>
+            <h3>美猪酷猫游戏库</h3>
             <p>
-              5 门专业课 Markdown 与独立 SVG 交互讲义双轨收录，配套 19 份校对教师原稿备查、Pagefind 全站瞬时检索与轻量 Android 客户端。
+              收录 24 款自制离线网页小游戏合集。涵盖跑酷、找茬、塔防、像素搜打撤与互动养成，打开浏览器即可随时畅玩，零安装依赖。
             </p>
             <div class="tile-foot">
-              <span class="tile-spec">5 门课程 · {totalNotesCount} 份讲义 · 19 份原稿</span>
-              <span class="tile-cta">浏览笔记库 <span class="arrow">→</span></span>
+              <span class="tile-spec">24 款小游戏 · 浏览器离线直玩</span>
+              <span class="tile-cta">进入游戏库 <span class="arrow">→</span></span>
             </div>
           </div>
 
-          <div class="tile-stage stage-artwork" aria-hidden="true">
+          <div class="tile-stage stage-game" aria-hidden="true">
             <img
-              src={withBase('showcase/notes-library-art.jpg')}
-              alt="双轨课程笔记库视觉图"
+              src={withBase('showcase/meizhu-kumao-games.jpg')}
+              alt="美猪酷猫游戏库封面插画"
               loading="lazy"
               decoding="async"
             />
@@ -611,13 +615,17 @@ const totalNotesCount = mdNotes.length + standalone.length;
     background: #ffffff;
     padding: 6px;
   }
-  .stage-artwork {
-    aspect-ratio: 4 / 3;
-  }
-  .stage-artwork img {
+  .stage-game {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    max-width: 244px;
+    margin: 0 auto;
+    border-radius: 12px;
+    background: #fef5d4;
+  }
+  .stage-game img {
+    width: 100%;
+    height: auto;
+    display: block;
   }
 
   /* Course Index */
