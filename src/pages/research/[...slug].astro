@@ -41,7 +41,12 @@ const { Content, headings } = await render(item);
                 </>
               )}
             </div>
-            <button type="button" class="btn-outline" onclick="window.print()">打印 / 导出 PDF</button>
+            <div class="toolbar-actions">
+              {item.data.printPdf && (
+                <a class="btn-outline" href={withBase(item.data.printPdf)} target="_blank" rel="noopener">📄 打印版 PDF</a>
+              )}
+              <button type="button" class="btn-outline" onclick="window.print()">打印 / 导出 PDF</button>
+            </div>
           </div>
 
           <h1>{item.data.title}</h1>
@@ -74,6 +79,15 @@ const { Content, headings } = await render(item);
     gap: 12px;
     margin-bottom: 16px;
     flex-wrap: wrap;
+  }
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .toolbar-actions a.btn-outline {
+    text-decoration: none;
   }
   .breadcrumb {
     display: flex;

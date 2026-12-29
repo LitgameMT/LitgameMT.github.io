@@ -55,6 +55,7 @@ const research = defineCollection({
     version: z.string().default(''),
     summary: z.string().default(''),
     tags: z.array(z.string()).default([]),
+    printPdf: z.string().default(''),
   }),
 });
 

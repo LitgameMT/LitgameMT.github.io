@@ -47,6 +47,7 @@ EXP_SOURCES = [
         "order": 2,
         "dateLabel": "2026-12",
         "tags": ["实验方案", "豆酶 EICP", "砷氟固化"],
+        "print_pdf": Path(r"F:\desktop\小论文与实验（砷氟固化）\小论文实验一\实验一-打印填写版-v2.5.pdf"),
     },
     {
         "src": Path(r"F:\desktop\小论文与实验（砷氟固化）\小论文实验一\宏益金尾矿实测数据-摘录.md"),
@@ -614,6 +615,19 @@ def main():
         body = "\n".join(lines[1:]).lstrip() if (lines and lines[0].startswith("# ")) else raw
         body = normalize_inline_math(body)
         summary = extract_summary(body)
+        pdf_line = ""
+        pdf_src = exp.get("print_pdf")
+        if pdf_src:
+            pdf_src = Path(pdf_src)
+            if pdf_src.exists():
+                pdf_dir = RESEARCH_PUB_OUT / "experiments"
+                pdf_dir.mkdir(parents=True, exist_ok=True)
+                pdf_name = f"{exp['slug']}.pdf"
+                shutil.copy2(pdf_src, pdf_dir / pdf_name)
+                pdf_line = f"printPdf: {yaml_escape('research/experiments/' + pdf_name)}"
+                print(f"[PDF] {pdf_src.name} -> {(pdf_dir / pdf_name).relative_to(ROOT)}")
+            else:
+                print(f"[SKIP] 打印版 PDF 不存在: {pdf_src}")
         fm = "\n".join([
             "---",
             f"title: {yaml_escape(exp['title'])}",
@@ -624,6 +638,7 @@ def main():
             f"version: {yaml_escape(exp['version'])}",
             f"summary: {yaml_escape(summary)}",
             f"tags: {json.dumps(exp['tags'], ensure_ascii=False)}",
+            *([pdf_line] if pdf_line else []),
             "---",
             "",
         ])

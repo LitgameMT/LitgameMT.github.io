@@ -7,6 +7,7 @@ dateLabel: "2026-12"
 version: "v2.5"
 summary: "版本 v2.5　编制：白玖　日期：2026-12-24"
 tags: ["实验方案", "豆酶 EICP", "砷氟固化"]
+printPdf: "research/experiments/exp1-plan-v2-5.pdf"
 ---
 版本 v2.5　编制：白玖　日期：2026-12-24
 
