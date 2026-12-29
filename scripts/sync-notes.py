@@ -91,6 +91,14 @@ SOURCES = [
                 "title": "数值分析 · 9 关课程全景通关指南（零基础图解版）",
                 "summary": "用零基础人话 + SVG 图解 + 9 个可交互实验台，按 9 章 1:1 串联数值分析全课程：引论、插值法、函数逼近与最小二乘拟合、数值积分与微分、线性方程组直接法与迭代法、非线性方程求根、矩阵特征值、常微分方程数值解。",
                 "mode": "article",
+                "copy_pdfs": {
+                    "src": Path(r"g:\ai-study\numerical-analysis-guide\七天复习冲刺"),
+                    "dest": "seven-day-sprint",
+                },
+                "pdf_links": [
+                    ("📄 七天冲刺 · 题目与知识点册 PDF", "seven-day-sprint/数值分析-七天冲刺-题目与知识点册.pdf"),
+                    ("📝 答案与配套精讲册 PDF", "seven-day-sprint/数值分析-七天冲刺-答案与配套精讲册.pdf"),
+                ],
             },
             {
                 "src": Path(r"g:\ai-study\数值分析\知识一览\数值分析-知识大赏.html"),
@@ -282,7 +290,7 @@ def yaml_escape(val: str) -> str:
     return json.dumps(val, ensure_ascii=False)
 
 
-def inject_standalone_nav(html_text: str, mode: str) -> str:
+def inject_standalone_nav(html_text: str, mode: str, extra_links=None) -> str:
     if mode == "slides":
         bar = """
 <!-- injected by sync-notes.py -->
@@ -333,16 +341,25 @@ def inject_standalone_nav(html_text: str, mode: str) -> str:
     cursor: pointer;
   }
   .baijiu-print-btn:hover { border-color: #16325c; color: #16325c; }
+  .baijiu-top-bar a.baijiu-print-btn { font-size: 13px; font-weight: 600; color: #1e293b; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+  .baijiu-top-bar a.baijiu-print-btn:hover { color: #16325c; }
   @media print { .baijiu-top-bar { display: none !important; } }
 </style>
 <div class="baijiu-top-bar" data-pagefind-ignore>
   <a href="../../notes/">← 返回白玖课程笔记库</a>
-  <div style="display:flex;align-items:center;gap:12px;">
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+    __EXTRA_LINKS__
     <span style="font-size:12.5px;color:#64748b;">独立交互 HTML 讲义</span>
     <button type="button" class="baijiu-print-btn" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
   </div>
 </div>
 """
+    links_html = ""
+    for label, href in (extra_links or []):
+        links_html += (
+            f'<a class="baijiu-print-btn" href="{href}" target="_blank" rel="noopener">{label}</a>\n    '
+        )
+    bar = bar.replace("__EXTRA_LINKS__", links_html.strip())
     html_text = re.sub(r"(<body[^>]*>)", r"\1\n" + bar, html_text, count=1)
     if re.search(r"<main\b", html_text):
         html_text = re.sub(r"<main\b(?![^>]*data-pagefind-body)([^>]*)>", r"<main data-pagefind-body\1>", html_text, count=1)
@@ -514,12 +531,25 @@ def main():
                 "../../vendor/katex/",
                 html_clean,
             )
-            html_injected = inject_standalone_nav(html_clean, st["mode"])
+            html_injected = inject_standalone_nav(html_clean, st["mode"], st.get("pdf_links"))
 
             out_dir = STANDALONE_OUT / c_slug
             out_dir.mkdir(parents=True, exist_ok=True)
             out_file = out_dir / f"{st['slug']}.html"
             out_file.write_text(html_injected, encoding="utf-8")
+
+            # 附带 PDF 等打印资料（随 standalone 输出一起再生，避免被 rmtree 丢失）
+            copy_pdfs = st.get("copy_pdfs")
+            if copy_pdfs:
+                pdf_src_dir = Path(copy_pdfs["src"])
+                pdf_dst_dir = out_dir / copy_pdfs["dest"]
+                if pdf_src_dir.exists():
+                    pdf_dst_dir.mkdir(parents=True, exist_ok=True)
+                    for pdf_file in sorted(pdf_src_dir.glob("*.pdf")):
+                        shutil.copy2(pdf_file, pdf_dst_dir / pdf_file.name)
+                    print(f"[PDF] {pdf_src_dir.name} -> {pdf_dst_dir.relative_to(ROOT)} ({len(list(pdf_dst_dir.glob('*.pdf')))} 份)")
+                else:
+                    print(f"[SKIP] PDF 目录不存在: {pdf_src_dir}")
 
             url_path = f"standalone/{c_slug}/{st['slug']}.html"
             standalone_entries.append({
