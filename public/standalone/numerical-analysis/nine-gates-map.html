@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数值分析 · 9 关课程全景通关指南（零基础图解版）</title>
+  <style>
+    :root {
+      --bg-canvas: #F6F5F0;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFECE4;
+      --bg-warm: #FAF9F6;
+      --ink-primary: #151A22;
+      --ink-secondary: #4B5563;
+      --ink-muted: #6B7280;
+      --border-line: #E2DFD5;
+      --border-strong: #D4D0C5;
+      --accent-blue: #1D4ED8;
+      --accent-blue-soft: #EFF6FF;
+      --accent-terra: #C2410C;
+      --accent-terra-soft: #FFF7ED;
+      --accent-teal: #0F766E;
+      --accent-teal-soft: #F0FDFA;
+      --accent-amber: #B45309;
+      --accent-amber-soft: #FFFBEB;
+      --accent-red: #B91C1C;
+      --accent-red-soft: #FEF2F2;
+      --accent-purple: #6D28D9;
+      --accent-purple-soft: #F5F3FF;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 1px 3px rgba(21, 26, 34, 0.05);
+      --shadow-md: 0 6px 20px rgba(21, 26, 34, 0.06);
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, "Courier New", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 108px; font-size: 15px; }
+    body {
+      margin: 0; font-family: var(--font-sans); background: var(--bg-canvas);
+      color: var(--ink-primary); line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, .mono { font-family: var(--font-mono); font-size: 0.92em; }
+    sup, sub { line-height: 0; font-size: 0.72em; }
+
+    /* Top utility bar */
+    .top-util-bar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-line); padding: 8px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12.5px;
+    }
+    .top-util-left { display: flex; align-items: center; gap: 10px; color: var(--ink-secondary); font-weight: 600; min-width: 0; }
+    .top-util-left .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-teal); flex-shrink: 0; }
+    .util-btn {
+      border: 1px solid var(--border-strong); background: #FFF; color: var(--ink-primary);
+      border-radius: 8px; padding: 4px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .util-btn:hover { border-color: var(--ink-primary); background: var(--bg-subtle); }
+
+    /* Sticky stage navigation header */
+    header.stage-nav-bar {
+      position: sticky; top: 41px; z-index: 50;
+      background: rgba(246, 245, 240, 0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-line);
+    }
+    .header-inner {
+      max-width: 1180px; margin: 0 auto; padding: 10px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--ink-primary); color: #FFF;
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px;
+    }
+    .brand-title { font-weight: 700; font-size: 14.5px; white-space: nowrap; }
+    nav.gate-nav { display: flex; align-items: center; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+    nav.gate-nav::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      color: var(--ink-secondary); white-space: nowrap; border: 1px solid transparent; text-decoration: none;
+    }
+    .nav-btn:hover { background: var(--bg-subtle); color: var(--ink-primary); text-decoration: none; }
+    .nav-btn.active { background: var(--ink-primary); color: #FFF; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .drawer-btn {
+      border: 1px solid var(--border-strong); background: #FFF; color: var(--ink-primary);
+      border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; white-space: nowrap;
+    }
+    .drawer-btn.open-teal { background: var(--accent-teal); color: #FFF; border-color: var(--accent-teal); }
+    .drawer-btn.open-blue { background: var(--accent-blue); color: #FFF; border-color: var(--accent-blue); }
+
+    /* Drawers */
+    .drawer-panel { display: none; background: #FFF; border-bottom: 1px solid var(--border-line); box-shadow: var(--shadow-md); }
+    .drawer-panel.open { display: block; }
+    .drawer-inner { max-width: 1180px; margin: 0 auto; padding: 20px 18px 24px; }
+
+    /* Container */
+    main.container {
+      max-width: 1180px; margin: 0 auto; padding: 28px 18px 72px;
+      display: flex; flex-direction: column; gap: 46px;
+    }
+    .surface-card, .lab-card {
+      background: var(--bg-surface); border: 1px solid var(--border-line);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 22px 24px;
+    }
+    .sub-box {
+      background: var(--bg-warm); border: 1px solid var(--border-line);
+      border-radius: var(--radius-md); padding: 15px 17px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FAF8F2 65%, #EFF4F9 100%);
+      border: 1px solid var(--border-line); border-radius: 20px; padding: 30px 28px 26px; box-shadow: var(--shadow-sm);
+    }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px;
+      border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    }
+    .pill-dark { background: var(--ink-primary); color: #FFF; }
+    .pill-blue { background: var(--accent-blue-soft); color: var(--accent-blue); border: 1px solid #BFDBFE; }
+    .pill-terra { background: var(--accent-terra-soft); color: var(--accent-terra); border: 1px solid #FED7AA; }
+    .pill-teal { background: var(--accent-teal-soft); color: var(--accent-teal); border: 1px solid #99F6E4; }
+    .pill-amber { background: var(--accent-amber-soft); color: var(--accent-amber); border: 1px solid #FDE68A; }
+    .pill-purple { background: var(--accent-purple-soft); color: var(--accent-purple); border: 1px solid #DDD6FE; }
+    .pill-gray { background: var(--bg-subtle); color: var(--ink-secondary); border: 1px solid var(--border-strong); }
+
+    .hero h1 { margin: 0 0 10px; font-size: clamp(24px, 3.1vw, 34px); line-height: 1.25; letter-spacing: -0.02em; }
+    .hero p.lead { margin: 0 0 16px; font-size: 15px; color: var(--ink-secondary); max-width: 880px; }
+
+    /* Roadmap 3x3 grid */
+    .roadmap-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px;
+    }
+    @media (max-width: 900px) { .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 580px) { .roadmap-grid { grid-template-columns: 1fr; } }
+    .roadmap-node {
+      display: flex; flex-direction: column; gap: 5px; background: #FFF;
+      border: 1px solid var(--border-line); border-radius: 14px; padding: 13px 15px;
+      color: inherit; text-decoration: none; transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .roadmap-node:hover { transform: translateY(-2px); border-color: var(--accent-blue); box-shadow: var(--shadow-md); text-decoration: none; }
+    .rn-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .rn-idx { font-size: 11px; font-weight: 800; color: #FFF; padding: 2px 7px; border-radius: 6px; }
+    .rn-src { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; }
+    .rn-title { font-size: 14.5px; font-weight: 700; color: var(--ink-primary); line-height: 1.3; }
+    .rn-sub { font-size: 12px; color: var(--ink-secondary); line-height: 1.45; }
+
+    /* Stage Header & Steps */
+    section.stage { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 108px; }
+    .stage-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px;
+      border-bottom: 2px solid var(--border-line); padding-bottom: 10px;
+    }
+    .stage-head h2 { margin: 0; font-size: clamp(20px, 2.3vw, 25px); font-weight: 800; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .stage-meta { font-size: 12.5px; color: var(--ink-muted); font-weight: 600; }
+    .step-header { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; margin-bottom: 14px; }
+    .step-num {
+      width: 26px; height: 26px; border-radius: 50%; color: #FFF; font-size: 13px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .bg-teal { background: var(--accent-teal); }
+    .bg-blue { background: var(--accent-blue); }
+    .bg-terra { background: var(--accent-terra); }
+    .bg-purple { background: var(--accent-purple); }
+    .bg-amber { background: var(--accent-amber); }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    .col-4 { grid-column: span 4; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+    .col-7 { grid-column: span 7; }
+    .col-8 { grid-column: span 8; }
+    @media (max-width: 900px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .col-4, .col-5, .col-6, .col-7, .col-8 { grid-column: span 12; }
+    }
+
+    /* Callouts & Connector */
+    .callout { padding: 12px 15px; border-radius: 0 12px 12px 0; font-size: 13.4px; line-height: 1.62; }
+    .callout-blue { background: var(--accent-blue-soft); border-left: 4px solid var(--accent-blue); color: #1E3A8A; }
+    .callout-teal { background: var(--accent-teal-soft); border-left: 4px solid var(--accent-teal); color: #134E4A; }
+    .callout-terra { background: var(--accent-terra-soft); border-left: 4px solid var(--accent-terra); color: #7C2D12; }
+    .callout-amber { background: var(--accent-amber-soft); border-left: 4px solid var(--accent-amber); color: #78350F; }
+    .connector-arrow {
+      display: flex; align-items: flex-start; gap: 12px; padding: 11px 16px;
+      background: var(--bg-subtle); border-left: 3px solid var(--accent-blue); border-radius: 0 12px 12px 0;
+      font-size: 13.3px; color: var(--ink-secondary);
+    }
+
+    /* Formula box */
+    .formula-box {
+      background: #FCFBF8; border: 1px solid var(--border-line); border-radius: 10px;
+      padding: 10px 14px; margin: 8px 0; font-family: "Cambria Math", "Times New Roman", Georgia, var(--font-sans);
+      font-size: 15px; line-height: 1.95; color: var(--ink-primary); overflow-x: auto; display: block;
+    }
+    .formula-tag {
+      font-family: var(--font-sans); font-size: 11px; font-weight: 700; color: var(--ink-muted);
+      background: var(--bg-subtle); padding: 1px 6px; border-radius: 4px; margin-right: 6px; vertical-align: middle;
+    }
+    .frac {
+      display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+      margin: 0 2px; font-size: 0.9em; line-height: 1.15;
+    }
+    .frac > span:first-child { border-bottom: 1.2px solid currentColor; padding: 0 4px 1px; }
+    .frac > span:last-child { padding: 1px 4px 0; }
+    .mat {
+      display: inline-grid; border-left: 1.8px solid var(--ink-primary); border-right: 1.8px solid var(--ink-primary);
+      border-radius: 3px; padding: 2px 7px; gap: 1px 10px; vertical-align: middle; text-align: center; font-size: 0.88em; line-height: 1.3;
+    }
+    .mat-2 { grid-template-columns: repeat(2, auto); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border-line); }
+    table.clean { width: 100%; border-collapse: collapse; font-size: 13px; background: #FFF; }
+    table.clean th, table.clean td { padding: 8px 11px; border-bottom: 1px solid var(--border-line); text-align: left; vertical-align: top; }
+    table.clean th { background: var(--bg-subtle); font-weight: 700; white-space: nowrap; }
+    table.clean tr:last-child td { border-bottom: none; }
+    table.clean td.num, table.clean th.num { text-align: center; font-variant-numeric: tabular-nums; }
+
+    /* Interactive Controls */
+    .lab-controls {
+      display: flex; flex-direction: column; gap: 11px; background: var(--bg-warm);
+      border: 1px solid var(--border-line); border-radius: 12px; padding: 14px 15px;
+    }
+    .ctrl-group { display: flex; flex-direction: column; gap: 5px; }
+    .ctrl-label { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; }
+    .ctrl-val { font-family: var(--font-mono); color: var(--accent-blue); font-size: 12.5px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .control-btn {
+      border: 1px solid var(--border-strong); background: #FFF; color: var(--ink-primary);
+      border-radius: 8px; padding: 5px 11px; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .control-btn:hover { border-color: var(--ink-primary); }
+    .control-btn.selected { background: var(--accent-blue); color: #FFF; border-color: var(--accent-blue); }
+    .control-btn.selected-terra { background: var(--accent-terra); color: #FFF; border-color: var(--accent-terra); }
+    .control-btn.selected-teal { background: var(--accent-teal); color: #FFF; border-color: var(--accent-teal); }
+    input[type="range"] { width: 100%; accent-color: var(--accent-blue); cursor: pointer; }
+    .terra-range { accent-color: var(--accent-terra) !important; }
+    .teal-range { accent-color: var(--accent-teal) !important; }
+    canvas.lab-canvas { display: block; width: 100%; height: auto; border-radius: 12px; background: #FCFBF8; border: 1px solid var(--border-line); }
+    .readout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+    .readout { background: #FFF; border: 1px solid var(--border-line); border-radius: 9px; padding: 7px 10px; }
+    .readout-k { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
+    .readout-v { font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; }
+    .svg-box { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--border-line); background: #FCFBF8; }
+    h3.card-title { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
+    p.small { margin: 6px 0; font-size: 13.2px; color: var(--ink-secondary); }
+    ul.tight { margin: 6px 0; padding-left: 18px; font-size: 13.2px; color: var(--ink-secondary); }
+    ul.tight li { margin-bottom: 4px; }
+    footer { border-top: 1px solid var(--border-line); background: #FFF; padding: 24px 18px 34px; text-align: center; font-size: 12.5px; color: var(--ink-muted); }
+
+    @media print {
+      .top-util-bar, header.stage-nav-bar, .drawer-panel { display: none !important; }
+      body { background: #FFF; }
+      .surface-card, .lab-card, .hero { break-inside: avoid; box-shadow: none; }
+    }
+    body > .baijiu-top-bar ~ .top-util-bar { display: none !important; }
+    body > .baijiu-top-bar ~ header.stage-nav-bar { top: 47px !important; }
+    .mindmap-card {
+      background: #FCFBF8;
+      border: 1px solid var(--border-line);
+      border-radius: 16px;
+      padding: 16px 18px 14px;
+      margin: 14px 0 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mindmap-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mindmap-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+    .mindmap-head span {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .mindmap-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .mindmap-svg a { text-decoration: none; }
+    .mindmap-svg a:hover rect { filter: brightness(0.96); stroke-width: 2.2; }
+    .mindmap-svg a:hover text { text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- injected by sync-notes.py -->
+<style>
+  html { scroll-padding-top: 104px; }
+  body > .baijiu-top-bar ~ header.sticky { top: 47px !important; }
+  .baijiu-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .baijiu-top-bar a {
+    color: #16325c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .baijiu-top-bar a:hover { color: #0f766e; }
+  .baijiu-print-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .baijiu-print-btn:hover { border-color: #16325c; color: #16325c; }
+  @media print { .baijiu-top-bar { display: none !important; } }
+</style>
+<div class="baijiu-top-bar" data-pagefind-ignore>
+  <a href="../../notes/">← 返回白玖课程笔记库</a>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span style="font-size:12.5px;color:#64748b;">独立交互 HTML 讲义</span>
+    <button type="button" class="baijiu-print-btn" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+  </div>
+</div>
+
+
+  <!-- Top Utility Bar -->
+  <div class="top-util-bar">
+    <div class="top-util-left">
+      <span class="dot"></span>
+      <span>福州大学 · 数值分析（洪倩颖老师课件体系）｜纯粹概念版「通关指南」（刷题与冲刺见独立 PDF 双册）</span>
+    </div>
+    <div>
+      <button type="button" class="util-btn" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="stage-nav-bar">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">数分</div>
+        <div class="brand-title">数值分析 · 9 关图鉴</div>
+      </div>
+      <nav class="gate-nav" aria-label="九关导航">
+        <a href="#roadmap" class="nav-btn active">全局</a>
+        <a href="#mindmap" class="nav-btn">导图</a>
+        <a href="#stage-1" class="nav-btn">01 引论</a>
+        <a href="#stage-2" class="nav-btn">02 插值</a>
+        <a href="#stage-3" class="nav-btn">03 拟合</a>
+        <a href="#stage-4" class="nav-btn">04 积微</a>
+        <a href="#stage-5" class="nav-btn">05 直接法</a>
+        <a href="#stage-6" class="nav-btn">06 迭代法</a>
+        <a href="#stage-7" class="nav-btn">07 求根</a>
+        <a href="#stage-8" class="nav-btn">08 特征值</a>
+        <a href="#stage-9" class="nav-btn">09 常微分</a>
+      </nav>
+      <div class="header-actions">
+        <button id="glossaryToggleBtn" type="button" class="drawer-btn">符号速查表</button>
+        <button id="basisToggleBtn" type="button" class="drawer-btn">章节划分依据</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Drawer 1: Math Symbol Glossary -->
+  <section id="glossaryPanel" class="drawer-panel">
+    <div class="drawer-inner">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:17px;">全书核心符号速查表（不懂符号时随时点开）</h3>
+        <button type="button" class="util-btn" onclick="toggleDrawer('glossary')">收起 ×</button>
+      </div>
+      <div class="table-wrap">
+        <table class="clean">
+          <thead><tr><th>章节</th><th>符号</th><th>人话含义</th><th>直觉比喻</th></tr></thead>
+          <tbody>
+            <tr><td>Ch1</td><td><code>e*</code>、<code>e<sub>r</sub>*</code>、<code>C<sub>p</sub></code></td><td>绝对误差、相对误差、问题条件数</td><td>差多少 / 占多大比例 / 放大几倍</td></tr>
+            <tr><td>Ch2</td><td><code>l<sub>i</sub>(x)</code>、<code>f[x₀,…,xₙ]</code>、<code>Rₙ(x)</code></td><td>拉格朗日基函数、n 阶差商、插值余项</td><td>第 i 个节点的“独占开关”、高阶斜率、替身误差</td></tr>
+            <tr><td>Ch3</td><td><code>Φ</code>、<code>ΦᵀΦc=Φᵀy</code></td><td>设计矩阵、最小二乘法方程</td><td>把“过定无解”变成“找离大家最近的投影”</td></tr>
+            <tr><td>Ch4</td><td><code>Tₙ</code>、<code>Sₙ</code>、<code>A<sub>k</sub></code>、代数精度</td><td>复合梯形、复合辛普森、求积权重</td><td>用折线/抛物线面积近似曲线面积，能精准算对几次幂</td></tr>
+            <tr><td>Ch5</td><td><code>L, U</code>、<code>‖·‖₁, ‖·‖∞</code>、<code>cond(A)</code></td><td>下/上三角分解、列和/行和范数、矩阵条件数</td><td>先把矩阵拆成两步易解三角、量矩阵“有多病态”</td></tr>
+            <tr><td>Ch6</td><td><code>B<sub>J</sub>, B<sub>G</sub>, B<sub>ω</sub></code>、<code>ρ(B)</code></td><td>Jacobi / G-S / SOR 迭代矩阵、谱半径</td><td>每迭代一步误差缩小的倍数（&lt;1 才越走越近）</td></tr>
+            <tr><td>Ch7</td><td><code>φ(x)</code>、<code>x<sub>k+1</sub>=x<sub>k</sub>−f/f′</code></td><td>不动点迭代函数、牛顿切线迭代</td><td>沿着切线滑向 x 轴交点</td></tr>
+            <tr><td>Ch8</td><td><code>D<sub>i</sub></code>、<code>H</code>、<code>G</code></td><td>Gershigorin 圆盘、反射阵、旋转阵</td><td>圈出特征值的安全圈、不改长度的镜像/旋转工具</td></tr>
+            <tr><td>Ch9</td><td><code>h</code>、<code>O(h<sup>p+1</sup>)</code>、<code>|1+λh|&lt;1</code></td><td>步长、局部截断误差、绝对稳定区域</td><td>每步走多远、一步漏多少、会不会越走越炸</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Drawer 2: Chapter Mapping & Basis -->
+  <section id="basisPanel" class="drawer-panel">
+    <div class="drawer-inner">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:17px;">关卡划分依据：严格 1∶1 对应课件与习题集 9 章</h3>
+        <button type="button" class="util-btn" onclick="toggleDrawer('basis')">收起 ×</button>
+      </div>
+      <p class="small" style="margin-bottom:10px;">
+        经核对，洪倩颖老师的课件目录（<code>Chp1_LQY.pdf</code> ～ <code>Chp9_LQY.pdf</code>，共 722 页）与习题集目录（<code>practices_yjs (3).pdf</code>，共 141 页）的章节标题和先后顺序<strong>完全一致</strong>。因此本「通关指南」采用<strong>按原课程 9 章 1∶1 划分 9 关</strong>的方式，方便你学完哪一关就能直接翻对应那一章的 PPT 和习题集，绝不串台！
+      </p>
+      <div class="table-wrap">
+        <table class="clean">
+          <thead><tr><th class="num">关卡</th><th>章节名</th><th>对应课件（页数）</th><th>对应习题集</th><th>课堂笔记</th><th>这一章在整门课的角色</th></tr></thead>
+          <tbody>
+            <tr><td class="num">第 1 关</td><td>数值分析与科学计算引论</td><td><code>Chp1_LQY.pdf</code> (60p)</td><td>P3–P7</td><td>C1</td><td>立规矩：了解误差来源与避坑原则</td></tr>
+            <tr><td class="num">第 2 关</td><td>插值法</td><td><code>Chp2_LQY.pdf</code> (94p)</td><td>P8–P20</td><td>C2, C3</td><td>造曲线（精确穿过离散点）</td></tr>
+            <tr><td class="num">第 3 关</td><td>函数逼近与曲线拟合</td><td><code>Chp3_LQY.pdf</code> (29p)</td><td>P21–P25</td><td>—</td><td>造曲线（噪声点中抓主趋势）</td></tr>
+            <tr><td class="num">第 4 关</td><td>数值积分与数值微分</td><td><code>Chp4_LQY.pdf</code> (77p)</td><td>P26–P40</td><td>—</td><td>算微积分（拿替身曲线做求导/求积）</td></tr>
+            <tr><td class="num">第 5 关</td><td>解线性方程组的直接法</td><td><code>Chp5_LQY.pdf</code> (85p)</td><td>P41–P53</td><td>—</td><td>解 Ax=b（有限步精准分解）</td></tr>
+            <tr><td class="num">第 6 关</td><td>解线性方程组的迭代法</td><td><code>Chp6_LQY.pdf</code> (51p)</td><td>P54–P64</td><td>—</td><td>解 Ax=b（大型稀疏阵逐步逼近）</td></tr>
+            <tr><td class="num">第 7 关</td><td>非线性方程求根</td><td><code>Chp7_LQY.pdf</code> (86p)</td><td>P65–P71</td><td>—</td><td>解 f(x)=0（切线/区间夹逼）</td></tr>
+            <tr><td class="num">第 8 关</td><td>矩阵特征值问题计算</td><td><code>Chp8_LQY.pdf</code> (132p)</td><td>P72–P82</td><td>—</td><td>看矩阵内功（圈范围/主特征值/QR）</td></tr>
+            <tr><td class="num">第 9 关</td><td>常微分方程数值解</td><td><code>Chp9_LQY.pdf</code> (108p)</td><td>P83–P93</td><td>—</td><td>模拟动态演化（一步步推进时间）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <main data-pagefind-body class="container">
+
+    <!-- ==================== HERO & 9-GATE ROADMAP ==================== -->
+    <section id="roadmap" class="hero">
+      <div class="hero-badges">
+        <span class="pill pill-dark">零基础概念通关指南</span>
+        <span class="pill pill-teal">图文结合 + 9 大互动实验室</span>
+        <span class="pill pill-blue">严格按 PPT / 习题集 9 章 1∶1 划分</span>
+      </div>
+      <h1>数值分析 · 9 关课程全景图鉴</h1>
+      <p class="lead">
+        白玖你好！<strong>这本图鉴只干一件事：用高中就能懂的人话 + 可拖拽实验，让你在半小时内彻底看懂《数值分析》这门课到底在学什么。</strong>
+        它的本质超级朴素：高等数学和线性代数给了很多“理论上存在、但人算不出来也写不成初等函数”的答案（比如 <code>∫ e^(−x²) dx</code>、五次方程求根、百万阶矩阵求逆）；<strong>数值分析就是教计算机用最笨的「加减乘除」，又快又准地把近似解算出来。</strong>
+      </p>
+
+      <div class="callout callout-teal" style="margin-bottom:14px;">
+        <strong>🧭 为什么分成 9 关？（划分依据说明）：</strong>
+        经核对，洪倩颖老师的 <strong>9 份课件（Chp1–Chp9_LQY.pdf）</strong> 与 <strong>习题集（practices_yjs (3).pdf）</strong> 目录 100% 一一对应，且恰好构成一条“<strong>立规矩 → 造函数替身 → 做微积分 → 解方程 → 解特征值 → 算动态微分方程</strong>”的自然递进链。点右上角 <code>章节划分依据</code> 可看完整页码对照表。<br>
+        <span style="font-size:12.5px;">（具体每天刷哪些题、背哪些考场模板、闭卷模拟卷和答案，已独立拆分在 <code>七天复习冲刺/</code> 两份 PDF 双册里，两者互不干扰。）</span>
+      </div>
+
+      <!-- 全书概念逻辑思维导图 -->
+      <div id="mindmap" class="mindmap-card" style="scroll-margin-top:108px;">
+        <div class="mindmap-head">
+          <h2>🧠 全书概念逻辑思维导图</h2>
+          <span>点击任意关卡节点直达对应章节 · 实线 = 核心分支 · 虚线 = 跨章依赖</span>
+        </div>
+        <svg viewBox="0 0 1100 500" class="mindmap-svg" role="img" aria-label="数值分析九章概念逻辑思维导图">
+          <defs>
+            <marker id="mm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+            </marker>
+            <marker id="mm-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+            </marker>
+            <marker id="mm-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#6D28D9"/>
+            </marker>
+            <marker id="mm-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+            </marker>
+            <marker id="mm-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+            </marker>
+          </defs>
+
+          <!-- Background zone labels -->
+          <rect x="14" y="12" width="332" height="148" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2" opacity="0.65"/>
+          <text x="26" y="30" font-size="11.5" font-weight="700" fill="#1D4ED8">① 底层地基（误差控制贯穿全书）</text>
+
+          <rect x="698" y="12" width="388" height="148" rx="14" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.2" opacity="0.65"/>
+          <text x="710" y="30" font-size="11.5" font-weight="700" fill="#0F766E">② 造函数替身（离散点 → 连续曲线）</text>
+
+          <rect x="724" y="176" width="362" height="122" rx="14" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.2" opacity="0.7"/>
+          <text x="736" y="194" font-size="11.5" font-weight="700" fill="#6D28D9">③ 微积分替代（对替身求导 / 求积）</text>
+
+          <rect x="14" y="294" width="492" height="190" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.2" opacity="0.6"/>
+          <text x="26" y="312" font-size="11.5" font-weight="700" fill="#C2410C">④ 方程求解双翼（线性 Ax=b ＆ 非线性 f(x)=0）</text>
+
+          <rect x="596" y="314" width="490" height="170" rx="14" fill="#FAF5FF" stroke="#DDD6FE" stroke-width="1.2" opacity="0.65"/>
+          <text x="608" y="332" font-size="11.5" font-weight="700" fill="#6D28D9">⑤ 矩阵内功 ＆ 动态时间演化</text>
+
+          <!-- Main branches from center root -->
+          <path d="M 418 202 C 368 182, 344 156, 326 144" fill="none" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#mm-arrow-blue)"/>
+          <path d="M 662 202 C 686 182, 704 158, 722 146" fill="none" stroke="#0F766E" stroke-width="2.4" marker-end="url(#mm-arrow-teal)"/>
+          <path d="M 684 236 L 722 236" fill="none" stroke="#6D28D9" stroke-width="2.4" marker-end="url(#mm-arrow-purple)"/>
+          <path d="M 442 274 L 442 292" fill="none" stroke="#C2410C" stroke-width="2.4" marker-end="url(#mm-arrow)"/>
+          <path d="M 632 274 C 652 292, 668 304, 682 314" fill="none" stroke="#B45309" stroke-width="2.4" marker-end="url(#mm-arrow-amber)"/>
+
+          <!-- Cross-chapter dashed causal edges -->
+          <!-- Ch1 -> Ch5 (误差与稳定性支撑方程组条件数) -->
+          <path d="M 110 156 L 110 316" fill="none" stroke="#1D4ED8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mm-arrow-blue)"/>
+          <rect x="34" y="218" width="152" height="22" rx="11" fill="#FFFFFF" stroke="#BFDBFE"/>
+          <text x="110" y="233" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1D4ED8">误差传播 / 病态概念贯穿</text>
+
+          <!-- Ch1 -> Ch2 (水平虚线) -->
+          <path d="M 346 80 L 698 80" fill="none" stroke="#64748B" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#mm-arrow)"/>
+          <rect x="444" y="68" width="158" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1"/>
+          <text x="523" y="83" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">控制截断误差与舍入误差</text>
+
+          <!-- Ch2 -> Ch4 (插值多项式推导数值积分/微分) -->
+          <path d="M 960 144 L 960 176" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#mm-arrow-teal)"/>
+          <rect x="886" y="150" width="148" height="20" rx="10" fill="#FFFFFF" stroke="#99F6E4"/>
+          <text x="960" y="164" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0F766E">插值多项式 → 积微公式</text>
+
+          <!-- Ch4 -> Ch9 (数值积分思想推导欧拉/梯形法) -->
+          <path d="M 985 298 L 985 342" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#mm-arrow-amber)"/>
+          <rect x="910" y="302" width="150" height="20" rx="10" fill="#FFFFFF" stroke="#FDE68A"/>
+          <text x="985" y="316" text-anchor="middle" font-size="10.2" font-weight="700" fill="#B45309">积分公式 → 欧拉/梯形法</text>
+
+          <!-- Ch5 -> Ch6 (小稠密到大型稀疏) -->
+          <path d="M 218 347 L 268 347" fill="none" stroke="#C2410C" stroke-width="2" marker-end="url(#mm-arrow)"/>
+          <rect x="220" y="324" width="46" height="16" rx="8" fill="#FFFFFF" stroke="#FDBA74"/>
+          <text x="243" y="335.5" text-anchor="middle" font-size="9.2" font-weight="700" fill="#C2410C">稀疏大阵</text>
+
+          <!-- Ch5/6 -> Ch8 (范数/分解支撑特征值与谱半径) -->
+          <path d="M 492 384 L 606 384" fill="none" stroke="#6D28D9" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#mm-arrow-purple)"/>
+          <rect x="506" y="394" width="90" height="32" rx="8" fill="#FFFFFF" stroke="#DDD6FE"/>
+          <text x="551" y="408" text-anchor="middle" font-size="9.8" font-weight="700" fill="#6D28D9">范数 · 分解</text>
+          <text x="551" y="421" text-anchor="middle" font-size="9.8" font-weight="700" fill="#6D28D9">谱半径 ρ(B)</text>
+
+          <!-- Ch2/3 split connector -->
+          <path d="M 886 64 L 906 64" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <text x="896" y="56" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748B">vs</text>
+
+          <!-- Center Root Node -->
+          <g>
+            <rect x="394" y="196" width="290" height="78" rx="16" fill="#151A22" stroke="#151A22" stroke-width="2"/>
+            <text x="539" y="226" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">数值分析 · 课程核心</text>
+            <text x="539" y="249" text-anchor="middle" font-size="11.8" fill="#CBD5E1">用计算机的「加减乘除」</text>
+            <text x="539" y="264" text-anchor="middle" font-size="11.8" fill="#99F6E4">高效、稳定地逼近连续数学问题</text>
+          </g>
+
+          <!-- Node Ch1 -->
+          <a href="#stage-1">
+            <rect x="26" y="42" width="308" height="46" rx="10" fill="#1D4ED8" stroke="#1E40AF" stroke-width="1.5"/>
+            <text x="180" y="63" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">第 1 关 · Ch1 引论与误差理论</text>
+            <text x="180" y="80" text-anchor="middle" font-size="10.8" fill="#DBEAFE">绝对/相对误差 · 有效数字 · 算法稳定性</text>
+          </a>
+          <g font-size="10.6" font-weight="600" fill="#1E3A8A">
+            <rect x="26" y="96" width="98" height="48" rx="8" fill="#FFFFFF" stroke="#93C5FD"/>
+            <text x="75" y="117" text-anchor="middle">误差限与传播</text>
+            <text x="75" y="133" text-anchor="middle" fill="#4B5563" font-weight="400">条件数 Cₚ</text>
+
+            <rect x="131" y="96" width="98" height="48" rx="8" fill="#FFFFFF" stroke="#93C5FD"/>
+            <text x="180" y="117" text-anchor="middle">防丢精度铁律</text>
+            <text x="180" y="133" text-anchor="middle" fill="#4B5563" font-weight="400">避相近数相减</text>
+
+            <rect x="236" y="96" width="98" height="48" rx="8" fill="#FFFFFF" stroke="#93C5FD"/>
+            <text x="285" y="117" text-anchor="middle">秦九韶嵌套</text>
+            <text x="285" y="133" text-anchor="middle" fill="#4B5563" font-weight="400">只需 2n 次运算</text>
+          </g>
+
+          <!-- Node Ch2 -->
+          <a href="#stage-2">
+            <rect x="710" y="42" width="176" height="46" rx="10" fill="#0F766E" stroke="#115E59" stroke-width="1.5"/>
+            <text x="798" y="63" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">第 2 关 · Ch2 插值法</text>
+            <text x="798" y="80" text-anchor="middle" font-size="10.5" fill="#CCFBF1">点准无噪 · 严格穿过每点</text>
+          </a>
+          <rect x="710" y="96" width="176" height="48" rx="8" fill="#FFFFFF" stroke="#5EEAD4"/>
+          <text x="798" y="116" text-anchor="middle" font-size="10.6" font-weight="600" fill="#134E4A">拉格朗日 · 牛顿差商表</text>
+          <text x="798" y="133" text-anchor="middle" font-size="10.3" fill="#4B5563">Hermite 切线 · 三次样条 C²</text>
+
+          <!-- Node Ch3 -->
+          <a href="#stage-3">
+            <rect x="904" y="42" width="170" height="46" rx="10" fill="#C2410C" stroke="#9A3412" stroke-width="1.5"/>
+            <text x="989" y="63" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">第 3 关 · Ch3 函数逼近</text>
+            <text x="989" y="80" text-anchor="middle" font-size="10.5" fill="#FFEDD5">点多有噪 · 抓主趋势</text>
+          </a>
+          <rect x="904" y="96" width="170" height="48" rx="8" fill="#FFFFFF" stroke="#FDBA74"/>
+          <text x="989" y="116" text-anchor="middle" font-size="10.6" font-weight="600" fill="#7C2D12">最小二乘法（过定 Φc=y）</text>
+          <text x="989" y="133" text-anchor="middle" font-size="10.3" fill="#4B5563">法方程 ΦᵀΦc=Φᵀy · 线性化</text>
+
+          <!-- Node Ch4 -->
+          <a href="#stage-4">
+            <rect x="736" y="202" width="338" height="42" rx="10" fill="#6D28D9" stroke="#5B21B6" stroke-width="1.5"/>
+            <text x="905" y="222" text-anchor="middle" font-size="13.2" font-weight="800" fill="#FFFFFF">第 4 关 · Ch4 数值积分与数值微分</text>
+            <text x="905" y="237" text-anchor="middle" font-size="10.4" fill="#EDE9FE">用多项式替身解决“积不出、导不动”</text>
+          </a>
+          <rect x="736" y="250" width="160" height="36" rx="8" fill="#FFFFFF" stroke="#C4B5FD"/>
+          <text x="816" y="272" text-anchor="middle" font-size="10.8" font-weight="600" fill="#4C1D95">数值微分（三点中点）</text>
+          <rect x="906" y="250" width="168" height="36" rx="8" fill="#FFFFFF" stroke="#C4B5FD"/>
+          <text x="990" y="272" text-anchor="middle" font-size="10.8" font-weight="600" fill="#4C1D95">梯形 / 辛普森 / 高斯 · 精度</text>
+
+          <!-- Node Ch5 -->
+          <a href="#stage-5">
+            <rect x="26" y="324" width="192" height="46" rx="10" fill="#1D4ED8" stroke="#1E40AF" stroke-width="1.5"/>
+            <text x="122" y="345" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">第 5 关 · Ch5 直接法</text>
+            <text x="122" y="362" text-anchor="middle" font-size="10.4" fill="#DBEAFE">有限步精准解 Ax = b</text>
+          </a>
+          <rect x="26" y="376" width="192" height="36" rx="8" fill="#FFFFFF" stroke="#93C5FD"/>
+          <text x="122" y="398" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1E3A8A">高斯消元 · LU · 范数 / cond</text>
+
+          <!-- Node Ch6 -->
+          <a href="#stage-6">
+            <rect x="270" y="324" width="220" height="46" rx="10" fill="#C2410C" stroke="#9A3412" stroke-width="1.5"/>
+            <text x="380" y="345" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">第 6 关 · Ch6 迭代法</text>
+            <text x="380" y="362" text-anchor="middle" font-size="10.4" fill="#FFEDD5">逐步逼近解 Ax = b</text>
+          </a>
+          <rect x="270" y="376" width="220" height="36" rx="8" fill="#FFFFFF" stroke="#FDBA74"/>
+          <text x="380" y="398" text-anchor="middle" font-size="10.6" font-weight="600" fill="#7C2D12">Jacobi / G-S / SOR · ρ(B) &lt; 1</text>
+
+          <!-- Node Ch7 -->
+          <a href="#stage-7">
+            <rect x="26" y="424" width="464" height="46" rx="10" fill="#0F766E" stroke="#115E59" stroke-width="1.5"/>
+            <text x="258" y="445" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">第 7 关 · Ch7 非线性方程 f(x) = 0 求根</text>
+            <text x="258" y="462" text-anchor="middle" font-size="10.6" fill="#CCFBF1">二分夹逼（稳） → 不动点 |φ′|&lt;1 → 牛顿切线法（单根二阶飞速收敛）</text>
+          </a>
+
+          <!-- Node Ch8 -->
+          <a href="#stage-8">
+            <rect x="610" y="344" width="220" height="48" rx="10" fill="#6D28D9" stroke="#5B21B6" stroke-width="1.5"/>
+            <text x="720" y="366" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">第 8 关 · Ch8 特征值计算</text>
+            <text x="720" y="383" text-anchor="middle" font-size="10.4" fill="#EDE9FE">挖掘矩阵“基因密码” λ</text>
+          </a>
+          <rect x="610" y="400" width="220" height="66" rx="8" fill="#FFFFFF" stroke="#C4B5FD"/>
+          <text x="720" y="422" text-anchor="middle" font-size="10.8" font-weight="600" fill="#4C1D95">Gershigorin 圆盘圈范围</text>
+          <text x="720" y="440" text-anchor="middle" font-size="10.5" fill="#4B5563">幂法 / 反幂法找主特征值</text>
+          <text x="720" y="456" text-anchor="middle" font-size="10.5" fill="#4B5563">Householder / Givens / QR</text>
+
+          <!-- Node Ch9 -->
+          <a href="#stage-9">
+            <rect x="854" y="344" width="220" height="48" rx="10" fill="#B45309" stroke="#92400E" stroke-width="1.5"/>
+            <text x="964" y="366" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">第 9 关 · Ch9 常微分方程</text>
+            <text x="964" y="383" text-anchor="middle" font-size="10.4" fill="#FEF3C7">沿时间步长 h 递推演化</text>
+          </a>
+          <rect x="854" y="400" width="220" height="66" rx="8" fill="#FFFFFF" stroke="#FCD34D"/>
+          <text x="964" y="422" text-anchor="middle" font-size="10.8" font-weight="600" fill="#78350F">显式欧拉 / 改进欧拉 / RK4</text>
+          <text x="964" y="440" text-anchor="middle" font-size="10.5" fill="#4B5563">局部截断误差 O(hᵖ⁺¹) 证阶</text>
+          <text x="964" y="456" text-anchor="middle" font-size="10.5" fill="#4B5563">隐式法 ＆ 绝对稳定区域</text>
+
+          <!-- Bottom Legend -->
+          <text x="550" y="494" text-anchor="middle" font-size="10.5" fill="#64748B">
+            提示：先横向看「造函数 → 做积微」，再纵向看「解方程 → 矩阵与动态」，最后回看 Ch1 误差主线，全书骨架一目了然。
+          </text>
+        </svg>
+      </div>
+
+      <!-- 9-Gate 3x3 Symmetric Roadmap -->
+      <div class="roadmap-grid">
+        <a href="#stage-1" class="roadmap-node">
+          <div class="rn-top"><span class="rn-idx" style="background:var(--accent-blue);">第 1 关</span><span class="rn-src">Ch1 · 引论</span></div>
+          <div class="rn-title">误差理论与科学计算规矩</div>
+          <div class="rn-sub">绝对/相对误差、有效数字、相近数相减灾难、秦九韶嵌套</div>
+        </a>
+        <a href="#stage-2" class="roadmap-node">
+          <div class="rn-top"><span class="rn-idx" style="background:var(--accent-teal);">第 2 关</span><span class="rn-src">Ch2 · 插值法</span></div>
+          <div class="rn-title">严丝合缝穿过数据点</div>
+          <div class="rn-sub">拉格朗日开关、牛顿差商表、Hermite 切线、三次样条</div>
+        </a>
+        <a href="#stage-3" class="roadmap-node">
+          <div class="rn-top"><span class="rn-idx" style="background:var(--accent-terra);">第 3 关</span><span class="rn-src">Ch3 · 函数逼近</span></div>
+          <div class="rn-title">最小二乘曲线拟合</div>
+          <div class="rn-sub">数据带噪声时不硬穿每个点，用投影让误差平方和最小</div>
+        </a>
+        <a href="#stage-4" class="roadmap-node">
+          <div class="rn-top"><span class="rn-idx" style="background:var(--accent-purple);">第 4 关</span><span class="rn-src">Ch4 · 数值积微</span></div>
+          <div class="rn-title">用多项式替身做微积分</div>
+          <div class="rn-sub">三点数值微分、梯形/辛普森求积、代数精度、高斯积分</div>
+        </a>
+        <a href="#stage-5" class="roadmap-node">
+          <div class="rn-top"><span class="rn-idx" style="background:var(--accent-blue);">第 5 关</span><span class="rn-src">Ch5 · 直接法</span></div>
+          <div class="rn-title">线性方程组精准分解</div>
+          <div class="rn-sub">高斯消元、Dolittle LU 分解、向量/矩阵范数与条件数</div>
+        </a>
+        <a href="#stage-6" class="roadmap-node">
+          <div class="rn-top"><span class="rn-idx" style="background:var(--accent-terra);">第 6 关</span><span class="rn-src">Ch6 · 迭代法</span></div>
+          <div class="rn-title">大型线性方程组逐步逼近</div>
+          <div class="rn-sub">Jacobi / Gauss-Seidel / SOR 松弛加速、谱半径收敛判据</div>
+        </a>
+        <a href="#stage-7" class="roadmap-node">
+          <div class="rn-top"><span class="rn-idx" style="background:var(--accent-teal);">第 7 关</span><span class="rn-src">Ch7 · 求根</span></div>
+          <div class="rn-title">非线性方程 f(x)=0 求根</div>
+          <div class="rn-sub">二分夹逼、不动点迭代收缩、牛顿切线法飞速二阶收敛</div>
+        </a>
+        <a href="#stage-8" class="roadmap-node">
+          <div class="rn-top"><span class="rn-idx" style="background:var(--accent-purple);">第 8 关</span><span class="rn-src">Ch8 · 特征值</span></div>
+          <div class="rn-title">矩阵特征值与正交三角化</div>
+          <div class="rn-sub">Gershigorin 圆盘、幂法主特征值、Householder/Givens/QR</div>
+        </a>
+        <a href="#stage-9" class="roadmap-node">
+          <div class="rn-top"><span class="rn-idx" style="background:var(--accent-amber);">第 9 关</span><span class="rn-src">Ch9 · 常微分</span></div>
+          <div class="rn-title">常微分方程时间推进求解</div>
+          <div class="rn-sub">欧拉折线、改进欧拉/RK4、截断误差阶数、绝对稳定性</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 1: CH1 ==================== -->
+    <section id="stage-1" class="stage">
+      <div class="stage-head">
+        <h2><span class="pill pill-blue">第 1 关 · Ch1</span> 数值分析与科学计算引论</h2>
+        <span class="stage-meta">Chp1_LQY.pdf (60p) · 笔记 C1 · 习题集 P3–P7</span>
+      </div>
+      <div class="surface-card">
+        <div class="step-header"><span class="step-num bg-teal">1</span><span>先听人话讲概念：计算机为什么“算不准”，以及怎么防坑？</span></div>
+        <div class="grid-12">
+          <div class="col-6">
+            <p class="small"><strong>① 绝对误差 vs 相对误差：</strong>量桌子长 1m 差 1mm 没事，量芯片线宽差 1mm 就废了。所以工程里更关心「误差占真值的比例」，这就是<strong>相对误差</strong> <code>|x − x*| / |x|</code>。</p>
+            <p class="small"><strong>② 有效数字：</strong>从<strong>左边第一个非零数字</strong>开始数到末尾（含末尾的 0），就是有效数字位数 <code>n</code>。比如 <code>0.0090</code> 只有 <strong>2 位</strong>有效数字，不是 4 位。</p>
+            <p class="small"><strong>③ 良态 vs 病态（条件数 C<sub>p</sub>）：</strong>有些问题你输入只错 1%，输出也只错 1%（<strong>良态</strong>）；有些问题输入错 1%，输出炸成 1000%（<strong>病态</strong>，经验阈值 <code>C<sub>p</sub> ≥ 10</code>）。</p>
+            <div class="formula-box"><span class="formula-tag">误差限</span>|e*| ≤ <span class="frac"><span>1</span><span>2</span></span>×10<sup>m−n+1</sup>　｜　|e<sub>r</sub>*| ≤ <span class="frac"><span>1</span><span>2a<sub>1</sub></span></span>×10<sup>−n+1</sup>　｜　C<sub>p</sub> = <span class="frac"><span>|f′(x)·x|</span><span>|f(x)|</span></span></div>
+            <div class="formula-box"><span class="formula-tag">秦九韶法</span><code>a₀ + x(a₁ + x(a₂ + … + aₙx))</code>　只需 <strong>2n 次</strong>运算（n 乘 + n 加）</div>
+          </div>
+          <div class="col-6">
+            <svg viewBox="0 0 490 198" class="svg-box">
+              <text x="16" y="24" font-size="12.5" font-weight="700" fill="#1D4ED8">本章头号避坑：绝不让“两个几乎相等的数相减”</text>
+              <rect x="14" y="40" width="224" height="62" rx="8" fill="#FEF2F2" stroke="#FCA5A5"/>
+              <text x="26" y="61" font-size="11.2" font-weight="700" fill="#B91C1C">糟糕写法（6位有效数字瞬间只剩1位）</text>
+              <text x="26" y="84" font-size="10.8" font-family="monospace" fill="#151A22">0.123456 − 0.123451 = 0.000005</text>
+              <rect x="252" y="40" width="224" height="62" rx="8" fill="#F0FDFA" stroke="#5EEAD4"/>
+              <text x="264" y="61" font-size="11.2" font-weight="700" fill="#0F766E">聪明改写（分子有理化：减法变加法）</text>
+              <text x="264" y="84" font-size="10.8" font-family="monospace" fill="#151A22">√(x+1)−√x → 1/(√(x+1)+√x)</text>
+              <line x1="14" y1="120" x2="476" y2="120" stroke="#E2DFD5" stroke-dasharray="4 3"/>
+              <text x="16" y="141" font-size="12" font-weight="700" fill="#151A22">四种经典“防丢精度”变形（看到减号就警觉）：</text>
+              <text x="16" y="162" font-size="11.3" fill="#4B5563">① √a − √b → (a−b)/(√a+√b)　　② 1 − cos x → 2 sin²(x/2)</text>
+              <text x="16" y="182" font-size="11.3" fill="#4B5563">③ ln(x+1) − ln x → ln(1+1/x)　　④ 二次方程小根 → 2c/(−b−√Δ)</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="lab-card">
+        <div class="step-header"><span class="step-num bg-terra">2</span><span>互动实验室 Lab 1：相近数相减灾难 & 秦九韶嵌套提速</span></div>
+        <div class="grid-12">
+          <div class="col-4 lab-controls">
+            <div class="ctrl-group"><div class="ctrl-label"><span>输入量级 log₁₀(x)</span><span class="ctrl-val" id="lab1XVal">x = 10⁶</span></div><input id="lab1X" type="range" min="1" max="10" step="0.5" value="6"></div>
+            <div class="ctrl-group"><div class="ctrl-label"><span>模拟机器有效位数</span><span class="ctrl-val" id="lab1DigVal">7 位</span></div><input id="lab1Dig" type="range" min="4" max="10" step="1" value="7" class="teal-range"></div>
+            <div class="ctrl-group"><div class="ctrl-label"><span>多项式次数 n</span><span class="ctrl-val" id="lab1NVal">n = 8</span></div><input id="lab1N" type="range" min="1" max="20" step="1" value="8" class="terra-range"></div>
+            <div class="readout-grid">
+              <div class="readout"><div class="readout-k">直接相减误差</div><div class="readout-v" id="lab1ErrBad" style="color:var(--accent-red);">—</div></div>
+              <div class="readout"><div class="readout-k">有理化误差</div><div class="readout-v" id="lab1ErrGood" style="color:var(--accent-teal);">—</div></div>
+              <div class="readout"><div class="readout-k">朴素 vs 嵌套</div><div class="readout-v" id="lab1Ops">—</div></div>
+            </div>
+          </div>
+          <div class="col-8"><canvas id="lab1Canvas" class="lab-canvas" width="720" height="270"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector-arrow"><span style="font-size:18px;">↓</span><div><strong>第 1 关 → 第 2 关：</strong>立好“误差与稳定性”的规矩后，工程里常遇到只有一串测量点 <code>(x₀,y₀)…(xₙ,yₙ)</code>、却不知道中间是什么函数的情况。怎么造一条<strong>严丝合缝穿过全部点</strong>的光滑曲线？</div></div>
+
+    <!-- ==================== STAGE 2: CH2 ==================== -->
+    <section id="stage-2" class="stage">
+      <div class="stage-head">
+        <h2><span class="pill pill-teal">第 2 关 · Ch2</span> 插值法：拉格朗日、牛顿、Hermite 与三次样条</h2>
+        <span class="stage-meta">Chp2_LQY.pdf (94p) · 笔记 C2 + C3 · 习题集 P8–P20</span>
+      </div>
+      <div class="surface-card">
+        <div class="step-header"><span class="step-num bg-teal">1</span><span>先听人话讲概念：四种插值法其实是“搭积木的四种升级版”</span></div>
+        <div class="grid-2">
+          <div>
+            <div class="grid-2" style="gap:10px;">
+              <div class="sub-box"><h3 class="card-title" style="color:var(--accent-blue);">① 拉格朗日插值</h3><p class="small">给每个点配一个“开关函数” <code>l_i(x)</code>：在自己点等于 1，在别人点等于 0。拼起来恰好穿过所有点。</p></div>
+              <div class="sub-box"><h3 class="card-title" style="color:var(--accent-terra);">② 牛顿插值</h3><p class="small">和拉格朗日算出的是<strong>同一个多项式</strong>！但写成“台阶式累加”，新加一个点只需补一项，核心工具是<strong>差商表</strong>。</p></div>
+              <div class="sub-box"><h3 class="card-title" style="color:var(--accent-purple);">③ Hermite 插值</h3><p class="small">不仅要求“路过点”，还要“切线斜率也对上”！用重节点差商 <code>f[x,x]=f′(x)</code> 直接构造。</p></div>
+              <div class="sub-box"><h3 class="card-title" style="color:var(--accent-teal);">④ 三次样条插值</h3><p class="small">次数一高两端会疯狂抖动（龙格现象）。改为每两相邻点间画一根三次曲线，节点处做到<strong>二阶导连续（C² 光滑）</strong>！</p></div>
+            </div>
+            <div class="formula-box" style="margin-top:10px;"><span class="formula-tag">余项定理</span>R<sub>n</sub>(x) = <span class="frac"><span>f<sup>(n+1)</sup>(ξ)</span><span>(n+1)!</span></span> Π<sub>i=0</sub><sup>n</sup>(x−x<sub>i</sub>)　｜　<span class="formula-tag">差商</span>f[x<sub>0</sub>,…,x<sub>n</sub>] = <span class="frac"><span>f<sup>(n)</sup>(ξ)</span><span>n!</span></span></div>
+            <div class="formula-box"><span class="formula-tag">基函数性质</span>Σ<sub>i=0</sub><sup>n</sup> l<sub>i</sub>(x) = 1　｜　Σ<sub>i=0</sub><sup>n</sup> x<sub>i</sub><sup>k</sup> l<sub>i</sub>(x) = x<sup>k</sup> (k ≤ n)　｜　Σ<sub>i=0</sub><sup>n</sup> (x<sub>i</sub>−x)<sup>k</sup> l<sub>i</sub>(x) = 0</div>
+          </div>
+          <div>
+            <svg viewBox="0 0 470 235" class="svg-box">
+              <text x="16" y="24" font-size="12.5" font-weight="700" fill="#0F766E">直观对比：为什么要发明“分段三次样条”？</text>
+              <line x1="26" y1="168" x2="220" y2="168" stroke="#CBD5E1"/>
+              <text x="36" y="48" font-size="11.5" font-weight="700" fill="#B91C1C">高次整段插值（两端狂抖！）</text>
+              <path d="M28,155 Q48,70 68,162 T106,96 Q124,52 142,102 T178,162 Q198,68 216,154" fill="none" stroke="#B91C1C" stroke-width="2.2" stroke-dasharray="5 3"/>
+              <circle cx="38" cy="145" r="3.5" fill="#1D4ED8"/><circle cx="72" cy="140" r="3.5" fill="#1D4ED8"/><circle cx="124" cy="70" r="3.5" fill="#1D4ED8"/><circle cx="176" cy="140" r="3.5" fill="#1D4ED8"/><circle cx="208" cy="145" r="3.5" fill="#1D4ED8"/>
+              <text x="48" y="192" font-size="11" fill="#6B7280">穿过全部点，但中间严重失真</text>
+
+              <line x1="238" y1="36" x2="238" y2="205" stroke="#E2DFD5" stroke-dasharray="4 3"/>
+              <line x1="256" y1="168" x2="452" y2="168" stroke="#CBD5E1"/>
+              <text x="272" y="48" font-size="11.5" font-weight="700" fill="#0F766E">三次样条（像木匠柔性压尺！）</text>
+              <path d="M266,145 C292,143 314,132 330,108 C342,88 348,70 356,70 C364,70 370,88 382,108 C398,132 420,143 444,145" fill="none" stroke="#0F766E" stroke-width="2.6"/>
+              <circle cx="266" cy="145" r="3.5" fill="#1D4ED8"/><circle cx="304" cy="138" r="3.5" fill="#1D4ED8"/><circle cx="356" cy="70" r="3.5" fill="#1D4ED8"/><circle cx="408" cy="138" r="3.5" fill="#1D4ED8"/><circle cx="444" cy="145" r="3.5" fill="#1D4ED8"/>
+              <text x="268" y="192" font-size="11" fill="#6B7280">每段仅 3 次，连接处值/斜率/曲率全连续</text>
+              <rect x="20" y="205" width="430" height="22" rx="6" fill="#EFF6FF"/>
+              <text x="34" y="220" font-size="11" font-weight="600" fill="#1E3A8A">关键认知：n+1 个互异点，无论用哪种多项式方法，得到的 ≤n 次插值函数唯一！</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="lab-card">
+        <div class="step-header"><span class="step-num bg-terra">2</span><span>互动实验室 Lab 2：龙格现象 vs 三次样条 & 拉格朗日基函数开关</span></div>
+        <div class="grid-12">
+          <div class="col-4 lab-controls">
+            <div class="btn-row">
+              <button type="button" class="control-btn selected" id="lab2ModeRunge" onclick="setLab2Mode('runge')">龙格现象对比</button>
+              <button type="button" class="control-btn" id="lab2ModeBasis" onclick="setLab2Mode('basis')">基函数 l_i(x)</button>
+              <button type="button" class="control-btn" id="lab2ModeQuad" onclick="setLab2Mode('quad')">二次插值余项</button>
+            </div>
+            <div class="ctrl-group"><div class="ctrl-label"><span>等距节点数 N = n + 1</span><span class="ctrl-val" id="lab2NVal">N = 9</span></div><input id="lab2N" type="range" min="3" max="13" step="2" value="9"></div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;cursor:pointer;"><input type="checkbox" id="lab2ShowSpline" checked style="accent-color:var(--accent-teal);"> 叠加自然三次样条 S(x)</label>
+            <div class="readout-grid">
+              <div class="readout"><div class="readout-k">多项式最大误差</div><div class="readout-v" id="lab2PolyErr" style="color:var(--accent-red);">—</div></div>
+              <div class="readout"><div class="readout-k">样条最大误差</div><div class="readout-v" id="lab2SplineErr" style="color:var(--accent-teal);">—</div></div>
+            </div>
+            <div class="sub-box" id="lab2DiffTable" style="padding:9px 11px;font-size:11.3px;font-family:var(--font-mono);"></div>
+          </div>
+          <div class="col-8"><canvas id="lab2Canvas" class="lab-canvas" width="720" height="295"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector-arrow"><span style="font-size:18px;">↓</span><div><strong>第 2 关 → 第 3 关：</strong>如果实验数据有测量噪声、点又非常多，硬要曲线穿过每个点反而会被噪声带歪！于是我们放弃“点点必过”，改为“抓住总体趋势，让总偏差最小”。</div></div>
+
+    <!-- ==================== STAGE 3: CH3 ==================== -->
+    <section id="stage-3" class="stage">
+      <div class="stage-head">
+        <h2><span class="pill pill-terra">第 3 关 · Ch3</span> 函数逼近与最小二乘曲线拟合</h2>
+        <span class="stage-meta">Chp3_LQY.pdf (29p) · 习题集 P21–P25</span>
+      </div>
+      <div class="surface-card">
+        <div class="step-header"><span class="step-num bg-blue">1</span><span>先听人话讲概念：插值 vs 拟合，以及为什么要“最小二乘”？</span></div>
+        <div class="grid-2">
+          <div>
+            <p class="small">想象你测了 50 个矿石样本的应力-应变点，尺子肯定有抖动。<strong>插值</strong>会画一条弯弯扭扭穿过全部 50 个点的“锯齿线”；<strong>最小二乘拟合</strong>则是画一条光滑直线/抛物线/指数曲线，从点云正中间穿过，使得所有点到曲线的<strong>竖直距离平方和最小</strong>。</p>
+            <div class="formula-box"><span class="formula-tag">过定方程</span>Φ c = y (点数 m &gt; 参数 n)　⇒　<span class="formula-tag">法方程</span>Φ<sup>T</sup>Φ c = Φ<sup>T</sup> y</div>
+            <p class="small"><strong>为什么能“线性化”？</strong>指数模型 <code>y = a e<sup>bx</sup></code> 看似非线性，两边取自然对数就变成 <code>ln y = ln a + bx</code>，立刻套回直线最小二乘！同理 <code>y = ax<sup>b</sup></code> 取双对数、<code>y = 1/(a+bx)</code> 取倒数。</p>
+          </div>
+          <div class="sub-box">
+            <h3 class="card-title">几何直觉：法方程到底在干嘛？</h3>
+            <p class="small">当数据点太多导致 <code>Φc = y</code> 无解时，说明向量 <code>y</code> 不在矩阵 <code>Φ</code> 的列空间里。<strong>最小二乘解就是把 <code>y</code> 垂直投影到 <code>Φ</code> 的列空间上！</strong> 误差向量 <code>y − Φc</code> 与每一列都垂直，即 <code>Φᵀ(y − Φc) = 0</code>，整理一下就是法方程 <strong><code>ΦᵀΦc = Φᵀy</code></strong>！</p>
+            <div style="margin-top:8px;font-size:12.5px;color:var(--accent-terra);font-weight:700;">一句话总结：插值追求“过点零误差”，拟合追求“全局抓规律”。</div>
+          </div>
+        </div>
+      </div>
+      <div class="lab-card">
+        <div class="step-header"><span class="step-num bg-terra">2</span><span>互动实验室 Lab 3：最小二乘拟合与残差平方和可视化</span></div>
+        <div class="grid-12">
+          <div class="col-4 lab-controls">
+            <div class="btn-row">
+              <button type="button" class="control-btn selected-terra" id="lab3BtnExp" onclick="setLab3Mode('exp')">指数线性化</button>
+              <button type="button" class="control-btn" id="lab3BtnLin" onclick="setLab3Mode('lin')">直线拟合</button>
+              <button type="button" class="control-btn" id="lab3BtnQuad" onclick="setLab3Mode('quad')">抛物线拟合</button>
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;cursor:pointer;"><input type="checkbox" id="lab3ShowSq" checked style="accent-color:var(--accent-terra);"> 显示残差竖线（最小化平方和）</label>
+            <div class="sub-box" id="lab3EqBox" style="font-size:11.8px;font-family:var(--font-mono);padding:9px 11px;line-height:1.55;"></div>
+            <div class="readout-grid">
+              <div class="readout"><div class="readout-k">拟合参数</div><div class="readout-v" id="lab3Params">—</div></div>
+              <div class="readout"><div class="readout-k">残差平方和</div><div class="readout-v" id="lab3SSE" style="color:var(--accent-terra);">—</div></div>
+            </div>
+          </div>
+          <div class="col-8"><canvas id="lab3Canvas" class="lab-canvas" width="720" height="270"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector-arrow"><span style="font-size:18px;">↓</span><div><strong>第 3 关 → 第 4 关：</strong>学会了用多项式替身原函数后，微积分里“积不出来、导不动”的问题就迎刃而解：<strong>给替身多项式求导 = 数值微分，给替身多项式求积分 = 数值求积！</strong></div></div>
+
+    <!-- ==================== STAGE 4: CH4 ==================== -->
+    <section id="stage-4" class="stage">
+      <div class="stage-head">
+        <h2><span class="pill pill-purple">第 4 关 · Ch4</span> 数值积分与数值微分</h2>
+        <span class="stage-meta">Chp4_LQY.pdf (77p) · 习题集 P26–P40</span>
+      </div>
+      <div class="surface-card">
+        <div class="step-header"><span class="step-num bg-purple">1</span><span>先听人话讲概念：怎么“切蛋糕”把面积算得又少又准？</span></div>
+        <div class="grid-3">
+          <div class="sub-box"><h3 class="card-title">① 梯形法（折线连点）</h3><p class="small">把区间切成很多小梯形求和。步长减半，误差缩小到原来的 <strong>1/4</strong>（<code>O(h²)</code>）。</p></div>
+          <div class="sub-box"><h3 class="card-title">② 辛普森法（抛物线盖帽）</h3><p class="small">每 3 个点架一段抛物线，神奇地能<strong>把三次多项式也完全算对</strong>（代数精度 = 3）！步长减半误差缩小到 <strong>1/16</strong>（<code>O(h⁴)</code>）。</p></div>
+          <div class="sub-box"><h3 class="card-title">③ 高斯积分（聪明挑点）</h3><p class="small">不按等距挑点，而是把节点也当未知数优化位置，<code>n+1</code> 个点最高可精确算对 <strong><code>2n+1</code> 次</strong>多项式！</p></div>
+        </div>
+        <div class="formula-box" style="margin-top:10px;"><span class="formula-tag">代数精度定义</span>对 <code>f(x) = 1, x, …, x<sup>p</sup></code> 均精确成立，而对 <code>x<sup>p+1</sup></code> 不精确成立，则称有 <strong>p 阶代数精度</strong>。<span class="formula-tag" style="margin-left:10px;">牛顿-科茨奇偶律</span>n 偶 → 至少 n+1 阶；n 奇 → 至少 n 阶。</div>
+        <div class="formula-box"><span class="formula-tag">数值微分中点公式</span>f′(x<sub>1</sub>) ≈ <span class="frac"><span>f(x<sub>2</sub>) − f(x<sub>0</sub>)</span><span>2h</span></span>（误差 <code>−h²/6·f‴(ξ)</code>，比左右端点高一倍精度！）</div>
+      </div>
+      <div class="lab-card">
+        <div class="step-header"><span class="step-num bg-terra">2</span><span>互动实验室 Lab 4：复合梯形 vs 复合辛普森 vs 2 点高斯积分</span></div>
+        <div class="grid-12">
+          <div class="col-4 lab-controls">
+            <div class="btn-row">
+              <button type="button" class="control-btn selected" id="lab4F0" onclick="setLab4Fn(0)">(x+1)/(x²+1)</button>
+              <button type="button" class="control-btn" id="lab4F1" onclick="setLab4Fn(1)">1/(x+1) [0,2]</button>
+              <button type="button" class="control-btn" id="lab4F2" onclick="setLab4Fn(2)">eˣ [0,1]</button>
+            </div>
+            <div class="ctrl-group"><div class="ctrl-label"><span>等分数 n</span><span class="ctrl-val" id="lab4NVal">n = 2</span></div><input id="lab4N" type="range" min="2" max="16" step="2" value="2"></div>
+            <div class="readout-grid">
+              <div class="readout"><div class="readout-k">精确积分</div><div class="readout-v" id="lab4Exact">—</div></div>
+              <div class="readout"><div class="readout-k">梯形误差</div><div class="readout-v" id="lab4TrapErr" style="color:var(--accent-terra);">—</div></div>
+              <div class="readout"><div class="readout-k">辛普森误差</div><div class="readout-v" id="lab4SimpErr" style="color:var(--accent-teal);">—</div></div>
+              <div class="readout"><div class="readout-k">2点高斯误差</div><div class="readout-v" id="lab4GaussErr" style="color:var(--accent-purple);">—</div></div>
+            </div>
+          </div>
+          <div class="col-8"><canvas id="lab4Canvas" class="lab-canvas" width="720" height="270"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector-arrow"><span style="font-size:18px;">↓</span><div><strong>第 4 关 → 第 5 关：</strong>前面拟合、样条、以及各种物理工程仿真，最后都会落成一个线性方程组 <code>Ax = b</code>。我们先学「有限步精准分解」的<strong>直接法</strong>，以及衡量矩阵脾气的<strong>范数与条件数</strong>。</div></div>
+
+    <!-- ==================== STAGE 5: CH5 ==================== -->
+    <section id="stage-5" class="stage">
+      <div class="stage-head">
+        <h2><span class="pill pill-blue">第 5 关 · Ch5</span> 解线性方程组的直接法</h2>
+        <span class="stage-meta">Chp5_LQY.pdf (85p) · 习题集 P41–P53</span>
+      </div>
+      <div class="surface-card">
+        <div class="step-header"><span class="step-num bg-blue">1</span><span>先听人话讲概念：为什么要费劲把 A 拆成 L 和 U？</span></div>
+        <div class="grid-2">
+          <div>
+            <p class="small">高中做<strong>高斯消元法</strong>，每次右边向量 <code>b</code> 换了就得从头再消一遍。<strong>LU 分解（Dolittle 分解）</strong>直接把消元过程中用过的系数存进单位下三角矩阵 <code>L</code>，消完剩下的上三角存进 <code>U</code>（<code>A = LU</code>）。以后不管 <code>b</code> 怎么变，只要顺手解两个超快的三角形方程组：<strong><code>Ly = b</code>（前代）→ <code>Ux = y</code>（回代）</strong>！</p>
+            <div class="formula-box"><span class="formula-tag">存在条件</span>A 的所有<strong>顺序主子式 ≠ 0</strong>（严格对角占优必满足）；对称正定阵可做 <code>LLᵀ</code>（Cholesky 分解）</div>
+          </div>
+          <div class="sub-box">
+            <h3 class="card-title">范数与条件数：给矩阵“量身高和查脾气”</h3>
+            <ul class="tight" style="margin:0;">
+              <li><code>‖A‖₁</code>：<strong>每列</strong>绝对值和的最大值（列范数）。</li>
+              <li><code>‖A‖∞</code>：<strong>每行</strong>绝对值和的最大值（行范数）。</li>
+              <li><code>cond(A) = ‖A‖·‖A⁻¹‖ ≥ 1</code>：误差最大放大倍数！<strong>≥10 就属于“病态矩阵”</strong>，右端抖一丁点，解能歪到姥姥家。</li>
+            </ul>
+            <div class="formula-box" style="margin-top:8px;"><span class="frac"><span>‖Δx‖</span><span>‖x‖</span></span> ≤ cond(A) · <span class="frac"><span>‖Δb‖</span><span>‖b‖</span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="lab-card">
+        <div class="step-header"><span class="step-num bg-terra">2</span><span>互动实验室 Lab 5：Dolittle LU 分解动画 & 条件数温度计</span></div>
+        <div class="grid-12">
+          <div class="col-5 lab-controls">
+            <div class="ctrl-group">
+              <div class="ctrl-label"><span>LU 分解步骤演示</span><span class="ctrl-val" id="lab5StepVal">步骤 4 / 4</span></div>
+              <div class="btn-row">
+                <button type="button" class="control-btn" id="lab5B0" onclick="setLab5Step(0)">0 原阵</button>
+                <button type="button" class="control-btn" id="lab5B1" onclick="setLab5Step(1)">1 消列1</button>
+                <button type="button" class="control-btn" id="lab5B2" onclick="setLab5Step(2)">2 消列2</button>
+                <button type="button" class="control-btn" id="lab5B3" onclick="setLab5Step(3)">3 Ly=b</button>
+                <button type="button" class="control-btn selected" id="lab5B4" onclick="setLab5Step(4)">4 Ux=y</button>
+              </div>
+            </div>
+            <div class="ctrl-group"><div class="ctrl-label"><span>病态系数 ε（越小两行越平行！）</span><span class="ctrl-val" id="lab5EpsVal">ε = 0.05</span></div><input id="lab5Eps" type="range" min="0.01" max="1.0" step="0.01" value="0.05" class="terra-range"></div>
+            <div class="readout-grid">
+              <div class="readout"><div class="readout-k">cond₁(A)</div><div class="readout-v" id="lab5Cond" style="color:var(--accent-red);">—</div></div>
+              <div class="readout"><div class="readout-k">Δb 扰动 1% → Δx</div><div class="readout-v" id="lab5Dx">—</div></div>
+            </div>
+          </div>
+          <div class="col-7"><canvas id="lab5Canvas" class="lab-canvas" width="640" height="275"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector-arrow"><span style="font-size:18px;">↓</span><div><strong>第 5 关 → 第 6 关：</strong>如果矩阵阶数达到十万、一百万（绝大多数位置都是 0），LU 分解会把内存撑爆。于是换一种思路：<strong>先猜一个解，再像滚雪球一样不断修正，直到收敛！</strong></div></div>
+
+    <!-- ==================== STAGE 6: CH6 ==================== -->
+    <section id="stage-6" class="stage">
+      <div class="stage-head">
+        <h2><span class="pill pill-terra">第 6 关 · Ch6</span> 解线性方程组的迭代法</h2>
+        <span class="stage-meta">Chp6_LQY.pdf (51p) · 习题集 P54–P64</span>
+      </div>
+      <div class="surface-card">
+        <div class="step-header"><span class="step-num bg-terra">1</span><span>先听人话讲概念：Jacobi、Gauss-Seidel、SOR 到底差在哪？</span></div>
+        <div class="grid-3">
+          <div class="sub-box"><h3 class="card-title">① Jacobi（齐步走）</h3><p class="small">算第 <code>k+1</code> 轮的每一个分量时，<strong>全部只用上一轮（旧）的值</strong>，适合并行，但步子略慢。</p></div>
+          <div class="sub-box"><h3 class="card-title">② Gauss-Seidel（抢跑）</h3><p class="small">刚算出新的 <code>x₁</code>，算 <code>x₂</code> 时<strong>立刻用最新的 <code>x₁</code></strong>！通常比 Jacobi 快一倍。</p></div>
+          <div class="sub-box"><h3 class="card-title">③ SOR（超松弛加速）</h3><p class="small">在旧值和 G-S 新值之间加权（松弛因子 <code>ω</code>）：<code>ω=1</code> 就是 G-S，选好 <code>ω∈(1,2)</code> 能飞起来！</p></div>
+        </div>
+        <div class="formula-box" style="margin-top:10px;"><span class="formula-tag">拆分</span>A = D − L − U　｜　<span class="formula-tag">万能收敛充要条件</span>谱半径 <strong>ρ(B) = max|λ<sub>k</sub>| &lt; 1</strong>（越小收敛越快！SOR 必要条件 <code>0 &lt; ω &lt; 2</code>）</div>
+      </div>
+      <div class="lab-card">
+        <div class="step-header"><span class="step-num bg-terra">2</span><span>互动实验室 Lab 6：Jacobi vs G-S vs SOR 收敛速度竞赛</span></div>
+        <div class="grid-12">
+          <div class="col-4 lab-controls">
+            <div class="ctrl-group"><div class="ctrl-label"><span>松弛因子 ω（拉到 1.03 最快，≥2 炸飞！）</span><span class="ctrl-val" id="lab6aOmegaVal">ω = 1.00</span></div><input id="lab6aOmega" type="range" min="0.2" max="2.1" step="0.05" value="1.0" class="terra-range"></div>
+            <div class="readout-grid">
+              <div class="readout"><div class="readout-k">ρ(B_J)</div><div class="readout-v" id="lab6aRhoJ">—</div></div>
+              <div class="readout"><div class="readout-k">ρ(B_G)</div><div class="readout-v" id="lab6aRhoG">—</div></div>
+              <div class="readout"><div class="readout-k">ρ(B_ω)</div><div class="readout-v" id="lab6aRhoW" style="color:var(--accent-terra);">—</div></div>
+            </div>
+            <p class="small" style="margin:0;">曲线越往下掉，代表误差缩小得越快！试着把 ω 拉到 <code>2.05</code> 亲眼看什么叫发散。</p>
+          </div>
+          <div class="col-8"><canvas id="lab6aCanvas" class="lab-canvas" width="720" height="250"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector-arrow"><span style="font-size:18px;">↓</span><div><strong>第 6 关 → 第 7 关：</strong>刚才解的都是“直线型”的线性方程组。一旦出现 <code>x³、eˣ、sin x</code> 这种弯曲线，就得靠<strong>二分夹逼、不动点收缩、牛顿切线</strong>把根找出来！</div></div>
+
+    <!-- ==================== STAGE 7: CH7 ==================== -->
+    <section id="stage-7" class="stage">
+      <div class="stage-head">
+        <h2><span class="pill pill-teal">第 7 关 · Ch7</span> 非线性方程求根</h2>
+        <span class="stage-meta">Chp7_LQY.pdf (86p) · 习题集 P65–P71</span>
+      </div>
+      <div class="surface-card">
+        <div class="step-header"><span class="step-num bg-teal">1</span><span>先听人话讲概念：三种“猜谜找零点”策略</span></div>
+        <div class="grid-3">
+          <div class="sub-box"><h3 class="card-title">① 二分法（盲人折半）</h3><p class="small">只要一正一负（<code>f(a)f(b)&lt;0</code>）就砍掉一半区间。<strong>绝对不会失败，但老实且慢</strong>（误差 <code>|b−a|/2<sup>k+1</sup></code>）。</p></div>
+          <div class="sub-box"><h3 class="card-title">② 不动点迭代 x = φ(x)</h3><p class="small">把方程改写成“自己等于函数的自己”。只要斜率 <strong><code>|φ′(x)| &lt; 1</code></strong>，每次代入都会向真根靠拢！</p></div>
+          <div class="sub-box"><h3 class="card-title">③ 牛顿法（切线滑梯）</h3><p class="small">在当前点画一条切线，切线落地（交 x 轴）就是下一个猜想！<strong>单根二阶收敛</strong>（有效数字每步翻倍！），重根退回一阶。</p></div>
+        </div>
+        <div class="formula-box" style="margin-top:10px;"><span class="formula-tag">牛顿迭代</span>x<sub>k+1</sub> = x<sub>k</sub> − <span class="frac"><span>f(x<sub>k</sub>)</span><span>f′(x<sub>k</sub>)</span></span>　｜　<span class="formula-tag">单根误差</span>lim <span class="frac"><span>x<sub>k+1</sub>−x*</span><span>(x<sub>k</sub>−x*)²</span></span> = <span class="frac"><span>f″(x*)</span><span>2f′(x*)</span></span></div>
+      </div>
+      <div class="lab-card">
+        <div class="step-header"><span class="step-num bg-terra">2</span><span>互动实验室 Lab 7：二分法区间收缩 vs 牛顿法切线跳跃</span></div>
+        <div class="grid-12">
+          <div class="col-4 lab-controls">
+            <div class="btn-row">
+              <button type="button" class="control-btn selected" id="lab6bBtnMock" onclick="setLab6bFn('mock')">x³ − 4 = 0</button>
+              <button type="button" class="control-btn" id="lab6bBtnChoice" onclick="setLab6bFn('choice')">x³ + x − 1 = 0</button>
+            </div>
+            <div class="ctrl-group"><div class="ctrl-label"><span>迭代步数 k</span><span class="ctrl-val" id="lab6bStepVal">k = 2</span></div><input id="lab6bStep" type="range" min="0" max="5" step="1" value="2"></div>
+            <div class="readout-grid">
+              <div class="readout"><div class="readout-k">牛顿法 x_k</div><div class="readout-v" id="lab6bNewt">—</div></div>
+              <div class="readout"><div class="readout-k">二分法区间</div><div class="readout-v" id="lab6bBis">—</div></div>
+            </div>
+            <p class="small" style="margin:0;">只需拖动 <code>k</code> 从 0 到 3，就能直观感受牛顿切线“啪嗒两下”就踩死真根！</p>
+          </div>
+          <div class="col-8"><canvas id="lab6bCanvas" class="lab-canvas" width="720" height="250"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector-arrow"><span style="font-size:18px;">↓</span><div><strong>第 7 关 → 第 8 关：</strong>前面算方程都在“求向量 x”。矩阵还有一套更深层的“基因密码”——<strong>特征值与特征向量</strong>（决定桥梁振动频率、迭代法收敛快慢、PCA 降维主方向）！</div></div>
+
+    <!-- ==================== STAGE 8: CH8 ==================== -->
+    <section id="stage-8" class="stage">
+      <div class="stage-head">
+        <h2><span class="pill pill-purple">第 8 关 · Ch8</span> 矩阵特征值问题计算</h2>
+        <span class="stage-meta">Chp8_LQY.pdf (132p) · 习题集 P72–P82</span>
+      </div>
+      <div class="surface-card">
+        <div class="step-header"><span class="step-num bg-purple">1</span><span>先听人话讲概念：高阶矩阵求特征值不能解高次方程，那怎么办？</span></div>
+        <div class="grid-2">
+          <div>
+            <p class="small">理论上特征值是 <code>|λI − A| = 0</code> 的根，但超过 5 次根本没有求根公式！数值分析给出了三板斧：</p>
+            <ul class="tight">
+              <li><strong>① Gershigorin 圆盘定理（先圈地盘）：</strong>第 <code>i</code> 行以对角元 <code>a_ii</code> 为圆心、同行其余元素绝对值和 <code>R_i</code> 为半径画圆，所有特征值必躲在圆盘并集里；<strong>孤立圆盘必含且仅含 1 个特征值</strong>。</li>
+              <li><strong>② 幂法 / 反幂法（找最大/最小）：</strong>反复拿矩阵去乘一个随机向量，最大的特征方向会越放越大，最后独霸天下！</li>
+              <li><strong>③ Householder / Givens / QR（全军覆没）：</strong>用<strong>不改变向量长度</strong>的镜像反射（<code>H = I−2wwᵀ</code>）或平面旋转（<code>G</code>），相似变换把矩阵化为上三角，对角元直接读出全部特征值！</li>
+            </ul>
+          </div>
+          <div class="sub-box">
+            <h3 class="card-title">记住“相似变换”的核心魔法</h3>
+            <p class="small">如果 <code>B = Q⁻¹ A Q</code>（尤其 <code>Q</code> 是正交阵 <code>QᵀQ=I</code>），那么 <code>A</code> 和 <code>B</code> 的<strong>特征值一模一样</strong>，而且正交阵条件数是 1，完全不放大舍入误差！</p>
+            <div class="formula-box" style="margin-top:8px;"><span class="formula-tag">圆盘</span>D<sub>i</sub> = { z ∈ ℂ : |z − a<sub>ii</sub>| ≤ Σ<sub>j≠i</sub> |a<sub>ij</sub>| }</div>
+          </div>
+        </div>
+      </div>
+      <div class="lab-card">
+        <div class="step-header"><span class="step-num bg-terra">2</span><span>互动实验室 Lab 8：Gershigorin 圆盘与真实特征值分布</span></div>
+        <div class="grid-12">
+          <div class="col-4 lab-controls">
+            <div class="btn-row">
+              <button type="button" class="control-btn selected" id="lab7aM0" onclick="setLab7aMatrix(0)">实特征值阵</button>
+              <button type="button" class="control-btn" id="lab7aM1" onclick="setLab7aMatrix(1)">孤立圆盘例</button>
+              <button type="button" class="control-btn" id="lab7aM2" onclick="setLab7aMatrix(2)">复特征值阵</button>
+            </div>
+            <p class="small" id="lab7aDesc" style="margin:0;">三个实轴区间：[0.1, 2.1]、[−5.1, −1.1]、[3, 5] → <strong>[−1, 0] 是绝对空档！</strong></p>
+          </div>
+          <div class="col-8"><canvas id="lab7aCanvas" class="lab-canvas" width="720" height="250"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector-arrow"><span style="font-size:18px;">↓</span><div><strong>第 8 关 → 第 9 关（最终关）：</strong>前面解决了静态的“点、线、面积、矩阵”。现实世界是随时间变化的——火箭轨迹、种群增长、岩石蠕变都写成<strong>常微分方程 <code>y′ = f(t, y)</code></strong>！</div></div>
+
+    <!-- ==================== STAGE 9: CH9 ==================== -->
+    <section id="stage-9" class="stage">
+      <div class="stage-head">
+        <h2><span class="pill pill-amber">第 9 关 · Ch9</span> 常微分方程数值解</h2>
+        <span class="stage-meta">Chp9_LQY.pdf (108p) · 习题集 P83–P93</span>
+      </div>
+      <div class="surface-card">
+        <div class="step-header"><span class="step-num bg-amber">1</span><span>先听人话讲概念：已知“每时每刻的速度”，怎么画出运动轨迹？</span></div>
+        <div class="grid-3">
+          <div class="sub-box"><h3 class="card-title">① 显式欧拉（蒙眼直走）</h3><p class="small">只看脚下这一点的斜率 <code>f_n</code>，朝这个方向直走一步 <code>h</code>。简单，但步子大了容易越跑越偏甚至炸飞。</p></div>
+          <div class="sub-box"><h3 class="card-title">② 改进欧拉 / RK4（边走边看）</h3><p class="small">先试探走一步看看前方的斜率，再拿“起点+终点”斜率的平均（改进欧拉，2 阶）或四次加权平均（经典 RK4，4 阶）修正！</p></div>
+          <div class="sub-box"><h3 class="card-title">③ 隐式方法 & 绝对稳定性</h3><p class="small">遇上衰减极快的“刚性方程”，显式方法步长稍大就震荡爆炸；<strong>向后欧拉 / 梯形法</strong>偷看下一步斜率，稳如泰山！</p></div>
+        </div>
+        <div class="formula-box" style="margin-top:10px;"><span class="formula-tag">阶数规律</span>局部截断误差 = <strong>O(h<sup>p+1</sup>)</strong> ⟺ 整体截断误差 = <strong>O(h<sup>p</sup>)</strong>（称为 <strong>p 阶方法</strong>）</div>
+        <div class="formula-box"><span class="formula-tag">绝对稳定区</span>显式欧拉：<code>|1 + λh| &lt; 1</code>　｜　改进欧拉：实轴 <code>(−2, 0)</code>　｜　梯形法：<code>λh &lt; 0</code>（A-稳定！）</div>
+      </div>
+      <div class="lab-card">
+        <div class="step-header"><span class="step-num bg-terra">2</span><span>互动实验室 Lab 9：ODE 步长变大时的“数值失稳”现场演示</span></div>
+        <div class="grid-12">
+          <div class="col-4 lab-controls">
+            <div class="ctrl-group"><div class="ctrl-label"><span>测试 y′ = −5y, y(0)=1｜步长 h</span><span class="ctrl-val" id="lab7bHVal">h = 0.25</span></div><input id="lab7bH" type="range" min="0.05" max="0.50" step="0.01" value="0.25" class="teal-range"></div>
+            <div class="readout-grid">
+              <div class="readout"><div class="readout-k">显式 Euler</div><div class="readout-v" id="lab7bStatE">—</div></div>
+              <div class="readout"><div class="readout-k">改进 Euler</div><div class="readout-v" id="lab7bStatI">—</div></div>
+              <div class="readout"><div class="readout-k">梯形法</div><div class="readout-v" style="color:var(--accent-teal);">恒稳定</div></div>
+            </div>
+            <p class="small" style="margin:0;">把 <code>h</code> 拉过 <code>0.40</code>（即 <code>λh &lt; −2</code>），亲眼看红线显式 Euler 开始疯狂震荡爆炸，而青色隐式梯形法纹丝不动！</p>
+          </div>
+          <div class="col-8"><canvas id="lab7bCanvas" class="lab-canvas" width="720" height="250"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="callout callout-blue" style="border-radius:14px;border-left-width:5px;">
+      <strong>🎉 通关达成！</strong> 到这里，你已经从零把《数值分析》9 章的底层逻辑和直觉全部串成一条线了！接下来要上考场刷题，请直接打开同目录下独立的 <strong><code>七天复习冲刺/</code></strong> 文件夹，打印《题目与知识点册.pdf》拿起草稿纸和计算器开练，做完再核对《答案与配套精讲册.pdf》！
+    </div>
+  </main>
+
+  <footer>
+    <strong>福州大学 · 数值分析 9 关课程全景通关指南</strong> ｜ 严格按 <code>Chp1–9_LQY.pdf</code> 与 <code>practices_yjs (3).pdf</code> 9 章 1∶1 划分<br>
+    白玖课程笔记库 · 数值分析
+  </footer>
+
+  <script>
+    function setupHiDPI(canvas, logicalW, logicalH) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = logicalW * dpr; canvas.height = logicalH * dpr;
+      const ctx = canvas.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return ctx;
+    }
+    function drawGrid(ctx, x0, y0, w, h, cols = 6, rows = 4) {
+      ctx.save(); ctx.strokeStyle = '#E8E5DC'; ctx.lineWidth = 1;
+      for (let i = 0; i <= cols; i++) { const x = x0 + (w * i) / cols; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 + h); ctx.stroke(); }
+      for (let j = 0; j <= rows; j++) { const y = y0 + (h * j) / rows; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + w, y); ctx.stroke(); }
+      ctx.restore();
+    }
+    function roundSig(val, digits) { return val === 0 ? 0 : Number(val.toPrecision(digits)); }
+
+    function toggleDrawer(which, forceOpen = false) {
+      const gP = document.getElementById('glossaryPanel'), bP = document.getElementById('basisPanel');
+      const gB = document.getElementById('glossaryToggleBtn'), bB = document.getElementById('basisToggleBtn');
+      if (which === 'glossary') {
+        const next = forceOpen ? true : !gP.classList.contains('open');
+        gP.classList.toggle('open', next); bP.classList.remove('open');
+        gB.classList.toggle('open-teal', next); bB.classList.remove('open-blue');
+      } else {
+        const next = forceOpen ? true : !bP.classList.contains('open');
+        bP.classList.toggle('open', next); gP.classList.remove('open');
+        bB.classList.toggle('open-blue', next); gB.classList.remove('open-teal');
+      }
+    }
+    document.getElementById('glossaryToggleBtn').onclick = () => toggleDrawer('glossary');
+    document.getElementById('basisToggleBtn').onclick = () => toggleDrawer('basis');
+
+    const navLinks = Array.from(document.querySelectorAll('nav.gate-nav a'));
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 150; let activeId = 'roadmap';
+      navLinks.forEach(a => { const el = document.getElementById(a.getAttribute('href').slice(1)); if (el && el.offsetTop <= y) activeId = a.getAttribute('href').slice(1); });
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + activeId));
+    }, { passive: true });
+
+    // LAB 1
+    function drawLab1() {
+      const exp = parseFloat(document.getElementById('lab1X').value);
+      const dig = parseInt(document.getElementById('lab1Dig').value, 10);
+      const polyN = parseInt(document.getElementById('lab1N').value, 10);
+      const x = Math.pow(10, exp);
+      document.getElementById('lab1XVal').textContent = `x = 10^${exp}`;
+      document.getElementById('lab1DigVal').textContent = `${dig} 位`;
+      document.getElementById('lab1NVal').textContent = `n = ${polyN}`;
+      const exact = 1 / (Math.sqrt(x + 1) + Math.sqrt(x));
+      const bad = roundSig(Math.sqrt(roundSig(x + 1, dig)), dig) - roundSig(Math.sqrt(x), dig);
+      const good = 1 / roundSig(roundSig(Math.sqrt(roundSig(x + 1, dig)), dig) + roundSig(Math.sqrt(x), dig), dig);
+      const errBad = Math.min(1, Math.abs(bad - exact) / exact), errGood = Math.abs(good - exact) / exact;
+      const naiveOps = (polyN * (polyN + 1)) / 2 + polyN;
+      document.getElementById('lab1ErrBad').textContent = `${(errBad * 100).toFixed(errBad < 0.01 ? 3 : 1)}%`;
+      document.getElementById('lab1ErrGood').textContent = `${(errGood * 100).toFixed(5)}%`;
+      document.getElementById('lab1Ops').textContent = `${naiveOps} vs ${2 * polyN}`;
+      const ctx = setupHiDPI(document.getElementById('lab1Canvas'), 720, 270); ctx.clearRect(0, 0, 720, 270);
+      const px = 54, py = 36, pw = 360, ph = 190; drawGrid(ctx, px, py, pw, ph, 5, 4);
+      ctx.fillStyle = '#151A22'; ctx.font = 'bold 12.5px "Microsoft YaHei"'; ctx.fillText(`√(x+1) − √x 相对误差曲线（${dig} 位精度）`, px, 22);
+      ctx.beginPath(); ctx.strokeStyle = '#B91C1C'; ctx.lineWidth = 2.5;
+      for (let i = 0; i <= 90; i++) {
+        const ex = 1 + (9 * i) / 90, xx = Math.pow(10, ex), exV = 1 / (Math.sqrt(xx + 1) + Math.sqrt(xx));
+        const er = Math.min(1, Math.abs(roundSig(Math.sqrt(roundSig(xx + 1, dig)), dig) - roundSig(Math.sqrt(xx), dig) - exV) / exV);
+        i === 0 ? ctx.moveTo(px + ((ex - 1) / 9) * pw, py + ph - er * ph) : ctx.lineTo(px + ((ex - 1) / 9) * pw, py + ph - er * ph);
+      }
+      ctx.stroke();
+      ctx.beginPath(); ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 2.5;
+      for (let i = 0; i <= 90; i++) {
+        const ex = 1 + (9 * i) / 90, xx = Math.pow(10, ex), exV = 1 / (Math.sqrt(xx + 1) + Math.sqrt(xx));
+        const gV = 1 / roundSig(roundSig(Math.sqrt(roundSig(xx + 1, dig)), dig) + roundSig(Math.sqrt(xx), dig), dig);
+        const er = Math.abs(gV - exV) / exV;
+        i === 0 ? ctx.moveTo(px + ((ex - 1) / 9) * pw, py + ph - er * ph) : ctx.lineTo(px + ((ex - 1) / 9) * pw, py + ph - er * ph);
+      }
+      ctx.stroke();
+      const mx = px + ((exp - 1) / 9) * pw;
+      ctx.strokeStyle = '#6B7280'; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(mx, py); ctx.lineTo(mx, py + ph); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#B91C1C'; ctx.beginPath(); ctx.arc(mx, py + ph - errBad * ph, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0F766E'; ctx.beginPath(); ctx.arc(mx, py + ph - errGood * ph, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#6B7280'; ctx.font = '11px monospace'; ctx.fillText('100%', px - 38, py + 8); ctx.fillText('0%', px - 24, py + ph + 4);
+      ctx.fillText('10¹', px - 8, py + ph + 18); ctx.fillText('10¹⁰', px + pw - 14, py + ph + 18);
+      ctx.fillStyle = '#B91C1C'; ctx.fillRect(px, 250, 14, 4); ctx.fillStyle = '#4B5563'; ctx.font = '11.5px "Microsoft YaHei"'; ctx.fillText('直接相减', px + 20, 256);
+      ctx.fillStyle = '#0F766E'; ctx.fillRect(px + 100, 250, 14, 4); ctx.fillStyle = '#4B5563'; ctx.fillText('分子有理化', px + 120, 256);
+
+      const bx = 456, by = 36, bw = 240;
+      ctx.fillStyle = '#151A22'; ctx.font = 'bold 12.5px "Microsoft YaHei"'; ctx.fillText(`n=${polyN} 次多项式运算次数对比`, bx, 22);
+      const maxOps = Math.max(naiveOps, 3 * polyN, 10);
+      [{ label: '朴素展开', val: naiveOps, col: '#B91C1C' }, { label: '牛顿嵌套', val: 3 * polyN, col: '#C2410C' }, { label: '秦九韶法', val: 2 * polyN, col: '#1D4ED8' }].forEach((it, idx) => {
+        const y = by + 24 + idx * 54, barW = (it.val / maxOps) * (bw - 80);
+        ctx.fillStyle = '#4B5563'; ctx.font = '12px "Microsoft YaHei"'; ctx.fillText(it.label, bx, y + 18);
+        ctx.fillStyle = '#EFECE4'; ctx.fillRect(bx + 62, y + 4, bw - 80, 22);
+        ctx.fillStyle = it.col; ctx.fillRect(bx + 62, y + 4, barW, 22);
+        ctx.fillStyle = '#151A22'; ctx.font = 'bold 12px monospace'; ctx.fillText(`${it.val}次`, bx + 66 + barW, y + 19);
+      });
+    }
+    ['lab1X', 'lab1Dig', 'lab1N'].forEach(id => document.getElementById(id).oninput = drawLab1);
+
+    // LAB 2
+    let lab2Mode = 'runge';
+    function setLab2Mode(m) {
+      lab2Mode = m;
+      document.getElementById('lab2ModeRunge').classList.toggle('selected', m === 'runge');
+      document.getElementById('lab2ModeBasis').classList.toggle('selected', m === 'basis');
+      document.getElementById('lab2ModeQuad').classList.toggle('selected', m === 'quad');
+      drawLab2();
+    }
+    function lagrangeEval(xs, ys, x) {
+      let sum = 0; for (let i = 0; i < xs.length; i++) { let li = 1; for (let j = 0; j < xs.length; j++) if (i !== j) li *= (x - xs[j]) / (xs[i] - xs[j]); sum += ys[i] * li; } return sum;
+    }
+    function naturalSpline(xs, ys) {
+      const n = xs.length - 1, h = [], alpha = [0];
+      for (let i = 0; i < n; i++) h.push(xs[i + 1] - xs[i]);
+      for (let i = 1; i < n; i++) alpha[i] = (3 / h[i]) * (ys[i + 1] - ys[i]) - (3 / h[i - 1]) * (ys[i] - ys[i - 1]);
+      const l = [1], mu = [0], z = [0];
+      for (let i = 1; i < n; i++) { l[i] = 2 * (xs[i + 1] - xs[i - 1]) - h[i - 1] * mu[i - 1]; mu[i] = h[i] / l[i]; z[i] = (alpha[i] - h[i - 1] * z[i - 1]) / l[i]; }
+      l[n] = 1; z[n] = 0; const c = new Array(n + 1).fill(0), b = [], d = [];
+      for (let j = n - 1; j >= 0; j--) { c[j] = z[j] - mu[j] * c[j + 1]; b[j] = (ys[j + 1] - ys[j]) / h[j] - (h[j] * (c[j + 1] + 2 * c[j])) / 3; d[j] = (c[j + 1] - c[j]) / (3 * h[j]); }
+      return x => { let i = n - 1; for (let k = 0; k < n; k++) if (x <= xs[k + 1]) { i = k; break; } const dx = x - xs[i]; return ys[i] + b[i] * dx + c[i] * dx * dx + d[i] * dx * dx * dx; };
+    }
+    function buildDiffTable(xs, ys) {
+      const n = xs.length, T = Array.from({ length: n }, () => new Array(n).fill(0));
+      for (let i = 0; i < n; i++) T[i][0] = ys[i];
+      for (let j = 1; j < n; j++) for (let i = 0; i < n - j; i++) T[i][j] = (T[i + 1][j - 1] - T[i][j - 1]) / (xs[i + j] - xs[i]);
+      return T;
+    }
+    function drawLab2() {
+      const N = parseInt(document.getElementById('lab2N').value, 10);
+      document.getElementById('lab2NVal').textContent = `N = ${N} (${N - 1}次)`;
+      const showSpline = document.getElementById('lab2ShowSpline').checked;
+      const ctx = setupHiDPI(document.getElementById('lab2Canvas'), 720, 295); ctx.clearRect(0, 0, 720, 295);
+      const px = 52, py = 32, pw = 640, ph = 220; drawGrid(ctx, px, py, pw, ph, 8, 5);
+      const diffBox = document.getElementById('lab2DiffTable');
+      if (lab2Mode === 'basis') {
+        const xs = [-1, -0.33, 0.33, 1], mapX = x => px + ((x + 1.15) / 2.3) * pw, mapY = y => py + ph - ((y + 0.5) / 1.8) * ph;
+        ctx.strokeStyle = '#9CA3AF'; ctx.beginPath(); ctx.moveTo(px, mapY(0)); ctx.lineTo(px + pw, mapY(0)); ctx.stroke();
+        ['#1D4ED8', '#0F766E', '#C2410C', '#6D28D9'].forEach((col, i) => {
+          ctx.beginPath(); ctx.strokeStyle = col; ctx.lineWidth = 2.2;
+          for (let s = 0; s <= 140; s++) {
+            const x = -1.1 + (2.2 * s) / 140; let li = 1; for (let j = 0; j < xs.length; j++) if (i !== j) li *= (x - xs[j]) / (xs[i] - xs[j]);
+            s === 0 ? ctx.moveTo(mapX(x), mapY(li)) : ctx.lineTo(mapX(x), mapY(li));
+          }
+          ctx.stroke(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(mapX(xs[i]), mapY(1), 5, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = '#151A22'; ctx.font = 'bold 12px "Microsoft YaHei"'; ctx.fillText('拉格朗日基函数 l_i(x)：自己节点为 1，其余节点为 0，任意 x 处之和恒为 1', px, 19);
+        document.getElementById('lab2PolyErr').textContent = 'Σl_i=1'; document.getElementById('lab2SplineErr').textContent = 'l_i(x_j)=δ';
+        diffBox.innerHTML = '提示：任意 ≤3 次多项式都满足 ΣP(x_i)l_i(x) ≡ P(x)'; return;
+      }
+      const isRunge = lab2Mode === 'runge';
+      const f = isRunge ? (x => 1 / (1 + 25 * x * x)) : (x => x * x * x + 2 * x * x - 1);
+      const xmin = isRunge ? -1 : -1.2, xmax = isRunge ? 1 : 1.2, ymin = isRunge ? -0.35 : -1.5, ymax = isRunge ? 1.25 : 2.6;
+      const xs = isRunge ? Array.from({ length: N }, (_, i) => -1 + (2 * i) / (N - 1)) : [-1, 0, 1], ys = xs.map(f);
+      const sp = naturalSpline(xs, ys), mapX = x => px + ((x - xmin) / (xmax - xmin)) * pw, mapY = y => py + ph - ((y - ymin) / (ymax - ymin)) * ph;
+      ctx.beginPath(); ctx.strokeStyle = '#151A22'; ctx.lineWidth = 2.4;
+      for (let s = 0; s <= 200; s++) { const x = xmin + ((xmax - xmin) * s) / 200; s === 0 ? ctx.moveTo(mapX(x), mapY(Math.max(ymin, Math.min(ymax, f(x))))) : ctx.lineTo(mapX(x), mapY(Math.max(ymin, Math.min(ymax, f(x))))); }
+      ctx.stroke();
+      let maxPE = 0, maxSE = 0;
+      ctx.beginPath(); ctx.strokeStyle = '#B91C1C'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+      for (let s = 0; s <= 200; s++) {
+        const x = xmin + ((xmax - xmin) * s) / 200, pv = lagrangeEval(xs, ys, x);
+        if (x >= xs[0] && x <= xs[xs.length - 1]) maxPE = Math.max(maxPE, Math.abs(f(x) - pv));
+        s === 0 ? ctx.moveTo(mapX(x), mapY(Math.max(ymin, Math.min(ymax, pv)))) : ctx.lineTo(mapX(x), mapY(Math.max(ymin, Math.min(ymax, pv))));
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+      if (showSpline) {
+        ctx.beginPath(); ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 2.2;
+        for (let s = 0; s <= 200; s++) {
+          const x = xmin + ((xmax - xmin) * s) / 200, sv = sp(Math.max(xs[0], Math.min(xs[xs.length - 1], x)));
+          if (x >= xs[0] && x <= xs[xs.length - 1]) maxSE = Math.max(maxSE, Math.abs(f(x) - sv));
+          s === 0 ? ctx.moveTo(mapX(x), mapY(Math.max(ymin, Math.min(ymax, sv)))) : ctx.lineTo(mapX(x), mapY(Math.max(ymin, Math.min(ymax, sv))));
+        }
+        ctx.stroke();
+      }
+      xs.forEach((xi, i) => { ctx.fillStyle = '#1D4ED8'; ctx.beginPath(); ctx.arc(mapX(xi), mapY(ys[i]), 4.5, 0, Math.PI * 2); ctx.fill(); });
+      document.getElementById('lab2PolyErr').textContent = maxPE.toFixed(4); document.getElementById('lab2SplineErr').textContent = showSpline ? maxSE.toFixed(4) : '已关';
+      ctx.fillStyle = '#151A22'; ctx.font = 'bold 12px "Microsoft YaHei"'; ctx.fillText(isRunge ? `龙格函数 1/(1+25x²)：${N - 1}次多项式两端狂抖，三次样条平稳贴合` : '三次函数 f(x)=x³+2x²−1 用过3点的二次多项式 P₂(x) 逼近', px, 19);
+      ctx.font = '11.5px "Microsoft YaHei"'; ctx.fillStyle = '#151A22'; ctx.fillText('— 原函数', px, 276); ctx.fillStyle = '#B91C1C'; ctx.fillText('--- 多项式插值', px + 95, 276); ctx.fillStyle = '#0F766E'; ctx.fillText('— 三次样条', px + 215, 276);
+      const T = buildDiffTable(xs.slice(0, Math.min(4, xs.length)), ys.slice(0, Math.min(4, xs.length)));
+      diffBox.innerHTML = '<strong>差商表预览：</strong><br>' + T.map((row, i) => `x=${xs[i].toFixed(2)}: ${row.slice(0, T.length - i).map(v => v.toFixed(2)).join(' | ')}`).join('<br>');
+    }
+    document.getElementById('lab2N').oninput = drawLab2; document.getElementById('lab2ShowSpline').onchange = drawLab2;
+
+    // LAB 3
+    let lab3Mode = 'exp';
+    function setLab3Mode(m) {
+      lab3Mode = m;
+      document.getElementById('lab3BtnExp').classList.toggle('selected-terra', m === 'exp');
+      document.getElementById('lab3BtnLin').classList.toggle('selected-terra', m === 'lin');
+      document.getElementById('lab3BtnQuad').classList.toggle('selected-terra', m === 'quad');
+      drawLab3();
+    }
+    function solveLinSys(A, b) {
+      const n = b.length, M = A.map((r, i) => [...r, b[i]]);
+      for (let k = 0; k < n; k++) {
+        let mr = k; for (let i = k + 1; i < n; i++) if (Math.abs(M[i][k]) > Math.abs(M[mr][k])) mr = i;
+        [M[k], M[mr]] = [M[mr], M[k]];
+        for (let i = k + 1; i < n; i++) { const f = M[i][k] / M[k][k]; for (let j = k; j <= n; j++) M[i][j] -= f * M[k][j]; }
+      }
+      const x = new Array(n).fill(0); for (let i = n - 1; i >= 0; i--) { let s = M[i][n]; for (let j = i + 1; j < n; j++) s -= M[i][j] * x[j]; x[i] = s / M[i][i]; } return x;
+    }
+    function drawLab3() {
+      const showSq = document.getElementById('lab3ShowSq').checked;
+      let xs, ys, phi, yLabel, desc;
+      if (lab3Mode === 'exp') { xs = [1, 2, 3, 4]; ys = [6, 4, 2, 1]; phi = x => [1, -x]; yLabel = 'ln y'; desc = 'ln y = ln a − bx'; }
+      else if (lab3Mode === 'lin') { xs = [0, 1, 2, 3, 4]; ys = [1.1, 2.8, 4.9, 6.6, 8.9]; phi = x => [1, x]; yLabel = 'y'; desc = 'y = a + bx'; }
+      else { xs = [-2, -1, 0, 1, 2]; ys = [4.2, 1.8, 0.9, 2.1, 4.8]; phi = x => [1, x, x * x]; yLabel = 'y'; desc = 'y = a + bx + cx²'; }
+      const Phi = xs.map(phi), p = Phi[0].length, ATA = Array.from({ length: p }, () => new Array(p).fill(0)), ATy = new Array(p).fill(0);
+      for (let i = 0; i < p; i++) { for (let j = 0; j < p; j++) for (let k = 0; k < xs.length; k++) ATA[i][j] += Phi[k][i] * Phi[k][j]; for (let k = 0; k < xs.length; k++) ATy[i] += Phi[k][i] * ys[k]; }
+      const c = solveLinSys(ATA, ATy), pred = x => phi(x).reduce((s, v, i) => s + v * c[i], 0);
+      const sse = xs.reduce((s, x, i) => s + Math.pow(ys[i] - pred(x), 2), 0);
+      document.getElementById('lab3Params').textContent = c.map(v => v.toFixed(2)).join(', ');
+      document.getElementById('lab3SSE').textContent = sse.toFixed(3);
+      document.getElementById('lab3EqBox').innerHTML = `<strong>模型：</strong>${desc}<br><strong>法方程 ΦᵀΦc=Φᵀy：</strong><br>` + ATA.map((r, i) => `[${r.map(v => v.toFixed(0).padStart(3)).join(' ')}]·c${i} = ${ATy[i].toFixed(1)}`).join('<br>');
+      const ctx = setupHiDPI(document.getElementById('lab3Canvas'), 720, 270); ctx.clearRect(0, 0, 720, 270);
+      const px = 52, py = 32, pw = 640, ph = 200; drawGrid(ctx, px, py, pw, ph, 6, 4);
+      const xmin = Math.min(...xs) - 0.4, xmax = Math.max(...xs) + 0.4, ymin = Math.min(...ys) - 1, ymax = Math.max(...ys) + 1;
+      const mapX = x => px + ((x - xmin) / (xmax - xmin)) * pw, mapY = y => py + ph - ((y - ymin) / (ymax - ymin)) * ph;
+      ctx.beginPath(); ctx.strokeStyle = '#C2410C'; ctx.lineWidth = 2.6;
+      for (let s = 0; s <= 120; s++) { const x = xmin + ((xmax - xmin) * s) / 120; s === 0 ? ctx.moveTo(mapX(x), mapY(pred(x))) : ctx.lineTo(mapX(x), mapY(pred(x))); }
+      ctx.stroke();
+      xs.forEach((x, i) => {
+        if (showSq) { ctx.strokeStyle = '#1D4ED8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(mapX(x), mapY(ys[i])); ctx.lineTo(mapX(x), mapY(pred(x))); ctx.stroke(); }
+        ctx.fillStyle = '#151A22'; ctx.beginPath(); ctx.arc(mapX(x), mapY(ys[i]), 5.5, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.fillStyle = '#151A22'; ctx.font = 'bold 12px "Microsoft YaHei"'; ctx.fillText(`最小二乘拟合（${yLabel} 空间）｜蓝竖线 = 残差，目标让 Σ(残差²) 最小`, px, 20);
+    }
+    document.getElementById('lab3ShowSq').onchange = drawLab3;
+
+    // LAB 4
+    const LAB4_FNS = [
+      { name: '∫₀¹ (x+1)/(x²+1) dx', f: x => (x + 1) / (x * x + 1), a: 0, b: 1, exact: 0.5 * Math.log(2) + Math.PI / 4 },
+      { name: '∫₀² 1/(x+1) dx', f: x => 1 / (x + 1), a: 0, b: 2, exact: Math.log(3) },
+      { name: '∫₀¹ eˣ dx', f: x => Math.exp(x), a: 0, b: 1, exact: Math.E - 1 }
+    ];
+    let lab4Idx = 0;
+    function setLab4Fn(i) { lab4Idx = i; [0, 1, 2].forEach(k => document.getElementById(`lab4F${k}`).classList.toggle('selected', k === i)); drawLab4(); }
+    function drawLab4() {
+      const n = parseInt(document.getElementById('lab4N').value, 10); document.getElementById('lab4NVal').textContent = `n = ${n} (${n + 1}节点)`;
+      const { name, f, a, b, exact } = LAB4_FNS[lab4Idx], h = (b - a) / n;
+      let trap = 0.5 * (f(a) + f(b)); for (let i = 1; i < n; i++) trap += f(a + i * h); trap *= h;
+      let simp = f(a) + f(b); for (let i = 1; i < n; i++) simp += (i % 2 === 1 ? 4 : 2) * f(a + i * h); simp *= h / 3;
+      const g1 = ((b - a) / 2) * (-1 / Math.sqrt(3)) + (a + b) / 2, g2 = ((b - a) / 2) * (1 / Math.sqrt(3)) + (a + b) / 2;
+      const gauss = ((b - a) / 2) * (f(g1) + f(g2));
+      document.getElementById('lab4Exact').textContent = exact.toFixed(6); document.getElementById('lab4TrapErr').textContent = Math.abs(trap - exact).toFixed(5);
+      document.getElementById('lab4SimpErr').textContent = Math.abs(simp - exact).toExponential(2); document.getElementById('lab4GaussErr').textContent = Math.abs(gauss - exact).toExponential(2);
+      const ctx = setupHiDPI(document.getElementById('lab4Canvas'), 720, 270); ctx.clearRect(0, 0, 720, 270);
+      const px = 52, py = 36, pw = 640, ph = 195; drawGrid(ctx, px, py, pw, ph, 6, 4);
+      let ymax = 0; for (let s = 0; s <= 100; s++) ymax = Math.max(ymax, f(a + ((b - a) * s) / 100)); ymax *= 1.15;
+      const mapX = x => px + ((x - a) / (b - a)) * pw, mapY = y => py + ph - (y / ymax) * ph;
+      ctx.fillStyle = 'rgba(194,65,12,0.14)'; ctx.strokeStyle = 'rgba(194,65,12,0.75)'; ctx.lineWidth = 1.4;
+      for (let i = 0; i < n; i++) { const x0 = a + i * h, x1 = x0 + h; ctx.beginPath(); ctx.moveTo(mapX(x0), mapY(0)); ctx.lineTo(mapX(x0), mapY(f(x0))); ctx.lineTo(mapX(x1), mapY(f(x1))); ctx.lineTo(mapX(x1), mapY(0)); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+      ctx.beginPath(); ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 2.6;
+      for (let s = 0; s <= 150; s++) { const x = a + ((b - a) * s) / 150; s === 0 ? ctx.moveTo(mapX(x), mapY(f(x))) : ctx.lineTo(mapX(x), mapY(f(x))); } ctx.stroke();
+      [g1, g2].forEach(gx => { ctx.fillStyle = '#6D28D9'; ctx.beginPath(); ctx.arc(mapX(gx), mapY(f(gx)), 5.5, 0, Math.PI * 2); ctx.fill(); });
+      ctx.fillStyle = '#151A22'; ctx.font = 'bold 12px "Microsoft YaHei"'; ctx.fillText(`${name}　｜　橙梯形 = 复合梯形　｜　紫点 = 2点高斯节点`, px, 22);
+      ctx.fillStyle = '#6B7280'; ctx.font = '11px monospace'; ctx.fillText(`T_${n}=${trap.toFixed(5)}   S_${n}=${simp.toFixed(6)}   G_2=${gauss.toFixed(6)}   Exact=${exact.toFixed(6)}`, px, 256);
+    }
+    document.getElementById('lab4N').oninput = drawLab4;
+
+    // LAB 5
+    let lab5Step = 4;
+    function setLab5Step(s) {
+      lab5Step = s; document.getElementById('lab5StepVal').textContent = `步骤 ${s} / 4`;
+      [0, 1, 2, 3, 4].forEach(k => document.getElementById(`lab5B${k}`).classList.toggle('selected', k === s));
+      drawLab5();
+    }
+    function drawLab5() {
+      const eps = parseFloat(document.getElementById('lab5Eps').value); document.getElementById('lab5EpsVal').textContent = `ε = ${eps.toFixed(2)}`;
+      const cond1 = (2 + eps) * (2 + eps) / eps, dxRel = (0.01 * (4 + eps)) / eps, amp = dxRel / 0.01;
+      document.getElementById('lab5Cond').textContent = cond1.toFixed(1); document.getElementById('lab5Dx').textContent = `${(dxRel * 100).toFixed(1)}% (×${amp.toFixed(1)})`;
+      const ctx = setupHiDPI(document.getElementById('lab5Canvas'), 640, 275); ctx.clearRect(0, 0, 640, 275);
+      const labels = ['步骤 0：原系数阵 A 与右端 b = [1, −9, −2]ᵀ', '步骤 1：l₂₁ = 1, l₃₁ = 3 消去第 1 列', '步骤 2：l₃₂ = (−8)/(−1) = +8 消去第 2 列', '步骤 3：前代求解 Ly = b ⇒ y = [1, −10, 75]ᵀ', '步骤 4：回代求解 Ux = y ⇒ x = [1, 1, −3]ᵀ ✓'];
+      ctx.fillStyle = '#151A22'; ctx.font = 'bold 12.5px "Microsoft YaHei"'; ctx.fillText(labels[lab5Step], 20, 24);
+      const drawMat = (title, data, x0, y0, hi = []) => {
+        ctx.fillStyle = '#4B5563'; ctx.font = 'bold 12px "Microsoft YaHei"'; ctx.fillText(title, x0 + 22, y0 - 8);
+        const cw = 42, ch = 29, w = 3 * cw, h = 3 * ch;
+        ctx.strokeStyle = '#151A22'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(x0 + 6, y0); ctx.lineTo(x0, y0); ctx.lineTo(x0, y0 + h); ctx.lineTo(x0 + 6, y0 + h); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x0 + w - 6, y0); ctx.lineTo(x0 + w, y0); ctx.lineTo(x0 + w, y0 + h); ctx.lineTo(x0 + w - 6, y0 + h); ctx.stroke();
+        data.forEach((row, r) => row.forEach((v, c) => {
+          if (hi.some(([hr, hc]) => hr === r && hc === c)) { ctx.fillStyle = '#FEE2E2'; ctx.fillRect(x0 + c * cw + 4, y0 + r * ch + 3, cw - 8, ch - 6); }
+          ctx.fillStyle = '#151A22'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center'; ctx.fillText(String(v), x0 + c * cw + cw / 2, y0 + r * ch + 19); ctx.textAlign = 'left';
+        }));
+      };
+      const Lmats = [[['1','0','0'],['0','1','0'],['0','0','1']], [['1','0','0'],['1','1','0'],['3','0','1']], [['1','0','0'],['1','1','0'],['3','+8','1']], [['1','0','0'],['1','1','0'],['3','+8','1']], [['1','0','0'],['1','1','0'],['3','+8','1']]];
+      const Umats = [[['1','3','1'],['1','2','4'],['3','1','2']], [['1','3','1'],['0','−1','3'],['0','−8','−1']], [['1','3','1'],['0','−1','3'],['0','0','−25']], [['1','3','1'],['0','−1','3'],['0','0','−25']], [['1','3','1'],['0','−1','3'],['0','0','−25']]];
+      drawMat('单位下三角 L', Lmats[lab5Step], 24, 58, lab5Step === 1 ? [[1,0],[2,0]] : (lab5Step >= 2 ? [[2,1]] : []));
+      drawMat('上三角 U', Umats[lab5Step], 184, 58, lab5Step === 1 ? [[1,0],[2,0]] : (lab5Step === 2 ? [[2,1],[2,2]] : []));
+      ctx.fillStyle = '#F0FDFA'; ctx.strokeStyle = '#5EEAD4'; ctx.fillRect(344, 54, 270, 94); ctx.strokeRect(344, 54, 270, 94);
+      ctx.fillStyle = '#0F766E'; ctx.font = 'bold 12px "Microsoft YaHei"'; ctx.fillText('验算与求解状态：', 358, 76);
+      ctx.fillStyle = '#151A22'; ctx.font = '12px monospace'; ctx.fillText('L · U = A ✓', 358, 97);
+      ctx.fillText(lab5Step >= 3 ? 'y = [ 1, −10, 75 ]ᵀ ✓' : 'y = 待解 Ly = b', 358, 117);
+      ctx.fillText(lab5Step >= 4 ? 'x = [ 1,   1, −3 ]ᵀ ✓' : 'x = 待解 Ux = y', 358, 137);
+      ctx.strokeStyle = '#E2DFD5'; ctx.beginPath(); ctx.moveTo(20, 172); ctx.lineTo(620, 172); ctx.stroke();
+      ctx.fillStyle = '#151A22'; ctx.font = 'bold 12px "Microsoft YaHei"'; ctx.fillText(`条件数温度计：A = [[1,1],[1,${(1 + eps).toFixed(2)}]]（右端错 1%，解错多少？）`, 20, 194);
+      const barW = 540, frac = Math.min(1, Math.log10(cond1) / 3.5);
+      const grad = ctx.createLinearGradient(20, 0, 20 + barW, 0); grad.addColorStop(0, '#0F766E'); grad.addColorStop(0.35, '#F59E0B'); grad.addColorStop(1, '#B91C1C');
+      ctx.fillStyle = '#EFECE4'; ctx.fillRect(20, 210, barW, 24); ctx.fillStyle = grad; ctx.fillRect(20, 210, barW * frac, 24); ctx.strokeStyle = '#151A22'; ctx.strokeRect(20, 210, barW, 24);
+      ctx.fillStyle = '#151A22'; ctx.font = 'bold 12px monospace'; ctx.fillText(`cond₁ = ${cond1.toFixed(1)} ${cond1 >= 10 ? '(⚠ 病态!)' : '(良态 ✓)'}`, 20, 255);
+    }
+    document.getElementById('lab5Eps').oninput = drawLab5;
+
+    // LAB 6 (Ch6)
+    function drawLab6a() {
+      const w = parseFloat(document.getElementById('lab6aOmega').value); document.getElementById('lab6aOmegaVal').textContent = `ω = ${w.toFixed(2)}`;
+      const sim = (mode, om) => {
+        let x = [0, 0, 0]; const errs = [1];
+        for (let k = 0; k < 12; k++) {
+          const xn = [...x];
+          if (mode === 'J') { xn[0] = (3 + x[1]) / 4; xn[1] = (2 + x[0] + x[2]) / 4; xn[2] = (3 + x[1]) / 4; }
+          else { xn[0] = (1 - om) * x[0] + om * (3 + xn[1]) / 4; xn[1] = (1 - om) * x[1] + om * (2 + xn[0] + xn[2]) / 4; xn[2] = (1 - om) * x[2] + om * (3 + xn[1]) / 4; }
+          x = xn; errs.push(Math.max(Math.abs(x[0] - 1), Math.abs(x[1] - 1), Math.abs(x[2] - 1)));
+        }
+        return errs;
+      };
+      const eJ = sim('J', 1), eG = sim('SOR', 1), eW = sim('SOR', w), rhoJ = Math.sqrt(2) / 4, rhoG = rhoJ * rhoJ, wOpt = 2 / (1 + Math.sqrt(1 - rhoG));
+      let rhoW; if (w <= wOpt) { const d = w * w * rhoJ * rhoJ - 4 * (w - 1); rhoW = d >= 0 ? Math.pow((w * rhoJ + Math.sqrt(d)) / 2, 2) : (w - 1); } else rhoW = w - 1;
+      document.getElementById('lab6aRhoJ').textContent = rhoJ.toFixed(3); document.getElementById('lab6aRhoG').textContent = rhoG.toFixed(3);
+      document.getElementById('lab6aRhoW').textContent = `${rhoW.toFixed(3)}${rhoW >= 1 ? ' (发散!)' : ''}`;
+      const ctx = setupHiDPI(document.getElementById('lab6aCanvas'), 720, 250); ctx.clearRect(0, 0, 720, 250);
+      const px = 52, py = 30, pw = 640, ph = 180; drawGrid(ctx, px, py, pw, ph, 6, 4);
+      const plot = (arr, col, dash = []) => {
+        ctx.beginPath(); ctx.strokeStyle = col; ctx.lineWidth = 2.4; ctx.setLineDash(dash);
+        arr.forEach((v, i) => { const lv = Math.max(-7, Math.min(1, Math.log10(Math.max(v, 1e-8)))); i === 0 ? ctx.moveTo(px + (i / 12) * pw, py + ((1 - lv) / 8) * ph) : ctx.lineTo(px + (i / 12) * pw, py + ((1 - lv) / 8) * ph); });
+        ctx.stroke(); ctx.setLineDash([]);
+      };
+      plot(eJ, '#1D4ED8', [6, 4]); plot(eG, '#0F766E'); plot(eW, '#C2410C');
+      ctx.fillStyle = '#151A22'; ctx.font = 'bold 12px "Microsoft YaHei"'; ctx.fillText(`对数误差 log₁₀‖e_k‖∞（曲线越低越快）｜理论最优 ω* ≈ ${wOpt.toFixed(3)}`, px, 18);
+      ctx.fillStyle = '#1D4ED8'; ctx.fillText('--- Jacobi', px, 236); ctx.fillStyle = '#0F766E'; ctx.fillText('— Gauss-Seidel (ω=1)', px + 110, 236); ctx.fillStyle = '#C2410C'; ctx.fillText(`— SOR (ω=${w.toFixed(2)})`, px + 280, 236);
+    }
+    document.getElementById('lab6aOmega').oninput = drawLab6a;
+
+    // LAB 7 (Ch7)
+    let lab6bFn = 'mock';
+    function setLab6bFn(m) { lab6bFn = m; document.getElementById('lab6bBtnMock').classList.toggle('selected', m === 'mock'); document.getElementById('lab6bBtnChoice').classList.toggle('selected', m === 'choice'); drawLab6b(); }
+    function drawLab6b() {
+      const steps = parseInt(document.getElementById('lab6bStep').value, 10); document.getElementById('lab6bStepVal').textContent = `k = ${steps}`;
+      const isM = lab6bFn === 'mock';
+      const f = isM ? (x => x * x * x - 4) : (x => x * x * x + x - 1), df = isM ? (x => 3 * x * x) : (x => 3 * x * x + 1);
+      const a = isM ? 1 : 0, b = isM ? 2 : 1, x0 = isM ? 1 : 0.2, xmin = isM ? 0.85 : -0.05, xmax = isM ? 2.25 : 1.1, ymin = isM ? -3.8 : -1.2, ymax = isM ? 7.5 : 1.2;
+      const nPts = [x0]; for (let i = 0; i < steps; i++) { const xk = nPts[nPts.length - 1]; nPts.push(xk - f(xk) / df(xk)); }
+      let ba = a, bb = b; for (let i = 0; i < steps; i++) { const bm = (ba + bb) / 2; if (f(ba) * f(bm) < 0) bb = bm; else ba = bm; }
+      document.getElementById('lab6bNewt').textContent = nPts[nPts.length - 1].toFixed(6); document.getElementById('lab6bBis').textContent = `[${ba.toFixed(3)}, ${bb.toFixed(3)}]`;
+      const ctx = setupHiDPI(document.getElementById('lab6bCanvas'), 720, 250); ctx.clearRect(0, 0, 720, 250);
+      const px = 52, py = 30, pw = 640, ph = 182; drawGrid(ctx, px, py, pw, ph, 6, 4);
+      const mapX = x => px + ((x - xmin) / (xmax - xmin)) * pw, mapY = y => py + ph - ((y - ymin) / (ymax - ymin)) * ph;
+      ctx.fillStyle = 'rgba(15,118,110,0.14)'; ctx.fillRect(mapX(ba), py, mapX(bb) - mapX(ba), ph);
+      ctx.strokeStyle = '#6B7280'; ctx.beginPath(); ctx.moveTo(px, mapY(0)); ctx.lineTo(px + pw, mapY(0)); ctx.stroke();
+      ctx.beginPath(); ctx.strokeStyle = '#151A22'; ctx.lineWidth = 2.4;
+      for (let s = 0; s <= 120; s++) { const x = xmin + ((xmax - xmin) * s) / 120; s === 0 ? ctx.moveTo(mapX(x), mapY(Math.max(ymin, Math.min(ymax, f(x))))) : ctx.lineTo(mapX(x), mapY(Math.max(ymin, Math.min(ymax, f(x))))); } ctx.stroke();
+      for (let i = 0; i < nPts.length - 1; i++) {
+        ctx.strokeStyle = '#1D4ED8'; ctx.lineWidth = 1.6; ctx.setLineDash([4, 2]); ctx.beginPath(); ctx.moveTo(mapX(nPts[i]), mapY(0)); ctx.lineTo(mapX(nPts[i]), mapY(f(nPts[i]))); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = '#C2410C'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(mapX(nPts[i]), mapY(f(nPts[i]))); ctx.lineTo(mapX(nPts[i + 1]), mapY(0)); ctx.stroke();
+      }
+      ctx.fillStyle = '#C2410C'; ctx.beginPath(); ctx.arc(mapX(nPts[nPts.length - 1]), mapY(0), 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#151A22'; ctx.font = 'bold 12px "Microsoft YaHei"'; ctx.fillText(isM ? 'x³ − 4 = 0（牛顿切线 vs 二分区间）' : 'x³ + x − 1 = 0（牛顿切线 vs 二分区间）', px, 18);
+      ctx.fillStyle = '#0F766E'; ctx.fillText('绿带 = 二分法当前区间', px, 236); ctx.fillStyle = '#C2410C'; ctx.fillText('橙斜线 = 牛顿法切线跳跃', px + 185, 236);
+    }
+    document.getElementById('lab6bStep').oninput = drawLab6b;
+
+    // LAB 8 (Ch8)
+    const LAB7A_MATS = [
+      { desc: '三个实轴区间：[0.1, 2.1]、[−5.1, −1.1]、[3, 5] → <strong>[−1, 0] 绝无特征值！</strong>', discs: [{ cx: 1.1, cy: 0, r: 1.0 }, { cx: -3.1, cy: 0, r: 2.0 }, { cx: 4.0, cy: 0, r: 1.0 }], eigs: [{ x: -3.454, y: 0 }, { x: 1.309, y: 0 }, { x: 4.145, y: 0 }], hi: [-1, 0] },
+      { desc: '孤立圆盘：左侧圆盘与其余分离 → 里面<strong>有且仅有 1 个特征值</strong>！', discs: [{ cx: -4.0, cy: 0, r: 0.8 }, { cx: 1.5, cy: 0, r: 1.4 }, { cx: 3.2, cy: 0, r: 1.1 }], eigs: [{ x: -4.18, y: 0 }, { x: 0.92, y: 0 }, { x: 3.96, y: 0 }], hi: null },
+      { desc: '复特征值矩阵：圆盘画在<strong>复平面</strong>上，共轭特征值成对落在圆盘内！', discs: [{ cx: 1.0, cy: 0, r: 2.0 }, { cx: 2.0, cy: 0, r: 1.5 }, { cx: -3.0, cy: 0, r: 1.0 }], eigs: [{ x: 1.5, y: 1.32 }, { x: 1.5, y: -1.32 }, { x: -3.0, y: 0 }], hi: null }
+    ];
+    let lab7aIdx = 0;
+    function setLab7aMatrix(i) { lab7aIdx = i; [0, 1, 2].forEach(k => document.getElementById(`lab7aM${k}`).classList.toggle('selected', k === i)); document.getElementById('lab7aDesc').innerHTML = LAB7A_MATS[i].desc; drawLab7a(); }
+    function drawLab7a() {
+      const m = LAB7A_MATS[lab7aIdx], ctx = setupHiDPI(document.getElementById('lab7aCanvas'), 720, 250); ctx.clearRect(0, 0, 720, 250);
+      const px = 40, py = 20, pw = 640, ph = 200, xmin = -6, xmax = 6, ymin = -2.4, ymax = 2.4;
+      const mapX = x => px + ((x - xmin) / (xmax - xmin)) * pw, mapY = y => py + ph - ((y - ymin) / (ymax - ymin)) * ph, scale = pw / (xmax - xmin);
+      drawGrid(ctx, px, py, pw, ph, 12, 4);
+      ctx.strokeStyle = '#6B7280'; ctx.beginPath(); ctx.moveTo(px, mapY(0)); ctx.lineTo(px + pw, mapY(0)); ctx.stroke(); ctx.beginPath(); ctx.moveTo(mapX(0), py); ctx.lineTo(mapX(0), py + ph); ctx.stroke();
+      if (m.hi) { ctx.fillStyle = 'rgba(185,28,28,0.14)'; ctx.fillRect(mapX(m.hi[0]), py, mapX(m.hi[1]) - mapX(m.hi[0]), ph); ctx.fillStyle = '#B91C1C'; ctx.font = 'bold 11.5px "Microsoft YaHei"'; ctx.fillText('空档[-1,0]', mapX(-1) - 4, py + 18); }
+      const dCols = ['rgba(29,78,216,0.15)', 'rgba(15,118,110,0.15)', 'rgba(194,65,12,0.15)'], dStr = ['#1D4ED8', '#0F766E', '#C2410C'];
+      m.discs.forEach((d, i) => { ctx.fillStyle = dCols[i]; ctx.strokeStyle = dStr[i]; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(mapX(d.cx), mapY(d.cy), d.r * scale, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
+      m.eigs.forEach(e => { const cx = mapX(e.x), cy = mapY(e.y); ctx.fillStyle = '#B91C1C'; ctx.beginPath(); ctx.moveTo(cx, cy - 7); ctx.lineTo(cx + 6, cy); ctx.lineTo(cx, cy + 7); ctx.lineTo(cx - 6, cy); ctx.closePath(); ctx.fill(); });
+      ctx.fillStyle = '#6B7280'; ctx.font = '11px monospace'; for (let t = -6; t <= 6; t += 2) ctx.fillText(String(t), mapX(t) - 4, mapY(0) + 15);
+      ctx.fillStyle = '#B91C1C'; ctx.font = 'bold 11.5px "Microsoft YaHei"'; ctx.fillText('◆ = 真实特征值（全部落在圆盘并集内）', px, 238);
+    }
+
+    // LAB 9 (Ch9)
+    function drawLab7b() {
+      const h = parseFloat(document.getElementById('lab7bH').value), lam = -5, lh = lam * h;
+      document.getElementById('lab7bHVal').textContent = `h = ${h.toFixed(2)} (λh=${lh.toFixed(2)})`;
+      const stE = Math.abs(1 + lh) < 1, stI = Math.abs(1 + lh + (lh * lh) / 2) < 1;
+      const eE = document.getElementById('lab7bStatE'), eI = document.getElementById('lab7bStatI');
+      eE.textContent = stE ? '稳定 ✓' : '炸飞!'; eE.style.color = stE ? 'var(--accent-teal)' : 'var(--accent-red)';
+      eI.textContent = stI ? '稳定 ✓' : '发散!'; eI.style.color = stI ? 'var(--accent-teal)' : 'var(--accent-red)';
+      const T = 3.0, steps = Math.max(2, Math.floor(T / h)), euler = [[0, 1]], imp = [[0, 1]], trap = [[0, 1]];
+      for (let k = 0; k < steps; k++) { const t = (k + 1) * h; euler.push([t, euler[k][1] * (1 + lh)]); imp.push([t, imp[k][1] * (1 + lh + 0.5 * lh * lh)]); trap.push([t, trap[k][1] * ((1 + 0.5 * lh) / (1 - 0.5 * lh))]); }
+      const ctx = setupHiDPI(document.getElementById('lab7bCanvas'), 720, 250); ctx.clearRect(0, 0, 720, 250);
+      const px = 52, py = 28, pw = 640, ph = 184; drawGrid(ctx, px, py, pw, ph, 6, 4);
+      const mapX = t => px + (t / T) * pw, mapY = y => py + ph - ((Math.max(-1.5, Math.min(1.6, y)) + 1.5) / 3.1) * ph;
+      ctx.strokeStyle = '#9CA3AF'; ctx.beginPath(); ctx.moveTo(px, mapY(0)); ctx.lineTo(px + pw, mapY(0)); ctx.stroke();
+      ctx.beginPath(); ctx.strokeStyle = '#151A22'; ctx.lineWidth = 2.2; for (let s = 0; s <= 120; s++) { const t = (T * s) / 120; s === 0 ? ctx.moveTo(mapX(t), mapY(Math.exp(lam * t))) : ctx.lineTo(mapX(t), mapY(Math.exp(lam * t))); } ctx.stroke();
+      const drawS = (arr, col, dash = []) => { ctx.beginPath(); ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.setLineDash(dash); arr.forEach(([t, y], i) => i === 0 ? ctx.moveTo(mapX(t), mapY(y)) : ctx.lineTo(mapX(t), mapY(y))); ctx.stroke(); ctx.setLineDash([]); };
+      drawS(trap, '#0F766E'); drawS(imp, '#1D4ED8', [5, 3]); drawS(euler, '#B91C1C');
+      ctx.fillStyle = '#151A22'; ctx.font = 'bold 12px "Microsoft YaHei"'; ctx.fillText('刚性衰减 y′ = −5y：h > 0.40 时显式 Euler 失稳炸飞，隐式梯形法恒稳定！', px, 17);
+      ctx.fillStyle = '#151A22'; ctx.fillText('— 精确解', px, 236); ctx.fillStyle = '#B91C1C'; ctx.fillText('— 显式 Euler', px + 95, 236); ctx.fillStyle = '#1D4ED8'; ctx.fillText('--- 改进 Euler', px + 210, 236); ctx.fillStyle = '#0F766E'; ctx.fillText('— 隐式梯形法', px + 335, 236);
+    }
+    document.getElementById('lab7bH').oninput = drawLab7b;
+
+    drawLab1(); drawLab2(); drawLab3(); drawLab4(); drawLab5(); drawLab6a(); drawLab6b(); drawLab7a(); drawLab7b();
+  </script>
+</body>
+</html>

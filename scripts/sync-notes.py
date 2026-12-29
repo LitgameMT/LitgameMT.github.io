@@ -83,6 +83,16 @@ SOURCES = [
         "asset_dirs": [Path(r"G:\workai\数值分析\笔记\assets")],
         "standalone": [
             {
+                "src": Path(r"g:\ai-study\numerical-analysis-guide\numerical-analysis-9gates.html"),
+                "slug": "nine-gates-map",
+                "lesson": "全景图鉴",
+                "lessonOrder": 0,
+                "dateLabel": "总览",
+                "title": "数值分析 · 9 关课程全景通关指南（零基础图解版）",
+                "summary": "用零基础人话 + SVG 图解 + 9 个可交互实验台，按 9 章 1:1 串联数值分析全课程：引论、插值法、函数逼近与最小二乘拟合、数值积分与微分、线性方程组直接法与迭代法、非线性方程求根、矩阵特征值、常微分方程数值解。",
+                "mode": "article",
+            },
+            {
                 "src": Path(r"g:\ai-study\数值分析\知识一览\数值分析-知识大赏.html"),
                 "slug": "knowledge-showcase",
                 "lesson": "知识大赏",
