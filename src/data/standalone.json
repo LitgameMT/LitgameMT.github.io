@@ -96,6 +96,22 @@
     "urlPath": "standalone/elastoplasticity/c5.html"
   },
   {
+    "title": "《弹塑性力学》第 6 次课：加载条件与流动法则",
+    "course": "弹塑性力学",
+    "courseSlug": "elastoplasticity",
+    "lesson": "第 6 次课 (C6)",
+    "lessonOrder": 6,
+    "dateLabel": "12-30",
+    "teacher": "张婷",
+    "summary": "弹塑性力学第6次课：初始与后继屈服面、三类强化模型、塑性位势理论、Drucker公设与关联/非关联流动法则及一致性条件。",
+    "tags": [
+      "弹塑性力学",
+      "专业课笔记"
+    ],
+    "slug": "elastoplasticity/c6",
+    "urlPath": "standalone/elastoplasticity/c6.html"
+  },
+  {
     "title": "数值分析 · 9 关课程全景通关指南（零基础图解版）",
     "course": "数值分析",
     "courseSlug": "numerical-analysis",

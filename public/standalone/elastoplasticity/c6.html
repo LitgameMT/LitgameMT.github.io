@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="弹塑性力学第6次课：初始与后继屈服面、三类强化模型、塑性位势理论、Drucker公设与关联/非关联流动法则及一致性条件。" />
+  <title>弹塑性力学 C6：加载条件与流动法则 — 课堂笔记</title>
+
+  <!-- Inter & Noto Sans SC 字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX 数学公式渲染 -->
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css" />
+  <script defer src="../../vendor/katex/katex.min.js"></script>
+  <script defer src="../../vendor/katex/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --navy: #16325c;
+      --navy-mid: #1e4278;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --crimson: #b91c1c;
+      --crimson-soft: #fef2f2;
+      --crimson-border: #fecaca;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.78;
+      font-size: 15.2px;
+      overflow-x: hidden;
+    }
+
+    /* 主体两栏布局 */
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      gap: 26px;
+      padding: 24px 24px 64px;
+    }
+
+    /* 左侧粘性目录 */
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 8px 12px;
+    }
+
+    .sidebar-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-light);
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .print-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+    }
+
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc li { margin: 2px 0; }
+
+    .toc a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.3px;
+      line-height: 1.45;
+      border-left: 3px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .toc a:hover {
+      background: #f1f5f9;
+      color: var(--navy);
+    }
+
+    .toc a.active {
+      background: #eff6ff;
+      color: var(--navy);
+      font-weight: 700;
+      border-left-color: var(--navy);
+    }
+
+    .toc .toc-sub a {
+      padding-left: 20px;
+      font-size: 12.6px;
+      color: var(--text-light);
+    }
+
+    .toc .toc-sub a.active {
+      color: var(--navy-mid);
+      background: #f0f9ff;
+      border-left-color: var(--teal);
+    }
+
+    /* 主内容区 */
+    .main {
+      min-width: 0;
+      width: 100%;
+    }
+
+    /* Hero 头部 */
+    .hero {
+      background: linear-gradient(135deg, #102545 0%, #16325c 52%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 32px 36px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(22, 50, 92, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -52px;
+      top: -52px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      font-size: 14.6px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 74ch;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 13.4px;
+      color: rgba(255, 255, 255, 0.94);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 14px;
+    }
+
+    .hero-meta span strong {
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    /* 内容卡片 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 30px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    h3 {
+      margin: 26px 0 12px;
+      font-size: 17.2px;
+      font-weight: 700;
+      color: var(--navy-mid);
+      padding-left: 11px;
+      border-left: 4px solid var(--teal);
+    }
+
+    h4 {
+      margin: 18px 0 8px;
+      font-size: 15.2px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    p { margin: 8px 0 12px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin: 5px 0; }
+
+    /* 提示框与公式框 */
+    .callout {
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0 18px;
+      border-left: 4px solid var(--navy);
+      background: var(--surface-subtle);
+      font-size: 14.3px;
+    }
+
+    .callout.teal {
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      border-left: 4px solid var(--teal);
+    }
+
+    .callout.amber {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+    }
+
+    .callout.indigo {
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      border-left: 4px solid var(--indigo);
+    }
+
+    .callout.crimson {
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+      border-left: 4px solid var(--crimson);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .callout.teal .callout-title { color: var(--teal); }
+    .callout.amber .callout-title { color: var(--amber); }
+    .callout.indigo .callout-title { color: var(--indigo); }
+    .callout.crimson .callout-title { color: var(--crimson); }
+
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--indigo);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 14px 0 16px;
+      overflow-x: auto;
+    }
+
+    .formula-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .footnote {
+      font-size: 12.8px;
+      color: var(--text-light);
+      border-top: 1px dashed var(--border-strong);
+      margin-top: 10px;
+      padding-top: 8px;
+      line-height: 1.6;
+    }
+
+    /* 表格样式 */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+      background: #ffffff;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    th {
+      background: #eff6ff;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #fafcff;
+    }
+
+    /* SVG 图示容器 */
+    .figure-box {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 16px 16px 12px;
+      margin: 18px 0 22px;
+      text-align: center;
+    }
+
+    .figure-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .figure-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-light);
+      line-height: 1.55;
+    }
+
+    .figure-caption strong { color: var(--navy); }
+
+    /* 重点考点列表 */
+    .exam-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .exam-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .exam-num {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ea580c;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* 预测提问卡片 */
+    .qa-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .qa-card {
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      border-left: 4px solid var(--indigo);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .qa-q {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      font-size: 14.6px;
+    }
+
+    .qa-a {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-light);
+      margin-top: 28px;
+      line-height: 1.6;
+    }
+
+    /* 响应式适配 */
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 14px 14px 48px;
+        gap: 18px;
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+      .card { padding: 20px 18px; }
+      .hero { padding: 24px 20px; }
+      .hero h1 { font-size: 21px; }
+    }
+
+    /* 打印友好样式 */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 12.8px;
+        line-height: 1.62;
+      }
+      .sidebar, .print-btn { display: none !important; }
+      .layout {
+        display: block;
+        max-width: 100%;
+        padding: 0;
+        gap: 0;
+      }
+      .hero {
+        background: #16325c !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        box-shadow: none;
+        padding: 20px 24px;
+        margin-bottom: 14px;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        padding: 16px 20px;
+        margin-bottom: 14px;
+        break-inside: avoid-page;
+      }
+      .figure-box, .formula-box, .callout, .exam-item, .qa-card, .table-wrap {
+        break-inside: avoid;
+      }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- injected by sync-notes.py -->
+<style>
+  html { scroll-padding-top: 104px; }
+  body > .baijiu-top-bar ~ header.sticky { top: 47px !important; }
+  .baijiu-top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .baijiu-top-bar a {
+    color: #16325c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .baijiu-top-bar a:hover { color: #0f766e; }
+  .baijiu-print-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .baijiu-print-btn:hover { border-color: #16325c; color: #16325c; }
+  .baijiu-top-bar a.baijiu-print-btn { font-size: 13px; font-weight: 600; color: #1e293b; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+  .baijiu-top-bar a.baijiu-print-btn:hover { color: #16325c; }
+  @media print { .baijiu-top-bar { display: none !important; } }
+</style>
+<div class="baijiu-top-bar" data-pagefind-ignore>
+  <a href="../../notes/">← 返回白玖课程笔记库</a>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+    
+    <span style="font-size:12.5px;color:#64748b;">独立交互 HTML 讲义</span>
+    <button type="button" class="baijiu-print-btn" onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+  </div>
+</div>
+
+  <div class="layout">
+    <!-- 左侧粘性目录 -->
+    <aside class="sidebar" aria-label="课程目录">
+      <div class="sidebar-header">
+        <span class="sidebar-title">本节目录</span>
+        <button type="button" class="print-btn" onclick="window.print()" title="打印或导出 PDF">打印讲义</button>
+      </div>
+      <ul class="toc" id="toc">
+        <li><a href="#sec-overview">一、课堂概要与上节课回顾</a></li>
+        <li><a href="#sec-detail">二、知识点详解与例题重构</a></li>
+        <li class="toc-sub"><a href="#sec-2-1">2.1 初始与后继屈服面</a></li>
+        <li class="toc-sub"><a href="#sec-2-2">2.2 加载面与硬化参量</a></li>
+        <li class="toc-sub"><a href="#sec-2-3">2.3 三类强化模型</a></li>
+        <li class="toc-sub"><a href="#sec-2-4">2.4 流动法则与塑性位势理论</a></li>
+        <li class="toc-sub"><a href="#sec-2-5">2.5 关联流动法则与Drucker公设</a></li>
+        <li class="toc-sub"><a href="#sec-2-6">2.6 典型准则关联流动增量</a></li>
+        <li class="toc-sub"><a href="#sec-2-7">2.7 非关联流动法则与一致性条件</a></li>
+        <li><a href="#sec-exam">三、重点与考点</a></li>
+        <li><a href="#sec-predict">四、预测下节课提问的问题</a></li>
+        <li><a href="#sec-todo">五、课后待办与下节预告</a></li>
+      </ul>
+    </aside>
+
+    <!-- 主内容 -->
+    <main data-pagefind-body class="main">
+      <header class="hero">
+        <div class="hero-kicker">福州大学紫金地质与矿业学院 · 弹塑性力学第 6 次课</div>
+        <h1>《弹塑性力学》第 6 次课：加载条件与流动法则</h1>
+        <p class="hero-sub">
+          涵盖初始与后继屈服面、三类强化模型（等向/随动/混合）、塑性位势理论、Drucker 公设与关联/非关联流动法则（变势函数、广义塑性常势函数、分数阶流动法则）及一致性条件推导。
+        </p>
+        <div class="hero-meta">
+          <span><strong>授课教师：</strong>张婷</span>
+          <span><strong>上课日期：</strong>2026-12-30</span>
+          <span><strong>对应课件：</strong>P189–P229（弹塑性力学第六次课.pdf）</span>
+          <span><strong>整理：</strong>白玖</span>
+        </div>
+      </header>
+
+      <!-- 一、课堂概要与上节课回顾 -->
+      <section class="card" id="sec-overview">
+        <h2><span class="sec-badge">01</span>一、课堂概要与上节课回顾（含 C5 笔记核对）</h2>
+        <p>
+          本次课进入弹塑性力学的核心机制——<strong>加载条件（后继屈服面演化）</strong>与<strong>流动法则（塑性应变增量大小与方向）</strong>。课程前半段区分了初始与后继屈服面、土体破坏判据及三类硬化模型；后半段建立塑性位势理论 $d\varepsilon_{ij}^p = d\lambda \frac{\partial Q}{\partial \sigma_{ij}}$，由 Drucker 公设导出<strong>正交性</strong>与<strong>外凸性</strong>两大推论，对比了 Mises、Tresca 与 Mohr-Coulomb 的关联流动增量，进而引入<strong>非关联流动法则</strong>（变势函数、广义塑性常势函数、分数阶流动法则）和用于确定塑性因子 $d\lambda$ 的<strong>一致性条件</strong>。
+        </p>
+
+        <div class="callout teal">
+          <div class="callout-title">上节课回顾与 C5 笔记核对（张婷老师本节开场点名提问核查）</div>
+          <div class="table-wrap" style="margin: 10px 0 0;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 34%;">本节开场课堂提问</th>
+                  <th style="width: 36%;">标准解答与核心要点</th>
+                  <th style="width: 30%;">C5 笔记核对结果</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Q1：</strong>三维屈服面通常拆到哪两个面上分别研究？</td>
+                  <td>拆到 <strong>$\pi$ 平面（偏量平面）</strong> 与 <strong>子午平面（$p\text{-}q$ 平面）</strong>。其中 $\pi$ 平面与三主应力轴成等倾角（法线余弦均为 $1/\sqrt{3}$），是八面体所在的面。</td>
+                  <td><strong>完全对应</strong>（见 C5 课前回顾与 2.1 节）。</td>
+                </tr>
+                <tr>
+                  <td><strong>Q2：</strong>在 $\pi$ 平面上画出的屈服面是剪切屈服面还是体积屈服面？</td>
+                  <td><strong>剪切屈服面</strong>。因为 $\pi$ 平面上的力全为偏应力/剪切力，故它规定的是剪切方向极限值；而体积屈服面主要在子午平面（$p\text{-}q$ 平面）上体现对静水压力 $p$ 的封闭限制。</td>
+                  <td><strong>已补充显式对比说明</strong>（原 C5 仅述“剪切屈服线”，现明确区分二者所在平面）。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footnote">注：本笔记严格脱敏，原转写中点名提问的同学统一记作“某同学”或省略。</div>
+        </div>
+      </section>
+
+      <!-- 二、知识点详解与例题重构 -->
+      <section class="card" id="sec-detail">
+        <h2><span class="sec-badge">02</span>二、知识点详解与例题重构</h2>
+
+        <!-- 2.1 初始屈服面与后继屈服面 -->
+        <h3 id="sec-2-1">2.1 初始屈服面与后继屈服面</h3>
+        <p>
+          屈服条件描述物体内某一点开始产生塑性应变时应力满足的临界条件。对于单向拉压状态，$F(\sigma) = \sigma - \sigma_s = 0$；当 $\sigma &lt; \sigma_s$ 时 $F &lt; 0$（位于屈服面内部，处于弹性状态）。对于各向同性材料的复杂应力状态，屈服函数可简化为主应力函数 $F(\sigma_1, \sigma_2, \sigma_3) = 0$。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">对比维度</th>
+                <th style="width: 38%;">初始屈服面（$F = 0$）</th>
+                <th style="width: 38%;">后继屈服面 / 加载条件（$\Phi = 0$）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>物理定义</strong></td>
+                <td>材料初次屈服前的<strong>初始弹性状态极限</strong></td>
+                <td>经历塑性变形后的<strong>后继弹性状态极限</strong></td>
+              </tr>
+              <tr>
+                <td><strong>与加载历史关系</strong></td>
+                <td><strong>无关</strong>（如单轴拉伸 $OA$ 段始终为 $\sigma - \sigma_s = 0$）</td>
+                <td><strong>一般有关</strong>（超过 $A$ 点至 $B$ 点卸载后再加载，于 $\sigma'_s$ 屈服）</td>
+              </tr>
+              <tr>
+                <td><strong>演化特性</strong></td>
+                <td>固定不变</td>
+                <td>随塑性变形发展不断变化（<strong>特例：理想弹塑性模型</strong>，屈服应力恒定不变但塑性应变持续增加）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          <strong>土体临界状态与破坏判据</strong>（课件 P194–P198）：在剪切大变形阶段，体积和应力（总应力与孔隙压力）保持不变而剪应变持续发展流动，意味着土体发生破坏。即<strong>应力不增加的情况下，塑性应变仍在不断发展</strong>：
+        </p>
+        <div class="formula-box">
+          <div class="formula-label">三类材料的应力-应变增量特征与破坏判别</div>
+          <ul>
+            <li><strong>应变强化</strong>：$d\sigma &gt; 0 \;\text{and}\; d\varepsilon &gt; 0$ —— <strong>能</strong>继续承受额外应力（未破坏）；</li>
+            <li><strong>应变软化</strong>：$d\sigma &lt; 0 \;\text{and}\; d\varepsilon &gt; 0$ —— <strong>不能</strong>承受额外应力（属于<strong>破坏</strong>）；</li>
+            <li><strong>理想塑性</strong>：$d\sigma = 0 \;\text{and}\; d\varepsilon &gt; 0$ —— <strong>不能</strong>承受额外应力（属于<strong>破坏</strong>）。</li>
+          </ul>
+          <div class="footnote">综合破坏数学判据：<strong>$d\sigma \le 0 \;\text{and}\; d\varepsilon &gt; 0$</strong>。</div>
+        </div>
+
+        <!-- 2.2 加载面与硬化参量 -->
+        <h3 id="sec-2-2">2.2 加载面与硬化参量</h3>
+        <p>
+          材料进入屈服后，后继加载面依赖加载历史，记作：
+        </p>
+        <div class="formula-box">
+          <div class="formula-label">一般加载面与硬化参量（内变量）</div>
+          $$\Phi(\sigma_{ij}, H_1, H_2, \cdots) = 0$$
+          <ul>
+            <li><strong>硬化参量 $H$（内变量）</strong>：表征由塑性变形引起的物质微观结构变化的不可逆度量，无法在实验中直接观测，一般采用<strong>塑性应变</strong>或<strong>塑性功</strong>。</li>
+            <li><strong>间接测量塑性应变</strong>：实验中测得总应变 $\varepsilon$，由广义胡克定律算出弹性应变 $\varepsilon^e$，二者相减即得塑性应变 $\varepsilon^p = \varepsilon - \varepsilon^e$。</li>
+            <li><strong>单硬化参量</strong>：$\Phi(\sigma_{ij}, \varepsilon_v^p) = 0$（塑性体应变）、$\Phi(\sigma_{ij}, \overline{\gamma}^p) = 0$（塑性剪应变）或 $\Phi(\sigma_{ij}, W^p) = 0$（塑性功）。</li>
+            <li><strong>双硬化参量与双屈服面模型</strong>：$\Phi(\sigma_{ij}, \varepsilon_v^p, \overline{\gamma}^p) = 0$；或进一步拆分为<strong>体积加载面</strong> $G_1(\sigma_{ij}, \varepsilon_v^p)=0$ 与<strong>剪切加载面</strong> $G_2(\sigma_{ij}, \overline{\gamma}^p)=0$（更灵活）。</li>
+          </ul>
+        </div>
+
+        <!-- 2.3 三类强化模型 -->
+        <h3 id="sec-2-3">2.3 三类强化模型（硬化规律）</h3>
+        <p>
+          描述加载面（大小、形状与位置）随加载历史变化规律的假设称为<strong>强化模型</strong>。以下以一维拉压等强材料（初始屈服面 $F(\sigma) = |\sigma| - \sigma_s = 0$，正向加载至 $\sigma_{s1}$ 后卸载）为例进行对比：
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 15%;">强化模型</th>
+                <th style="width: 27%;">统一数学表达式</th>
+                <th style="width: 28%;">一维拉压例题加载面与 $K(H)$</th>
+                <th style="width: 30%;">π 平面演化与适用场景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>等向强化</strong><br/>（Isotropic）</td>
+                <td>$\Phi = F(\sigma_{ij}) - K(H) = 0$</td>
+                <td>$\Phi = |\sigma| - \sigma_{s1} = 0$<br/>$K(H) = \sigma_{s1} - \sigma_s$<br/><small>物理意义：塑性变形提供的额外屈服强度；一方向提高，其他方向同时提高。</small></td>
+                <td>中心不变，形状<strong>相似扩大</strong>。<br/>金属及岩石<strong>静力问题</strong>常用。</td>
+              </tr>
+              <tr>
+                <td><strong>随动强化</strong><br/>（Kinematic）</td>
+                <td>$\Phi = F\big(\sigma_{ij} - K(H)\big) = 0$</td>
+                <td>$\Phi = |\sigma - (\sigma_{s1} - \sigma_s)| - \sigma_s = 0$<br/>$K(H) = \sigma_{s1} - \sigma_s$<br/><small>物理意义：弹性区间仍为 $2\sigma_s$，中心平移；加载方向提高多少，反向就降低多少。</small></td>
+                <td>形状不变，在空间中<strong>整体平移</strong>。<br/>金属及岩石<strong>循环/动力问题</strong>常用。</td>
+              </tr>
+              <tr>
+                <td><strong>混合强化</strong><br/>（Mixed）</td>
+                <td>$\Phi = F\big[\sigma_{ij} - K_1(H)\big] - K_2(H) = 0$</td>
+                <td>兼有中心平移项 $K_1(\varepsilon^p)$ 与半径缩放项 $K_2(\varepsilon^p)$。</td>
+                <td><strong>既平移又相似缩放</strong>。<br/>适用于复杂循环/动力加卸载。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="font-size: 14px; color: var(--text-muted);">
+          <strong>补充：线性强化与非线性强化</strong> —— 若 $K(H) = 1000\varepsilon_{ij}^p$（一次函数）为<strong>线性强化</strong>；若 $K(H) = 1000(\varepsilon_{ij}^p)^2$（二次函数）则为<strong>非线性强化</strong>。
+        </p>
+
+        <!-- SVG 图示 1：π 平面上三类强化模型演化示意图 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 235" width="860" height="235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="π平面上等向强化、随动强化和混合强化模型的演化示意图">
+            <defs>
+              <marker id="arr-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+              </marker>
+            </defs>
+
+            <!-- 卡片1：等向强化 -->
+            <rect x="18" y="16" width="260" height="202" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="148" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#16325c">1. 等向强化（相似扩大）</text>
+            <circle cx="148" cy="126" r="60" fill="#ccfbf1" fill-opacity="0.38" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="5,3" />
+            <circle cx="148" cy="126" r="34" fill="#ffffff" stroke="#16325c" stroke-width="2.2" />
+            <circle cx="148" cy="126" r="3" fill="#16325c" />
+            <text x="148" y="204" text-anchor="middle" font-size="12" fill="#475569">中心 O 不变，半径相似放大</text>
+
+            <!-- 卡片2：随动强化 -->
+            <rect x="300" y="16" width="260" height="202" rx="10" fill="#f0fdfa" stroke="#99f6e4" />
+            <text x="430" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">2. 随动强化（整体平移）</text>
+            <circle cx="395" cy="134" r="36" fill="#ffffff" stroke="#16325c" stroke-width="2.2" />
+            <circle cx="465" cy="112" r="36" fill="#fef3c7" fill-opacity="0.45" stroke="#b45309" stroke-width="2.4" stroke-dasharray="5,3" />
+            <circle cx="395" cy="134" r="3" fill="#16325c" />
+            <line x1="398" y1="133" x2="460" y2="114" stroke="#b45309" stroke-width="2" marker-end="url(#arr-h)" />
+            <text x="430" y="204" text-anchor="middle" font-size="12" fill="#475569">形状大小不变，中心沿向量平移</text>
+
+            <!-- 卡片3：混合强化 -->
+            <rect x="582" y="16" width="260" height="202" rx="10" fill="#eef2ff" stroke="#c7d2fe" />
+            <text x="712" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#4338ca">3. 混合强化（平移 + 缩放）</text>
+            <circle cx="668" cy="136" r="28" fill="#ffffff" stroke="#16325c" stroke-width="2.2" />
+            <circle cx="744" cy="114" r="46" fill="#e0e7ff" fill-opacity="0.55" stroke="#4338ca" stroke-width="2.4" stroke-dasharray="5,3" />
+            <circle cx="668" cy="136" r="3" fill="#16325c" />
+            <line x1="671" y1="135" x2="739" y2="116" stroke="#b45309" stroke-width="2" marker-end="url(#arr-h)" />
+            <text x="712" y="204" text-anchor="middle" font-size="12" fill="#475569">中心发生平移，且形状相似放大</text>
+          </svg>
+          <div class="figure-caption">
+            <strong>图 1：</strong>$\pi$ 平面上三类强化模型的几何演化示意图（实线为初始屈服面，虚线为后继加载面）。
+          </div>
+        </div>
+
+        <div class="callout amber">
+          <div class="callout-title">课堂辨析：仅看 $\pi$ 平面形状能否区分金属与岩土？</div>
+          不能仅凭<strong>圆形</strong>或<strong>正六边形</strong>判断材料类别：Mises（金属）与广义 Mises/D-P（岩土）在 $\pi$ 平面上均为圆形，Tresca 与广义 Tresca 均为六边形，静水压力 $I_1$ 的影响需在子午平面（$p\text{-}q$ 平面）上体现；只有呈现明显<strong>拉压不等的不规则六边形</strong>（如 Mohr-Coulomb）时，才能直接判断为岩土材料。
+        </div>
+
+        <!-- 2.4 流动法则与塑性位势理论 -->
+        <h3 id="sec-2-4">2.4 流动法则与塑性位势理论</h3>
+        <p>
+          <strong>流动法则</strong>是描述三维空间中<strong>塑性应变增量矢量的大小和方向</strong>的规则。塑性位势理论假设存在一个<strong>塑性势函数 $Q(\sigma_{ij})$</strong>，塑性应变增量方向即为该势面在当前应力点的<strong>外法线方向（梯度方向）</strong>：
+        </p>
+
+        <div class="formula-box">
+          <div class="formula-label">塑性位势理论（核心公式，课件 P210–P212）</div>
+          $$d\varepsilon_{ij}^p = d\lambda\,\frac{\partial Q}{\partial \sigma_{ij}}$$
+          <div class="footnote">
+            其中：<strong>$d\lambda$ 为塑性因子</strong>（标量，决定塑性应变增量<strong>大小</strong>）；<strong>$\dfrac{\partial Q}{\partial \sigma_{ij}}$ 为梯度方向</strong>（决定塑性应变增量<strong>方向</strong>）。若采用应力不变量 $(p, q, \theta_\sigma)$，则对应塑性应变分量为 <strong>$(d\varepsilon_v^p,\; d\overline{\gamma}_q^p,\; d\overline{\gamma}_\theta^p)$</strong>。
+          </div>
+        </div>
+
+        <ul>
+          <li><strong>势面分解</strong>：在 <strong>$p\text{-}q$ 子午平面</strong>上，总塑性应变增量沿水平 $p$ 轴分解为塑性体应变 $d\varepsilon_v^p$，沿竖直 $q$ 轴分解为 $d\overline{\gamma}_q^p$；在 <strong>$\pi$ 平面</strong>上，按极坐标分解为径向（$q$ 方向）分量 $d\overline{\gamma}_q^p$ 与切向（洛德角 $\theta_\sigma$ 方向）分量 $d\overline{\gamma}_\theta^p$。</li>
+          <li><strong>压缩型 vs 压缩剪胀型体积屈服面</strong>：
+            <ul>
+              <li><strong>压缩型</strong>：外法线在 $p$ 轴投影与静水压力 $p$ 同向，发生不可逆体积<strong>压缩</strong>；</li>
+              <li><strong>压缩剪胀型</strong>：越过状态变化线后，外法线水平分量反向，体积由压缩转为<strong>膨胀（剪胀）</strong>。</li>
+            </ul>
+          </li>
+          <li><strong>分类</strong>：若取 $Q = F$（塑性势面与屈服面重合），称为<strong>关联流动法则</strong>；若 $Q \neq F$，称为<strong>非关联流动法则</strong>。</li>
+        </ul>
+
+        <!-- 2.5 关联流动法则与德鲁克公设 -->
+        <h3 id="sec-2-5">2.5 关联流动法则与德鲁克（Drucker）公设</h3>
+        <p>
+          <strong>材料稳定性假说</strong>：当应力单调变化引起应变同号单调变化（即应变强化材料）时称为稳定材料；应变软化材料为不稳定材料。Drucker 对稳定材料提出两条假设（<strong>Drucker 公设</strong>）：
+        </p>
+        <ol>
+          <li><strong>加载过程中附加应力做正功</strong>：$d\sigma_{ij} d\varepsilon_{ij} &gt; 0$（注意是附加应力增量做的功，比热力学定律约束更强）；</li>
+          <li><strong>加卸载一个循环中，若产生塑性变形，附加应力做正功</strong>；纯弹性循环做功为零。对于初始弹性状态 $\sigma^0$ 与屈服点 $\sigma$，当 $d\sigma$ 为无穷小量时简化为 $(\sigma - \sigma^0)d\varepsilon^p \ge 0$。</li>
+        </ol>
+
+        <div class="formula-box">
+          <div class="formula-label">复杂应力空间推导与两条重要推论（课件 P218–P222）</div>
+          $$\vec{AB} \cdot \vec{BC} \ge 0 \implies |(\sigma-\sigma^0)|\,|d\varepsilon^p|\cos\theta \ge 0 \implies \cos\theta \ge 0 \implies \theta \in [0, 90^\circ]$$
+          <div class="footnote">
+            <strong>Drucker 公设的两条重要推论</strong>：① <strong>正交性</strong>（塑性应变增量方向与屈服面正交，即关联流动法则 $Q=F$）；② <strong>屈服面的外凸性</strong>（若存在内凹曲线，则可找到附加应力向量使 $\theta &gt; 90^\circ$，违背稳定材料假设）。
+          </div>
+        </div>
+
+        <!-- SVG 图示 2：外凸屈服面与内凹屈服面对比 -->
+        <div class="figure-box">
+          <svg viewBox="0 0 860 245" width="860" height="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drucker公设推论示意图：外凸屈服面满足θ≤90度，内凹屈服面会出现θ>90度">
+            <defs>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
+              </marker>
+              <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+              </marker>
+            </defs>
+
+            <!-- 左图：外凸屈服面（✓） -->
+            <rect x="20" y="16" width="398" height="212" rx="10" fill="#f0fdfa" stroke="#99f6e4" />
+            <text x="219" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">✓ 外凸屈服面（任意点 θ ≤ 90°）</text>
+
+            <circle cx="195" cy="126" r="64" fill="#fef3c7" fill-opacity="0.7" stroke="#16325c" stroke-width="2.4" />
+            <!-- 切线 -->
+            <line x1="140" y1="184" x2="262" y2="184" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3" />
+            <!-- 附加应力向量 AB -->
+            <line x1="176" y1="106" x2="195" y2="182" stroke="#b91c1c" stroke-width="2.4" marker-end="url(#arr-red)" />
+            <text x="148" y="112" font-size="12" font-weight="700" fill="#b91c1c">A(σ⁰)</text>
+            <!-- 塑性应变增量 dε^p -->
+            <line x1="195" y1="184" x2="235" y2="210" stroke="#0f766e" stroke-width="2.6" marker-end="url(#arr-green)" />
+            <text x="256" y="210" font-size="12" font-weight="700" fill="#0f766e">dεᵖ（外法向）</text>
+            <text x="210" y="176" font-size="12" font-weight="700" fill="#16325c">B(σ)</text>
+            <text x="342" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">cosθ ≥ 0</text>
+            <text x="342" y="148" text-anchor="middle" font-size="11.5" fill="#475569">满足稳定材料假设</text>
+
+            <!-- 右图：内凹屈服面（×） -->
+            <rect x="442" y="16" width="398" height="212" rx="10" fill="#fef2f2" stroke="#fecaca" />
+            <text x="641" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#b91c1c">× 内凹屈服面（存在 θ &gt; 90°）</text>
+
+            <!-- 内凹弯豆形轮廓 -->
+            <path d="M 605,68 C 525,70 505,180 595,194 C 660,204 685,172 652,150 C 618,128 608,108 625,84 C 632,74 622,68 605,68 Z" fill="#dcfce7" stroke="#16325c" stroke-width="2.4" />
+            <!-- 附加应力向量（从左上凹处上方指向凹点） -->
+            <line x1="598" y1="86" x2="616" y2="128" stroke="#b91c1c" stroke-width="2.4" marker-end="url(#arr-red)" />
+            <text x="564" y="88" font-size="12" font-weight="700" fill="#b91c1c">A(σ⁰)</text>
+            <!-- 外法向 dε^p -->
+            <line x1="617" y1="130" x2="676" y2="112" stroke="#0f766e" stroke-width="2.6" marker-end="url(#arr-green)" />
+            <text x="684" y="108" font-size="12" font-weight="700" fill="#0f766e">dεᵖ</text>
+            <text x="642" y="142" font-size="12" font-weight="800" fill="#b91c1c">θ &gt; 90°</text>
+            <text x="762" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">cosθ &lt; 0</text>
+            <text x="762" y="176" text-anchor="middle" font-size="11.5" fill="#475569">违背 Drucker 公设</text>
+          </svg>
+          <div class="figure-caption">
+            <strong>图 2：</strong>Drucker 公设的几何含义——外凸屈服面与正交外法向保证 $\theta \in [0, 90^\circ]$（左）；内凹屈服面可找到使 $\theta &gt; 90^\circ$ 的内点应力向量（右）。
+          </div>
+        </div>
+
+        <!-- 2.6 典型屈服准则的关联流动增量推导 -->
+        <h3 id="sec-2-6">2.6 典型屈服准则的关联流动增量推导</h3>
+        <p>
+          在应力不变量空间 $(p, q, \theta_\sigma)$ 中，由于 $\pi$ 平面采用极坐标 $(q, \theta_\sigma)$，洛德角方向的偏导项须除以 $q$，即：
+          $$d\varepsilon_v^p = d\lambda\frac{\partial Q}{\partial p}, \qquad d\overline{\gamma}_q^p = d\lambda\frac{\partial Q}{\partial q}, \qquad d\overline{\gamma}_\theta^p = d\lambda\frac{1}{q}\frac{\partial Q}{\partial \theta_\sigma}$$
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 18%;">屈服准则（$Q=F$）</th>
+                <th style="width: 24%;">$d\varepsilon_v^p$（体应变增量）</th>
+                <th style="width: 28%;">$d\overline{\gamma}_q^p$（$q$ 向剪应变增量）</th>
+                <th style="width: 30%;">$d\overline{\gamma}_\theta^p$（$\theta_\sigma$ 向剪应变增量）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Von Mises</strong><br/>$\sqrt{J_2}-\tau_s=0$</td>
+                <td>$0$（与 $p$ 无关）</td>
+                <td>$\dfrac{d\lambda}{\sqrt{3}}$</td>
+                <td>$0$（$\pi$ 平面为圆，外法向与径向重合）</td>
+              </tr>
+              <tr>
+                <td><strong>Tresca</strong><br/>$\sqrt{J_2}\cos\theta_\sigma-k=0$</td>
+                <td>$0$（与 $p$ 无关）</td>
+                <td>$\dfrac{d\lambda}{\sqrt{3}}\cos\theta_\sigma$</td>
+                <td>$\dfrac{d\lambda}{\sqrt{3}}\sin\theta_\sigma$（可描述洛德角效应）</td>
+              </tr>
+              <tr>
+                <td><strong>Mohr-Coulomb</strong><br/>$\alpha_1 p + \frac{\sqrt{J_2}}{g(\theta_\sigma)}-k=0$</td>
+                <td>$\alpha_1 d\lambda = \dfrac{6\sin\varphi}{\sqrt{3}(3-\sin\varphi)}d\lambda$</td>
+                <td>$\dfrac{d\lambda}{\sqrt{3}}\dfrac{\cos\theta_\sigma - \sin\theta_\sigma\sin\varphi/\sqrt{3}}{A}$</td>
+                <td>$-\dfrac{d\lambda}{\sqrt{3}A}(\sin\theta_\sigma + \cos\theta_\sigma\sin\varphi/\sqrt{3})$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout crimson">
+          <div class="callout-title">关联流动法则在岩土材料中的局限性</div>
+          尽管 Mohr-Coulomb 关联流动准则能在三个正交方向上同时产生塑性应变，但实验表明其预测的<strong>塑性体应变 $d\varepsilon_v^p$ 往往远大于实测结果</strong>（过度剪胀）。因此模拟岩土材料时，通常采用<strong>非关联流动法则</strong>（选取斜率小于屈服面的塑性势函数 $Q$）。
+        </div>
+
+        <!-- 2.7 非关联流动法则与一致性条件 -->
+        <h3 id="sec-2-7">2.7 非关联流动法则与一致性条件</h3>
+        <p>目前构造<strong>非关联流动法则</strong>主要有三种方法（课件 P228–P229）：</p>
+        <ol>
+          <li><strong>变势函数（塑性位势理论）</strong>：不令 $Q = F$，而是另外构造符合实验规律的塑性势面 $Q(\sigma_{ij})$，调节其斜率以控制塑性体应变大小，仍用 $d\varepsilon_{ij}^p = d\lambda \frac{\partial Q}{\partial \sigma_{ij}}$。</li>
+          <li><strong>常势函数（广义塑性力学）</strong>：建立体积、剪切、洛德角三个独立的加载面，直接取固定的 $(p, q, \theta_\sigma)$ 作为势函数，并引入 <strong>3 个独立的塑性因子 $d\lambda_1, d\lambda_2, d\lambda_3$</strong>，从而分别灵活调节三个方向的塑性应变增量。</li>
+          <li><strong>分数阶流动法则</strong>：不再另外构造势函数 $Q$，而是直接对屈服面 $F$ 进行<strong>分数阶求导</strong>：
+            $$d\varepsilon^p = d\lambda\, D_\sigma^\alpha F$$
+            通过调节分数阶数 $\alpha$ 改变外法线方向，使其贴近实验结果。
+          </li>
+        </ol>
+
+        <div class="formula-box">
+          <div class="formula-label">一致性条件（确定塑性因子 $d\lambda$ 的大小，课件 P229）</div>
+          $$dF = \frac{\partial F}{\partial \sigma}\,d\sigma + \frac{\partial F}{\partial H}\,dH = 0$$
+          <div class="footnote">
+            <strong>物理意义</strong>：在加载（非卸载）过程中，材料的应力状态始终位于屈服面上（从 $F=0$ 移至 $\Phi=0$，两式相减微分等于 $0$）。将 $d\varepsilon^p = d\lambda \frac{\partial Q}{\partial \sigma}$ 代入上式，方程中仅含唯一未知数 $d\lambda$，即可解出塑性应变增量大小。<br/>
+            <strong>一维线性强化示例</strong>：若硬化函数为 $K(H) = 100\,\varepsilon^p$，应力从 $\sigma_s$ 增至 $\sigma_{s1}$，由一致性条件得 $100\,d\varepsilon^p = \sigma_{s1} - \sigma_s \implies d\varepsilon^p = \dfrac{\sigma_{s1}-\sigma_s}{100}$。
+          </div>
+        </div>
+      </section>
+
+      <!-- 三、重点与考点 -->
+      <section class="card" id="sec-exam">
+        <h2><span class="sec-badge">03</span>三、重点与考点</h2>
+        <div class="exam-list">
+          <div class="exam-item">
+            <div class="exam-num">1</div>
+            <div><strong>破坏判据与理想弹塑性特例</strong>：熟记 $d\sigma \le 0 \;\text{and}\; d\varepsilon &gt; 0$ 为破坏判据（含理想塑性与应变软化）；理解理想弹塑性是后继屈服面不发生变化的特例。</div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">2</div>
+            <div><strong>三类强化模型数学形式与几何特征</strong>：能准确写出等向强化、随动强化、混合强化的 $\Phi$ 表达式与一维拉压例题中的 $K(H)$，区分相似扩大、平移与混合演化。</div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">3</div>
+            <div><strong>Drucker 公设两条假设与两大推论</strong>：熟记推论① <strong>正交性</strong>（关联流动法则 $Q=F$）；推论② <strong>外凸性</strong>（否则存在 $\theta &gt; 90^\circ$ 违背稳定材料假设）。</div>
+          </div>
+          <div class="exam-item">
+            <div class="exam-num">4</div>
+            <div><strong>典型准则关联流动与非关联三方法</strong>：掌握 Mises（仅 $q$ 向）、Tresca（$q, \theta_\sigma$ 向）、Mohr-Coulomb（三向均有但体应变偏大）；记住非关联三种构造法及一致性条件 $dF = \frac{\partial F}{\partial\sigma}d\sigma + \frac{\partial F}{\partial H}dH = 0$。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 四、预测下节课提问的问题 -->
+      <section class="card" id="sec-predict">
+        <h2><span class="sec-badge">04</span>四、预测下节课提问的问题（5 道高频点名题与参考口答）</h2>
+        <div class="qa-grid">
+          <div class="qa-card">
+            <div class="qa-q">Q1：初始屈服面和后继屈服面有什么区别？什么模型是后继屈服面的特例？</div>
+            <p class="qa-a"><strong>口答：</strong>初始屈服面是初次弹性极限，与加载历史无关、不会变化；后继屈服面（加载面）是塑性变形后的弹性极限，随加载历史不断变化。<strong>理想弹塑性模型</strong>是特例，其塑性应变发展但屈服面不变。</p>
+          </div>
+          <div class="qa-card">
+            <div class="qa-q">Q2：在 $\pi$ 平面上，等向强化、随动强化、混合强化各自怎么变化？</div>
+            <p class="qa-a"><strong>口答：</strong>等向强化中心不变、形状相似扩大；随动强化形状不变、整体平移（反向屈服强度降低）；混合强化既平移又相似缩放。</p>
+          </div>
+          <div class="qa-card">
+            <div class="qa-q">Q3：Drucker 公设能推出哪两条重要结论？为什么屈服面不能是内凹的？</div>
+            <p class="qa-a"><strong>口答：</strong>两条结论是①塑性应变增量方向与屈服面正交（关联流动法则）；②屈服面必为外凸曲面。若为内凹曲线，总能找到内点附加应力向量与外法向夹角 $\theta &gt; 90^\circ$，使 $\cos\theta &lt; 0$，违背稳定材料假设。</p>
+          </div>
+          <div class="qa-card">
+            <div class="qa-q">Q4：为什么岩土材料常用非关联流动法则？构造非关联流动法则有哪三种方法？</div>
+            <p class="qa-a"><strong>口答：</strong>因为 Mohr-Coulomb 关联流动算出的塑性体应变比实测大得多。三种构造方法是：①变势函数（另构 $Q\neq F$）；②常势函数（广义塑性力学，3 个独立 $d\lambda_1,d\lambda_2,d\lambda_3$）；③分数阶流动法则（对 $F$ 求分数阶导数）。</p>
+          </div>
+          <div class="qa-card">
+            <div class="qa-q">Q5：塑性应变增量的“方向”和“大小”分别靠什么确定？</div>
+            <p class="qa-a"><strong>口答：</strong>方向由塑性位势理论中势函数的梯度 $\frac{\partial Q}{\partial \sigma_{ij}}$（外法线方向）确定；大小（即塑性因子 $d\lambda$）由<strong>一致性条件</strong> $dF = \frac{\partial F}{\partial\sigma}d\sigma + \frac{\partial F}{\partial H}dH = 0$ 确定。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 五、课后待办与下节预告 -->
+      <section class="card" id="sec-todo">
+        <h2><span class="sec-badge">05</span>五、课后待办与下节预告</h2>
+        <ul>
+          <li><strong>课后复习</strong>：对照本节 2.3 节强化模型表格默写一维等向与随动强化表达式，熟背 Drucker 公设两推论与一致性条件。</li>
+          <li><strong>下节课预告（第 7 次课）</strong>：<strong>弹塑性本构关系与硬化准则</strong>（弹性刚度矩阵、Prandtl-Reuss 关系与弹塑性一般增量本构推导）。</li>
+        </ul>
+      </section>
+
+      <footer>
+        《弹塑性力学》第 6 次课课堂笔记 · 授课：张婷 · 日期：2026-12-30 · 整理：白玖 · 对应课件：P189–P229
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // 渲染页面内所有 LaTeX 数学公式
+      if (typeof window.renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      // 左侧粘性目录滚动高亮（IntersectionObserver）
+      const tocLinks = Array.from(document.querySelectorAll("#toc a"));
+      const sections = tocLinks
+        .map(function (link) {
+          const href = link.getAttribute("href");
+          return href ? document.querySelector(href) : null;
+        })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window && sections.length > 0) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                const activeHref = "#" + entry.target.id;
+                tocLinks.forEach(function (link) {
+                  link.classList.toggle("active", link.getAttribute("href") === activeHref);
+                });
+              }
+            });
+          },
+          {
+            rootMargin: "-14% 0px -72% 0px",
+            threshold: 0
+          }
+        );
+
+        sections.forEach(function (sec) {
+          observer.observe(sec);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
