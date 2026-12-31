@@ -112,6 +112,22 @@
     "urlPath": "standalone/elastoplasticity/c6.html"
   },
   {
+    "title": "《弹塑性力学》第 7 次课：弹塑性本构关系",
+    "course": "弹塑性力学",
+    "courseSlug": "elastoplasticity",
+    "lesson": "第 7 次课 (C7)",
+    "lessonOrder": 7,
+    "dateLabel": "12-31",
+    "teacher": "张婷",
+    "summary": "弹塑性力学第7次课课堂讲义：弹性本构矩阵推导、Kronecker δ函数、弹塑性本构增量关系、Prandtl-Reuss与Levy-Mises、Tresca与广义Mises关联流动、一般弹塑性刚度矩阵Dep、有效应力与有效塑性应变。",
+    "tags": [
+      "弹塑性力学",
+      "专业课笔记"
+    ],
+    "slug": "elastoplasticity/c7",
+    "urlPath": "standalone/elastoplasticity/c7.html"
+  },
+  {
     "title": "数值分析 · 9 关课程全景通关指南（零基础图解版）",
     "course": "数值分析",
     "courseSlug": "numerical-analysis",
