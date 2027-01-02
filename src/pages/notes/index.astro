@@ -38,6 +38,9 @@ const groups = COURSES.map((course) => {
 
   return { ...course, items };
 }).filter((g) => g.items.length > 0);
+
+const totalCount = groups.reduce((acc, g) => acc + g.items.length, 0);
+const PREVIEW_LIMIT = 6;
 ---
 
 <BaseLayout title={`课程笔记库 · ${SITE.author}`} activeNav="notes">
@@ -49,37 +52,92 @@ const groups = COURSES.map((course) => {
         <header class="notes-page-head">
           <h1>课程笔记库</h1>
           <p>
-            双轨收录各专业课讲义：Markdown 笔记由 KaTeX 统一渲染公式并生成目录树；独立 HTML 讲义完整保留定制 SVG 力学示意图与交互幻灯片，全站支持全文检索。
+            双轨收录各专业课讲义：Markdown 笔记由 KaTeX 统一渲染公式；独立 HTML 讲义完整保留定制 SVG 示意图与交互实验。点击下方科目即可直接切换，无需长距离翻找。
           </p>
-        </header>
 
-        {groups.map((g) => (
-          <section class="course-block" id={g.slug}>
-            <div class="course-block-head">
-              <div>
-                <h2>
-                  <span class="course-dot-lg" style={`background:${g.accent};`} aria-hidden="true"></span>
+          <div class="notes-controls">
+            <div class="course-tabs" id="courseTabs" role="tablist" aria-label="按科目筛选笔记">
+              <button type="button" class="course-tab active" role="tab" aria-selected="true" data-course="all">
+                全部科目 <span class="tab-count">{totalCount}</span>
+              </button>
+              {groups.map((g) => (
+                <button
+                  type="button"
+                  class="course-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-course={g.slug}
+                >
+                  <span class="tab-dot" style={`background:${g.accent};`} aria-hidden="true"></span>
                   {g.name}
-                </h2>
-                <p class="course-sub">授课教师：{g.teacher} · {g.shortDesc}</p>
-              </div>
-              <span class="course-qty">{g.items.length} 份资料</span>
-            </div>
-
-            <div class="note-list">
-              {g.items.map((item) => (
-                <a class="note-row" href={item.href}>
-                  <div class="note-row-meta">
-                    <span class="note-lesson">{item.lesson}{item.dateLabel ? ` · ${item.dateLabel}` : ''}</span>
-                    <span class="note-format">{item.format === 'html' ? '独立 HTML' : 'Markdown'}</span>
-                  </div>
-                  <div class="note-title">{item.title}</div>
-                  {item.summary && <div class="note-summary">{item.summary}</div>}
-                </a>
+                  <span class="tab-count">{g.items.length}</span>
+                </button>
               ))}
             </div>
-          </section>
-        ))}
+
+            <div class="notes-filter-row">
+              <input
+                type="search"
+                id="notesQuickFilter"
+                class="notes-filter-input"
+                placeholder="页内筛选：输入课次（如 C5）或关键词…"
+                aria-label="按关键词筛选笔记"
+              />
+              <div class="format-seg" role="tablist" aria-label="按格式筛选">
+                <button type="button" class="fmt-btn active" data-fmt="all">全部</button>
+                <button type="button" class="fmt-btn" data-fmt="md">Markdown</button>
+                <button type="button" class="fmt-btn" data-fmt="html">独立 HTML</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div id="notesEmptyHint" class="empty-hint" hidden>
+          当前筛选条件下没有匹配的笔记，请清空关键词或切换科目重试。
+        </div>
+
+        {groups.map((g) => {
+          const hasOverflow = g.items.length > PREVIEW_LIMIT;
+          return (
+            <section class="course-block" id={g.slug} data-course-block={g.slug}>
+              <div class="course-block-head">
+                <div>
+                  <h2>
+                    <span class="course-dot-lg" style={`background:${g.accent};`} aria-hidden="true"></span>
+                    {g.name}
+                  </h2>
+                  <p class="course-sub">授课教师：{g.teacher} · {g.shortDesc}</p>
+                </div>
+                <div class="course-head-right">
+                  <span class="course-qty">{g.items.length} 份资料</span>
+                  {hasOverflow && (
+                    <button type="button" class="focus-course-btn" data-focus-course={g.slug}>
+                      展开全部 {g.items.length} 份 →
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div class="note-list">
+                {g.items.map((item, idx) => (
+                  <a
+                    class={`note-row ${idx >= PREVIEW_LIMIT ? 'is-overflow-item' : ''}`}
+                    href={item.href}
+                    data-fmt={item.format}
+                    data-search={`${g.name} ${item.lesson} ${item.title} ${item.summary || ''}`.toLowerCase()}
+                  >
+                    <div class="note-row-meta">
+                      <span class="note-lesson">{item.lesson}{item.dateLabel ? ` · ${item.dateLabel}` : ''}</span>
+                      <span class="note-format">{item.format === 'html' ? '独立 HTML' : 'Markdown'}</span>
+                    </div>
+                    <div class="note-title">{item.title}</div>
+                    {item.summary && <div class="note-summary">{item.summary}</div>}
+                  </a>
+                ))}
+              </div>
+            </section>
+          );
+        })}
       </div>
     </div>
   </main>
@@ -90,10 +148,10 @@ const groups = COURSES.map((course) => {
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 28px;
   }
   .notes-page-head {
-    padding-bottom: 20px;
+    padding-bottom: 18px;
     border-bottom: 1px solid var(--border);
   }
   .notes-page-head h1 {
@@ -106,10 +164,127 @@ const groups = COURSES.map((course) => {
   .notes-page-head p {
     margin: 0;
     color: var(--ink-muted);
-    max-width: 65ch;
+    max-width: 68ch;
   }
+
+  .notes-controls {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .course-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .course-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+  }
+  .course-tab:hover {
+    color: var(--ink);
+    background: var(--surface-soft);
+  }
+  .course-tab.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .course-tab.active .tab-count {
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .course-tab.active .tab-dot {
+    background: #fff !important;
+  }
+  .tab-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .tab-count {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+  }
+
+  .notes-filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .notes-filter-input {
+    flex: 1;
+    min-width: 220px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    outline: none;
+    transition: border-color 0.16s var(--ease-out);
+  }
+  .notes-filter-input:focus {
+    border-color: var(--accent);
+  }
+  .format-seg {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+  }
+  .fmt-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
+  }
+  .fmt-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .empty-hint {
+    padding: 28px 20px;
+    text-align: center;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--ink-muted);
+    font-size: var(--text-sm);
+  }
+
   .course-block {
     scroll-margin-top: 84px;
+  }
+  .course-block[hidden] {
+    display: none;
   }
   .course-block-head {
     display: flex;
@@ -141,11 +316,30 @@ const groups = COURSES.map((course) => {
     font-size: var(--text-sm);
     color: var(--ink-muted);
   }
+  .course-head-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
   .course-qty {
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     color: var(--ink-faint);
   }
+  .focus-course-btn {
+    border: none;
+    background: transparent;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .focus-course-btn:hover {
+    color: var(--accent-hover);
+  }
+
   .note-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -159,6 +353,9 @@ const groups = COURSES.map((course) => {
     border-bottom: 1px solid var(--border);
     color: inherit;
     transition: padding-left 0.16s var(--ease-out);
+  }
+  .note-row[hidden] {
+    display: none;
   }
   .note-row:hover {
     padding-left: 8px;
@@ -194,5 +391,128 @@ const groups = COURSES.map((course) => {
     .note-list {
       grid-template-columns: 1fr;
     }
+    .course-tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
   }
 </style>
+
+<script is:inline>
+  (() => {
+    const tabs = Array.from(document.querySelectorAll('#courseTabs .course-tab'));
+    const blocks = Array.from(document.querySelectorAll('section[data-course-block]'));
+    const fmtBtns = Array.from(document.querySelectorAll('.fmt-btn[data-fmt]'));
+    const filterInput = document.getElementById('notesQuickFilter');
+    const emptyHint = document.getElementById('notesEmptyHint');
+    const focusBtns = Array.from(document.querySelectorAll('[data-focus-course]'));
+
+    let activeCourse = 'all';
+    let activeFmt = 'all';
+    let query = '';
+
+    function applyFilter(syncSidebar = true) {
+      const q = query.trim().toLowerCase();
+      let visibleBlocks = 0;
+
+      blocks.forEach((block) => {
+        const slug = block.getAttribute('data-course-block');
+        const courseMatch = activeCourse === 'all' || activeCourse === slug;
+        if (!courseMatch) {
+          block.hidden = true;
+          return;
+        }
+
+        const rows = Array.from(block.querySelectorAll('.note-row'));
+        const isOverviewCollapsed = activeCourse === 'all' && !q && activeFmt === 'all';
+        let visibleRows = 0;
+
+        rows.forEach((row) => {
+          const fmt = row.getAttribute('data-fmt');
+          const text = row.getAttribute('data-search') || '';
+          const fmtMatch = activeFmt === 'all' || fmt === activeFmt;
+          const qMatch = !q || text.includes(q);
+          const overflowHide = isOverviewCollapsed && row.classList.contains('is-overflow-item');
+          const show = fmtMatch && qMatch && !overflowHide;
+          row.hidden = !show;
+          if (show) visibleRows++;
+        });
+
+        const focusBtn = block.querySelector('.focus-course-btn');
+        if (focusBtn) {
+          focusBtn.style.display = isOverviewCollapsed ? '' : 'none';
+        }
+
+        block.hidden = visibleRows === 0;
+        if (visibleRows > 0) visibleBlocks++;
+      });
+
+      if (emptyHint) emptyHint.hidden = visibleBlocks > 0;
+
+      tabs.forEach((t) => {
+        const isAct = t.getAttribute('data-course') === activeCourse;
+        t.classList.toggle('active', isAct);
+        t.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+
+      if (syncSidebar) {
+        window.dispatchEvent(new CustomEvent('baijiu-tab-course', { detail: { slug: activeCourse } }));
+      }
+    }
+
+    function setCourse(slug, updateHash = true) {
+      const valid = slug === 'all' || blocks.some((b) => b.getAttribute('data-course-block') === slug);
+      activeCourse = valid ? slug : 'all';
+      if (updateHash) {
+        const nextHash = activeCourse === 'all' ? '' : '#' + activeCourse;
+        if (location.hash !== nextHash) {
+          history.replaceState(null, '', nextHash || location.pathname);
+        }
+      }
+      applyFilter(true);
+    }
+
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        setCourse(t.getAttribute('data-course') || 'all');
+      });
+    });
+
+    focusBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const slug = btn.getAttribute('data-focus-course') || 'all';
+        setCourse(slug);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    fmtBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFmt = btn.getAttribute('data-fmt') || 'all';
+        fmtBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        applyFilter(false);
+      });
+    });
+
+    filterInput?.addEventListener('input', (e) => {
+      query = e.target.value || '';
+      applyFilter(false);
+    });
+
+    window.addEventListener('baijiu-sidebar-course', (e) => {
+      const slug = e.detail && e.detail.slug;
+      if (slug) {
+        setCourse(slug, true);
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      const h = decodeURIComponent(location.hash.replace(/^#/, ''));
+      setCourse(h || 'all', false);
+    });
+
+    const initHash = decodeURIComponent(location.hash.replace(/^#/, ''));
+    setCourse(initHash || 'all', false);
+  })();
+</script>

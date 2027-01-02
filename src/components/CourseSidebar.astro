@@ -62,17 +62,21 @@ const grouped = COURSES.map((course) => {
 }).filter((g) => g.items.length > 0);
 ---
 
-<aside class="course-aside sticky-panel" data-pagefind-ignore>
-  <div class="panel-title">课程笔记目录树</div>
+<aside class="course-aside sticky-panel" id="courseSidebar" data-pagefind-ignore>
+  <div class="panel-head-row">
+    <div class="panel-title-text">课程笔记目录树</div>
+    <button type="button" class="tree-toggle-all" id="toggleAllCoursesBtn">展开全部</button>
+  </div>
   <div class="course-tree">
     {grouped.map((group) => {
-      const openByDefault = !currentCourseSlug || currentCourseSlug === group.slug;
+      const openByDefault = Boolean(currentCourseSlug) && currentCourseSlug === group.slug;
       return (
-        <details class="course-group" open={openByDefault}>
+        <details class="course-group" data-course-slug={group.slug} open={openByDefault}>
           <summary class="course-summary">
             <span class="course-dot" style={`background:${group.accent}`}></span>
             <span class="course-name">{group.name}</span>
             <span class="course-count">{group.items.length}</span>
+            <span class="course-chevron" aria-hidden="true">›</span>
           </summary>
           <ul class="course-list">
             {group.items.map((item) => {
@@ -103,10 +107,41 @@ const grouped = COURSES.map((course) => {
 </aside>
 
 <style>
-  .course-tree { display: flex; flex-direction: column; gap: 10px; }
+  .panel-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin: 0 0 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .panel-title-text {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .tree-toggle-all {
+    border: none;
+    background: transparent;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--ink-faint);
+    cursor: pointer;
+    transition: color 0.14s var(--ease-out), background-color 0.14s var(--ease-out);
+  }
+  .tree-toggle-all:hover {
+    color: var(--accent);
+    background: var(--surface-soft);
+  }
+  .course-tree { display: flex; flex-direction: column; gap: 6px; }
   .course-group {
     border-bottom: 1px solid var(--border);
-    padding-bottom: 8px;
+    padding-bottom: 6px;
   }
   .course-group:last-child {
     border-bottom: none;
@@ -115,7 +150,8 @@ const grouped = COURSES.map((course) => {
   .course-summary {
     list-style: none;
     cursor: pointer;
-    padding: 6px 4px;
+    padding: 7px 6px;
+    border-radius: var(--radius-sm);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -123,6 +159,10 @@ const grouped = COURSES.map((course) => {
     font-weight: 700;
     color: var(--ink);
     user-select: none;
+    transition: background-color 0.14s var(--ease-out);
+  }
+  .course-summary:hover {
+    background: var(--surface-soft);
   }
   .course-summary::-webkit-details-marker { display: none; }
   .course-dot {
@@ -137,9 +177,19 @@ const grouped = COURSES.map((course) => {
     font-size: 0.78rem;
     color: var(--ink-faint);
   }
+  .course-chevron {
+    font-size: 0.95rem;
+    line-height: 1;
+    color: var(--ink-faint);
+    transition: transform 0.16s var(--ease-out);
+  }
+  .course-group[open] .course-chevron {
+    transform: rotate(90deg);
+    color: var(--accent);
+  }
   .course-list {
     list-style: none;
-    margin: 4px 0 0;
+    margin: 4px 0 2px;
     padding: 0;
     display: flex;
     flex-direction: column;
@@ -189,3 +239,51 @@ const grouped = COURSES.map((course) => {
     flex-shrink: 0;
   }
 </style>
+
+<script is:inline>
+  (() => {
+    const aside = document.getElementById('courseSidebar');
+    if (!aside) return;
+    const groups = Array.from(aside.querySelectorAll('details.course-group'));
+    const toggleBtn = document.getElementById('toggleAllCoursesBtn');
+
+    function syncToggleLabel() {
+      if (!toggleBtn) return;
+      const anyClosed = groups.some((g) => !g.open);
+      toggleBtn.textContent = anyClosed ? '展开全部' : '全部收起';
+    }
+
+    toggleBtn?.addEventListener('click', () => {
+      const shouldOpen = groups.some((g) => !g.open);
+      groups.forEach((g) => { g.open = shouldOpen; });
+      syncToggleLabel();
+    });
+
+    groups.forEach((g) => {
+      g.addEventListener('toggle', () => {
+        syncToggleLabel();
+      });
+      const summary = g.querySelector('summary');
+      summary?.addEventListener('click', () => {
+        const slug = g.getAttribute('data-course-slug');
+        if (slug && !g.open) {
+          window.dispatchEvent(new CustomEvent('baijiu-sidebar-course', { detail: { slug } }));
+        }
+      });
+    });
+
+    window.addEventListener('baijiu-tab-course', (e) => {
+      const slug = e.detail && e.detail.slug;
+      if (!slug || slug === 'all') {
+        groups.forEach((g) => { g.open = false; });
+      } else {
+        groups.forEach((g) => {
+          g.open = g.getAttribute('data-course-slug') === slug;
+        });
+      }
+      syncToggleLabel();
+    });
+
+    syncToggleLabel();
+  })();
+</script>

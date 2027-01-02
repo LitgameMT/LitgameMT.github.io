@@ -35,7 +35,7 @@ const grouped = COURSES.map((course) => {
   <div class="panel-title">原稿备查目录</div>
   <div class="course-tree">
     {grouped.map((group) => {
-      const openByDefault = !currentCourseSlug || currentCourseSlug === group.slug;
+      const openByDefault = Boolean(currentCourseSlug) && currentCourseSlug === group.slug;
       return (
         <details class="course-group" open={openByDefault}>
           <summary class="course-summary">
