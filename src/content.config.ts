@@ -56,6 +56,11 @@ const research = defineCollection({
     summary: z.string().default(''),
     tags: z.array(z.string()).default([]),
     printPdf: z.string().default(''),
+    downloads: z.array(z.object({
+      label: z.string(),
+      path: z.string(),
+      filename: z.string().optional(),
+    })).default([]),
   }),
 });
 
